@@ -8,7 +8,16 @@
 //   1. verify the signature          (reject anything unsigned or stale)
 //   2. dedupe on the Stripe event id (Stripe delivers at least once)
 //   3. ask billing-lifecycle what it means
-//   4. write profiles.tier / tier_expires_at
+//   4. hand the result to ONE database function, which is what writes
+//
+// WHAT IT WRITES, SINCE THE PRODUCT SPLIT (2026-12-07)
+//   a subscription  -> billing_apply_subscription()     (product_subscriptions)
+//   one event brief -> billing_record_event_purchase()  (event_purchases)
+//   a full refund   -> billing_refund_event_purchase()
+// Those functions are service_role only and are themselves idempotent and
+// order-safe, so a repeated or late Stripe message changes nothing. They are
+// tested on a real Postgres by tests/test_product_access_sql.py. A ONE-TIME
+// PURCHASE NEVER REACHES THE SUBSCRIPTION PATH: it returns before it.
 //
 // WHY IT ALWAYS RETURNS 200 ON A HANDLED-BUT-UNAPPLIABLE EVENT
 // A non-2xx makes Stripe retry, with backoff, for days. That is right for "I
@@ -42,7 +51,44 @@ const HANDLED = [
   'invoice.paid',
   'invoice.payment_succeeded',
   'invoice.payment_failed',
+  'checkout.session.async_payment_succeeded',
+  'charge.refunded',
 ];
+const EVENT_BRIEF_OFFER = 'event_brief';
+
+// Which offer a subscription is for: read from the PRICE Stripe says it is
+// on, looked up in a map built from our own secrets. A price we do not sell
+// maps to null, and null grants nothing.
+function priceIdOf(o: any): string | null {
+  const items = o && o.items && Array.isArray(o.items.data) ? o.items.data : [];
+  const first = items[0];
+  if (!first) return null;
+  if (first.price) return idOf(first.price);
+  if (first.plan) return idOf(first.plan);
+  return null;
+}
+function offerForPrice(priceId: string | null, priceMap: Record<string, string> | null): string | null {
+  if (!priceId || !priceMap) return null;
+  return Object.prototype.hasOwnProperty.call(priceMap, priceId) ? priceMap[priceId] : null;
+}
+// What a payment-mode checkout means. Mirrors billing-lifecycle.js::decide.
+function purchaseFrom(o: any) {
+  const md = o?.metadata ?? {};
+  const eventId = Number(md.cfl_event_id);
+  if (md.cfl_offer !== EVENT_BRIEF_OFFER || !Number.isInteger(eventId) || eventId <= 0) {
+    return { action: 'ignore', reason: 'payment_not_for_a_known_offer' };
+  }
+  if (o.payment_status !== 'paid') return { action: 'note', reason: 'payment_not_yet_paid' };
+  return {
+    action: 'purchase',
+    eventBriefId: eventId,
+    sessionId: idOf(o.id),
+    paymentIntentId: idOf(o.payment_intent),
+    amountCents: Number.isInteger(o.amount_total) ? o.amount_total : null,
+    currency: o.currency || null,
+    reason: 'event_brief_paid',
+  };
+}
 
 function iso(unix: unknown): string | null {
   const n = Number(unix);
@@ -130,6 +176,20 @@ async function verifyStripeSignature(raw: string, header: string, secret: string
   return timingSafeEqual(expected, given) ? { ok: true, reason: 'verified' } : { ok: false, reason: 'signature_mismatch' };
 }
 
+// { stripe price id: offer id }, from the function's own secrets. An offer
+// with no price configured simply is not in the map. STRIPE_PRICE_ID is the
+// name the first build used for the one all-access price; still honoured.
+function priceMapFromEnv(): Record<string, string> {
+  const pairs: Array<[string | undefined, string]> = [
+    [Deno.env.get('STRIPE_PRICE_MARKET_MONTHLY'), 'market_monthly'],
+    [Deno.env.get('STRIPE_PRICE_FIGHT_MONTHLY'), 'fight_monthly'],
+    [Deno.env.get('STRIPE_PRICE_ALL_ACCESS_MONTHLY') ?? Deno.env.get('STRIPE_PRICE_ID'), 'all_access_monthly'],
+  ];
+  const map: Record<string, string> = {};
+  for (const [price, offer] of pairs) if (price) map[price] = offer;
+  return map;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') return new Response('method_not_allowed', { status: 405 });
 
@@ -167,10 +227,24 @@ Deno.serve(async (req: Request) => {
     outcome: 'received',
   });
   if (dupeErr) {
-    // 23505 = already processed. Acknowledge; do not apply twice.
-    if ((dupeErr as any).code === '23505') return new Response('duplicate_ignored', { status: 200 });
-    console.error('[stripe-webhook] could not record event', dupeErr);
-    return new Response('record_failed', { status: 500 });   // ask Stripe to retry
+    if ((dupeErr as any).code !== '23505') {
+      console.error('[stripe-webhook] could not record event', dupeErr);
+      return new Response('record_failed', { status: 500 });   // ask Stripe to retry
+    }
+    // 23505 = we have seen this event id. Two different things hide here:
+    //
+    //   it was FINISHED   -> acknowledge, do not apply twice.
+    //   it was NEVER FINISHED (outcome still 'received') -> a write failed
+    //     last time and we answered 500 precisely so Stripe would retry.
+    //     This IS that retry. Treating it as a duplicate would drop the
+    //     event for good — which is what this function did until 2026-12-07.
+    //
+    // Reprocessing is safe: every write below is idempotent in the database.
+    const { data: seen } = await admin.from('billing_events')
+      .select('outcome').eq('stripe_event_id', event.id).maybeSingle();
+    if (!seen || seen.outcome !== 'received') {
+      return new Response('duplicate_ignored', { status: 200 });
+    }
   }
 
   const finish = async (outcome: string, detail: string, extra: Record<string, unknown> = {}) => {
@@ -181,6 +255,17 @@ Deno.serve(async (req: Request) => {
   };
 
   if (!HANDLED.includes(event.type)) return await finish('ignored', 'unhandled_event_type');
+
+  // ---- a full refund of a one-time purchase -------------------------------
+  // Matched on the payment itself, so it needs no member lookup.
+  if (event.type === 'charge.refunded') {
+    if (o.refunded !== true) return await finish('noted', 'partial_refund_changes_nothing');
+    const { data, error } = await admin.rpc('billing_refund_event_purchase', {
+      p_payment_intent_id: idOf(o.payment_intent),
+    });
+    if (error) { console.error(error); return new Response('write_failed', { status: 500 }); }
+    return await finish(String(data), 'charge_fully_refunded');
+  }
 
   // ---- §resolving a member ------------------------------------------------
   // Stripe's metadata first; the stored customer id second. If neither
@@ -194,11 +279,31 @@ Deno.serve(async (req: Request) => {
   }
   if (!userId) return await finish('deferred', 'no_member_matched_yet', { stripe_customer_id: customerId });
 
-  // ---- checkout completed: link only, never entitle -----------------------
-  if (event.type === 'checkout.session.completed') {
-    if (o.mode && o.mode !== 'subscription') return await finish('ignored', 'not_a_subscription_checkout');
+  // ---- checkout completed --------------------------------------------------
+  if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
+    // A ONE-TIME PURCHASE. Handled and returned here, before anything that
+    // knows what a subscription is.
+    if (o.mode === 'payment') {
+      const p = purchaseFrom(o);
+      if (p.action !== 'purchase') return await finish(p.action === 'note' ? 'noted' : 'ignored', p.reason, { user_id: userId });
+      const { data, error } = await admin.rpc('billing_record_event_purchase', {
+        p_user_id: userId,
+        p_event_id: p.eventBriefId,
+        p_session_id: p.sessionId,
+        p_payment_intent_id: p.paymentIntentId,
+        p_amount_cents: p.amountCents,
+        p_currency: p.currency,
+        p_customer_id: customerId,
+      });
+      if (error) { console.error(error); return new Response('write_failed', { status: 500 }); }
+      return await finish(String(data), 'event_brief:' + p.eventBriefId, { user_id: userId });
+    }
+    if (event.type !== 'checkout.session.completed' || (o.mode && o.mode !== 'subscription')) {
+      return await finish('ignored', 'not_a_subscription_checkout');
+    }
+    // A subscription checkout: link only, never entitle.
     const { error } = await admin.from('profiles')
-      .update({ stripe_customer_id: customerId, stripe_subscription_id: idOf(o.subscription) })
+      .update({ stripe_customer_id: customerId })
       .eq('id', userId);
     if (error) { console.error(error); return new Response('write_failed', { status: 500 }); }
     return await finish('linked', 'customer_linked_awaiting_subscription',
@@ -210,26 +315,36 @@ Deno.serve(async (req: Request) => {
     return await finish('noted', event.type, { user_id: userId, subscription_id: idOf(o.subscription) });
   }
 
-  // ---- the subscription: the only thing that sets entitlement ------------
+  // ---- the subscription: the only thing that sets product access ----------
   const status = event.type === 'customer.subscription.deleted' ? 'canceled' : String(o.status ?? '');
   const periodEnd = iso(periodEndOf(o));
   const ent = entitlementFor(status, periodEnd, now);
+  const offerId = offerForPrice(priceIdOf(o), priceMapFromEnv());
+  // FAIL CLOSED: a price we do not sell grants nothing, and says so.
+  if (!offerId) {
+    return await finish('ignored', 'unknown_price_grants_nothing', { user_id: userId, subscription_id: idOf(o.id) });
+  }
+  const accessUntil = ent.tier === PRO_TIER ? ent.expiresAt : null;
 
-  const { error: writeErr } = await admin.from('profiles').update({
-    tier: ent.tier,
-    tier_expires_at: ent.expiresAt,
-    subscription_status: status,
-    cancel_at_period_end: !!o.cancel_at_period_end,
-    stripe_customer_id: customerId,
-    stripe_subscription_id: idOf(o.id),
-  }).eq('id', userId);
+  const { data: applied, error: writeErr } = await admin.rpc('billing_apply_subscription', {
+    p_user_id: userId,
+    p_subscription_id: idOf(o.id),
+    p_customer_id: customerId,
+    p_offer_id: offerId,
+    p_status: status,
+    p_access_until: accessUntil,
+    p_cancel_at_period_end: !!o.cancel_at_period_end,
+    // Stripe's own clock for this event, so a late older event cannot undo
+    // a newer one.
+    p_event_at: iso(event.created) ?? new Date(now).toISOString(),
+  });
 
   if (writeErr) { console.error('[stripe-webhook] write failed', writeErr); return new Response('write_failed', { status: 500 }); }
 
-  return await finish('applied', ent.reason, {
+  return await finish(String(applied), ent.reason, {
     user_id: userId,
     subscription_id: idOf(o.id),
-    applied_tier: ent.tier,
-    applied_expires_at: ent.expiresAt,
+    applied_tier: offerId,
+    applied_expires_at: accessUntil,
   });
 });

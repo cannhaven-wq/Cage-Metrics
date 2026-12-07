@@ -29,7 +29,7 @@
 <div class="auth-page">
   <div class="auth-card">
     <h1>Create account</h1>
-    <p class="auth-sub">Free forever. Every account gets the full product during beta — all market and matchup detail, bet tracking in My Book, and the Cannon Card Brief.</p>
+    <p class="auth-sub" id="signupSub">Free forever. An account gets you bet tracking in My Book and the Cannon Card Brief. Where the 14-day trial is open, a new account can start one after signing in: both products, no card.</p>
 
     <div id="msgArea"></div>
 
@@ -63,10 +63,17 @@ const msgArea = document.getElementById('msgArea');
 const form = document.getElementById('signupForm');
 const submitBtn = document.getElementById('submitBtn');
 
-// If already signed in, bounce home
+// Where to go afterwards. Same-site paths only: a full URL here would let a
+// crafted link send a new member somewhere else.
+const NEXT = (function () {
+  const n = new URLSearchParams(location.search).get('next');
+  return (n && /^\/[A-Za-z0-9._\-\/?=&%]*$/.test(n) && n.indexOf('//') === -1) ? n : null;
+})();
+
+// If already signed in, go to the account page
 cflAuth.ready().then(() => {
   if (cflAuth.isSignedIn()) {
-    window.location.href = '/';
+    window.location.href = NEXT || '/account.html';
   }
 });
 
@@ -103,6 +110,7 @@ form.addEventListener('submit', async (e) => {
       <div class="auth-success">
         <strong>Account created.</strong> We've sent a confirmation link to
         <strong>${cfl.escapeHtml(email)}</strong>. Click it to verify your email and sign in.
+        Your account page is where a trial is started, and its 14 days only begin when you press the button there.
       </div>
     `;
     return;
@@ -110,7 +118,8 @@ form.addEventListener('submit', async (e) => {
 
   // If email confirmation is disabled in Supabase settings, the user is signed in immediately
   if (data.session) {
-    window.location.href = '/';
+    // Straight to the account page, where a new account is offered its trial.
+    window.location.href = NEXT || '/account.html?welcome=1';
   }
 });
 </script>

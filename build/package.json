@@ -11,7 +11,8 @@
     "social-post": "node social-post.js",
     "social-engine": "node social-engine.js",
     "posting-app": "node make-posting-app.js",
-    "send-alerts": "node send-alerts.js"
+    "send-alerts": "node send-alerts.js",
+    "publish-brief": "node publish-brief.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0"

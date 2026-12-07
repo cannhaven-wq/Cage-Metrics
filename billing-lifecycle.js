@@ -71,8 +71,14 @@
     'customer.subscription.deleted',
     'invoice.paid',
     'invoice.payment_succeeded',
-    'invoice.payment_failed'
+    'invoice.payment_failed',
+    // one-time purchases (a single event's brief). Never a subscription.
+    'checkout.session.async_payment_succeeded',
+    'charge.refunded'
   ];
+
+  // The one-time offer. A checkout in `payment` mode is only ever this.
+  B.EVENT_BRIEF_OFFER = 'event_brief';
 
   function iso(unixSeconds) {
     if (unixSeconds === null || unixSeconds === undefined) return null;
@@ -132,6 +138,27 @@
   };
 
   /* ----------------------------------------------------------------------
+     priceIdOf / offerForPrice — which offer a subscription is for.
+
+     Read from the PRICE Stripe says the subscription is on, looked up in a map
+     built from our own configuration ({ price_id: offer_id }). Never from
+     metadata alone: the price is what the member is actually paying for.
+     A price we do not sell maps to null, and null grants nothing.
+     ---------------------------------------------------------------------- */
+  B.priceIdOf = function (o) {
+    const items = o && o.items && Array.isArray(o.items.data) ? o.items.data : [];
+    const first = items[0];
+    if (!first) return null;
+    if (first.price) return idOf(first.price);
+    if (first.plan) return idOf(first.plan);
+    return null;
+  };
+  B.offerForPrice = function (priceId, priceMap) {
+    if (!priceId || !priceMap) return null;
+    return Object.prototype.hasOwnProperty.call(priceMap, priceId) ? priceMap[priceId] : null;
+  };
+
+  /* ----------------------------------------------------------------------
      entitlementFor — status + dates -> tier and expiry. The core rule.
      `nowMs` is injected so tests can stand at any point in time.
      ---------------------------------------------------------------------- */
@@ -170,7 +197,7 @@
      decide(event, nowMs) -> what the handler should write.
      Never throws. Always returns an object with an `action`.
      ---------------------------------------------------------------------- */
-  B.decide = function (event, nowMs) {
+  B.decide = function (event, nowMs, priceMap) {
     const type = (event && event.type) || '';
     const o = obj(event);
     const base = {
@@ -184,6 +211,9 @@
       expiresAt: null,
       subscriptionStatus: null,
       cancelAtPeriodEnd: false,
+      offerId: null,
+      accessUntil: null,
+      eventAt: null,
       reason: 'unhandled_event_type'
     };
 
@@ -197,8 +227,32 @@
     // after the subscription object, and only the subscription carries the
     // period dates. Linking here and entitling there means the two orders of
     // arrival produce the same end state.
-    if (type === 'checkout.session.completed') {
-      if (o.mode && o.mode !== 'subscription') {
+    if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
+      // ---- a one-time purchase: one event's brief, one payment, no renewal.
+      // It returns here, before anything that touches a subscription, so a
+      // single-event purchase can never set a tier, a period or a renewal.
+      if (o.mode === 'payment') {
+        const md = o.metadata || {};
+        const eventId = Number(md.cfl_event_id);
+        if (md.cfl_offer !== B.EVENT_BRIEF_OFFER || !Number.isInteger(eventId) || eventId <= 0) {
+          return Object.assign(base, { reason: 'payment_not_for_a_known_offer' });
+        }
+        // A delayed payment method completes checkout before the money
+        // arrives. Access waits for the money.
+        if (o.payment_status !== 'paid') {
+          return Object.assign(base, { action: 'note', reason: 'payment_not_yet_paid' });
+        }
+        return Object.assign(base, {
+          action: 'purchase',
+          eventBriefId: eventId,
+          sessionId: idOf(o.id),
+          paymentIntentId: idOf(o.payment_intent),
+          amountCents: Number.isInteger(o.amount_total) ? o.amount_total : null,
+          currency: o.currency || null,
+          reason: 'event_brief_paid'
+        });
+      }
+      if (type !== 'checkout.session.completed' || (o.mode && o.mode !== 'subscription')) {
         return Object.assign(base, { reason: 'checkout_not_a_subscription' });
       }
       return Object.assign(base, {
@@ -206,6 +260,15 @@
         subscriptionId: idOf(o.subscription),
         reason: 'checkout_completed_link_customer'
       });
+    }
+
+    // ---- a refund of a one-time purchase ends that purchase's access. A
+    // partial refund is noted and changes nothing: what it means is a policy
+    // question, not something to guess at.
+    if (type === 'charge.refunded') {
+      return o.refunded === true
+        ? Object.assign(base, { action: 'refund', paymentIntentId: idOf(o.payment_intent), reason: 'charge_fully_refunded' })
+        : Object.assign(base, { action: 'note', reason: 'partial_refund_changes_nothing' });
     }
 
     // ---- invoices: acknowledge, do not entitle ---------------------------
@@ -237,8 +300,26 @@
     const periodEnd = iso(B.periodEndOf(o));
     const ent = B.entitlementFor(status, periodEnd, nowMs);
 
+    // Which offer. With a price map (the webhook always passes one) an
+    // unknown price is refused outright. Without one — the older callers and
+    // tests of the status rule alone — the offer is simply not resolved.
+    const priceId = B.priceIdOf(o);
+    const offerId = priceMap ? B.offerForPrice(priceId, priceMap) : null;
+    if (priceMap && !offerId) {
+      return Object.assign(base, {
+        subscriptionId: idOf(o.id) || idOf(o.subscription),
+        subscriptionStatus: status,
+        reason: 'unknown_price_grants_nothing'
+      });
+    }
+
     return Object.assign(base, {
       action: 'apply',
+      offerId: offerId,
+      // The whole entitlement, as product_subscriptions stores it: the end of
+      // the paid period while access holds, null the moment it should stop.
+      accessUntil: ent.tier === B.PRO_TIER ? ent.expiresAt : null,
+      eventAt: iso(event && event.created),
       subscriptionId: idOf(o.id) || idOf(o.subscription),
       tier: ent.tier,
       expiresAt: ent.expiresAt,

@@ -3,7 +3,19 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-11-02
+Last updated: 2026-12-07
+
+**Membership preview, 2026-12-07 (D-034): built, in a pull request, not live.**
+The owner asked for two products (Market Intelligence, Fight Intelligence), an
+All Access bundle, a single-event brief bought once, and a 14-day no-card
+trial. All of it is built and tested; none of it is merged, deployed, applied
+to production or able to charge. Prices are stored as proposals and every live
+page still says "Price not set". Checkout is still off behind T-054 and T-048.
+The database rules are in an unapplied draft
+(`research/commercial/product_access.DRAFT.sql`). A clickable preview runs the
+real pages on a pretend backend (`tools/preview/`). No brief exists yet and
+none was invented. Never verified, because no key has ever existed: anything
+involving Stripe itself. Owner actions: T-109 to T-112. See HANDOFF 2026-12-07.
 
 **Cancelled bouts, 2026-11-02: fixed.** Brady vs. Bonfim (2026-11-07) was
 cancelled but still on the card, because the scraper never retired a bout that

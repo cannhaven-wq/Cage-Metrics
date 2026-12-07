@@ -11,6 +11,47 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-07 — Two products, a trial and a single-event brief (preview only)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-07
+
+- **Asked for:** let a visitor try everything, then buy one product, both, or
+  one event's brief. Preview and pull request only; no merge, no production
+  migration, no live billing ([D-034](DECISIONS.md)).
+- **Built:** the offers and the trial (`entitlements.js`), the access rule
+  once in SQL and once in JavaScript with one shared set of cases run through
+  both (`access.js`, `product_access.DRAFT.sql`,
+  `tests/fixtures/access-cases.json`), pricing / sign-up / member page / brief
+  reader, the one-time payment path, a billing-portal function for cancelling,
+  and a brief composer that refuses unsourced lines, picks and profit claims.
+- **Fixed on the way:** the webhook dropped a retried event when its first
+  attempt had failed to write, so a member could pay and never get access. A
+  retry whose first attempt never finished is now processed.
+- **Safe to merge before the migration:** every new page asks the database
+  whether trials exist, and says "not open yet" when it does not answer.
+- **Checked:** every Node test file, the Python suite (372 passed, 3
+  skipped), 22 behaviour tests of the draft SQL on a throwaway Postgres, and a
+  16-step click-through of the preview in a real browser
+  (`tests/browser/membership-preview.walk.js`).
+- **Not checked, and cannot be from here:** Stripe itself (no key exists), the
+  deployed functions, the publisher against the real database, and the SQL on
+  production. The preview's backend is pretend; it proves the pages and the
+  shared rules, not the database.
+- **Market Intelligence:** the paid views are drafted and tested, but the live
+  market pages still read the ungated views. Switching them is T-061.
+
+## Next action
+
+Owner: open the preview and the pull request, then answer T-109 — approve or
+change the four proposed prices ($7 / $12 / $15 a month, $5 once). Nothing
+else can move until that and the legal review (T-054, T-048) are settled;
+after them come T-110 (apply the migration, decide the beta accounts), T-111
+(Stripe test-mode run) and T-112 (read and publish the first brief).
+
+---
+
 ## 2026-11-02 — Cancelled bouts come off the card (Brady vs. Bonfim)
 
 **From:** Claude

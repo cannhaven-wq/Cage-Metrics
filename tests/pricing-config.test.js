@@ -1,9 +1,11 @@
 /* ==========================================================================
    tests/pricing-config.test.js — the page can only say what is true about price.
 
-   The CFL Pro price is T-067, an owner decision (CRITICAL_GATES item 7), and it
-   is not set. So the one config that would hold it — entitlements.js::PLANS —
-   holds null, and pricing.html renders from it. These assertions make three
+   Prices are T-067, an owner decision (CRITICAL_GATES item 7), and none is
+   approved. The owner PROPOSED four on 2026-12-07 "subject to owner approval
+   before live sales". So entitlements.js::OFFERS holds the proposal in
+   `proposed_cents`, which only the preview build draws, and null in
+   `amount_cents`, which is all a live page reads. These assertions make three
    failures impossible to ship by accident:
 
      - a page that states a price nobody decided (pricing.html used to say
@@ -30,7 +32,7 @@ let passed = 0;
 const failures = [];
 function t(name, fn) { try { fn(); passed++; } catch (e) { failures.push(name + ' — ' + e.message); } }
 function ok(c, m) { if (!c) throw new Error(m); }
-function eq(a, b, m) { if (a !== b) throw new Error((m || 'value') + ': expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); }
+function eq(a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || 'value') + ': expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); }
 
 const noHtmlComments = s => s.replace(/<!--[\s\S]*?-->/g, ' ');
 // Any dollar amount that is not zero: $9, $9.99, $10–15, $ 79.
@@ -38,59 +40,100 @@ const NONZERO_DOLLARS = /\$\s*(?!0(?:\.0+)?\b)\d/;
 
 /* ----------------------------------------------------------- the config */
 
-t('every plan has an id, a label, an interval and a null amount', () => {
-  ok(Array.isArray(E.PLANS) && E.PLANS.length >= 1, 'no PLANS in entitlements.js');
+// The owner's proposed starting prices, 2026-12-07, in cents. PROPOSED: they
+// live in `proposed_cents`, which no live page reads. Changing a proposal, or
+// approving one into `amount_cents`, is a deliberate edit to this table too.
+const PROPOSED = { market_monthly: 700, fight_monthly: 1200, all_access_monthly: 1500, event_brief: 500 };
+
+t('every offer has an id, a name, a kind — and NO approved price', () => {
+  ok(Array.isArray(E.OFFERS) && E.OFFERS.length >= 1, 'no OFFERS in entitlements.js');
   const ids = new Set();
-  E.PLANS.forEach(p => {
-    ok(p.id && !ids.has(p.id), 'missing or duplicate plan id ' + p.id);
-    ids.add(p.id);
-    ok(p.label, p.id + ' has no label');
-    ok(['month', 'year'].indexOf(p.interval) !== -1, p.id + ' has interval ' + p.interval);
-    eq(p.amount_cents, null,
-       p.id + ' carries an amount. The price is ' + E.PRICE_DECISION + ', an owner decision; ' +
-       'if it has genuinely been decided, update this test in the same PR that creates the Stripe price');
+  E.OFFERS.forEach(o => {
+    ok(o.id && !ids.has(o.id), 'missing or duplicate offer id ' + o.id);
+    ids.add(o.id);
+    ok(o.name, o.id + ' has no name');
+    ok(['recurring', 'one_time'].indexOf(o.kind) !== -1, o.id + ' has kind ' + o.kind);
+    if (o.kind === 'recurring') eq(o.interval, 'month', o.id + ' interval');
+    else eq(o.interval, null, o.id + ' is one-time but carries a billing interval');
+    eq(o.amount_cents, null,
+       o.id + ' carries an approved amount. The price is ' + E.PRICE_DECISION + ', an owner decision; ' +
+       'if it has genuinely been approved, update this test in the same PR that creates the Stripe price');
   });
+  eq(Array.from(ids).sort(), Object.keys(PROPOSED).sort(), 'the offers on sale');
+});
+
+t('the proposed prices are the ones the owner proposed, and are only ever a proposal', () => {
+  E.OFFERS.forEach(o => {
+    eq(o.proposed_cents, PROPOSED[o.id], o.id + ' proposed price');
+    ok(/\(proposed\)$/.test(E.proposedPriceLabel(o)), o.id + ': a proposed price is printed without the word "proposed"');
+  });
+  eq(E.proposedPriceLabel(E.offer('market_monthly')), '$7 / month (proposed)', 'market');
+  eq(E.proposedPriceLabel(E.offer('event_brief')), '$5 once (proposed)', 'single event');
+  eq(E.proposedPriceLabel({ proposed_cents: null }), 'Price not set', 'no proposal');
 });
 
 t('the price decision is named, so nobody mistakes null for an oversight', () => {
   eq(E.PRICE_DECISION, 'T-067', 'PRICE_DECISION');
 });
 
-t('an unset price reads "Price not set", never blank, zero or a range', () => {
-  E.PLANS.forEach(p => {
-    eq(E.priceIsSet(p), false, p.id + ' reads as set');
-    eq(E.priceLabel(p), 'Price not set', p.id + ' label');
+t('an unapproved price reads "Price not set", never blank, zero, a range or the proposal', () => {
+  E.OFFERS.forEach(o => {
+    eq(E.priceIsSet(o), false, o.id + ' reads as set');
+    eq(E.priceLabel(o), 'Price not set', o.id + ' label');
   });
   [{ amount_cents: 0 }, { amount_cents: -100 }, { amount_cents: 9.99 }, { amount_cents: '999' },
    { amount_cents: undefined }, null, undefined].forEach(p =>
     eq(E.priceLabel(p), 'Price not set', 'a malformed amount ' + JSON.stringify(p) + ' was rendered as a price'));
+  // What every live page renders from: no window flag, so no proposal shows.
+  E.offerRows().forEach(r => { eq(r.price, 'Price not set', r.id); eq(r.set, false, r.id + ' set'); });
 });
 
-t('a set price renders exactly, so the day it is set the page is right', () => {
-  // Exercised on a COPY: the shipped config stays null.
-  eq(E.priceLabel({ amount_cents: 999, currency: 'usd', interval: 'month' }), '$9.99 / month', 'monthly');
-  eq(E.priceLabel({ amount_cents: 7900, currency: 'usd', interval: 'year' }), '$79.00 / year', 'yearly');
-  const rows = E.planRows();
-  eq(rows.length, E.PLANS.length, 'planRows length');
-  rows.forEach(r => { eq(r.price, 'Price not set', r.id); eq(r.set, false, r.id + ' set'); });
+t('an approved price renders exactly, and says whether it renews', () => {
+  // Exercised on COPIES: the shipped config stays null.
+  eq(E.priceLabel({ amount_cents: 999, currency: 'usd', kind: 'recurring', interval: 'month' }), '$9.99 / month', 'monthly');
+  eq(E.priceLabel({ amount_cents: 700, currency: 'usd', kind: 'recurring', interval: 'month' }), '$7 / month', 'whole dollars');
+  eq(E.priceLabel({ amount_cents: 500, currency: 'usd', kind: 'one_time', interval: null }), '$5 once', 'one-time');
+  E.offerRows().forEach(r => ok(/renew/i.test(r.billing), r.id + ' does not say whether it renews'));
+  ok(/Does not renew/.test(E.offerRows().filter(r => r.id === 'event_brief')[0].billing), 'the single-event brief does not say it does not renew');
 });
 
-t('the monthly plan is the one the checkout function can sell', () => {
-  const monthly = E.PLANS.filter(p => p.interval === 'month')[0];
-  ok(monthly, 'no monthly plan');
-  eq(monthly.stripe_price_secret, 'STRIPE_PRICE_ID', 'monthly plan secret');
-  ok(/Deno\.env\.get\('STRIPE_PRICE_ID'\)/.test(read('supabase/functions/stripe-checkout/index.ts')),
-     'the checkout function no longer reads STRIPE_PRICE_ID');
+t('only the preview build can show a proposed price, and no shipped page is the preview', () => {
+  // In the preview, the flag is set before entitlements.js loads.
+  global.window = { CFL_PREVIEW: true };
+  const P = fresh();
+  P.offerRows().forEach(r => ok(/\(proposed\)$/.test(r.price), r.id + ' preview price lost the word "proposed": ' + r.price));
+  delete global.window;
+  fresh();
+  // Nothing served from the repo root may set the flag or call the proposal
+  // printer. tools/preview/ is the only place that does.
+  fs.readdirSync(root('.')).filter(f => /\.(html|js)$/.test(f)).forEach(f => {
+    const src = read(f).replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ');
+    ok(!/CFL_PREVIEW\s*=[^=]/.test(src), f + ' sets CFL_PREVIEW — a live page would show unapproved prices');
+    if (f !== 'entitlements.js') ok(!/proposedPriceLabel|proposed_cents/.test(src), f + ' reads the proposed price directly');
+  });
 });
 
 /* ------------------------------------------------------------ the page */
 
-t('pricing.html renders the price lines from the config', () => {
-  ok(/cflEntitlements\.planRows\(\)/.test(PRICING), 'pricing.html does not render from planRows()');
-  ok(/id="planPrices"/.test(PRICING), 'no #planPrices list on pricing.html');
-  E.PLANS.forEach(p =>
-    ok(new RegExp('data-plan="' + p.id + '"[^>]*>[\\s\\S]*?Price not set').test(PRICING),
-       'the served (no-JS) line for ' + p.id + ' does not say "Price not set"'));
+const OFFER_PAGES = ['pricing.html', 'account.html', 'brief.html'];
+
+t('pricing.html renders every price line from the config', () => {
+  ok(/cflMember\.wireOffers\(/.test(PRICING), 'pricing.html does not render from the offers config');
+  ok(/offerRows\(\)/.test(read('membership-ui.js')), 'membership-ui.js does not read entitlements.js::offerRows()');
+  E.OFFERS.forEach(o =>
+    ok(new RegExp('data-offer-price="' + o.id + '"[^>]*>\\s*Price not set').test(PRICING),
+       'the served (no-JS) line for ' + o.id + ' does not say "Price not set"'));
+});
+
+t('every buy button is disabled in the served HTML, on every page that has one', () => {
+  // Disabled by JS is not enough: JS can fail to run.
+  OFFER_PAGES.forEach(f => {
+    const tags = read(f).match(/<button[^>]*data-offer=[^>]*>/g) || [];
+    ok(tags.length > 0, f + ' has no offer button');
+    tags.forEach(tag => ok(/\bdisabled\b/.test(tag), f + ' serves a live buy button: ' + tag));
+  });
+  ok(/btn\.disabled = !live/.test(read('membership-ui.js')) && /M\.canCheckout\(\)/.test(read('membership-ui.js')),
+     'membership-ui.js enables a button without asking whether checkout may be enabled');
 });
 
 t('pricing.html says "price not set" in its own words while amounts are null', () => {
@@ -102,18 +145,20 @@ t('pricing.html says "price not set" in its own words while amounts are null', (
     .forEach(re => ok(!re.test(txt), 'pricing.html anticipates a price: ' + re));
 });
 
-t('no amount is hardcoded anywhere in pricing.html (markup, attributes or script)', () => {
-  // $0 for the free tier is the only dollar figure the page may carry. Meta
+t('no amount is hardcoded in any page or script that shows an offer', () => {
+  // $0 for the free tier is the only dollar figure a page may carry. Meta
   // tags, JSON-LD and inline scripts count: a crawler reads them too.
-  const src = noHtmlComments(PRICING);
-  const hits = (src.match(/\$\s*\d[\d.,]*(?:\s*[–-]\s*\$?\d+)?/g) || [])
-    .filter(m => NONZERO_DOLLARS.test(m));
-  ok(hits.length === 0, 'pricing.html hardcodes an amount: ' + hits.join(', '));
-  ok(!/\b\d+(\.\d{2})?\s*(USD|dollars)\b/i.test(src), 'pricing.html hardcodes an amount in words');
+  OFFER_PAGES.concat(['membership-ui.js', 'access.js', 'brief.js']).forEach(f => {
+    const src = noHtmlComments(read(f));
+    const hits = (src.match(/\$\s*\d[\d.,]*(?:\s*[–-]\s*\$?\d+)?/g) || [])
+      .filter(m => NONZERO_DOLLARS.test(m));
+    ok(hits.length === 0, f + ' hardcodes an amount: ' + hits.join(', '));
+    ok(!/\b\d+(\.\d{2})?\s*(USD|dollars)\b/i.test(src), f + ' hardcodes an amount in words');
+  });
 });
 
 t('no member-facing billing page hardcodes a CFL price', () => {
-  ['account.html', 'signup.html', 'watchlist.html', 'login.html'].forEach(f => {
+  ['account.html', 'signup.html', 'watchlist.html', 'login.html', 'brief.html'].forEach(f => {
     const src = noHtmlComments(read(f));
     ok(!NONZERO_DOLLARS.test(src), f + ' carries a dollar amount');
   });

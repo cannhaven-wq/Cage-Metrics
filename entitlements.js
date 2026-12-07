@@ -1,5 +1,6 @@
 /* ==========================================================================
-   entitlements.js — the Free/Pro boundary, and the gate on turning checkout on.
+   entitlements.js — the Free/Pro boundary, the products and offers, and the
+   gate on turning checkout on.
 
    Two jobs, both of them about making a decision impossible to take by
    accident:
@@ -144,45 +145,120 @@
     advanced_matchup:       { kind: 'not_built', object: null, replaces: null }
   };
 
-  // ------------------------------------------------------------------- plans
-  // What CFL Pro would be sold as. EVERY AMOUNT IS NULL, on purpose: the price
-  // is T-067, an owner decision (CRITICAL_GATES item 7), and it is not set.
-  // pricing.html renders from this list, so the page can only say what is
-  // true: "price not set". Nothing on any page may hardcode an amount;
-  // tests/pricing-config.test.js fails if one appears.
-  //
-  // To set a price: put the amount here in CENTS, as an integer, in the same
-  // pull request that creates the Stripe price it describes (T-068). The
-  // Stripe price is what charges; this only describes it to the reader, so
-  // the two must agree.
-  E.PRICE_DECISION = 'T-067';
-  E.PLANS = [
-    { id: 'pro_monthly', label: 'Monthly', interval: 'month',
-      amount_cents: null, currency: 'usd',
-      stripe_price_secret: 'STRIPE_PRICE_ID' },
-    { id: 'pro_yearly',  label: 'Yearly',  interval: 'year',
-      amount_cents: null, currency: 'usd',
-      // The checkout function reads ONE price id today. Selling a second
-      // period needs the function to accept a plan id and map it to a second
-      // secret — a code change, decided at T-067, not a config flip.
-      stripe_price_secret: null }
+  // ---------------------------------------------------------------- products
+  // What CFL sells access TO. Two products; everything else is free.
+  // `current_user_has_product()` in Postgres decides who holds one — this list
+  // only names them for the pages.
+  E.PRODUCTS = [
+    { key: 'market', name: 'Market Intelligence',
+      what: 'Sportsbook comparisons, market movement and historical market research.',
+      includes: [
+        'Line-movement history older than 14 days',
+        'Each sportsbook’s past prices, not just today’s',
+        'Past cards’ market history'
+      ] },
+    { key: 'fight', name: 'Fight Intelligence',
+      what: 'Weekly commentator-ready briefs, matchup research, sourced statistics and storylines.',
+      includes: [
+        'The complete brief for every card',
+        'Every statistic with its source and sample size',
+        'Measured facts kept apart from interpretation'
+      ] }
+  ];
+  E.PRODUCT_KEYS = E.PRODUCTS.map(p => p.key);
+
+  // What stays free whatever anyone buys. The pricing page prints this list.
+  E.ALWAYS_FREE = [
+    'The current card, every fight, with today’s prices',
+    'A sample section of every brief',
+    'The Factor Lab, methodology and the Proof Center',
+    'The public research record, including what failed'
   ];
 
-  E.priceIsSet = function (plan) {
-    return !!plan && Number.isInteger(plan.amount_cents) && plan.amount_cents > 0;
+  // ------------------------------------------------------------------ offers
+  // What a visitor can buy. TWO PRICE FIELDS, ON PURPOSE:
+  //
+  //   proposed_cents  the owner's proposed starting price (2026-12-07). It is
+  //                   a proposal. It is drawn ONLY by the preview build, with
+  //                   the word "proposed" beside it. No live page reads it.
+  //   amount_cents    the approved price. NULL until the owner approves it
+  //                   (T-067, CRITICAL_GATES item 7). Live pages read this
+  //                   field and nothing else, so they say "Price not set".
+  //
+  // To approve a price: copy proposed_cents into amount_cents in the same pull
+  // request that creates the Stripe price it describes. The Stripe price is
+  // what charges; this only describes it, so the two must agree.
+  //
+  // kind 'recurring' renews monthly. kind 'one_time' is a single payment and
+  // must never create a subscription: the checkout function sends it to Stripe
+  // in `payment` mode and tests/product-offers.test.js pins that.
+  E.PRICE_DECISION = 'T-067';
+  E.OFFERS = [
+    { id: 'market_monthly', name: 'Market Intelligence', kind: 'recurring', interval: 'month',
+      grants: ['market'], proposed_cents: 700, amount_cents: null, currency: 'usd',
+      stripe_price_secret: 'STRIPE_PRICE_MARKET_MONTHLY' },
+    { id: 'fight_monthly', name: 'Fight Intelligence', kind: 'recurring', interval: 'month',
+      grants: ['fight'], proposed_cents: 1200, amount_cents: null, currency: 'usd',
+      stripe_price_secret: 'STRIPE_PRICE_FIGHT_MONTHLY' },
+    { id: 'all_access_monthly', name: 'All Access', kind: 'recurring', interval: 'month',
+      grants: ['market', 'fight'], proposed_cents: 1500, amount_cents: null, currency: 'usd',
+      // STRIPE_PRICE_ID is the name the first checkout build used; the function
+      // still accepts it for this offer so the runbook stays true.
+      stripe_price_secret: 'STRIPE_PRICE_ALL_ACCESS_MONTHLY', legacy_price_secret: 'STRIPE_PRICE_ID' },
+    { id: 'event_brief', name: 'Single-event brief', kind: 'one_time', interval: null,
+      grants: [], grants_event_brief: true, proposed_cents: 500, amount_cents: null, currency: 'usd',
+      stripe_price_secret: 'STRIPE_PRICE_EVENT_BRIEF' }
+  ];
+
+  // One trial per account, all products, no card. Mirrored by start_trial()
+  // in Postgres, which is what actually enforces "one" and "14 days".
+  E.TRIAL = { days: 14, grants: ['market', 'fight'], card_required: false, per_account: 1 };
+
+  E.offer = function (id) { return E.OFFERS.filter(o => o.id === id)[0] || null; };
+
+  E.priceIsSet = function (offer) {
+    return !!offer && Number.isInteger(offer.amount_cents) && offer.amount_cents > 0;
   };
 
-  // The line a reader sees for one plan. Never guesses, never rounds a missing
-  // price into a range, never says "from".
-  E.priceLabel = function (plan) {
-    if (!E.priceIsSet(plan)) return 'Price not set';
-    const dollars = (plan.amount_cents / 100).toFixed(2);
-    const sym = plan.currency === 'usd' ? '$' : (String(plan.currency).toUpperCase() + ' ');
-    return sym + dollars + ' / ' + plan.interval;
+  function money(cents, currency) {
+    const dollars = (cents / 100).toFixed(2).replace(/\.00$/, '');
+    const sym = currency === 'usd' ? '$' : (String(currency).toUpperCase() + ' ');
+    return sym + dollars;
+  }
+  function period(offer) {
+    return offer.kind === 'one_time' ? 'once' : ('/ ' + offer.interval);
+  }
+
+  // The line a reader sees for one offer. Never guesses, never rounds a missing
+  // price into a range, never says "from". An unapproved price is "Price not
+  // set" on every live page.
+  E.priceLabel = function (offer) {
+    if (!E.priceIsSet(offer)) return 'Price not set';
+    return money(offer.amount_cents, offer.currency) + ' ' + period(offer);
   };
 
-  E.planRows = function () {
-    return E.PLANS.map(p => ({ id: p.id, label: p.label, price: E.priceLabel(p), set: E.priceIsSet(p) }));
+  // PREVIEW ONLY. Returns the proposed price, always carrying the word
+  // "proposed". Called only when the preview build has set its flag; a live
+  // page that called it would still print "proposed", never a bare price.
+  E.proposedPriceLabel = function (offer) {
+    if (!offer || !Number.isInteger(offer.proposed_cents) || offer.proposed_cents <= 0) return 'Price not set';
+    return money(offer.proposed_cents, offer.currency) + ' ' + period(offer) + ' (proposed)';
+  };
+
+  E.isPreview = function () {
+    return typeof window !== 'undefined' && window.CFL_PREVIEW === true;
+  };
+
+  E.offerRows = function () {
+    const preview = E.isPreview();
+    return E.OFFERS.map(o => ({
+      id: o.id, name: o.name, kind: o.kind, grants: o.grants.slice(),
+      grants_event_brief: !!o.grants_event_brief,
+      price: (!E.priceIsSet(o) && preview) ? E.proposedPriceLabel(o) : E.priceLabel(o),
+      set: E.priceIsSet(o),
+      recurring: o.kind === 'recurring',
+      billing: o.kind === 'recurring' ? 'Renews every month until you cancel' : 'One payment. Does not renew.'
+    }));
   };
 
   E.tierFor = function (key) {
