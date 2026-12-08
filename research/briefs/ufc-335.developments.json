@@ -1,0 +1,40 @@
+{
+  "_note": "Things other people reported about UFC 335, each with who said it and a link. Gathered 2026-12-07 from the pages named. CFL did not witness any of it. Left out on purpose: an unconfirmed report about a cut and dental work for one main-event fighter (a headline teaser, not confirmed by the page carrying it), and the number of rounds for any bout (no official page stated it).",
+  "checked_on": "2026-12-07",
+  "developments": {
+    "card": [
+      { "text": "The official event page lists 13 bouts for Saturday 12 December at T-Mobile Arena, Las Vegas.",
+        "source_name": "UFC.com", "source_url": "https://www.ufc.com/event/ufc-335", "reported_on": null },
+      { "text": "Reported as removed from this card before fight week: Pyfer vs Nickal (rescheduled to February 2027 after injuries on Nickal's side), Machado Garry vs Amosov and Santos vs Riley (moved to another event), Rodriguez vs Garcia (moved to headline a January event), Barber vs Judice and Veretennikov vs Humphrey (withdrawals, no replacement).",
+        "source_name": "Wikipedia, UFC 335", "source_url": "https://en.wikipedia.org/wiki/UFC_335", "reported_on": null },
+      { "text": "Outlets note that the card and bout order are subject to change.",
+        "source_name": "SB Nation, via Yahoo Sports", "source_url": "https://sports.yahoo.com/general/articles/updated-ufc-335-fight-card-144300645.html", "reported_on": "2026-12-07" }
+    ],
+    "53243": [
+      { "text": "Reported as a fight for the BMF title, which Oliveira holds. The official event page lists it as a lightweight bout and does not mention a title in its text.",
+        "source_name": "Forbes, via Yahoo Sports", "source_url": "https://sports.yahoo.com/mma/articles/alex-pereira-underdog-ufc-335-204411485.html", "reported_on": "2026-12-07" },
+      { "text": "Reported as Lopes's first fight at lightweight (Wikipedia cites MMA Junkie, 3 October 2026).",
+        "source_name": "Wikipedia, UFC 335", "source_url": "https://en.wikipedia.org/wiki/UFC_335", "reported_on": null }
+    ],
+    "53244": [
+      { "text": "Reported that Pereira is looking for his first win at heavyweight.",
+        "source_name": "Forbes, via Yahoo Sports", "source_url": "https://sports.yahoo.com/mma/articles/alex-pereira-underdog-ufc-335-204411485.html", "reported_on": "2026-12-07" },
+      { "text": "Wikipedia describes this as a five-round co-main event. The official event page does not state the number of rounds.",
+        "source_name": "Wikipedia, UFC 335", "source_url": "https://en.wikipedia.org/wiki/UFC_335", "reported_on": null }
+    ],
+    "75608": [
+      { "text": "Reported as a short-notice addition to the card, at a 165-pound catchweight.",
+        "source_name": "SB Nation, via Yahoo Sports", "source_url": "https://sports.yahoo.com/general/articles/updated-ufc-335-fight-card-144300645.html", "reported_on": "2026-12-07" }
+    ],
+    "75605": [
+      { "text": "Both fighters are reported as replacements: Pinas for Ryan Gandra (Wikipedia cites MMA Fighting, 30 November 2026) and Ewert for Baisangur Susurkaev, who withdrew with a foot injury (Wikipedia cites Sports Illustrated, 29 November 2026).",
+        "source_name": "Wikipedia, UFC 335", "source_url": "https://en.wikipedia.org/wiki/UFC_335", "reported_on": null },
+      { "text": "Sources disagree on the weight. The official page, Wikipedia and Forbes say light heavyweight; SB Nation lists 185 pounds.",
+        "source_name": "SB Nation, via Yahoo Sports", "source_url": "https://sports.yahoo.com/general/articles/updated-ufc-335-fight-card-144300645.html", "reported_on": "2026-12-07" }
+    ],
+    "75543": [
+      { "text": "Reported as moved to this card from an earlier event, for undisclosed reasons (Wikipedia cites Yahoo, 1 November 2026).",
+        "source_name": "Wikipedia, UFC 335", "source_url": "https://en.wikipedia.org/wiki/UFC_335", "reported_on": null }
+    ]
+  }
+}

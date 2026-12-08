@@ -223,7 +223,11 @@ jobs:
   # hash. No secret is passed.
   browser:
     name: Browser test (Card Brief signup, mocked DB)
-    runs-on: ubuntu-latest
+    # Pinned to a named image on purpose. `ubuntu-latest` moved to 26.04 and
+    # the pinned Playwright refused to install a browser there ("does not
+    # support chromium on ubuntu26.04"), reddening every pull request with no
+    # change of ours. Move the image and the Playwright version TOGETHER.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout

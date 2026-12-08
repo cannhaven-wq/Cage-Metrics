@@ -26,7 +26,7 @@ function ok(c, m) { if (!c) throw new Error(m); }
 function eq(a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error((m || 'value') + ': expected ' + JSON.stringify(b) + ', got ' + JSON.stringify(a)); }
 
 const Brief = require(root('brief.js'));
-const { build } = require(root('build/publish-brief.js'));
+const { build, withHistory } = require(root('build/publish-brief.js'));
 const FIX = require(root('tests/fixtures/brief-rows.json'));
 const NOW = '2026-12-07T12:00:00Z';
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -94,10 +94,81 @@ t('a missing number is left out, never estimated', () => {
   rows.market = [];
   const b = build(rows, NOW, {});
   const s = b.body.sections.filter(x => x.measured.some(m => m.text.indexOf(debut.name) !== -1))[0];
-  ok(s.measured.some(m => /no UFC fights on record/.test(m.text)), 'a debutant was given statistics');
+  ok(s.measured.some(m => /no completed fight on record/.test(m.text)), 'a debutant was given statistics');
   ok(!s.measured.some(m => m.text.indexOf(debut.name + ' lands') !== -1), 'a debutant was given a strike rate');
   ok(s.measured.some(m => /has not captured a two-sided price/.test(m.text)), 'a fight with no market was given a price');
   eq(Brief.validate(b), [], 'a brief with gaps is still honest and publishable');
+});
+
+t('career rates are left out for a fighter with under three fights, and no reading rests on them', () => {
+  const rows = clone(FIX);
+  const thin = rows.fighters[0];
+  thin.ufc_wins = 1; thin.ufc_losses = 1; thin.ufc_draws = 0;
+  const b = build(rows, NOW, {});
+  const s = b.body.sections.filter(x => x.measured.some(m => m.text.indexOf(thin.name) !== -1))[0];
+  ok(s.measured.some(m => /Career rates are left out/.test(m.text)), 'the page does not say the rates were left out');
+  ok(!s.measured.some(m => / lands | absorbs | stops /.test(m.text) && m.text.indexOf(thin.name) === 0), 'a rate was printed on two fights');
+  ok(!s.reading.some(r => /Strike volume|Takedown defence|accuracy/i.test(r.text)), 'a reading compared a rate the brief refused to print');
+});
+
+t('a record and a layoff are counted from fight results, not taken from a stored total', () => {
+  const fighters = [{ id: 1, name: 'A', ufc_wins: 9, ufc_losses: 0 }, { id: 2, name: 'B' }];
+  const history = [
+    { fighter_a_id: 1, fighter_b_id: 2, winner_id: 1, method: 'KO/TKO', end_round: 2, event_date: '2026-01-10' },
+    { fighter_a_id: 2, fighter_b_id: 1, winner_id: 2, method: 'Decision - Unanimous', end_round: 3, event_date: '2026-06-13' },
+    { fighter_a_id: 1, fighter_b_id: 2, winner_id: null, method: 'No Contest', end_round: 1, event_date: '2025-03-01' },
+    { fighter_a_id: 1, fighter_b_id: 2, winner_id: 1, method: 'KO/TKO', end_round: 1, event_date: '2027-01-01' }
+  ];
+  const out = withHistory(fighters, history, '2026-12-12');
+  eq([out[0].ufc_wins, out[0].ufc_losses, out[0].ufc_no_winner], [1, 1, 1], 'the stored 9-0 survived, or a later fight was counted');
+  eq(out[0].last_fight.date, '2026-06-13', 'the last fight is the latest one before the card');
+  eq(out[0].last_fight.result, 'lost', 'the last result');
+  const b = Brief.measuredFighter(out[0], '2026-12-12');
+  ok(b.some(m => /182 days before this card/.test(m.text)), 'the layoff is not the gap between the two dates');
+});
+
+t('a development is somebody else\'s report: it needs a named source and a link, and is never a measured line', () => {
+  const fid = FIX.fights[0].id;
+  const dev = { text: 'Reported as a short-notice replacement.', source_name: 'An Outlet', source_url: 'https://example.com/a', reported_on: '2026-12-01' };
+  const b = build(clone(FIX), NOW, {}, { [fid]: [dev], card: [dev] });
+  const s = b.body.sections.filter(x => String(x.id).indexOf(String(fid)) !== -1)[0] || b.body.sections[0];
+  eq(b.body.sections.filter(x => x.developments.length).length, 1, 'the development landed on one fight');
+  eq(b.body.card_notes.length, 1, 'the card note was kept');
+  ok(!b.body.sections.some(x => x.measured.some(m => m.text === dev.text)), 'a report was printed as a measurement');
+  ok(b.sources.some(x => x.id === 'reports'), 'published reports are not listed as a source');
+  eq(Brief.validate(b), [], 'a sourced development blocks publication');
+  [{ text: 'No source.' }, { text: 'Bad link.', source_name: 'X', source_url: 'http://example.com' }, { text: 'Take the over, it is a lock.', source_name: 'X', source_url: 'https://example.com' }].forEach(bad => {
+    const c = build(clone(FIX), NOW, {}, {});
+    c.body.sections[0].developments = [bad];
+    ok(Brief.validate(c).length > 0, 'an unsourced or tout-worded development passed: ' + bad.text);
+  });
+  const page = read('brief.html');
+  ok(/Not confirmed by CFL/.test(page) && /Reported developments/.test(page), 'the page does not label developments as reports');
+});
+
+t('a movement figure CFL does not trust is withheld in words, and a single capture is not called a move', () => {
+  const rows = clone(FIX);
+  rows.market[0].movement_withheld = 'CFL\'s movement figure for this fight is withheld: the stored figure does not agree with the captured prices.';
+  const b = build(rows, NOW, {});
+  const s = b.body.sections.filter(x => x.measured.some(m => /is withheld/.test(m.text)))[0];
+  ok(s, 'the withheld reason is not printed');
+  ok(!s.measured.some(m => /The market has moved/.test(m.text)), 'a withheld figure was printed anyway');
+});
+
+t('the first real draft is a draft, passes every check, and claims nothing it should not', () => {
+  const dir = root('research/briefs/drafts');
+  const files = fs.readdirSync(dir).filter(f => /\.draft\.json$/.test(f));
+  ok(files.length >= 1, 'no draft brief on file');
+  files.forEach(f => {
+    const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    eq(d.status, 'draft', f + ' status'); eq(d.published_at, null, f + ' has a published date');
+    eq(Brief.validate(d), [], f + ' fails its own checks');
+    eq(d.sample.id, d.body.sections[0].id, f + ': the free sample is not the first section');
+    const all = JSON.stringify([d.title, d.sample, d.body]);      // the standing limitations name what CFL does NOT claim
+    ok(!/opening line|since open|lock of|best bet|guaranteed|\bpick\b|win probability/i.test(all), f + ' contains a banned phrase');
+    ok(!d.body.sections.some(s => s.storyline), f + ' carries a storyline nobody signed off in this repo');
+    d.body.sections.forEach(s => (s.developments || []).forEach(x => ok(/^https:\/\//.test(x.source_url) && x.source_name, f + ': unsourced development in ' + s.title)));
+  });
 });
 
 t('movement below three matched sportsbooks is refused in words, not shown as zero', () => {

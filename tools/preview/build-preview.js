@@ -17,7 +17,11 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'dist'));
+// --brief <draft.json> previews one real DRAFT brief instead of the made-up ones.
+const argv = process.argv.slice(2);
+const bi = argv.indexOf('--brief');
+const DRAFT = bi !== -1 ? path.resolve(argv.splice(bi, 2)[1]) : null;
+const OUT = path.resolve(argv[0] || path.join(__dirname, 'dist'));
 
 const PAGES = { '/pricing.html': 'page-pricing.html', '/signup.html': 'page-signup.html', '/login.html': 'page-login.html',
                 '/account.html': 'page-account.html', '/brief.html': 'page-brief.html' };
@@ -61,7 +65,19 @@ function buildPage(file) {
   return html;
 }
 
+// A real draft: checked again here, shown with NO published date because it
+// has none. The preview is the only place a draft can be read as a page.
+function loadDraft() {
+  const Brief = require(path.join(ROOT, 'brief.js'));
+  const d = JSON.parse(fs.readFileSync(DRAFT, 'utf8'));
+  if (d.status !== 'draft') throw new Error('--brief expects a draft file');
+  const problems = Brief.validate(d);
+  if (problems.length) throw new Error('draft brief fails its own checks: ' + problems.join('; '));
+  return d;
+}
+
 function buildBriefs() {
+  if (DRAFT) return [loadDraft()];
   const { build } = require(path.join(ROOT, 'build/publish-brief.js'));
   const Brief = require(path.join(ROOT, 'brief.js'));
   const rows = JSON.parse(read('tests/fixtures/brief-rows.json'));
@@ -81,7 +97,7 @@ function buildBriefs() {
 function buildShell() {
   const scripts = '<script>window.CFL_PREVIEW = true;</script>' +
     ['entitlements.js', 'access.js', 'billing-lifecycle.js'].map(f => '<script>' + inlineJs(read(f)) + '</script>').join('') +
-    '<script>window.__SIM_PAGES = ' + JSON.stringify(PAGES) + '; window.__SIM_BRIEFS = ' + inlineJs(JSON.stringify(buildBriefs())) + ';</script>' +
+    '<script>window.__SIM_PAGES = ' + JSON.stringify(PAGES) + '; window.__SIM_DRAFT = ' + (DRAFT ? JSON.stringify((d => ({ event_id: d.event_id, event_name: d.event_name, built_at: d.built_at }))(loadDraft())) : 'null') + '; window.__SIM_BRIEFS = ' + inlineJs(JSON.stringify(buildBriefs())) + ';</script>' +
     '<script>' + inlineJs(fs.readFileSync(path.join(__dirname, 'sim-backend.js'), 'utf8')) + '</script>';
   return fs.readFileSync(path.join(__dirname, 'shell.html'), 'utf8').replace('<!--SIM_SCRIPTS-->', () => scripts);
 }

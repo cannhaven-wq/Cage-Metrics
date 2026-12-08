@@ -3,7 +3,21 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
+
+**First Fight Intelligence brief, 2026-12-08: a draft, not published.** UFC
+335: Oliveira vs. Lopes (2026-12-12), all 13 fights, sits in
+`research/briefs/drafts/`. The card was checked against the official UFC event
+page. Each fight has measured lines (record counted from fight results, last
+fight and layoff, age, reach, stance, career rates with their refresh date,
+market consensus, best price, movement), CFL's reading in its own box, and
+reported developments each with a named source and link. No storyline was
+written and nothing was estimated. A preview shows it as a visitor (free
+sample) and as a member (full brief). It cannot be published yet: the brief
+tables are not on production (T-110), and reading it first is the owner's job
+(T-112). Writing it found two data problems now queued: a movement figure that
+contradicts its own prices (T-113) and stale fighter totals and weight classes
+(T-114). The browser test in CI is fixed (runner image pinned).
 
 **Membership preview, 2026-12-07 (D-034): built, in a pull request, not live.**
 The owner asked for two products (Market Intelligence, Fight Intelligence), an

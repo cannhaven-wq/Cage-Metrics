@@ -346,6 +346,17 @@ before touching any of it.
   boxes on the page. Storylines are written by a person, signed and dated, or
   not shown. `build/publish-brief.js` saves a **draft** unless told
   `--publish`, and is on no schedule: a brief is a published claim.
+- **A brief's numbers come from results, not stored totals.** Records and
+  layoffs are counted from the `fights` table (`withHistory`), because
+  `fighters.ufc_wins` was wrong for several fighters (T-114). Career rates
+  carry their refresh date and are left out under three fights, and no reading
+  may compare a rate the brief refused to print.
+- **A development is somebody else's report.** It sits in its own box, needs a
+  named source and an https link, says "Not confirmed by CFL", and is never a
+  measured line. Sourced notes live in `research/briefs/<event>.developments.json`;
+  drafts live in `research/briefs/drafts/` and `tests/brief.test.js` checks
+  every one. Preview a draft with
+  `node tools/preview/build-preview.js <out> --brief <draft.json>`.
 - **The sample, the sources and the limitations are public; the body is not.**
   `v_event_brief_index` carries the first three, `v_event_brief_full` returns a
   row only to a reader who may read it. `brief.html` never reads the table.

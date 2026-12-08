@@ -1,0 +1,1807 @@
+{
+ "status": "draft",
+ "built_at": "2026-12-08T00:30:00.000Z",
+ "published_at": null,
+ "updated_at": "2026-12-08T00:30:00.000Z",
+ "event_name": "UFC 335: Oliveira vs. Lopes",
+ "event_date": "2026-12-12",
+ "event_id": 5014,
+ "title": "UFC 335: Oliveira vs. Lopes — Fight Intelligence brief",
+ "data_as_of": "2026-12-07T14:52:24Z",
+ "sample": {
+  "id": "fight-53243",
+  "fight_id": 53243,
+  "title": "Charles Oliveira vs Diego Lopes",
+  "billing": "Lightweight · Main event · Main card",
+  "measured": [
+   {
+    "text": "Charles Oliveira vs Diego Lopes is on the official bout list as a lightweight bout (checked 2026-12-07).",
+    "source": "ufc"
+   },
+   {
+    "text": "Charles Oliveira is 25-11 in the fights CFL has on record from UFC events, plus 1 with no winner recorded.",
+    "source": "ufcstats",
+    "sample": "36 fights on record"
+   },
+   {
+    "text": "Charles Oliveira last fought on 2026-03-07: a win over Max Holloway (Decision - Unanimous, round 5). That is 280 days before this card.",
+    "source": "ufcstats",
+    "days_out": 280
+   },
+   {
+    "text": "Charles Oliveira is 37.",
+    "source": "ufcstats"
+   },
+   {
+    "text": "Charles Oliveira's reach is 74 inches.",
+    "source": "ufcstats"
+   },
+   {
+    "text": "Charles Oliveira fights orthodox.",
+    "source": "ufcstats"
+   },
+   {
+    "text": "Charles Oliveira lands 3.2 significant strikes a minute.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01"
+   },
+   {
+    "text": "Charles Oliveira absorbs 3.0 significant strikes a minute.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01"
+   },
+   {
+    "text": "Charles Oliveira averages 2.3 takedowns per 15 minutes.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01"
+   },
+   {
+    "text": "Charles Oliveira stops 54% of takedowns attempted on them.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01"
+   },
+   {
+    "text": "Diego Lopes is 7-3 in the fights CFL has on record from UFC events.",
+    "source": "ufcstats",
+    "sample": "10 fights on record"
+   },
+   {
+    "text": "Diego Lopes last fought on 2026-06-14: a win over Steve Garcia (KO/TKO, round 2). That is 181 days before this card.",
+    "source": "ufcstats",
+    "days_out": 181
+   },
+   {
+    "text": "Diego Lopes is 31.",
+    "source": "ufcstats"
+   },
+   {
+    "text": "Diego Lopes's reach is 72 inches.",
+    "source": "ufcstats"
+   },
+   {
+    "text": "Diego Lopes fights orthodox.",
+    "source": "ufcstats"
+   },
+   {
+    "text": "Diego Lopes lands 3.8 significant strikes a minute.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+   },
+   {
+    "text": "Diego Lopes absorbs 4.7 significant strikes a minute.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+   },
+   {
+    "text": "Diego Lopes averages 0.8 takedowns per 15 minutes.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+   },
+   {
+    "text": "Diego Lopes stops 68% of takedowns attempted on them.",
+    "source": "ufcstats",
+    "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+   },
+   {
+    "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Charles Oliveira at 57% (captured 2026-12-07 14:52 UTC).",
+    "source": "odds",
+    "as_of": "2026-12-07T14:52:24Z"
+   },
+   {
+    "text": "Best captured price on Charles Oliveira: -142 at Bovada.",
+    "source": "odds",
+    "as_of": "2026-12-07T14:52:24Z"
+   },
+   {
+    "text": "Best captured price on Diego Lopes: +126 at BetOnline.ag.",
+    "source": "odds",
+    "as_of": "2026-12-07T14:52:24Z"
+   },
+   {
+    "text": "The market has moved 1.7 points toward Diego Lopes since CFL's first broad capture on 2026-10-05 (3 sportsbooks compared).",
+    "source": "odds",
+    "as_of": "2026-12-07T14:52:24Z"
+   },
+   {
+    "text": "Sportsbooks disagree by 1.2 points on this fight.",
+    "source": "odds",
+    "as_of": "2026-12-07T14:52:24Z"
+   }
+  ],
+  "developments": [
+   {
+    "text": "Reported as a fight for the BMF title, which Oliveira holds. The official event page lists it as a lightweight bout and does not mention a title in its text.",
+    "source_name": "Forbes, via Yahoo Sports",
+    "source_url": "https://sports.yahoo.com/mma/articles/alex-pereira-underdog-ufc-335-204411485.html",
+    "reported_on": "2026-12-07"
+   },
+   {
+    "text": "Reported as Lopes's first fight at lightweight (Wikipedia cites MMA Junkie, 3 October 2026).",
+    "source_name": "Wikipedia, UFC 335",
+    "source_url": "https://en.wikipedia.org/wiki/UFC_335",
+    "reported_on": null
+   }
+  ],
+  "reading": [
+   {
+    "text": "Lopes is 6 years younger than Oliveira",
+    "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+   },
+   {
+    "text": "Takedown defence: Lopes 68%, Oliveira 54%",
+    "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+   },
+   {
+    "text": "Oliveira is 2\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+    "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+   }
+  ],
+  "storyline": null
+ },
+ "body": {
+  "card_notes": [
+   {
+    "text": "The official event page lists 13 bouts for Saturday 12 December at T-Mobile Arena, Las Vegas.",
+    "source_name": "UFC.com",
+    "source_url": "https://www.ufc.com/event/ufc-335",
+    "reported_on": null
+   },
+   {
+    "text": "Reported as removed from this card before fight week: Pyfer vs Nickal (rescheduled to February 2027 after injuries on Nickal's side), Machado Garry vs Amosov and Santos vs Riley (moved to another event), Rodriguez vs Garcia (moved to headline a January event), Barber vs Judice and Veretennikov vs Humphrey (withdrawals, no replacement).",
+    "source_name": "Wikipedia, UFC 335",
+    "source_url": "https://en.wikipedia.org/wiki/UFC_335",
+    "reported_on": null
+   },
+   {
+    "text": "Outlets note that the card and bout order are subject to change.",
+    "source_name": "SB Nation, via Yahoo Sports",
+    "source_url": "https://sports.yahoo.com/general/articles/updated-ufc-335-fight-card-144300645.html",
+    "reported_on": "2026-12-07"
+   }
+  ],
+  "sections": [
+   {
+    "id": "fight-53243",
+    "fight_id": 53243,
+    "title": "Charles Oliveira vs Diego Lopes",
+    "billing": "Lightweight · Main event · Main card",
+    "measured": [
+     {
+      "text": "Charles Oliveira vs Diego Lopes is on the official bout list as a lightweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Charles Oliveira is 25-11 in the fights CFL has on record from UFC events, plus 1 with no winner recorded.",
+      "source": "ufcstats",
+      "sample": "36 fights on record"
+     },
+     {
+      "text": "Charles Oliveira last fought on 2026-03-07: a win over Max Holloway (Decision - Unanimous, round 5). That is 280 days before this card.",
+      "source": "ufcstats",
+      "days_out": 280
+     },
+     {
+      "text": "Charles Oliveira is 37.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Charles Oliveira's reach is 74 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Charles Oliveira fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Charles Oliveira lands 3.2 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Charles Oliveira absorbs 3.0 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Charles Oliveira averages 2.3 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Charles Oliveira stops 54% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Diego Lopes is 7-3 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "10 fights on record"
+     },
+     {
+      "text": "Diego Lopes last fought on 2026-06-14: a win over Steve Garcia (KO/TKO, round 2). That is 181 days before this card.",
+      "source": "ufcstats",
+      "days_out": 181
+     },
+     {
+      "text": "Diego Lopes is 31.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Diego Lopes's reach is 72 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Diego Lopes fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Diego Lopes lands 3.8 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Diego Lopes absorbs 4.7 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Diego Lopes averages 0.8 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Diego Lopes stops 68% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Charles Oliveira at 57% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Charles Oliveira: -142 at Bovada.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Diego Lopes: +126 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 1.7 points toward Diego Lopes since CFL's first broad capture on 2026-10-05 (3 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 1.2 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [
+     {
+      "text": "Reported as a fight for the BMF title, which Oliveira holds. The official event page lists it as a lightweight bout and does not mention a title in its text.",
+      "source_name": "Forbes, via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/mma/articles/alex-pereira-underdog-ufc-335-204411485.html",
+      "reported_on": "2026-12-07"
+     },
+     {
+      "text": "Reported as Lopes's first fight at lightweight (Wikipedia cites MMA Junkie, 3 October 2026).",
+      "source_name": "Wikipedia, UFC 335",
+      "source_url": "https://en.wikipedia.org/wiki/UFC_335",
+      "reported_on": null
+     }
+    ],
+    "reading": [
+     {
+      "text": "Lopes is 6 years younger than Oliveira",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Takedown defence: Lopes 68%, Oliveira 54%",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Oliveira is 2\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-53244",
+    "fight_id": 53244,
+    "title": "Alex Pereira vs Sergei Pavlovich",
+    "billing": "Heavyweight · Main card",
+    "measured": [
+     {
+      "text": "Alex Pereira vs Sergei Pavlovich is on the official bout list as a heavyweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Alex Pereira is 10-3 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "13 fights on record"
+     },
+     {
+      "text": "Alex Pereira last fought on 2026-06-14: a loss to Ciryl Gane (KO/TKO, round 2). That is 181 days before this card.",
+      "source": "ufcstats",
+      "days_out": 181
+     },
+     {
+      "text": "Alex Pereira is 39.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Alex Pereira's reach is 79 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Alex Pereira fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Alex Pereira lands 5.0 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Alex Pereira absorbs 3.7 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Alex Pereira averages 0.1 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Alex Pereira stops 80% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Sergei Pavlovich is 9-3 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "12 fights on record"
+     },
+     {
+      "text": "Sergei Pavlovich last fought on 2026-05-30: a win over Tallison Teixeira (KO/TKO, round 1). That is 196 days before this card.",
+      "source": "ufcstats",
+      "days_out": 196
+     },
+     {
+      "text": "Sergei Pavlovich is 34.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Sergei Pavlovich's reach is 84 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Sergei Pavlovich fights southpaw.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Sergei Pavlovich lands 4.4 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Sergei Pavlovich absorbs 3.6 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Sergei Pavlovich averages 0.5 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Sergei Pavlovich stops 75% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 5 sportsbooks, with the bookmaker's margin removed, the market puts Sergei Pavlovich at 63% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Alex Pereira: +180 at DraftKings.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Sergei Pavlovich: -177 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "CFL's movement figure for this fight is withheld: the stored figure does not agree with the prices CFL captured, which have barely changed since 19 October.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 4.3 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [
+     {
+      "text": "Reported that Pereira is looking for his first win at heavyweight.",
+      "source_name": "Forbes, via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/mma/articles/alex-pereira-underdog-ufc-335-204411485.html",
+      "reported_on": "2026-12-07"
+     },
+     {
+      "text": "Wikipedia describes this as a five-round co-main event. The official event page does not state the number of rounds.",
+      "source_name": "Wikipedia, UFC 335",
+      "source_url": "https://en.wikipedia.org/wiki/UFC_335",
+      "reported_on": null
+     }
+    ],
+    "reading": [
+     {
+      "text": "Pavlovich is 5 years younger than Pereira",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Pavlovich is 5\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-53882",
+    "fight_id": 53882,
+    "title": "Brandon Moreno vs Charles Johnson",
+    "billing": "Flyweight · Main card",
+    "measured": [
+     {
+      "text": "Brandon Moreno vs Charles Johnson is on the official bout list as a flyweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Brandon Moreno is 12-7 in the fights CFL has on record from UFC events, plus 2 with no winner recorded.",
+      "source": "ufcstats",
+      "sample": "19 fights on record"
+     },
+     {
+      "text": "Brandon Moreno last fought on 2026-09-12: a win over Joseph Morales (Decision - Split, round 3). That is 91 days before this card.",
+      "source": "ufcstats",
+      "days_out": 91
+     },
+     {
+      "text": "Brandon Moreno is 33.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Brandon Moreno's reach is 70 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Brandon Moreno fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Brandon Moreno lands 3.9 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Brandon Moreno absorbs 3.7 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Brandon Moreno averages 1.4 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Brandon Moreno stops 67% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Charles Johnson is 9-7 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "16 fights on record"
+     },
+     {
+      "text": "Charles Johnson last fought on 2026-08-15: a win over Eduardo Chapolin (Submission, round 3). That is 119 days before this card.",
+      "source": "ufcstats",
+      "days_out": 119
+     },
+     {
+      "text": "Charles Johnson is 35.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Charles Johnson's reach is 70 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Charles Johnson fights switch.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Charles Johnson lands 4.6 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Charles Johnson absorbs 3.9 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Charles Johnson averages 0.4 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Charles Johnson stops 66% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Brandon Moreno at 67% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Brandon Moreno: -235 at Bovada.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Charles Johnson: +200 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 1.8 points toward Brandon Moreno since CFL's first broad capture on 2026-12-04 (3 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 1.9 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [],
+    "storyline": null
+   },
+   {
+    "id": "fight-75608",
+    "fight_id": 75608,
+    "title": "King Green vs Jared Gordon",
+    "billing": "Catchweight · Main card",
+    "measured": [
+     {
+      "text": "King Green vs Jared Gordon is on the official bout list as a catchweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "King Green is 17-13 in the fights CFL has on record from UFC events, plus 2 with no winner recorded.",
+      "source": "ufcstats",
+      "sample": "30 fights on record"
+     },
+     {
+      "text": "King Green last fought on 2026-10-03: a loss to Esteban Ribovics (KO/TKO, round 1). That is 70 days before this card.",
+      "source": "ufcstats",
+      "days_out": 70
+     },
+     {
+      "text": "King Green is 40.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "King Green's reach is 71 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "King Green fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "King Green lands 6.5 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "King Green absorbs 3.7 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "King Green averages 1.3 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "King Green stops 71% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jared Gordon is 9-9 in the fights CFL has on record from UFC events, plus 1 with no winner recorded.",
+      "source": "ufcstats",
+      "sample": "18 fights on record"
+     },
+     {
+      "text": "Jared Gordon last fought on 2026-11-14: a loss to Melquizael Costa (Decision - Unanimous, round 3). That is 28 days before this card.",
+      "source": "ufcstats",
+      "days_out": 28
+     },
+     {
+      "text": "Jared Gordon is 38.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Jared Gordon's reach is 68 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Jared Gordon fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Jared Gordon lands 5.3 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jared Gordon absorbs 4.1 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jared Gordon averages 2.1 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jared Gordon stops 60% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 4 sportsbooks, with the bookmaker's margin removed, the market puts King Green at 68% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on King Green: -225 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Jared Gordon: +205 at BetRivers.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "No movement figure yet: CFL first captured this fight across three sportsbooks on 2026-12-07, and there is no later capture to compare it with.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 2.2 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [
+     {
+      "text": "Reported as a short-notice addition to the card, at a 165-pound catchweight.",
+      "source_name": "SB Nation, via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/general/articles/updated-ufc-335-fight-card-144300645.html",
+      "reported_on": "2026-12-07"
+     }
+    ],
+    "reading": [
+     {
+      "text": "Takedown defence: Green 71%, Gordon 60%",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Strike volume: Green lands 6.5 a minute, Gordon 5.3",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Green is 3\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75605",
+    "fight_id": 75605,
+    "title": "Damian Pinas vs Chris Ewert",
+    "billing": "Light Heavyweight · Main card",
+    "measured": [
+     {
+      "text": "Damian Pinas vs Chris Ewert is on the official bout list as a light heavyweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Damian Pinas is 3-0 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "3 fights on record"
+     },
+     {
+      "text": "Damian Pinas last fought on 2026-10-03: a win over Andrey Pulyaev (KO/TKO, round 1). That is 70 days before this card.",
+      "source": "ufcstats",
+      "days_out": 70
+     },
+     {
+      "text": "Damian Pinas is 24.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Damian Pinas's reach is 79 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Damian Pinas fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Damian Pinas lands 6.0 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Damian Pinas absorbs 5.6 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Damian Pinas averages 0.0 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Damian Pinas stops 85% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "CFL has no completed fight on record for Chris Ewert at a UFC event, so there are no UFC statistics to show.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Across 4 sportsbooks, with the bookmaker's margin removed, the market puts Damian Pinas at 85% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Damian Pinas: -800 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Chris Ewert: +575 at Bovada.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "No movement figure yet: CFL first captured this fight across three sportsbooks on 2026-12-07, and there is no later capture to compare it with.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 1.0 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [
+     {
+      "text": "Both fighters are reported as replacements: Pinas for Ryan Gandra (Wikipedia cites MMA Fighting, 30 November 2026) and Ewert for Baisangur Susurkaev, who withdrew with a foot injury (Wikipedia cites Sports Illustrated, 29 November 2026).",
+      "source_name": "Wikipedia, UFC 335",
+      "source_url": "https://en.wikipedia.org/wiki/UFC_335",
+      "reported_on": null
+     },
+     {
+      "text": "Sources disagree on the weight. The official page, Wikipedia and Forbes say light heavyweight; SB Nation lists 185 pounds.",
+      "source_name": "SB Nation, via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/general/articles/updated-ufc-335-fight-card-144300645.html",
+      "reported_on": "2026-12-07"
+     }
+    ],
+    "reading": [
+     {
+      "text": "Pinas is 9 years younger than Ewert",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Pinas is 4\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Ewert has no UFC fights on record — every stat comparison above is thinner than it looks.",
+      "basis": "A limit on how much this fight's data can tell you."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-74951",
+    "fight_id": 74951,
+    "title": "Kyler Phillips vs Ethyn Ewing",
+    "billing": "Bantamweight · Prelims",
+    "measured": [
+     {
+      "text": "Kyler Phillips vs Ethyn Ewing is on the official bout list as a bantamweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Kyler Phillips is 6-4 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "10 fights on record"
+     },
+     {
+      "text": "Kyler Phillips last fought on 2026-04-18: a loss to Charles Jourdain (Decision - Unanimous, round 3). That is 238 days before this card.",
+      "source": "ufcstats",
+      "days_out": 238
+     },
+     {
+      "text": "Kyler Phillips is 31.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Kyler Phillips's reach is 72 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Kyler Phillips fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Kyler Phillips lands 4.8 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Kyler Phillips absorbs 3.8 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Kyler Phillips averages 2.8 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Kyler Phillips stops 75% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Ethyn Ewing is 2-0 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Ethyn Ewing last fought on 2026-04-04: a win over Rafael Estevam (KO/TKO, round 3). That is 252 days before this card.",
+      "source": "ufcstats",
+      "days_out": 252
+     },
+     {
+      "text": "Ethyn Ewing is 30.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Ethyn Ewing's reach is 69 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Ethyn Ewing fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Career rates are left out for Ethyn Ewing: fewer than 3 fights on record is too little to rest a rate on.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Ethyn Ewing at 70% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Kyler Phillips: +240 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Ethyn Ewing: -265 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 0.6 points toward Kyler Phillips since CFL's first broad capture on 2026-12-04 (3 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 2.0 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Phillips is 3\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75606",
+    "fight_id": 75606,
+    "title": "Chase Hooper vs Chris Padilla",
+    "billing": "Lightweight · Prelims",
+    "measured": [
+     {
+      "text": "Chase Hooper vs Chris Padilla is on the official bout list as a lightweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Chase Hooper is 9-5 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "14 fights on record"
+     },
+     {
+      "text": "Chase Hooper last fought on 2026-07-18: a win over Mitch Ramirez (Submission, round 1). That is 147 days before this card.",
+      "source": "ufcstats",
+      "days_out": 147
+     },
+     {
+      "text": "Chase Hooper is 27.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chase Hooper's reach is 74 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chase Hooper fights southpaw.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chase Hooper lands 4.4 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chase Hooper absorbs 3.0 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chase Hooper averages 2.5 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chase Hooper stops 55% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chris Padilla is 5-0 in the fights CFL has on record from UFC events, plus 1 with no winner recorded.",
+      "source": "ufcstats",
+      "sample": "5 fights on record"
+     },
+     {
+      "text": "Chris Padilla last fought on 2026-08-22: a win over Nasrat Haqparast (Submission, round 3). That is 112 days before this card.",
+      "source": "ufcstats",
+      "days_out": 112
+     },
+     {
+      "text": "Chris Padilla is 31.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chris Padilla's reach is 74 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chris Padilla fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chris Padilla lands 6.7 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chris Padilla absorbs 4.8 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chris Padilla averages 1.1 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Chris Padilla stops 83% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Chris Padilla at 67% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Chase Hooper: +200 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Chris Padilla: -225 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 0.7 points toward Chase Hooper since CFL's first broad capture on 2026-12-05 (6 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 1.9 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Hooper is 4 years younger than Padilla",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Takedown defence: Padilla 83%, Hooper 55%",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Strike volume: Padilla lands 6.7 a minute, Hooper 4.4",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75607",
+    "fight_id": 75607,
+    "title": "Chris Gutierrez vs Cody Haddon",
+    "billing": "Bantamweight · Prelims",
+    "measured": [
+     {
+      "text": "Chris Gutierrez vs Cody Haddon is on the official bout list as a bantamweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Chris Gutierrez is 10-4 in the fights CFL has on record from UFC events, plus 1 with no winner recorded.",
+      "source": "ufcstats",
+      "sample": "14 fights on record"
+     },
+     {
+      "text": "Chris Gutierrez last fought on 2025-10-04: a loss to Farid Basharat (Decision - Unanimous, round 3). That is 434 days before this card.",
+      "source": "ufcstats",
+      "days_out": 434
+     },
+     {
+      "text": "Chris Gutierrez is 35.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chris Gutierrez's reach is 67 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chris Gutierrez fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Chris Gutierrez lands 4.4 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Chris Gutierrez absorbs 2.6 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Chris Gutierrez averages 0.3 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Chris Gutierrez stops 67% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01"
+     },
+     {
+      "text": "Cody Haddon is 2-0 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Cody Haddon last fought on 2026-05-30: a win over Aoriqileng (KO/TKO, round 2). That is 196 days before this card.",
+      "source": "ufcstats",
+      "days_out": 196
+     },
+     {
+      "text": "Cody Haddon is 28.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Cody Haddon's reach is 69 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Cody Haddon fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Career rates are left out for Cody Haddon: fewer than 3 fights on record is too little to rest a rate on.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Cody Haddon at 74% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Chris Gutierrez: +275 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Cody Haddon: -330 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 1.4 points toward Cody Haddon since CFL's first broad capture on 2026-12-05 (6 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 2.2 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Haddon is 7 years younger than Gutierrez",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Haddon is 2\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-63280",
+    "fight_id": 63280,
+    "title": "Quentin Pasley vs Junior Tafa",
+    "billing": "Light Heavyweight · Prelims",
+    "measured": [
+     {
+      "text": "Quentin Pasley vs Junior Tafa is on the official bout list as a light heavyweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "CFL has no completed fight on record for Quentin Pasley at a UFC event, so there are no UFC statistics to show.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Junior Tafa is 3-6 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "9 fights on record"
+     },
+     {
+      "text": "Junior Tafa last fought on 2026-06-06: a loss to Iwo Baraniewski (KO/TKO, round 1). That is 189 days before this card.",
+      "source": "ufcstats",
+      "days_out": 189
+     },
+     {
+      "text": "Junior Tafa is 30.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Junior Tafa's reach is 75 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Junior Tafa fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Junior Tafa lands 3.5 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Junior Tafa absorbs 2.7 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Junior Tafa averages 0.0 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Junior Tafa stops 72% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Quentin Pasley at 75% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Quentin Pasley: -345 at BetRivers.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Junior Tafa: +300 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has barely moved since CFL's first broad capture on 2026-12-05 (5 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 2.6 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Pasley has no UFC fights on record — every stat comparison above is thinner than it looks.",
+      "basis": "A limit on how much this fight's data can tell you."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75543",
+    "fight_id": 75543,
+    "title": "Jacqueline Cavalcanti vs Michelle Montague",
+    "billing": "Women's Bantamweight · Early prelims",
+    "measured": [
+     {
+      "text": "Jacqueline Cavalcanti vs Michelle Montague is on the official bout list as a women's bantamweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Jacqueline Cavalcanti is 5-1 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "6 fights on record"
+     },
+     {
+      "text": "Jacqueline Cavalcanti last fought on 2026-05-16: a loss to Ketlen Vieira (Decision - Unanimous, round 3). That is 210 days before this card.",
+      "source": "ufcstats",
+      "days_out": 210
+     },
+     {
+      "text": "Jacqueline Cavalcanti is 29.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Jacqueline Cavalcanti's reach is 70 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Jacqueline Cavalcanti fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Jacqueline Cavalcanti lands 5.3 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jacqueline Cavalcanti absorbs 3.0 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jacqueline Cavalcanti averages 0.0 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Jacqueline Cavalcanti stops 85% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Michelle Montague is 2-0 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Michelle Montague last fought on 2026-04-25: a win over Mayra Bueno Silva (Decision - Unanimous, round 3). That is 231 days before this card.",
+      "source": "ufcstats",
+      "days_out": 231
+     },
+     {
+      "text": "Michelle Montague is 33.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Michelle Montague's reach is 68 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Michelle Montague fights southpaw.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Career rates are left out for Michelle Montague: fewer than 3 fights on record is too little to rest a rate on.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Michelle Montague at 58% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Jacqueline Cavalcanti: +139 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Michelle Montague: -155 at Bovada.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 2.3 points toward Michelle Montague since CFL's first broad capture on 2026-12-05 (5 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 1.9 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [
+     {
+      "text": "Reported as moved to this card from an earlier event, for undisclosed reasons (Wikipedia cites Yahoo, 1 November 2026).",
+      "source_name": "Wikipedia, UFC 335",
+      "source_url": "https://en.wikipedia.org/wiki/UFC_335",
+      "reported_on": null
+     }
+    ],
+    "reading": [
+     {
+      "text": "Cavalcanti is 4 years younger than Montague",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Cavalcanti is 2\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75609",
+    "fight_id": 75609,
+    "title": "Malcolm Wellmaker vs John Yannis",
+    "billing": "Featherweight · Early prelims",
+    "measured": [
+     {
+      "text": "Malcolm Wellmaker vs John Yannis is on the official bout list as a featherweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Malcolm Wellmaker is 2-3 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "5 fights on record"
+     },
+     {
+      "text": "Malcolm Wellmaker last fought on 2026-10-10: a loss to Otari Tanzilovi (KO/TKO, round 2). That is 63 days before this card.",
+      "source": "ufcstats",
+      "days_out": 63
+     },
+     {
+      "text": "Malcolm Wellmaker is 32.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Malcolm Wellmaker's reach is 71 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Malcolm Wellmaker fights switch.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Malcolm Wellmaker lands 4.1 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Malcolm Wellmaker absorbs 4.4 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Malcolm Wellmaker averages 0.0 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Malcolm Wellmaker stops 47% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "John Yannis is 1-2 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "3 fights on record"
+     },
+     {
+      "text": "John Yannis last fought on 2026-06-06: a loss to Marcus McGhee (Decision - Unanimous, round 3). That is 189 days before this card.",
+      "source": "ufcstats",
+      "days_out": 189
+     },
+     {
+      "text": "John Yannis is 32.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "John Yannis's reach is 70 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "John Yannis fights southpaw.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "John Yannis lands 3.3 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "John Yannis absorbs 1.3 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "John Yannis averages 0.0 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "John Yannis stops 66% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Across 4 sportsbooks, with the bookmaker's margin removed, the market puts Malcolm Wellmaker at 61% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Malcolm Wellmaker: -168 at Bovada.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on John Yannis: +150 at BetRivers.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "No movement figure yet: CFL first captured this fight across three sportsbooks on 2026-12-07, and there is no later capture to compare it with.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 1.6 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Takedown defence: Yannis 66%, Wellmaker 47%",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75610",
+    "fight_id": 75610,
+    "title": "Angela Hill vs Shanelle Dyer",
+    "billing": "Women's Strawweight · Early prelims",
+    "measured": [
+     {
+      "text": "Angela Hill vs Shanelle Dyer is on the official bout list as a women's strawweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "Angela Hill is 14-16 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "30 fights on record"
+     },
+     {
+      "text": "Angela Hill last fought on 2026-05-30: a win over Xiong Jingnan (Decision - Unanimous, round 3). That is 196 days before this card.",
+      "source": "ufcstats",
+      "days_out": 196
+     },
+     {
+      "text": "Angela Hill is 41.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Angela Hill's reach is 64 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Angela Hill fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Angela Hill lands 5.4 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Angela Hill absorbs 5.0 significant strikes a minute.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Angela Hill averages 0.8 takedowns per 15 minutes.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Angela Hill stops 72% of takedowns attempted on them.",
+      "source": "ufcstats",
+      "sample": "career rate, last refreshed 2026-05-01 (before the last fight above)"
+     },
+     {
+      "text": "Shanelle Dyer is 2-0 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Shanelle Dyer last fought on 2026-08-22: a win over Elise Reed (KO/TKO, round 3). That is 112 days before this card.",
+      "source": "ufcstats",
+      "days_out": 112
+     },
+     {
+      "text": "Shanelle Dyer is 25.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Shanelle Dyer's reach is 65 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Shanelle Dyer fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Career rates are left out for Shanelle Dyer: fewer than 3 fights on record is too little to rest a rate on.",
+      "source": "ufcstats",
+      "sample": "2 fights on record"
+     },
+     {
+      "text": "Across 5 sportsbooks, with the bookmaker's margin removed, the market puts Shanelle Dyer at 70% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Angela Hill: +240 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Shanelle Dyer: -240 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "No movement figure yet: CFL first captured this fight across three sportsbooks on 2026-12-07, and there is no later capture to compare it with.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 3.8 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Dyer is 16 years younger than Hill",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     }
+    ],
+    "storyline": null
+   },
+   {
+    "id": "fight-75544",
+    "fight_id": 75544,
+    "title": "Roque Conceicao vs Nilson Rojas",
+    "billing": "Flyweight · Early prelims",
+    "measured": [
+     {
+      "text": "Roque Conceicao vs Nilson Rojas is on the official bout list as a flyweight bout (checked 2026-12-07).",
+      "source": "ufc"
+     },
+     {
+      "text": "CFL has no completed fight on record for Roque Conceicao at a UFC event, so there are no UFC statistics to show.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Nilson Rojas is 0-1 in the fights CFL has on record from UFC events.",
+      "source": "ufcstats",
+      "sample": "1 fight on record"
+     },
+     {
+      "text": "Nilson Rojas last fought on 2026-08-29: a loss to Bilal Hasan (KO/TKO, round 2). That is 105 days before this card.",
+      "source": "ufcstats",
+      "days_out": 105
+     },
+     {
+      "text": "Nilson Rojas is 27.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Nilson Rojas's reach is 63 inches.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Nilson Rojas fights orthodox.",
+      "source": "ufcstats"
+     },
+     {
+      "text": "Career rates are left out for Nilson Rojas: fewer than 3 fights on record is too little to rest a rate on.",
+      "source": "ufcstats",
+      "sample": "1 fight on record"
+     },
+     {
+      "text": "Across 6 sportsbooks, with the bookmaker's margin removed, the market puts Roque Conceicao at 67% (captured 2026-12-07 14:52 UTC).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Roque Conceicao: -225 at BetOnline.ag.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Best captured price on Nilson Rojas: +200 at BetMGM.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "The market has moved 1.1 points toward Nilson Rojas since CFL's first broad capture on 2026-12-05 (5 sportsbooks compared).",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     },
+     {
+      "text": "Sportsbooks disagree by 2.1 points on this fight.",
+      "source": "odds",
+      "as_of": "2026-12-07T14:52:24Z"
+     }
+    ],
+    "developments": [],
+    "reading": [
+     {
+      "text": "Conceicao is 4\" longer — a raw reach edge does not survive controlling for the betting line, so read it as physical context",
+      "basis": "CFL's reading of the UFCStats figures above. A measured difference, not a forecast."
+     },
+     {
+      "text": "Conceicao has no UFC fights on record — every stat comparison above is thinner than it looks.",
+      "basis": "A limit on how much this fight's data can tell you."
+     }
+    ],
+    "storyline": null
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "ufcstats",
+   "name": "UFCStats",
+   "what": "Fighter records and career statistics, as published by UFCStats and collected by CFL's scraper."
+  },
+  {
+   "id": "odds",
+   "name": "Sportsbook prices (The Odds API)",
+   "what": "Prices CFL captured from sportsbooks on its own schedule. Captures, not live quotes."
+  },
+  {
+   "id": "ufc",
+   "name": "UFC.com event page",
+   "what": "The official bout list: who is fighting whom, at what weight, on which part of the card."
+  },
+  {
+   "id": "reports",
+   "name": "Published reports",
+   "what": "News outlets and Wikipedia, named and linked on each line. CFL did not witness these and repeats them as reported."
+  },
+  {
+   "id": "factor",
+   "name": "CFL Factor Lab",
+   "what": "CFL's own tests of which statistics have gone with winning, scored fight by fight."
+  }
+ ],
+ "limitations": [
+  "Prices are the last ones CFL captured, not live quotes. Check the sportsbook before acting on anything here.",
+  "Movement is measured from CFL's first broad capture of a fight, across the sportsbooks quoting at both ends. CFL has never seen a sportsbook's opening line and does not claim to.",
+  "Statistics describe fights that already happened. A measurable advantage is not a forecast, and nothing here is added up into one.",
+  "This brief does not name a winner and is not betting advice.",
+  "A fighter with no UFC fights on record has no UFC statistics. Where that is the case the brief says so instead of filling the gap.",
+  "Fighter records are counted from the fight results CFL holds from UFC events, which can include Dana White's Contender Series. They are not a fighter's whole professional record.",
+  "Career rates (strikes a minute, takedowns, takedown defence) are refreshed on CFL's schedule, not after every fight. Each one carries the date it was last refreshed, and they are left out for a fighter with fewer than three fights on record.",
+  "Developments are things other people reported. Each names who reported it and links to it. CFL has not confirmed them independently, and a card can change after this brief was written.",
+  "Storylines are written by a person and are opinion. Where none has been written, none is shown."
+ ]
+}

@@ -64,6 +64,7 @@ table.cmp .no { color: var(--text-3); }
 .brief-part li { font-size: 14px; color: var(--text); line-height: 1.55; padding: 6px 0; border-bottom: 1px solid var(--border); }
 .brief-part li:last-child { border-bottom: none; }
 .brief-src { display: block; font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.brief-src a { color: inherit; text-decoration: underline; }
 .brief-part.reading li { color: var(--text-2); font-style: italic; }
 .brief-sample-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; border: 1px solid var(--red); color: var(--text); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
 .brief-locked { border: 1px dashed var(--border-2); border-radius: 12px; padding: 14px 20px; margin: 10px 0; color: var(--text-3); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }

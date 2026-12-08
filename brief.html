@@ -75,9 +75,26 @@ function sectionHtml(s, opts) {
     '<div class="brief-part measured"><div class="brief-label">Measured <span class="tag">recorded numbers, each with its source</span></div><ul>' + measured + '</ul></div>' +
     '<div class="brief-part reading"><div class="brief-label">CFL’s reading <span class="tag">interpretation, not a forecast</span></div><ul>' +
       (reading || '<li>No reading for this fight: the measured lines above do not differ enough to say anything.</li>') + '</ul></div>' +
+    '<div class="brief-part developments"><div class="brief-label">Reported developments <span class="tag">what others reported, each with its source</span></div><ul>' +
+      ((s.developments || []).map(devHtml).join('') || '<li>Nothing reported for this fight that CFL could source.</li>') + '</ul></div>' +
     '<div class="brief-part storyline"><div class="brief-label">Storyline <span class="tag">written by a person</span></div><ul>' +
       (story || '<li>No storyline has been written for this fight.</li>') + '</ul></div>' +
     '</div>';
+}
+
+// A link out is only ever https, and only ever the address the brief stored.
+function devHtml(d) {
+  const url = /^https:\/\//.test(d.source_url || '') ? d.source_url : null;
+  return '<li>' + esc(d.text) + '<span class="brief-src">Reported by ' +
+    (url ? '<a href="' + esc(url) + '" rel="noopener nofollow" target="_blank">' + esc(d.source_name) + '</a>' : esc(d.source_name)) +
+    (d.reported_on ? ', ' + esc(d.reported_on) : '') + '. Not confirmed by CFL.</span></li>';
+}
+
+function cardNotesHtml(notes) {
+  if (!notes || !notes.length) return '';
+  return '<div class="brief-section brief-card-notes"><h2>The card</h2>' +
+    '<div class="brief-part developments"><div class="brief-label">Reported developments <span class="tag">what others reported, each with its source</span></div><ul>' +
+    notes.map(devHtml).join('') + '</ul></div></div>';
 }
 
 function footHtml(b) {
@@ -148,6 +165,7 @@ async function showBrief(eventId) {
 
   if (full) {
     html += '<p class="mem-note" id="accessNote">' + esc(accessLine(loaded, eventId)) + '</p>';
+    html += cardNotesHtml(full.card_notes);
     html += full.sections.map(s => sectionHtml(s)).join('');
   } else {
     html += b.sample ? sectionHtml(b.sample, { sample: true }) : '';

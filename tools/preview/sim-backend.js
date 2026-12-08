@@ -15,7 +15,8 @@
             same file the live webhook is tested against.
      not    the storage (a JavaScript object, gone on reload), the clock (you
             move it with the buttons), the payment page, and the brief (built
-            from FICTITIOUS fixture fighters by the real composer).
+            from FICTITIOUS fixture fighters by the real composer — unless
+            the preview was built with --brief, which loads a real DRAFT).
 
    So the preview proves the pages and the rules. It does NOT prove the
    database enforcement — tests/test_product_access_sql.py does that — and it
@@ -32,7 +33,7 @@
   const S = window.SIM = {};
   S.reset = function () {
     S.db = { users: [], session: null, trials: {}, subs: [], purchases: [], events: {}, customers: {}, n: 0 };
-    S.clock = Date.parse('2026-12-07T15:00:00Z');
+    S.clock = Date.parse((window.__SIM_DRAFT && window.__SIM_DRAFT.built_at) || '2026-12-07T15:00:00Z');
     S.log = [];
     S.lastEvent = null;
   };
@@ -81,7 +82,7 @@
       return BRIEFS.map(function (b) {
         return { event_id: b.event_id, event_name: b.event_name, event_date: b.event_date, title: b.title, sample: b.sample,
                  sources: b.sources, limitations: b.limitations, data_as_of: b.data_as_of, published_at: b.published_at,
-                 updated_at: b.updated_at, section_titles: b.body.sections.map(function (s) { return s.title; }),
+                 updated_at: b.updated_at, section_titles: b.body.sections.map(function (s) { return { id: s.id, title: s.title }; }),
                  can_read: A.canReadBrief(S.stateFor(u), b.event_id, S.now()).allowed };
       });
     },
@@ -262,4 +263,17 @@
     }
   };
   S.me = me;
+  // Draft-brief preview only: read the brief as a visitor or as a member,
+  // without clicking through sign-up. The member is a pretend account on a
+  // pretend trial; the same access rule still decides what comes back.
+  S.viewAs = function (kind) {
+    if (kind !== 'member') { S.db.session = null; if (S.onChange) S.onChange(); return; }
+    let u = S.db.users.filter(function (x) { return x.email === 'member@preview.example'; })[0];
+    if (!u) {
+      u = { id: 'user-' + (S.db.users.length + 1), email: 'member@preview.example', password: 'preview', display_name: null, created_at: S.iso() };
+      S.db.users.push(u);
+    }
+    S.db.session = u.id;
+    if (!S.db.trials[u.id]) startTrial(); else if (S.onChange) S.onChange();
+  };
 })();

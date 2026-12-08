@@ -42,6 +42,10 @@
       what: 'Fighter records and career statistics, as published by UFCStats and collected by CFL\'s scraper.' },
     odds: { id: 'odds', name: 'Sportsbook prices (The Odds API)',
       what: 'Prices CFL captured from sportsbooks on its own schedule. Captures, not live quotes.' },
+    ufc: { id: 'ufc', name: 'UFC.com event page',
+      what: 'The official bout list: who is fighting whom, at what weight, on which part of the card.' },
+    reports: { id: 'reports', name: 'Published reports',
+      what: 'News outlets and Wikipedia, named and linked on each line. CFL did not witness these and repeats them as reported.' },
     factor: { id: 'factor', name: 'CFL Factor Lab',
       what: 'CFL\'s own tests of which statistics have gone with winning, scored fight by fight.' }
   };
@@ -52,6 +56,9 @@
     'Statistics describe fights that already happened. A measurable advantage is not a forecast, and nothing here is added up into one.',
     'This brief does not name a winner and is not betting advice.',
     'A fighter with no UFC fights on record has no UFC statistics. Where that is the case the brief says so instead of filling the gap.',
+    'Fighter records are counted from the fight results CFL holds from UFC events, which can include Dana White\'s Contender Series. They are not a fighter\'s whole professional record.',
+    'Career rates (strikes a minute, takedowns, takedown defence) are refreshed on CFL\'s schedule, not after every fight. Each one carries the date it was last refreshed, and they are left out for a fighter with fewer than three fights on record.',
+    'Developments are things other people reported. Each names who reported it and links to it. CFL has not confirmed them independently, and a card can change after this brief was written.',
     'Storylines are written by a person and are opinion. Where none has been written, none is shown.'
   ];
 
@@ -84,23 +91,50 @@
   /* ----------------------------------------------------------------------
      measuredFighter — the UFCStats lines for one corner. Only what is there.
      ---------------------------------------------------------------------- */
-  R.measuredFighter = function (f) {
+  R.MIN_FIGHTS_FOR_RATES = 3;
+
+  function dayUtc(v) { const t = Date.parse(v); return isFinite(t) ? new Date(t).toISOString().slice(0, 10) : null; }
+  function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+
+  // `eventDate` is the card's date. With it, the last-fight line says how long
+  // the fighter has been out; without it, the line is left out rather than
+  // measured against today.
+  R.measuredFighter = function (f, eventDate) {
     const out = [];
     if (!f) return out;
     const rec = ufcRecord(f);
+    const last = f.last_fight && dayUtc(f.last_fight.date) ? f.last_fight : null;
     if (!rec || rec.fights === 0) {
-      out.push(fact(f.name + ' has no UFC fights on record, so there are no UFC statistics to show.', 'ufcstats'));
+      out.push(fact('CFL has no completed fight on record for ' + f.name + ' at a UFC event, so there are no UFC statistics to show.', 'ufcstats'));
       return out;
     }
-    const n = { sample: rec.fights + ' UFC fight' + (rec.fights === 1 ? '' : 's') };
-    out.push(fact(f.name + ': ' + rec.text + ' in the UFC.', 'ufcstats', n));
+    const n = { sample: rec.fights + ' fight' + (rec.fights === 1 ? '' : 's') + ' on record' };
+    const noWinner = num(f.ufc_no_winner);
+    out.push(fact(f.name + ' is ' + rec.text + ' in the fights CFL has on record from UFC events' +
+      (noWinner ? ', plus ' + noWinner + ' with no winner recorded.' : '.'), 'ufcstats', n));
+    if (last) {
+      const gap = eventDate && dayUtc(eventDate) ? daysBetween(dayUtc(last.date), dayUtc(eventDate)) : null;
+      out.push(fact(f.name + ' last fought on ' + dayUtc(last.date) +
+        (last.opponent ? (last.result === 'won' ? ': a win over ' : last.result === 'lost' ? ': a loss to ' : ': no winner recorded, against ') + last.opponent : '') +
+        (last.method ? ' (' + last.method + (num(last.round) !== null ? ', round ' + num(last.round) : '') + ')' : '') +
+        (gap !== null && gap >= 0 ? '. That is ' + gap + ' days before this card.' : '.'), 'ufcstats',
+        gap !== null ? { days_out: gap } : null));
+    }
     if (num(f.age) !== null) out.push(fact(f.name + ' is ' + num(f.age) + '.', 'ufcstats'));
     if (num(f.reach_in) !== null) out.push(fact(f.name + '\'s reach is ' + num(f.reach_in) + ' inches.', 'ufcstats'));
     if (f.stance) out.push(fact(f.name + ' fights ' + String(f.stance).toLowerCase() + '.', 'ufcstats'));
-    if (num(f.slpm) !== null) out.push(fact(f.name + ' lands ' + num(f.slpm).toFixed(1) + ' significant strikes a minute.', 'ufcstats', n));
-    if (num(f.sapm) !== null) out.push(fact(f.name + ' absorbs ' + num(f.sapm).toFixed(1) + ' significant strikes a minute.', 'ufcstats', n));
-    if (num(f.td_avg) !== null) out.push(fact(f.name + ' averages ' + num(f.td_avg).toFixed(1) + ' takedowns per 15 minutes.', 'ufcstats', n));
-    if (num(f.td_def) !== null) out.push(fact(f.name + ' stops ' + Math.round(num(f.td_def)) + '% of takedowns attempted on them.', 'ufcstats', n));
+    if (rec.fights < R.MIN_FIGHTS_FOR_RATES) {
+      out.push(fact('Career rates are left out for ' + f.name + ': fewer than ' + R.MIN_FIGHTS_FOR_RATES +
+        ' fights on record is too little to rest a rate on.', 'ufcstats', n));
+      return out;
+    }
+    const asOf = dayUtc(f.stats_as_of);
+    const stale = asOf && last && Date.parse(dayUtc(last.date)) > Date.parse(asOf);
+    const r = { sample: 'career rate' + (asOf ? ', last refreshed ' + asOf + (stale ? ' (before the last fight above)' : '') : '') };
+    if (num(f.slpm) !== null) out.push(fact(f.name + ' lands ' + num(f.slpm).toFixed(1) + ' significant strikes a minute.', 'ufcstats', r));
+    if (num(f.sapm) !== null) out.push(fact(f.name + ' absorbs ' + num(f.sapm).toFixed(1) + ' significant strikes a minute.', 'ufcstats', r));
+    if (num(f.td_avg) !== null) out.push(fact(f.name + ' averages ' + num(f.td_avg).toFixed(1) + ' takedowns per 15 minutes.', 'ufcstats', r));
+    if (num(f.td_def) !== null) out.push(fact(f.name + ' stops ' + Math.round(num(f.td_def)) + '% of takedowns attempted on them.', 'ufcstats', r));
     return out;
   };
 
@@ -128,13 +162,22 @@
       if (price && book) out.push(fact('Best captured price on ' + side[1] + ': ' + price + ' at ' + book + '.', 'odds', cap));
     });
     const move = num(m.movement_pts_a), matched = num(m.matched_book_count);
-    if (move === null) {
+    const base = dayUtc(m.baseline_at);
+    const since = 'CFL\'s first broad capture' + (base ? ' on ' + base : '');
+    const sameCapture = m.baseline_at && m.last_updated && Date.parse(m.baseline_at) === Date.parse(m.last_updated);
+    if (m.movement_withheld) {
+      // A figure CFL does not trust is not printed. The reason is.
+      out.push(fact(String(m.movement_withheld), 'odds', cap));
+    } else if (sameCapture) {
+      out.push(fact('No movement figure yet: CFL first captured this fight across three sportsbooks' +
+        (base ? ' on ' + base : '') + ', and there is no later capture to compare it with.', 'odds', cap));
+    } else if (move === null) {
       out.push(fact('No movement figure: fewer than three sportsbooks have quoted this fight at both ends of the comparison.', 'odds', cap));
     } else if (Math.abs(move) < 0.5) {
-      out.push(fact('The market has barely moved since CFL\'s first broad capture (' + matched + ' sportsbooks compared).', 'odds', cap));
+      out.push(fact('The market has barely moved since ' + since + ' (' + matched + ' sportsbooks compared).', 'odds', cap));
     } else {
       out.push(fact('The market has moved ' + Math.abs(move).toFixed(1) + ' points toward ' +
-        (move > 0 ? fight.fighter_a_name : fight.fighter_b_name) + ' since CFL\'s first broad capture (' +
+        (move > 0 ? fight.fighter_a_name : fight.fighter_b_name) + ' since ' + since + ' (' +
         matched + ' sportsbooks compared).', 'odds', cap));
     }
     const spread = num(m.book_spread_pts);
@@ -156,8 +199,16 @@
   R.compose = function (input) {
     const ev = input.event, fighters = input.fighters || {}, market = input.market || {};
     const readings = input.readings || {}, storylines = input.storylines || {};
+    const devs = input.developments || {};
+    const cleanDevs = function (list) {
+      return (list || []).map(function (d) {
+        return { text: d.text, source_name: d.source_name, source_url: d.source_url, reported_on: d.reported_on || null };
+      });
+    };
+    // Main event first, then the card's own running order where it is known.
     const fights = (input.fights || []).slice().sort(function (x, y) {
-      return (y.is_main_event ? 1 : 0) - (x.is_main_event ? 1 : 0) || x.id - y.id;
+      return (y.is_main_event ? 1 : 0) - (x.is_main_event ? 1 : 0) ||
+        (num(x.order) === null ? 1e9 : num(x.order)) - (num(y.order) === null ? 1e9 : num(y.order)) || x.id - y.id;
     });
     let latest = null;
     const sections = fights.map(function (f) {
@@ -170,9 +221,13 @@
         id: 'fight-' + f.id,
         fight_id: f.id,
         title: f.fighter_a_name + ' vs ' + f.fighter_b_name,
-        billing: [f.weight_class, f.is_title_fight ? 'Title fight' : (f.is_main_event ? 'Main event' : null)]
+        billing: [f.weight_class, f.is_title_fight ? 'Title fight' : (f.is_main_event ? 'Main event' : null), f.card_part]
           .filter(Boolean).join(' · '),
-        measured: R.measuredFighter(a).concat(R.measuredFighter(b), R.measuredMarket(f, m)),
+        measured: (f.card_source ? [fact(f.fighter_a_name + ' vs ' + f.fighter_b_name + ' is on the official bout list' +
+            (f.weight_class ? ' as a ' + String(f.weight_class).toLowerCase() + ' bout' : '') +
+            (f.card_checked_on ? ' (checked ' + f.card_checked_on + ').' : '.'), f.card_source)] : [])
+          .concat(R.measuredFighter(a, ev.event_date), R.measuredFighter(b, ev.event_date), R.measuredMarket(f, m)),
+        developments: cleanDevs(devs[f.id]),
         reading: (readings[f.id] || []).map(function (r) {
           return { text: r.text, basis: r.basis || 'Built from the measured lines above.' };
         }),
@@ -182,6 +237,8 @@
     });
     const used = {};
     sections.forEach(function (s) { s.measured.forEach(function (x) { used[x.source] = true; }); });
+    const cardNotes = cleanDevs(devs.card);
+    if (cardNotes.length || sections.some(function (s) { return s.developments.length; })) used.reports = true;
     if (sections.some(function (s) { return s.reading.length; })) used.factor = true;
     const now = input.now || new Date().toISOString();
     return {
@@ -189,7 +246,7 @@
       title: ev.name + ' — Fight Intelligence brief',
       data_as_of: latest || now,
       sample: sections[0] || null,
-      body: { sections: sections },
+      body: { card_notes: cardNotes, sections: sections },
       sources: Object.keys(R.SOURCES).filter(function (k) { return used[k]; }).map(function (k) { return R.SOURCES[k]; }),
       limitations: R.LIMITATIONS.slice()
     };
@@ -199,6 +256,14 @@
      validate — the gate a brief passes before it can be published.
      Returns a list of problems; empty means publishable.
      ---------------------------------------------------------------------- */
+  // A development is something somebody else reported. It is publishable only
+  // with who said it and a link a reader can follow.
+  R.checkDevelopment = function (d, where, problems) {
+    if (!d || !d.text) { problems.push(where + ': an empty development'); return; }
+    if (!d.source_name) problems.push(where + ': a development does not say who reported it — "' + d.text + '"');
+    if (!d.source_url || !/^https:\/\//.test(d.source_url)) problems.push(where + ': a development has no link to its source — "' + d.text + '"');
+  };
+
   R.validate = function (brief) {
     const problems = [];
     if (!brief || !brief.body || !Array.isArray(brief.body.sections) || !brief.body.sections.length) {
@@ -210,6 +275,9 @@
     if (!brief.sample) problems.push('no free sample section');
     const named = {};
     (brief.sources || []).forEach(function (s) { named[s.id] = true; });
+    ((brief.body && brief.body.card_notes) || []).forEach(function (d) { R.checkDevelopment(d, 'card notes', problems); });
+    const anyDev = ((brief.body && brief.body.card_notes) || []).length || brief.body.sections.some(function (s) { return (s.developments || []).length; });
+    if (anyDev && !named.reports) problems.push('developments are shown but "Published reports" is not listed as a source');
     brief.body.sections.forEach(function (s) {
       if (!s.measured || !s.measured.length) problems.push(s.title + ': no measured lines');
       (s.measured || []).forEach(function (m) {
@@ -219,10 +287,11 @@
       (s.reading || []).forEach(function (r) {
         if (!r.basis) problems.push(s.title + ': a reading does not say what it is based on');
       });
+      (s.developments || []).forEach(function (d) { R.checkDevelopment(d, s.title, problems); });
       if (s.storyline && (!s.storyline.author || !s.storyline.written_at)) {
         problems.push(s.title + ': a storyline is unsigned or undated');
       }
-      const all = (s.measured || []).concat(s.reading || []).map(function (x) { return x.text; })
+      const all = (s.measured || []).concat(s.reading || [], s.developments || []).map(function (x) { return x.text; })
         .concat(s.storyline ? [s.storyline.text] : []).join(' \n ');
       R.BANNED.forEach(function (re) {
         const hit = all.match(re);

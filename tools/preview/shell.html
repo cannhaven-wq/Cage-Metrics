@@ -17,6 +17,7 @@
   .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
   .row .lbl { color: var(--text2); font-size: 12px; margin-right: 2px; }
   .row .sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
+  button.on { background: #1f6feb; border-color: #1f6feb; color: #fff; }
   button { font: inherit; color: var(--text); background: #161b22; border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
   button:hover { border-color: var(--probe); }
   button:focus-visible { outline: 2px solid var(--probe); outline-offset: 1px; }
@@ -47,7 +48,7 @@
 <div class="bar">
   <div class="bar-top">
     <span class="tag">Preview</span>
-    <span class="truth">Nothing here is real: pretend accounts, pretend payments, made-up fighters. Prices are <strong>proposed</strong>, not approved.</span>
+    <span class="truth" id="truth">Nothing here is real: pretend accounts, pretend payments, made-up fighters. Prices are <strong>proposed</strong>, not approved.</span>
     <span id="who"></span>
   </div>
   <div class="row" role="navigation" aria-label="Preview pages">
@@ -65,6 +66,11 @@
     <span class="sep"></span>
     <button id="redeliver" title="Payment providers sometimes send the same event twice. This sends the last one again.">Send last payment event again</button>
     <button id="reset">Start over</button>
+  </div>
+  <div class="row" id="draftRow" hidden role="navigation" aria-label="Read the draft brief as">
+    <span class="lbl">Read the draft as</span>
+    <button id="asVisitor">A visitor — free sample only</button>
+    <button id="asMember">A member — the full brief</button>
   </div>
   <details><summary>What has happened so far</summary><ol id="log" reversed></ol></details>
 </div>
@@ -189,7 +195,19 @@
   document.getElementById('reset').onclick = () => { S.reset(); S.onChange = paintBar; show('/pricing.html'); };
 
   window.__simShow = show;                       // for the walkthrough test
-  show('/pricing.html');
+  const D = window.__SIM_DRAFT;
+  if (D) {
+    // One real draft brief. Say so, and start on it as a visitor would see it.
+    document.getElementById('truth').innerHTML = '<strong>DRAFT — not published.</strong> This brief is built from real CFL data for ' +
+      esc(D.event_name) + '. The accounts and payments around it are pretend, and prices are <strong>proposed</strong>, not approved.';
+    document.getElementById('draftRow').hidden = false;
+    const mark = k => { document.getElementById('asVisitor').classList.toggle('on', k === 'visitor'); document.getElementById('asMember').classList.toggle('on', k === 'member'); };
+    const as = k => { S.viewAs(k); mark(k); show('/brief.html?event=' + D.event_id); };
+    document.getElementById('asVisitor').onclick = () => as('visitor');
+    document.getElementById('asMember').onclick = () => as('member');
+    document.getElementById('reset').onclick = () => { S.reset(); S.onChange = paintBar; as('visitor'); };
+    as('visitor');
+  } else show('/pricing.html');
 })();
 </script>
 </body>
