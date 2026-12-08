@@ -11,6 +11,47 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-08 — Weekly Scraper: why it is failing, and a GitHub copy that is off
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-08
+
+- **Cause of the Railway crash alerts and issue #136:** UFCStats rebuilt its
+  site. The scraper could not pass the new "Checking your browser" page, and
+  could not have read the new pages if it had. Every run saw zero events and
+  exited non-zero on purpose. Moving the job to GitHub unfixed would have moved
+  the failure with it.
+- **Fixed in `cage-metrics-event-scrapper`** (pull request open): the
+  challenge, relative links, `data-href`, the round tables, the placeholder
+  page. A run now fails on an empty list, any error or an unfinished phase,
+  and prints its counts. A fighter refresh no longer writes NULL over
+  division, last fight date and nickname.
+- **Built here** (pull request open, T-109): `weekly-refresh.yml`. A read-only
+  source check that is given no secret, and a write job that stays off until
+  the repository variable `WEEKLY_REFRESH_WRITES` is `enabled`.
+- **Checked from a real GitHub runner:** run 48154319718 (2026-12-08), 13 of 13
+  checks, one challenge met and solved, write job skipped. One pass is not a
+  track record; the transition asks for three daily passes.
+- **Not done, on purpose:** nothing merged, no production write, no schema
+  change, Railway untouched.
+
+- **Repaired on Railway, 2026-12-08 20:58 UTC:** #6 merged (`6cba349`), Railway
+  deployed it, one run started by hand: 5 of 5 phases, 111 pages fetched, 0
+  failed, 0 errors, 70 bouts written. The 2026-12-05 card has 14 of 14 results
+  and rounds on all 14 fights, each matching its ending round.
+
+## Next action
+
+1. **Claude:** collect three consecutive successful *scheduled* daily runs of
+   "Weekly refresh" (source check only; pull-request runs do not count), then
+   report readiness for the switch. First possible third pass: 2026-12-11.
+2. **Owner, only after that report:** steps 5–10 of
+   `research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md`. Until then: Railway's
+   schedule stays on, `WEEKLY_REFRESH_WRITES` stays unset, round repair stays 0.
+
+---
+
 ## 2026-11-02 — Cancelled bouts come off the card (Brady vs. Bonfim)
 
 **From:** Claude

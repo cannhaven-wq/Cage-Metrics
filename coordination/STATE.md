@@ -3,7 +3,20 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-11-02
+Last updated: 2026-12-08
+
+**Results are updating again, 2026-12-08.** UFCStats rebuilt its website and
+the Railway Weekly Scraper read nothing from about 2026-11-27: every run
+failed, and the 2026-12-05 card had no results (issue #136). The scraper fix is
+merged (`cage-metrics-event-scrapper` #6) and Railway ran it the same day: 5 of
+5 phases, 111 pages, 0 errors; the 2026-12-05 card has 14 of 14 results and
+rounds on all 14 fights. **Railway is still the writer**, daily at 00:00 UTC.
+A GitHub Actions copy (`weekly-refresh.yml`, T-109) is merged and **off**: it
+checks daily that GitHub can read UFCStats and writes nothing until the owner
+sets `WEEKLY_REFRESH_WRITES`. Waiting on three consecutive daily source checks
+before the switch is even proposed. After the move, `cfl-snapshotter` is the
+only working job left on Railway. Steps and rollback:
+`research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md`.
 
 **Cancelled bouts, 2026-11-02: fixed.** Brady vs. Bonfim (2026-11-07) was
 cancelled but still on the card, because the scraper never retired a bout that
