@@ -12,8 +12,9 @@ Railway crash alert, and the 2026-12-05 card has no results (issue #136). The
 scraper is fixed in a pull request on `cage-metrics-event-scrapper`; merging it
 repairs Railway. A GitHub Actions copy of the job (`weekly-refresh.yml`, T-109)
 is built and **off**: it checks daily that GitHub can read UFCStats and writes
-nothing until the owner sets `WEEKLY_REFRESH_WRITES`. Railway cannot be
-cancelled: the Polymarket capture and `cfl-snapshotter` still run only there.
+nothing until the owner sets `WEEKLY_REFRESH_WRITES`. After the move,
+`cfl-snapshotter` is the only working job left on Railway; the other four
+services there are dead or empty.
 Steps and rollback: `research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md`.
 
 **Cancelled bouts, 2026-11-02: fixed.** Brady vs. Bonfim (2026-11-07) was

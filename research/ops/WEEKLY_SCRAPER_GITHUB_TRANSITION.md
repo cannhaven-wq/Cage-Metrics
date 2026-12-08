@@ -87,10 +87,6 @@ and round statistics for the last 14 days (phase 2), unresolved fighter ids
 
 Each step names who does it. Stop at any step that does not match what it says.
 
-0. **Owner, in Railway: read the Weekly Scraper's start command and cron** and
-   write them down. Both scripts are fixed, so either will work; what matters
-   is knowing which one production runs, and `events_scraper.py` without
-   `INCREMENTAL=true` is a full rescan of every card (hours, not minutes).
 1. **Owner: review and merge the scraper pull request** in
    `cage-metrics-event-scrapper`. Then start the Railway job once by hand (or
    wait for its next run) and check that the 2026-12-05 card has 14 results
@@ -107,13 +103,10 @@ Each step names who does it. Stop at any step that does not match what it says.
    refresh" → each run's summary table). GitHub's runners were served a
    challenge page for every request on 2026-10-21 (T-093); the check passing
    once is not the same as passing reliably.
-5. **Owner, in Railway: confirm what the Weekly Scraper service actually is,
-   then turn its schedule off.** Note first, so it can be put back exactly:
-   the cron expression, the start command (the repo default in `nixpacks.toml`
-   is `python events_scraper.py`; the script's own header says
-   `python weekly_refresh.py`), and the variable names. Remove the cron
-   schedule or pause the service. **Do not delete the service or its
-   variables.** Confirm no run is in progress.
+5. **Owner, in Railway: turn the Weekly Scraper's schedule off.** To put it
+   back exactly: cron `0 0 * * *`, start command `python -u weekly_refresh.py`,
+   restart policy "never". Remove the cron schedule only. **Do not delete the
+   service or its variables.** Confirm no run is in progress.
 6. **Owner, in GitHub:** Settings → Secrets and variables → Actions →
    Variables → new repository variable `WEEKLY_REFRESH_WRITES` = `enabled`.
 7. **Owner or Claude: start one run by hand**, mode `refresh`. Read the summary
@@ -156,20 +149,34 @@ scraper (same ids, so the scraper updates those rows rather than duplicating
 them), but the owner should know what it is before calling the writer count
 "one".
 
-## Railway inventory: the account cannot be cancelled yet
+## Railway inventory (read from Railway, 2026-12-08)
 
-Railway is not visible from GitHub or from the agent, so this is assembled
-from the repositories and from what the database shows was written. The owner
-should check it against the Railway dashboard.
+Six projects. Read-only; nothing was changed.
 
-| Railway service | repo | evidence it is alive | replaced by this work? |
-|---|---|---|---|
-| Weekly Scraper (`weekly_refresh.py`) | `cage-metrics-event-scrapper` | failing since the UFCStats rebuild | **Yes, once switched on** |
-| Event scraper (`events_scraper.py`, the repo's default start command) | `cage-metrics-event-scrapper` | unknown whether it exists as a separate service; the monitor describes "the event scraper at 00:00 UTC" while `weekly_refresh.py` documents 06:00 on four days | Fixed in the same pull request, but **not** moved to GitHub. If it is a second service, it is a second writer to turn off at step 5 |
-| Fighter scraper (`scraper.py`, nightly) | `cage-metrics-scrapper` | builds were failing from July; its `challenge.py` has the old pattern | **No** |
-| Odds scraper + Polymarket capture (`odds_scraper.py`, `polymarket/`) | `cage-metrics-odds-scrapper` | **alive**: Polymarket rows written 2026-12-08 15:08 UTC | **No.** `odds.yml` covers The Odds API only; nothing on GitHub captures Polymarket |
-| `cfl-snapshotter` (cron `0 18 * * 5`) | `cfl-snapshotter` | **alive**: wrote 16 rows on Friday 2026-12-04 18:02 UTC | **No** |
+| project → service | repo | schedule | start command | state |
+|---|---|---|---|---|
+| Event Scraper → **Weekly Scraper** | `cage-metrics-event-scrapper` | `0 0 * * *` (daily 00:00 UTC) | `python -u weekly_refresh.py` | **Crashing nightly.** Log, 2026-12-08: "still challenged after solve attempts", 0 events. Variables: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `REPAIR_MAX_FIGHTS` (the log shows it is 0, so round repair is off there) |
+| Event Scraper → `cage-metrics-event-scrapper` | same | none | `python events_scraper.py`, no `INCREMENTAL` (a full rescan) | Dormant. Only deploys when a file named `FULL_RESCAN_APPROVED` changes; last ran 2026-10-15. Merging the scraper fix does not start it |
+| humble-integrity → `cfl-snapshotter` | `cfl-snapshotter` | `0 18 * * 5` | — | **Working.** The only healthy job on the account |
+| model → `cage-metrics-odds-scrapper` | `cage-metrics-odds-scrapper` | none | — | Dead: every build has failed since 2026-07-01 |
+| skillful-transformation → `cage-metrics-odds-scrapper` | same | none | — | Dead: every build has failed since 2026-07-01 |
+| radiant-caring → `cage-metrics-scrapper` (fighter scraper) | `cage-metrics-scrapper` | none | — | Dead: build failed 2026-07-01, no schedule |
+| odds backfill | — | — | — | Empty project |
 
-At least two Railway services are doing work that nothing else does. Cancelling
-the account now would stop the Polymarket capture and the Friday `predictions`
-snapshot. Each needs its own decision (move it, or retire it on purpose).
+What this settles:
+
+- **Railway runs `weekly_refresh.py`, daily at 00:00 UTC.** Merging the scraper
+  fix redeploys that service (it follows `main` with no watch pattern) and does
+  not trigger the full-rescan service.
+- **The Polymarket capture is not on Railway.** An earlier draft of this
+  document said it was. Both odds services there have had failing builds since
+  July, while Polymarket rows are still being written daily, so that capture
+  runs somewhere else (the odds repo's own automation is the likely place; not
+  checked, that repo is outside this session).
+- **After this job moves, `cfl-snapshotter` is the only thing on Railway doing
+  any work.** `predictions` has no public consumer (D-021). Whether to move it
+  or retire it is the one decision between the owner and cancelling Railway.
+  The four dead or empty services can be deleted with no effect on data.
+- **The fighter scraper has not run since July.** Fighter records are being
+  kept current only by this job's phase 4 (fighters who fought in the last 14
+  days) and by new fighters being added as they appear on cards.

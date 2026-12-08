@@ -110,6 +110,11 @@ jobs:
       # service-role secret onto it, as props-refresh.yml does.
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       REFRESH_JSON_OUT: weekly-refresh.json
+      # Round-stat repair (phase 5) re-scrapes up to this many old fights a
+      # run. Railway runs with 0, so this starts at 0 too: moving the job must
+      # not quietly switch something on. Raise it with the repository variable
+      # once the duplicate-booking question (event-scrapper PR #4) is settled.
+      REPAIR_MAX_FIGHTS: ${{ vars.WEEKLY_REFRESH_REPAIR_MAX || '0' }}
       PYTHONUNBUFFERED: '1'
     steps:
       - name: Check out the scraper at the pinned commit
