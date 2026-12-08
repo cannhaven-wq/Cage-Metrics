@@ -1,0 +1,21 @@
+{
+  "_note": "FICTITIOUS test fixture. These fighters, this event and these prices are invented for tests and the offline preview. They are not real people and not real data.",
+  "event": { "id": 9001, "name": "CFL Preview Night: Example vs Sample", "event_date": "2026-12-19", "location": "Nowhere Arena" },
+  "fights": [
+    { "id": 501, "event_id": 9001, "fighter_a_id": 11, "fighter_b_id": 12, "fighter_a_name": "Alex Example", "fighter_b_name": "Sam Sample", "is_main_event": true, "is_title_fight": false, "weight_class": "Lightweight" },
+    { "id": 502, "event_id": 9001, "fighter_a_id": 13, "fighter_b_id": 14, "fighter_a_name": "Jordan Placeholder", "fighter_b_name": "Riley Fixture", "is_main_event": false, "is_title_fight": false, "weight_class": "Welterweight" },
+    { "id": 503, "event_id": 9001, "fighter_a_id": 15, "fighter_b_id": 16, "fighter_a_name": "Casey Testcase", "fighter_b_name": "Morgan Mock", "is_main_event": false, "is_title_fight": false, "weight_class": "Bantamweight" }
+  ],
+  "fighters": [
+    { "id": 11, "name": "Alex Example", "dob": "1994-03-02", "reach_in": 72, "stance": "Orthodox", "ufc_wins": 9, "ufc_losses": 2, "ufc_draws": 0, "wins": 18, "losses": 3, "slpm": 4.6, "sapm": 3.1, "td_avg": 1.2, "td_def": 71 },
+    { "id": 12, "name": "Sam Sample", "dob": "1990-08-21", "reach_in": 70, "stance": "Southpaw", "ufc_wins": 12, "ufc_losses": 5, "ufc_draws": 0, "wins": 22, "losses": 7, "slpm": 3.4, "sapm": 3.8, "td_avg": 2.9, "td_def": 64 },
+    { "id": 13, "name": "Jordan Placeholder", "dob": "1997-01-11", "reach_in": 74, "stance": "Orthodox", "ufc_wins": 4, "ufc_losses": 1, "ufc_draws": 0, "wins": 13, "losses": 2, "slpm": 5.2, "sapm": 4.4, "td_avg": 0.4, "td_def": 82 },
+    { "id": 14, "name": "Riley Fixture", "dob": "1992-06-30", "reach_in": 73, "stance": "Orthodox", "ufc_wins": 7, "ufc_losses": 6, "ufc_draws": 1, "wins": 19, "losses": 9, "slpm": 3.9, "sapm": 3.6, "td_avg": 1.8, "td_def": 58 },
+    { "id": 15, "name": "Casey Testcase", "dob": "1999-10-05", "reach_in": 67, "stance": "Switch", "ufc_wins": 0, "ufc_losses": 0, "ufc_draws": 0, "wins": 8, "losses": 0 },
+    { "id": 16, "name": "Morgan Mock", "dob": "1995-04-17", "reach_in": 68, "stance": "Orthodox", "ufc_wins": 3, "ufc_losses": 3, "ufc_draws": 0, "wins": 11, "losses": 5, "slpm": 4.1, "sapm": 4.9, "td_avg": 1.1, "td_def": 55 }
+  ],
+  "market": [
+    { "fight_id": 501, "event_id": 9001, "market_p_a": 0.58, "book_count": 6, "last_updated": "2026-12-07T08:00:00Z", "best_american_a": -130, "best_book_a": "Book One", "best_american_b": 118, "best_book_b": "Book Two", "movement_pts_a": 2.4, "matched_book_count": 5, "book_spread_pts": 3.1 },
+    { "fight_id": 502, "event_id": 9001, "market_p_a": 0.64, "book_count": 5, "last_updated": "2026-12-07T08:00:00Z", "best_american_a": -170, "best_book_a": "Book Two", "best_american_b": 155, "best_book_b": "Book Three", "movement_pts_a": null, "matched_book_count": 2, "book_spread_pts": 1.6 }
+  ]
+}

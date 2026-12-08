@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fight Intelligence briefs — Cannon Fight Lab</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cannonfightlab.com/brief.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="membership.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
+<script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
+
+</head>
+<body>
+
+<nav class="cfl-nav"></nav>
+
+<div class="brief-wrap">
+  <div id="briefRoot"><p class="mem-note">Loading…</p></div>
+</div>
+
+<footer class="cfl-footer"></footer>
+
+<script src="_shared.js?v=rl7"></script>
+<script src="_auth.js"></script>
+<script src="entitlements.js"></script>
+<script src="access.js"></script>
+<script src="brief.js"></script>
+<script src="membership-ui.js"></script>
+<script>
+cfl.renderNav('brief');
+cfl.renderFooter();
+
+// ---------------------------------------------------------------------------
+// The brief reader.
+//
+// TWO READS, AND THE SECOND ONE IS THE GATE. v_event_brief_index is public:
+// title, times, the free sample, the section titles, the sources and the
+// limitations. v_event_brief_full is the whole text, and the DATABASE returns
+// it only to somebody entitled (current_user_can_read_brief). This page never
+// holds the paid text for a reader who may not see it, so there is nothing
+// here to un-hide.
+// ---------------------------------------------------------------------------
+const root = document.getElementById('briefRoot');
+const esc = cfl.escapeHtml;
+const sourceName = {};
+
+function stamp(iso) { return cflBrief.stampUtc(iso) || '—'; }
+
+function sectionHtml(s, opts) {
+  const o = opts || {};
+  const measured = (s.measured || []).map(m =>
+    '<li>' + esc(m.text) + '<span class="brief-src">Source: ' + esc(sourceName[m.source] || m.source) +
+    (m.sample ? ' · ' + esc(m.sample) : '') + '</span></li>').join('');
+  const reading = (s.reading || []).map(r =>
+    '<li>' + esc(r.text) + '<span class="brief-src">' + esc(r.basis) + '</span></li>').join('');
+  const story = s.storyline
+    ? '<li>' + esc(s.storyline.text) + '<span class="brief-src">Written by ' + esc(s.storyline.author) +
+      ', ' + esc(stamp(s.storyline.written_at)) + '. Opinion.</span></li>'
+    : '';
+  return '<div class="brief-section" data-section="' + esc(s.id) + '">' +
+    (o.sample ? '<span class="brief-sample-tag">Free sample</span>' : '') +
+    '<h2>' + esc(s.title) + '</h2><div class="brief-billing">' + esc(s.billing || '') + '</div>' +
+    '<div class="brief-part measured"><div class="brief-label">Measured <span class="tag">recorded numbers, each with its source</span></div><ul>' + measured + '</ul></div>' +
+    '<div class="brief-part reading"><div class="brief-label">CFL’s reading <span class="tag">interpretation, not a forecast</span></div><ul>' +
+      (reading || '<li>No reading for this fight: the measured lines above do not differ enough to say anything.</li>') + '</ul></div>' +
+    '<div class="brief-part developments"><div class="brief-label">Reported developments <span class="tag">what others reported, each with its source</span></div><ul>' +
+      ((s.developments || []).map(devHtml).join('') || '<li>Nothing reported for this fight that CFL could source.</li>') + '</ul></div>' +
+    '<div class="brief-part storyline"><div class="brief-label">Storyline <span class="tag">written by a person</span></div><ul>' +
+      (story || '<li>No storyline has been written for this fight.</li>') + '</ul></div>' +
+    '</div>';
+}
+
+// A link out is only ever https, and only ever the address the brief stored.
+function devHtml(d) {
+  const url = /^https:\/\//.test(d.source_url || '') ? d.source_url : null;
+  return '<li>' + esc(d.text) + '<span class="brief-src">Reported by ' +
+    (url ? '<a href="' + esc(url) + '" rel="noopener nofollow" target="_blank">' + esc(d.source_name) + '</a>' : esc(d.source_name)) +
+    (d.reported_on ? ', ' + esc(d.reported_on) : '') + '. Not confirmed by CFL.</span></li>';
+}
+
+function cardNotesHtml(notes) {
+  if (!notes || !notes.length) return '';
+  return '<div class="brief-section brief-card-notes"><h2>The card</h2>' +
+    '<div class="brief-part developments"><div class="brief-label">Reported developments <span class="tag">what others reported, each with its source</span></div><ul>' +
+    notes.map(devHtml).join('') + '</ul></div></div>';
+}
+
+function footHtml(b) {
+  return '<div class="brief-foot"><h3>Where the numbers come from</h3><ul>' +
+    (b.sources || []).map(s => '<li><strong>' + esc(s.name) + '.</strong> ' + esc(s.what) + '</li>').join('') +
+    '</ul><h3>What this brief cannot tell you</h3><ul id="limits">' +
+    (b.limitations || []).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul></div>';
+}
+
+function paywallHtml(b, loaded) {
+  const trial = loaded.ready && (!loaded.signedIn || loaded.server.trial_available);
+  return '<div class="paywall" id="paywall">' +
+    '<h2>The rest of this brief is for members</h2>' +
+    '<p>You have read the free sample. The other ' + Math.max((b.section_titles || []).length - 1, 0) +
+    ' fights are written the same way. There are three ways to read them, and none of them is a pick.</p>' +
+    (trial ? '<p><a class="btn" id="paywallTrial" href="' + (loaded.signedIn ? '/account.html?welcome=1' : '/signup.html?trial=1') +
+      '">Try everything free for 14 days</a> <span class="mem-line">No card. One trial per account.</span></p>' : '') +
+    '<div class="paywall-options">' +
+      '<div class="paywall-opt"><strong>This brief only</strong>' +
+        '<span class="offer-price" data-offer-price="event_brief">Price not set</span>' +
+        '<span class="offer-billing" data-offer-billing="event_brief">One payment. Does not renew.</span>' +
+        '<button class="btn" data-offer="event_brief" data-event-id="' + esc(b.event_id) + '" disabled>Buy this brief</button></div>' +
+      '<div class="paywall-opt"><strong>Fight Intelligence</strong>' +
+        '<span class="offer-price" data-offer-price="fight_monthly">Price not set</span>' +
+        '<span class="offer-billing" data-offer-billing="fight_monthly">Renews every month until you cancel</span>' +
+        '<button class="btn" data-offer="fight_monthly" disabled>Subscribe</button></div>' +
+      '<div class="paywall-opt"><strong>All Access</strong>' +
+        '<span class="offer-price" data-offer-price="all_access_monthly">Price not set</span>' +
+        '<span class="offer-billing" data-offer-billing="all_access_monthly">Renews every month until you cancel</span>' +
+        '<button class="btn" data-offer="all_access_monthly" disabled>Subscribe</button></div>' +
+    '</div><div class="mem-msg" id="paywallMsg" role="status">' +
+      (cflMember.canCheckout() ? (cflEntitlements.checkoutMayBeEnabled() ? '' : 'Preview: payments are simulated and the prices are proposed, not approved.')
+        : esc(cflMember.checkoutOffReason())) + '</div></div>';
+}
+
+async function showList() {
+  const { data, error } = await cflSupabase.from('v_event_brief_index')
+    .select('event_id, event_name, event_date, title, published_at, updated_at, can_read')
+    .order('event_date', { ascending: false });
+  if (error) { root.innerHTML = '<h1>Briefs</h1><p class="mem-note">Briefs are not being published yet.</p>'; return; }
+  if (!data || !data.length) { root.innerHTML = '<h1>Briefs</h1><p class="mem-note">No brief has been published yet.</p>'; return; }
+  root.innerHTML = '<h1>Fight Intelligence briefs</h1>' +
+    '<p class="brief-meta">One brief per card. Every one has a free sample section, its sources and its limits.</p>' +
+    '<ul class="mem-list" id="briefList">' + data.map(b =>
+      '<li><strong><a href="/brief.html?event=' + esc(b.event_id) + '">' + esc(b.event_name) + '</a></strong> ' +
+      '<span class="mem-kind">' + (b.can_read ? 'You can read all of it' : 'Free sample') + '</span><br>' +
+      '<span class="mem-line">' + esc(cfl.formatDate ? cfl.formatDate(b.event_date) : b.event_date) +
+      ' · updated ' + esc(stamp(b.updated_at)) + '</span></li>').join('') + '</ul>';
+}
+
+async function showBrief(eventId) {
+  const loaded = await cflMember.load();
+  const { data: b, error } = await cflSupabase.from('v_event_brief_index').select('*').eq('event_id', eventId).maybeSingle();
+  if (error) { root.innerHTML = '<h1>Brief</h1><p class="mem-note">Briefs are not being published yet.</p>'; return; }
+  if (!b) { root.innerHTML = '<h1>Brief</h1><p class="mem-note">There is no published brief for this card. <a href="/brief.html">See the briefs that exist</a>.</p>'; return; }
+  (b.sources || []).forEach(s => { sourceName[s.id] = s.name; });
+
+  // THE GATE: the database decides whether this comes back with a row in it.
+  let full = null;
+  const r = await cflSupabase.from('v_event_brief_full').select('body').eq('event_id', eventId).maybeSingle();
+  if (r && !r.error && r.data && r.data.body) full = r.data.body;
+
+  document.title = b.title + ' — Cannon Fight Lab';
+  let html = '<h1>' + esc(b.title) + '</h1><div class="brief-meta" id="briefMeta">' +
+    esc(b.event_name) + ' · ' + esc(cfl.formatDate ? cfl.formatDate(b.event_date) : b.event_date) + '<br>' +
+    '<strong>Published</strong> ' + esc(stamp(b.published_at)) + ' · <strong>Last updated</strong> ' + esc(stamp(b.updated_at)) +
+    ' · <strong>Data as of</strong> ' + esc(stamp(b.data_as_of)) + '</div>';
+
+  if (full) {
+    html += '<p class="mem-note" id="accessNote">' + esc(accessLine(loaded, eventId)) + '</p>';
+    html += cardNotesHtml(full.card_notes);
+    html += full.sections.map(s => sectionHtml(s)).join('');
+  } else {
+    html += b.sample ? sectionHtml(b.sample, { sample: true }) : '';
+    html += paywallHtml(b, loaded);
+    html += (b.section_titles || []).filter(t => !b.sample || t.id !== b.sample.id).map(t =>
+      '<div class="brief-locked" data-locked="' + esc(t.id) + '"><span>' + esc(t.title) + '</span><span>Members</span></div>').join('');
+  }
+  html += footHtml(b);
+  root.innerHTML = html;
+  cflMember.wireOffers(root, { onFail: msg => { document.getElementById('paywallMsg').textContent = msg; } });
+  if (/[?&]checkout=done/.test(location.search) && !full) {
+    const m = document.getElementById('paywallMsg');
+    if (m) m.textContent = 'Thank you. The brief opens here as soon as the payment provider confirms the payment, usually within a minute. Reload the page then.';
+  }
+}
+
+// Why this reader can see the whole brief, in one line.
+function accessLine(loaded, eventId) {
+  if (!loaded.ready) return 'You have access to this brief.';
+  const a = cflAccess.canReadBrief(loaded.state, eventId, loaded.now);
+  if (a.via === 'event_purchase') return 'You bought this brief. One payment, no renewal, yours to keep.';
+  if (a.via === 'trial') return 'Included in your trial, which ends on ' + cflAccess.formatDay(a.until) + '.';
+  if (a.via === 'subscription') return 'Included in your subscription.';
+  if (a.via === 'beta') return 'Included free during beta.';
+  return 'You have access to this brief.';
+}
+
+cflAuth.ready().then(() => {
+  const id = Number(new URLSearchParams(location.search).get('event'));
+  if (Number.isInteger(id) && id > 0) showBrief(id); else showList();
+});
+</script>
+</body>
+</html>

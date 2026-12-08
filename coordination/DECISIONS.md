@@ -2177,3 +2177,56 @@ packet's recommendations, the answers win.
 | F1 ESPN | **Declined** |
 | F2 running-order migration | **Declined.** The owner inspected the live site: fights already display in the correct order. Running order closes as **no action required; current behaviour accepted by the owner** |
 
+## D-034 — Two products, a 14-day trial and a single-event brief: built as a preview, not for sale
+
+| field | value |
+|---|---|
+| date | 2026-12-07 |
+| decided by | CFL Owner, in session ("Build a product experience where visitors try the complete CFL package, then purchase individual products or an all-access subscription") |
+| task | T-109, T-110, T-111, T-112, T-061, T-066, T-067, T-068 |
+| level | L3 |
+| reversible | yes — nothing was merged, deployed, applied to production or charged. The whole change is one pull request |
+
+**Plain version.** The owner asked for the membership to be built so a visitor
+can try everything for 14 days, then buy one product, both, or a single
+event's brief. The owner also said, in the same request: *"configurable
+initial offers for the preview, subject to owner approval before live sales"*
+and *"Do not merge, deploy to production, apply production migrations or
+activate live billing."* So this is a build and a preview. It is not a launch,
+and it does not un-defer A3 (price) or A4 (Stripe) of D-033.
+
+**What was proposed, in the owner's words.**
+
+| offer | proposed | what it is |
+|---|---|---|
+| Market Intelligence | $7 / month | sportsbook comparisons, market movement, historical market research |
+| Fight Intelligence | $12 / month | weekly commentator-ready briefs, matchup research, sourced statistics and storylines |
+| All Access | $15 / month | both |
+| Single-event brief | $5 once | one card's brief; must not create a recurring subscription |
+
+Trial: one 14-day All Access trial per new account, no card, expiry date
+shown, back to free when it ends.
+
+**What that means in the repository.**
+
+- The four prices are stored as **proposals** (`proposed_cents`). The approved
+  price (`amount_cents`) is `null` for all four, every live page says "Price
+  not set", and only the preview build prints a proposal, always with the word
+  "proposed". `tests/pricing-config.test.js` holds that.
+- Checkout stays off behind the same three locks as before (D-033 A4; T-054,
+  T-048). Nothing in this change removes a blocker.
+- Access is decided in Postgres (`current_user_has_product`,
+  `current_user_can_read_brief`), written in a **draft** migration that has not
+  been applied (T-110).
+- "Fight Intelligence" did not exist before this. There was no brief table, no
+  brief and no publishing workflow for one. The composer, publisher and reader
+  were built; **no brief was written**, because the owner said not to invent
+  one (T-112).
+- Market Intelligence's paid part is the D-033 A5 boundary (history older than
+  14 days, per-book history). The gated views are drafted and tested; switching
+  the live pages onto them is still T-061.
+
+**Not decided here.** The prices themselves (T-109). What happens to the eight
+existing beta accounts when the migration lands (T-110). When, or whether,
+checkout opens (T-066).
+

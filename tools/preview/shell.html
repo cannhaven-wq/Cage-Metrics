@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannon Fight Lab — membership preview</title>
+<meta name="claude:search" content="A clickable preview of the Cannon Fight Lab membership pages: pricing, sign-up, the member page and a sample research brief. You create a pretend account, start a 14-day trial, make pretend purchases and move a pretend clock forward to see what expires. Dark page with a control bar on top. Nothing in it is real: no accounts, no payments, fictitious fighters, and the prices are proposals.">
+<style>
+  :root { --bg:#060708; --panel:#0d1015; --line:#252c36; --text:#eef2f6; --text2:#9aa4b0; --signal:#ff4d3d; --probe:#2fdccb; --amber:#ffb547; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .bar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 14px; }
+  .bar-top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .tag { background: var(--amber); color: #201400; font-weight: 700; font-size: 11px; letter-spacing: .08em; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; }
+  .truth { color: var(--text2); font-size: 13px; flex: 1 1 260px; min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .row .lbl { color: var(--text2); font-size: 12px; margin-right: 2px; }
+  .row .sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
+  button.on { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  button { font: inherit; color: var(--text); background: #161b22; border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+  button:hover { border-color: var(--probe); }
+  button:focus-visible { outline: 2px solid var(--probe); outline-offset: 1px; }
+  button.primary { background: var(--signal); border-color: var(--signal); color: #fff; font-weight: 600; }
+  button.on { border-color: var(--probe); color: var(--probe); }
+  #today { font-weight: 600; font-variant-numeric: tabular-nums; }
+  #who { color: var(--text2); font-size: 12px; }
+  details { margin-top: 8px; color: var(--text2); font-size: 12px; }
+  details summary { cursor: pointer; }
+  #log { margin: 6px 0 0; padding-left: 18px; max-height: 110px; overflow: auto; }
+  #stage { flex: 1 1 auto; min-height: 0; position: relative; }
+  #stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+  .pay { position: absolute; inset: 0; overflow: auto; padding: 28px 16px; display: none; }
+  .pay-card { max-width: 520px; margin: 0 auto; background: #fff; color: #1a1f27; border-radius: 8px; padding: 24px; }
+  .pay-card h1 { font-size: 20px; margin: 0 0 4px; }
+  .pay-card .fake { background: #fff3d6; border: 1px solid #e0b24a; color: #5b3d00; padding: 8px 10px; border-radius: 4px; font-size: 13px; margin: 12px 0; }
+  .pay-card .line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #e5e8ec; }
+  .pay-card .kind { color: #5a6472; font-size: 13px; }
+  .pay-card button { color: #1a1f27; background: #f1f3f6; border-color: #c9d0d9; }
+  .pay-card button.primary { background: #1a1f27; color: #fff; border-color: #1a1f27; }
+  .pay-card .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pay-card ul { padding-left: 0; list-style: none; margin: 0; }
+  .pay-card li { border-top: 1px solid #e5e8ec; padding: 12px 0; }
+  #toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: #161b22; border: 1px solid var(--line); padding: 8px 14px; border-radius: 4px; display: none; max-width: 90%; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-top">
+    <span class="tag">Preview</span>
+    <span class="truth" id="truth">Nothing here is real: pretend accounts, pretend payments, made-up fighters. Prices are <strong>proposed</strong>, not approved.</span>
+    <span id="who"></span>
+  </div>
+  <div class="row" role="navigation" aria-label="Preview pages">
+    <span class="lbl">Go to</span>
+    <button data-go="/pricing.html">Pricing</button>
+    <button data-go="/signup.html?trial=1">Sign up</button>
+    <button data-go="/account.html">Member page</button>
+    <button data-go="/brief.html">Briefs</button>
+    <span class="sep"></span>
+    <span class="lbl">Pretend today is</span> <span id="today"></span>
+    <button data-days="1">+1 day</button>
+    <button data-days="7">+7 days</button>
+    <button data-days="14">+14 days</button>
+    <button data-days="30">+30 days</button>
+    <span class="sep"></span>
+    <button id="redeliver" title="Payment providers sometimes send the same event twice. This sends the last one again.">Send last payment event again</button>
+    <button id="reset">Start over</button>
+  </div>
+  <div class="row" id="draftRow" hidden role="navigation" aria-label="Read the draft brief as">
+    <span class="lbl">Read the draft as</span>
+    <button id="asVisitor">A visitor — free sample only</button>
+    <button id="asMember">A member — the full brief</button>
+  </div>
+  <details><summary>What has happened so far</summary><ol id="log" reversed></ol></details>
+</div>
+<div id="stage">
+  <div class="pay" id="pay"></div>
+  <div id="toast" role="status"></div>
+</div>
+<!--SIM_SCRIPTS-->
+<script>
+(function () {
+  'use strict';
+  const S = window.SIM, A = window.cflAccess, E = window.cflEntitlements;
+  const PAGES = window.__SIM_PAGES;            // path -> file name
+  const stage = document.getElementById('stage');
+  const pay = document.getElementById('pay');
+  let current = '/pricing.html', frame = null, toastTimer = null;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function toast(text) {
+    const t = document.getElementById('toast');
+    t.textContent = text; t.style.display = 'block';
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+  function paintBar() {
+    document.getElementById('today').textContent = A.formatDay(S.iso());
+    const u = S.me();
+    document.getElementById('who').textContent = u ? 'Signed in as ' + u.email : 'Not signed in';
+    document.getElementById('log').innerHTML = S.log.map(l => '<li>' + esc(l) + '</li>').join('') || '<li>Nothing yet.</li>';
+  }
+  S.onChange = paintBar;
+
+  function show(to) {
+    const m = String(to).match(/^(\/?[^?#]*)(\?[^#]*)?/);
+    let path = m[1] || '/'; const search = m[2] || '';
+    if (path.charAt(0) !== '/') path = '/' + path;
+    if (!PAGES[path]) { toast('That page is on the real site but is not part of this preview.'); return; }
+    current = path + search;
+    pay.style.display = 'none';
+    if (frame) frame.remove();
+    frame = document.createElement('iframe');
+    frame.title = 'Previewed page';
+    frame.name = JSON.stringify({ path: path, search: search });   // how the page learns its own address
+    frame.src = PAGES[path];
+    stage.insertBefore(frame, pay);
+    paintBar();
+  }
+
+  function priceOf(offer) { return E.proposedPriceLabel(offer); }
+
+  function showCheckout(q) {
+    const offer = E.offer(q.get('offer'));
+    const eventId = q.get('event_id') ? Number(q.get('event_id')) : null;
+    const once = offer.kind === 'one_time';
+    const brief = eventId ? window.__SIM_BRIEFS.filter(b => b.event_id === eventId)[0] : null;
+    if (frame) { frame.remove(); frame = null; }
+    pay.style.display = 'block';
+    pay.innerHTML = '<div class="pay-card"><h1>Pretend payment page</h1>' +
+      '<div class="fake">This stands in for the payment provider\'s own page. There is no card form and no money moves. On the real site this page belongs to Stripe.</div>' +
+      '<div class="line"><div><strong>' + esc(offer.name) + (brief ? ' — ' + esc(brief.event_name) : '') + '</strong><div class="kind">' +
+      (once ? 'One payment. Does not renew. No subscription is created.' : 'Subscription. Renews every month until cancelled.') +
+      '</div></div><div><strong>' + esc(priceOf(offer)) + '</strong></div></div>' +
+      '<div class="acts"><button class="primary" id="payGo">Pay (pretend)</button><button id="payBack">Go back without paying</button></div></div>';
+    const back = once ? '/brief.html?event=' + eventId : '/account.html';
+    document.getElementById('payGo').onclick = () => {
+      S.pay({ offer: offer.id, event_id: eventId });
+      show(back + (once ? '&' : '?') + 'checkout=done');
+    };
+    document.getElementById('payBack').onclick = () => show(back);
+  }
+
+  function showPortal() {
+    const u = S.me();
+    const subs = S.stateFor(u).subscriptions;
+    if (frame) { frame.remove(); frame = null; }
+    pay.style.display = 'block';
+    pay.innerHTML = '<div class="pay-card"><h1>Pretend billing page</h1>' +
+      '<div class="fake">This stands in for the payment provider\'s own billing page, where a member cancels or changes a card. On the real site this page belongs to Stripe.</div><ul>' +
+      (subs.map(s => {
+        const o = E.offer(s.offer_id);
+        const live = s.access_until && Date.parse(s.access_until) > S.now();
+        return '<li><strong>' + esc(o.name) + '</strong><div class="kind">' +
+          (!live ? 'Ended.' : s.cancel_at_period_end ? 'Cancelled. Runs until ' + esc(A.formatDay(s.access_until)) + '.'
+            : s.status === 'past_due' ? 'Payment failed. Card is being retried until ' + esc(A.formatDay(s.access_until)) + '.'
+            : 'Renews on ' + esc(A.formatDay(s.access_until)) + '.') + '</div>' +
+          (live ? '<div class="acts">' +
+            (s.cancel_at_period_end ? '<button data-act="resume" data-sub="' + esc(s.stripe_subscription_id) + '">Keep subscription</button>'
+              : '<button data-act="cancel" data-sub="' + esc(s.stripe_subscription_id) + '">Cancel subscription</button>') +
+            '<button data-act="fail" data-sub="' + esc(s.stripe_subscription_id) + '">Pretend the next card payment fails</button></div>' : '') + '</li>';
+      }).join('') || '<li>No subscriptions. One-time purchases are not managed here: they never renew.</li>') +
+      '</ul><div class="acts"><button class="primary" id="portalBack">Back to Cannon Fight Lab</button></div></div>';
+    pay.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { S.portal(b.dataset.act, b.dataset.sub); showPortal(); });
+    document.getElementById('portalBack').onclick = () => show('/account.html');
+  }
+
+  function navigate(to) {
+    to = String(to);
+    if (to.indexOf('sim://checkout') === 0) return showCheckout(new URLSearchParams(to.split('?')[1] || ''));
+    if (to.indexOf('sim://portal') === 0) return showPortal();
+    if (/^(https?:|mailto:)/.test(to)) { toast('Links out of the site are switched off in this preview.'); return; }
+    if (to === '/' || to.indexOf('/index.html') === 0) { toast('The card page is on the real site but is not part of this preview.'); return; }
+    show(to);
+  }
+
+  window.addEventListener('message', function (e) {
+    const m = e.data;
+    if (!m || !m.__sim || !frame || e.source !== frame.contentWindow) return;
+    const src = e.source;
+    if (m.op === 'navigate') { src.postMessage({ __simReply: true, id: m.id, result: null }, '*'); navigate(m.args.to); return; }
+    let result;
+    try { result = S.handle(m.op, m.args); } catch (err) { result = { data: null, error: { message: String(err && err.message || err) } }; }
+    src.postMessage({ __simReply: true, id: m.id, result: result }, '*');
+  });
+
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+  document.querySelectorAll('[data-days]').forEach(b => b.onclick = () => { S.advance(Number(b.dataset.days)); show(current); });
+  document.getElementById('redeliver').onclick = () => {
+    const r = S.redeliverLast();
+    toast(r === 'nothing_to_send' ? 'No payment has happened yet, so there is nothing to send again.'
+      : 'Sent again. Nothing changed: the event was already recorded.');
+    show(current);
+  };
+  document.getElementById('reset').onclick = () => { S.reset(); S.onChange = paintBar; show('/pricing.html'); };
+
+  window.__simShow = show;                       // for the walkthrough test
+  const D = window.__SIM_DRAFT;
+  if (D) {
+    // One real draft brief. Say so, and start on it as a visitor would see it.
+    document.getElementById('truth').innerHTML = '<strong>DRAFT — not published.</strong> This brief is built from real CFL data for ' +
+      esc(D.event_name) + '. The accounts and payments around it are pretend, and prices are <strong>proposed</strong>, not approved.';
+    document.getElementById('draftRow').hidden = false;
+    const mark = k => { document.getElementById('asVisitor').classList.toggle('on', k === 'visitor'); document.getElementById('asMember').classList.toggle('on', k === 'member'); };
+    const as = k => { S.viewAs(k); mark(k); show('/brief.html?event=' + D.event_id); };
+    document.getElementById('asVisitor').onclick = () => as('visitor');
+    document.getElementById('asMember').onclick = () => as('member');
+    document.getElementById('reset').onclick = () => { S.reset(); S.onChange = paintBar; as('visitor'); };
+    as('visitor');
+  } else show('/pricing.html');
+})();
+</script>
+</body>
+</html>

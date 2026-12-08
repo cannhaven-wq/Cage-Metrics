@@ -301,6 +301,73 @@ the UPDATE policy** alongside the five that were already there. See the
 `WITH CHECK` note in the Entitlements section: a policy protects exactly the
 columns it names.
 
+### Products, trial and single-event briefs (D-034, 2026-12-07 — built, NOT live)
+
+**Two products, four offers, one trial. None of it can be bought, and the
+database half is an unapplied draft.** Read [D-034](coordination/DECISIONS.md)
+before touching any of it.
+
+- **Products:** `market` (Market Intelligence) and `fight` (Fight
+  Intelligence). **Offers:** `market_monthly`, `fight_monthly`,
+  `all_access_monthly` (both), and `event_brief` — **one payment for one
+  card's brief, never a subscription**. All in `entitlements.js::OFFERS`.
+- **A proposed price is not a price.** The owner's proposals live in
+  `proposed_cents`; `amount_cents` is `null` for every offer and is the only
+  field a live page reads, so every live page says "Price not set". Only the
+  preview build (`window.CFL_PREVIEW`, set nowhere in the repo root) prints a
+  proposal, always with the word "proposed". Approving a price is T-109, L3.
+- **The access rule is written twice and tested once.** Postgres decides
+  (`current_user_has_product`, `current_user_can_read_brief`, in
+  `research/commercial/product_access.DRAFT.sql`); `access.js` mirrors it for
+  display only. `tests/fixtures/access-cases.json` is run through **both** —
+  Node, and a throwaway Postgres in `tests/test_product_access_sql.py` — so
+  they cannot drift quietly. Change one, change the other, add a case.
+- **`access_until` is the whole entitlement.** The webhook writes it from
+  `billing-lifecycle.js`: end of the paid period while active, past due or
+  cancelled-but-paid-for, `NULL` the moment access stops. Nothing downstream
+  interprets a Stripe status. **A trial needs no job to end** — it is a row
+  with an expiry, and it simply stops matching.
+- **The trial is one row per account, forever** (`product_trials`, primary key
+  `user_id`), started only by `start_trial()`, which the browser may call and
+  cannot write around. No card is taken, so nothing can be charged when it ends.
+- **Only the webhook's three database functions write entitlement**
+  (`billing_apply_subscription`, `billing_record_event_purchase`,
+  `billing_refund_event_purchase`; `service_role` only). They are idempotent
+  and ignore an event older than the one already applied. A subscription whose
+  price is not one of ours **grants nothing**.
+- **A retried webhook event is processed when its first attempt never
+  finished.** The dedupe row is inserted first; if the write then failed and
+  Stripe retried, the old code saw "duplicate" and dropped it — a member who
+  paid and never got access. A duplicate is ignored only once its stored
+  outcome is no longer `received`.
+- **A brief invents nothing.** `brief.js::compose` arranges rows it is handed;
+  `validate` refuses an unsourced line, a missing limitations block, a pick, a
+  profit claim, "opening line". Measured lines and CFL's reading are separate
+  boxes on the page. Storylines are written by a person, signed and dated, or
+  not shown. `build/publish-brief.js` saves a **draft** unless told
+  `--publish`, and is on no schedule: a brief is a published claim.
+- **A brief's numbers come from results, not stored totals.** Records and
+  layoffs are counted from the `fights` table (`withHistory`), because
+  `fighters.ufc_wins` was wrong for several fighters (T-114). Career rates
+  carry their refresh date and are left out under three fights, and no reading
+  may compare a rate the brief refused to print.
+- **A development is somebody else's report.** It sits in its own box, needs a
+  named source and an https link, says "Not confirmed by CFL", and is never a
+  measured line. Sourced notes live in `research/briefs/<event>.developments.json`;
+  drafts live in `research/briefs/drafts/` and `tests/brief.test.js` checks
+  every one. Preview a draft with
+  `node tools/preview/build-preview.js <out> --brief <draft.json>`.
+- **The sample, the sources and the limitations are public; the body is not.**
+  `v_event_brief_index` carries the first three, `v_event_brief_full` returns a
+  row only to a reader who may read it. `brief.html` never reads the table.
+- **Pages degrade to "not open yet"** when `v_my_access` does not answer, so
+  the site is safe to merge before the migration is applied.
+- **The preview is pretend, and says so.** `tools/preview/` runs the real
+  pages on an in-memory backend with a movable clock. It proves the pages and
+  the shared rules. It does not prove the database enforcement (the SQL tests
+  do) or anything about Stripe (nothing does yet — T-111).
+  `tests/browser/membership-preview.walk.js` clicks through it.
+
 ### Watchlists and alerts (`alerts_migration.sql`, `alerts.js`, 2026-09-21)
 
 **The rule the whole feature is built around: an alert must never fire from a
@@ -424,6 +491,7 @@ Recurring secrets live as environment variables on the Claude Code environment (
 | `STRIPE_SECRET_KEY` | `supabase/functions/stripe-checkout` | **Unset, deliberately.** A Supabase *function* secret, not a GitHub one. Setting it is part of T-066 (L3, owner). Missing → the function returns 503 `not_configured`. |
 | `STRIPE_WEBHOOK_SECRET` | `supabase/functions/stripe-webhook` | **Unset, deliberately.** The signature check *is* the webhook's authentication, so missing → 503 `not_configured` and no event is processed at all. Never make this optional. |
 | `STRIPE_PRICE_ID` | `supabase/functions/stripe-checkout` | **Unset, deliberately.** The price itself is an L3 owner decision — see `CRITICAL_GATES.md` item 7. |
+| `STRIPE_PRICE_MARKET_MONTHLY`, `STRIPE_PRICE_FIGHT_MONTHLY`, `STRIPE_PRICE_ALL_ACCESS_MONTHLY`, `STRIPE_PRICE_EVENT_BRIEF` | `stripe-checkout`, `stripe-webhook` | **Unset, deliberately** (T-109, T-111). One Stripe price per offer; the webhook maps a subscription's price back to its offer, and a price it does not know grants nothing. `STRIPE_PRICE_ID` is still honoured as the all-access price. |
 
 #### `odds.yml` is active, and its cron is not its capture rate
 

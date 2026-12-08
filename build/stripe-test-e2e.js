@@ -142,12 +142,21 @@ function subscription({ subId, customerId, userId, status, periodEndSec, cancelA
     cancel_at_period_end: !!cancelAtPeriodEnd,
     livemode: false, metadata: { cfl_user_id: userId },
   };
+  // The webhook maps the subscription's PRICE to an offer, and a price it does
+  // not sell grants nothing. So every replayed subscription carries the
+  // all-access price the functions were configured with. Without one in the
+  // environment the webhook answers `unknown_price_grants_nothing` and every
+  // entitlement step fails — correctly: that run has proved nothing.
+  const priceId = process.env.STRIPE_PRICE_ALL_ACCESS_MONTHLY || process.env.STRIPE_PRICE_ID || null;
+  const item = { id: subId + '_item', object: 'subscription_item' };
+  if (priceId) item.price = { id: priceId, object: 'price' };
   if (shape === 'items') {
     // API 2025-03-31+: the period lives on the subscription items.
-    o.items = { object: 'list', data: [{ id: subId + '_item', object: 'subscription_item', current_period_end: periodEndSec }] };
+    item.current_period_end = periodEndSec;
   } else {
     o.current_period_end = periodEndSec;
   }
+  o.items = { object: 'list', data: [item] };
   return o;
 }
 

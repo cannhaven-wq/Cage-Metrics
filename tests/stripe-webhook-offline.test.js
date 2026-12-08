@@ -239,7 +239,7 @@ for (const shape of ['legacy', 'items']) t('every replay step (' + shape + ' pay
   const steps = H.buildFixtures({ runId: 'offline', userId: 'user-1', customerId: 'cus_offline', nowSec: NOW_SEC, shape });
   const sample = steps[0].event.data.object;
   ok(shape === 'items' ? (!('current_period_end' in sample) && sample.items.data.length === 1)
-                       : ('current_period_end' in sample && !sample.items), 'fixture is not the ' + shape + ' shape');
+                       : ('current_period_end' in sample && !('current_period_end' in sample.items.data[0])), 'fixture is not the ' + shape + ' shape');
   ok(steps.length >= 7, 'the replay lost a step');
   let lastApplied = null;
   const seen = new Set();

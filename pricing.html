@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Pricing — Cannon Fight Lab</title>
-<meta name="description" content="Cannon Fight Lab pricing. Free: Card Lab, Market Lab, the Factor Lab and the Proof Center, with no account required for most of it. CFL Pro, when it exists, adds historical odds, movement charts, alerts and watchlists — the research tooling, never the underlying data.">
+<meta name="description" content="Cannon Fight Lab pricing. The card, the methodology and the research record are free. Two products — Market Intelligence and Fight Intelligence — with a 14-day trial that needs no card. No picks at any price.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cannonfightlab.com/pricing.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pricing — Cannon Fight Lab">
-<meta property="og:description" content="What is free at Cannon Fight Lab and what CFL Pro will add. Everything on the card today is free, and stays free.">
+<meta property="og:description" content="What is free at Cannon Fight Lab and what the two paid products add. A 14-day trial with no card. No picks at any price.">
 <meta property="og:url" content="https://cannonfightlab.com/pricing.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta name="theme-color" content="#0a0a0a">
@@ -24,6 +24,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="membership.css">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -74,88 +75,134 @@
     text-align: left;
   }
   .checkout-state strong { color: var(--text-2); display: block; margin-bottom: 3px; }
-  .plan-prices { list-style: none; margin: 8px 0 12px; padding: 0; font-size: 13px; }
-  .plan-prices li { display: flex; justify-content: space-between; gap: 12px;
-                    padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--text-2); }
-  .plan-prices .plan-price { color: var(--text-3); font-family: var(--font-mono, monospace); }
-  #proCheckout[disabled] {
-    display: block;
-    width: 100%;
-    text-align: center;
-    opacity: 0.45;
-    cursor: not-allowed;
-    filter: grayscale(1);
-  }
 </style>
 </head>
 <body>
 
 <nav class="cfl-nav"></nav>
 
-<div class="pricing-page">
-  <h1>Most of it is free. All of it is honest.</h1>
+<div class="pricing-page" style="max-width:1220px">
+  <h1>Try all of it. Keep what you use.</h1>
   <p class="lede">
-    Cannon Fight Lab is a research tool. The card, the market on it, and the
-    factor testing behind it are free today and stay free. What we will
-    eventually charge for is the tooling a serious researcher keeps open all
-    fight week — history, movement over time, alerts, watchlists. Not the data
-    itself, and not a tip sheet.
+    Cannon Fight Lab is a research tool with two products: one about the
+    betting market, one about the fights. The card, the methodology and the
+    public research record are free and stay free. There are no picks at any
+    price.
   </p>
 
-  <div class="pricing-grid">
+  <!-- THE TRIAL. Served in its "not open" state; the script switches it on
+       only when the database answers that trials exist. -->
+  <div class="trial-band" id="trialBand">
+    <div>
+      <h2>14 days of everything. No card.</h2>
+      <p id="trialCopy">
+        One trial per new account, covering both products. You do not enter a
+        card to begin, so nothing can be charged when it ends: your account
+        simply goes back to free unless you choose a product.
+      </p>
+    </div>
+    <div>
+      <a href="/signup.html?trial=1" class="btn" id="trialCta" aria-disabled="true" style="pointer-events:none; opacity:.45;">Trial not open yet</a>
+      <div class="offer-state" id="trialState">The trial opens when the products do.</div>
+    </div>
+  </div>
 
-    <!-- FREE TIER -->
-    <div class="pricing-tier">
-      <div class="pricing-tier-name">Free</div>
-      <div class="pricing-tier-tagline">Forever. No card required.</div>
-      <div class="pricing-tier-price">
-        <span class="currency">$</span>0
-        <span class="period">/ forever</span>
-      </div>
-      <ul class="pricing-features">
-        <li><strong>Card Lab</strong> — every fight on the next card with the vig-free consensus, the best price and who is posting it</li>
-        <li><strong>Market Lab</strong> — every sportsbook we track, side by side, with movement measured across the books quoting at both ends</li>
-        <li><strong>Fight Lab</strong> — per-matchup research: the market, the book-by-book breakdown, and the measurable differences between the two fighters</li>
-        <li><strong>The Factor Lab</strong> — which fight stats predict winners, and which just repeat the betting line</li>
-        <li><strong>Proof Center</strong> — everything CFL has tested, including what failed</li>
-        <li><strong>The Cannon Card Brief</strong> — one email before each card</li>
+  <div class="offer-grid">
+
+    <div class="offer">
+      <div class="offer-name">Free</div>
+      <div class="offer-what">The card, the methodology and the record. No account needed for most of it.</div>
+      <div class="offer-price">$0</div>
+      <div class="offer-billing">Free. No card.</div>
+      <ul id="freeList">
+        <li>The current card, every fight, with today’s prices</li>
+        <li>A sample section of every brief</li>
+        <li>The Factor Lab, methodology and the Proof Center</li>
+        <li>The public research record, including what failed</li>
       </ul>
       <a href="/signup.html" class="btn ghost" id="freeCta" style="display:block; text-align:center;">Create free account</a>
     </div>
 
-    <!-- PRO -->
-    <div class="pricing-tier premium">
-      <div class="pricing-tier-name">CFL Pro</div>
-      <div class="pricing-tier-tagline">The fight-week workbench. Not built yet.</div>
-      <div class="pricing-tier-price coming-soon">Not for sale</div>
-      <div style="font-size: 12px; color: var(--text-3); margin-bottom: 4px;">
-        There is no paid tier today and nothing on the site is behind a paywall.
-      </div>
-      <!-- Rendered from entitlements.js::PLANS. The served text below is what a
-           reader sees if that script never loads, so it says the same thing. -->
-      <ul class="plan-prices" id="planPrices" aria-label="CFL Pro prices">
-        <li data-plan="pro_monthly"><span>Monthly</span> <span class="plan-price">Price not set</span></li>
-        <li data-plan="pro_yearly"><span>Yearly</span> <span class="plan-price">Price not set</span></li>
+    <div class="offer" data-offer-card="market_monthly">
+      <div class="offer-name">Market Intelligence</div>
+      <div class="offer-what">Sportsbook comparisons, market movement and historical market research.</div>
+      <div class="offer-price" data-offer-price="market_monthly">Price not set</div>
+      <div class="offer-billing" data-offer-billing="market_monthly">Renews every month until you cancel</div>
+      <ul>
+        <li>Line-movement history older than 14 days</li>
+        <li>Each sportsbook’s past prices, not just today’s</li>
+        <li>Past cards’ market history</li>
       </ul>
-      <ul class="pricing-features">
-        <li>Everything in Free, plus, when it exists:</li>
-        <li><strong>Historical odds</strong> beyond the current card window</li>
-        <li><strong>Movement charts</strong> per fight, not just the endpoints</li>
-        <li><strong>Movement and price-target alerts</strong>, and fight watchlists</li>
-        <li><strong>"What changed since you last looked"</strong>, per account</li>
-        <li><strong>Deeper prop and historical research</strong></li>
-      </ul>
-      <button class="btn" id="proCheckout" disabled aria-describedby="checkoutState">Subscribe</button>
-      <div class="checkout-state" id="checkoutState">
-        <strong>Checkout is switched off.</strong>
-        <span id="checkoutReason">Nothing here can take a payment yet.</span>
-      </div>
-      <a href="/signup.html" class="btn ghost" id="premiumCta" style="display:block; text-align:center; margin-top:12px;">Create a free account</a>
-      <div style="font-size: 11px; color: var(--text-3); margin-top: 10px; text-align: center; line-height: 1.5;">
-        We would rather show you a page that says "not built yet" than a paywall in front of something that is.
-      </div>
+      <button class="btn" data-offer="market_monthly" disabled aria-describedby="checkoutState">Subscribe</button>
+      <div class="offer-state">Not for sale yet</div>
     </div>
 
+    <div class="offer" data-offer-card="fight_monthly">
+      <div class="offer-name">Fight Intelligence</div>
+      <div class="offer-what">Weekly commentator-ready briefs, matchup research, sourced statistics and storylines.</div>
+      <div class="offer-price" data-offer-price="fight_monthly">Price not set</div>
+      <div class="offer-billing" data-offer-billing="fight_monthly">Renews every month until you cancel</div>
+      <ul>
+        <li>The complete brief for every card</li>
+        <li>Every statistic with its source and sample size</li>
+        <li>Measured facts kept apart from interpretation</li>
+      </ul>
+      <button class="btn" data-offer="fight_monthly" disabled aria-describedby="checkoutState">Subscribe</button>
+      <div class="offer-state">Not for sale yet</div>
+    </div>
+
+    <div class="offer featured" data-offer-card="all_access_monthly">
+      <div class="offer-name">All Access</div>
+      <div class="offer-what">Both products on one subscription.</div>
+      <div class="offer-price" data-offer-price="all_access_monthly">Price not set</div>
+      <div class="offer-billing" data-offer-billing="all_access_monthly">Renews every month until you cancel</div>
+      <ul>
+        <li>Everything in Market Intelligence</li>
+        <li>Everything in Fight Intelligence</li>
+        <li>One payment a month instead of two</li>
+      </ul>
+      <button class="btn" id="proCheckout" data-offer="all_access_monthly" disabled aria-describedby="checkoutState">Subscribe</button>
+      <div class="offer-state">Not for sale yet</div>
+    </div>
+
+  </div>
+
+  <div class="single-band" data-offer-card="event_brief">
+    <div>
+      <div class="offer-name" style="font-size:19px">Single-event brief</div>
+      <div class="offer-what" style="min-height:0; margin:4px 0 0">
+        One card’s complete brief, bought once. It is not a subscription, it
+        does not renew, and it stays yours. You buy it from that card’s brief page.
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div class="offer-price" data-offer-price="event_brief">Price not set</div>
+      <div class="offer-billing" data-offer-billing="event_brief" style="margin-bottom:8px">One payment. Does not renew.</div>
+      <a href="/brief.html" class="btn ghost">See the briefs</a>
+    </div>
+  </div>
+
+  <div class="checkout-off" id="checkoutState">
+    <strong>Checkout is switched off.</strong>
+    <span id="checkoutReason">Nothing here can take a payment yet, and no price has been set.</span>
+  </div>
+
+  <div class="cmp-wrap">
+    <table class="cmp" id="compare">
+      <thead>
+        <tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Market Intelligence</th><th scope="col">Fight Intelligence</th><th scope="col">All Access</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>The current card and today’s prices at every sportsbook</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Line movement for the last 14 days</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Factor Lab, methodology, Proof Center, the research record</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>A sample section of every brief</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Line-movement history older than 14 days</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+        <tr><td>Each sportsbook’s past prices</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+        <tr><td>The complete brief for every card</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Picks, predicted winners or staking advice</td><td class="no">Never</td><td class="no">Never</td><td class="no">Never</td><td class="no">Never</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <div class="honesty-box">
@@ -164,29 +211,34 @@
     the product — we are not in the business of charging you for access to somebody
     else's feed. What CFL adds is the capture schedule, the provenance, the vig-free
     consensus, the movement history, the matchup comparisons and the factor testing.
-    That is what a paid tier would ever be for.
   </div>
 
   <div class="honesty-box">
     <strong>And no picks.</strong> CFL used to sell a model forecast and a betting
     flag with a suggested stake. We tested whether that forecast beat the price the
     market was offering, could not show that it did, and took it off the product
-    rather than keep charging for it. The engine still runs privately against a
-    locked public record. If it ever earns its way back, the evidence goes up first.
+    rather than keep charging for it. Nothing sold here tells you who wins, and
+    nothing here says you will make money.
     <a href="/proof.html">See what we have tested →</a>
   </div>
 
   <div style="max-width: 720px; margin: 60px auto 0; text-align: center;">
     <h2 style="font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--text); margin: 0 0 12px">FAQ</h2>
     <div style="text-align: left; color: var(--text-2); font-size: 14px; line-height: 1.7;">
-      <p style="margin-bottom: 18px"><strong style="color: var(--text)">What does an account get me right now?</strong><br>
-      Bet tracking in <a href="/mybook.html" style="color: var(--red)">My Book</a>, and the Cannon Card Brief. Every research surface on the site is open without one.</p>
+      <p style="margin-bottom: 18px"><strong style="color: var(--text)">What happens when the trial ends?</strong><br>
+      Your account goes back to free. You never entered a card, so there is nothing to charge and nothing to cancel. Everything free stays open, and you can buy a product whenever you like.</p>
 
-      <p style="margin-bottom: 18px"><strong style="color: var(--text)">When does CFL Pro launch?</strong><br>
-      No date. The features listed above are not built, and no price has been set. When one is, it will be on this page before anyone can pay it, and the free board does not shrink to make room for Pro.</p>
+      <p style="margin-bottom: 18px"><strong style="color: var(--text)">What do the products cost?</strong><br>
+      No price has been set. When one is, it will be on this page before anyone can pay it.</p>
 
-      <p style="margin-bottom: 18px"><strong style="color: var(--text)">Will the free tier ever go away?</strong><br>
-      No. Card Lab, Market Lab, the Factor Lab and the Proof Center stay free. A record you can check without paying us is the whole point.</p>
+      <p style="margin-bottom: 18px"><strong style="color: var(--text)">How do I cancel?</strong><br>
+      From your account page, which opens the payment provider’s own billing page. Cancelling stops the next renewal; you keep what you paid for until the end of that month.</p>
+
+      <p style="margin-bottom: 18px"><strong style="color: var(--text)">Is the single-event brief a subscription?</strong><br>
+      No. It is one payment for one card’s brief. It never renews and it does not start a subscription.</p>
+
+      <p style="margin-bottom: 18px"><strong style="color: var(--text)">Will the free part ever go away?</strong><br>
+      No. The card, the Factor Lab, the methodology and the Proof Center stay free. A record you can check without paying us is the whole point.</p>
 
       <p style="margin-bottom: 18px"><strong style="color: var(--text)">Do you sell picks?</strong><br>
       No, and we do not publish a model forecast either. CFL shows you what the market is doing and what is measurably true about a matchup. What you do with that is yours.</p>
@@ -203,6 +255,8 @@
 <script src="_shared.js?v=rl7"></script>
 <script src="_auth.js"></script>
 <script src="entitlements.js"></script>
+<script src="access.js"></script>
+<script src="membership-ui.js"></script>
 <script>
 cfl.renderNav('pricing');
 cfl.renderFooter();
@@ -210,66 +264,68 @@ cfl.renderFooter();
 cfl.track('pricing_view');
 
 // ---------------------------------------------------------------------------
-// The Subscribe button's state is READ from entitlements.js, never written
-// here. If a blocker is ever removed, this page follows; if this page were to
-// hardcode "enabled" it could start asking for money while a blocker stands.
-// The button stays disabled AND fires no event: clicking something inert is
-// not a checkout start, and cfl.EVENTS.checkout_started has to stay truthful
-// for the day it means something.
+// Every price line and every Subscribe button is READ from entitlements.js,
+// never written here. The buttons are disabled in the served HTML; wireOffers
+// can only turn one on when checkoutMayBeEnabled() says so. If this page were
+// to hardcode "enabled" it could start asking for money while a blocker
+// stands. A disabled button fires no event: clicking something inert is not
+// the start of a purchase.
 // ---------------------------------------------------------------------------
 (function () {
-  const btn = document.getElementById('proCheckout');
   const reason = document.getElementById('checkoutReason');
+  const box = document.getElementById('checkoutState');
   const may = window.cflEntitlements && cflEntitlements.checkoutMayBeEnabled();
-
-  if (!may) {
-    btn.disabled = true;
-    btn.setAttribute('aria-disabled', 'true');
-    reason.textContent =
-      'There is no subscription to buy yet. Before CFL charges anybody, two ' +
-      'things have to be written and checked by a lawyer: what we do with ' +
-      'third-party analytics, and the terms of the subscription itself — ' +
-      'billing period, renewal, cancellation and refunds. Neither is ours to ' +
-      'write. Until both are done the button above does nothing, and the ' +
-      'server behind it refuses as well.';
+  cflMember.wireOffers(document, {
+    onFail: (msg) => { box.style.display = ''; reason.textContent = msg; }
+  });
+  if (cflMember.canCheckout()) {
+    // Preview build only today: the payment is simulated and says so.
+    box.querySelector('strong').textContent = may ? '' : 'Preview: payments are simulated.';
+    reason.textContent = may ? '' : 'Nothing is charged. The prices shown are proposed, not approved.';
+    document.querySelectorAll('.offer-state').forEach(el => { if (el.id !== 'trialState') el.textContent = ''; });
     return;
   }
-
-  // Reached only once the blockers are genuinely gone. Turning checkout on is
-  // a deliberate change, so this branch stays a no-op until the pull request
-  // that clears the blockers also wires it up.
-  btn.disabled = true;
-  reason.textContent = 'Checkout has not been wired up yet.';
+  reason.textContent =
+    'Nothing here can take a payment yet, and no price has been set. Before ' +
+    'CFL charges anybody, the terms of sale and the privacy policy have to be ' +
+    'checked by a lawyer. Until both are done the buttons above do nothing, ' +
+    'and the server behind them refuses as well.';
 })();
 
 // ---------------------------------------------------------------------------
-// The price lines are READ from entitlements.js::PLANS. While an amount is
-// null the line says "Price not set" — this page holds no number of its own.
+// The trial band. It is served saying "not open yet". It opens only when the
+// database itself reports that trials exist (v_my_access answers), and then
+// says what is true for THIS visitor.
 // ---------------------------------------------------------------------------
-(function () {
-  const list = document.getElementById('planPrices');
-  if (!list || !window.cflEntitlements || !cflEntitlements.planRows) return;
-  list.innerHTML = cflEntitlements.planRows().map(r =>
-    '<li data-plan="' + cfl.escapeHtml(r.id) + '"><span>' + cfl.escapeHtml(r.label) +
-    '</span> <span class="plan-price">' + cfl.escapeHtml(r.price) + '</span></li>'
-  ).join('');
-})();
-
-// If user is already signed in, change the free CTA to "go to your account"
-cflAuth.ready().then(() => {
+cflAuth.ready().then(async () => {
+  const cta = document.getElementById('trialCta');
+  const state = document.getElementById('trialState');
+  const copy = document.getElementById('trialCopy');
+  const open = (text, href) => {
+    cta.textContent = text; cta.href = href;
+    cta.removeAttribute('aria-disabled'); cta.style.pointerEvents = ''; cta.style.opacity = '';
+  };
+  const loaded = await cflMember.load();
   if (cflAuth.isSignedIn()) {
     const freeCta = document.getElementById('freeCta');
-    if (freeCta) {
-      freeCta.textContent = 'View account';
-      freeCta.href = '/account.html';
-    }
-    // Premium CTA: signed-in users already have premium during beta —
-    // route them to their account instead of telling them to sign up again.
-    const premiumCta = document.getElementById('premiumCta');
-    if (premiumCta) {
-      premiumCta.textContent = 'You have premium access ✓';
-      premiumCta.href = '/account.html';
-    }
+    freeCta.textContent = 'View account'; freeCta.href = '/account.html';
+  }
+  if (!loaded.ready) return;                       // stays "not open yet"
+  state.textContent = '';
+  if (!loaded.signedIn) { open('Create account and start trial', '/signup.html?trial=1'); return; }
+  const ts = cflAccess.trialState(loaded.state, loaded.now);
+  if (loaded.server.trial_available) { open('Start 14-day trial', '/account.html?welcome=1'); return; }
+  if (ts.status === 'active') {
+    copy.textContent = 'Your trial is running. It ends on ' + cflAccess.formatDay(ts.expiresAt) +
+      '. No card is on file, so nothing is charged when it does.';
+    open('View your trial', '/account.html');
+  } else if (ts.status === 'expired') {
+    copy.textContent = 'Your trial ended on ' + cflAccess.formatDay(ts.expiresAt) +
+      '. Nothing was charged. Everything free is still free.';
+    cta.textContent = 'Trial used'; state.textContent = 'One trial per account.';
+  } else {
+    copy.textContent = cflAccess.summary(loaded.state, loaded.now).body || copy.textContent;
+    open('View account', '/account.html');
   }
 });
 </script>

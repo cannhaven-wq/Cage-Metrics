@@ -16,6 +16,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="membership.css">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -97,7 +98,66 @@
     </form>
   </div>
 
-  <div class="account-section">
+  <!-- ONBOARDING. Shown only to an account that has never had a trial, and
+       only when the database reports that trials exist. -->
+  <div class="account-section" id="welcomeCard" style="display:none; border-color: var(--red)">
+    <h2>Welcome. Try everything for 14 days.</h2>
+    <p style="color: var(--text-2); font-size: 14px; line-height: 1.65; margin: 0 0 12px">
+      Your trial covers both products: Market Intelligence and Fight
+      Intelligence. You do not enter a card. When the 14 days are up your
+      account goes back to free unless you choose a product, and nothing is
+      charged either way. There is one trial per account, and the clock starts
+      when you press the button.
+    </p>
+    <button class="btn" id="startTrialBtn">Start my 14-day trial</button>
+    <a href="/pricing.html" class="btn ghost" style="margin-left:8px">See what is included</a>
+  </div>
+
+  <div class="account-section" id="membershipSection">
+    <h2>Membership</h2>
+    <div id="memStatus"></div>
+    <div class="mem-msg" id="memMsg" role="status"></div>
+    <div id="memPurchases"></div>
+
+    <!-- Buy buttons are disabled in the served HTML. membership-ui.js turns
+         one on only when checkout may be enabled. -->
+    <div id="memBuy" style="display:none">
+      <h3 class="mem-h3">Add a product</h3>
+      <ul class="mem-list">
+        <li data-buy-row="market_monthly">
+          <strong>Market Intelligence</strong> <span class="mem-kind" data-offer-billing="market_monthly">Renews every month until you cancel</span><br>
+          <span class="mem-line" data-offer-price="market_monthly">Price not set</span>
+          <button class="btn ghost" data-offer="market_monthly" disabled style="float:right; padding:6px 14px; font-size:13px">Subscribe</button>
+        </li>
+        <li data-buy-row="fight_monthly">
+          <strong>Fight Intelligence</strong> <span class="mem-kind" data-offer-billing="fight_monthly">Renews every month until you cancel</span><br>
+          <span class="mem-line" data-offer-price="fight_monthly">Price not set</span>
+          <button class="btn ghost" data-offer="fight_monthly" disabled style="float:right; padding:6px 14px; font-size:13px">Subscribe</button>
+        </li>
+        <li data-buy-row="all_access_monthly">
+          <strong>All Access</strong> <span class="mem-kind" data-offer-billing="all_access_monthly">Renews every month until you cancel</span><br>
+          <span class="mem-line" data-offer-price="all_access_monthly">Price not set</span>
+          <button class="btn ghost" data-offer="all_access_monthly" disabled style="float:right; padding:6px 14px; font-size:13px">Subscribe</button>
+        </li>
+      </ul>
+      <p class="mem-note" id="memBuyNote"></p>
+    </div>
+
+    <div class="mem-actions">
+      <button class="btn ghost" id="manageBillingBtn" style="display:none">Manage billing or cancel</button>
+      <a href="/brief.html" class="btn ghost">Briefs</a>
+      <a href="/pricing.html" class="btn ghost">Compare products</a>
+    </div>
+    <p class="mem-note" id="manageNote" style="display:none">
+      Billing is handled on the payment provider’s own page. Cancelling there
+      stops the next renewal; you keep what you paid for until the end of that
+      month. CFL never sees or stores your card details.
+    </p>
+  </div>
+
+  <!-- The older single-subscription block. Still what is shown when the
+       database does not know about trials and products yet. -->
+  <div class="account-section" id="legacyBilling" style="display:none">
     <h2>Subscription</h2>
     <div class="account-row">
       <div class="label">Current tier</div>
@@ -114,7 +174,7 @@
     <p id="billingBody" style="color: var(--text-2); font-size: 13px; margin-top: 14px; line-height: 1.6">—</p>
     <p id="billingNoCharge" style="color: var(--text-3); font-size: 12px; margin-top: 10px; line-height: 1.6">
       No card is on file and nothing has been charged. CFL cannot take a payment
-      today — <a href="/pricing.html" style="color: var(--text-2)">what a paid tier would be for</a>.
+      today — <a href="/pricing.html" style="color: var(--text-2)">what the paid products are for</a>.
     </p>
   </div>
 
@@ -145,6 +205,9 @@
 <script src="_shared.js?v=rl7"></script>
 <script src="_auth.js"></script>
 <script src="billing-lifecycle.js"></script>
+<script src="entitlements.js"></script>
+<script src="access.js"></script>
+<script src="membership-ui.js"></script>
 <script>
 cfl.renderNav('account');
 cfl.renderFooter();
@@ -221,13 +284,77 @@ async function paintBilling() {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Membership: trial, products, purchases. Everything shown is what the
+// DATABASE reported (cflMember.load reads v_my_access), phrased by access.js.
+// When the database has no trials or products yet, the older billing block
+// is shown instead and nothing here is promised.
+// ---------------------------------------------------------------------------
+function memSay(text) { document.getElementById('memMsg').textContent = text || ''; }
+
+async function paintMembership() {
+  const loaded = await cflMember.load();
+  const section = document.getElementById('membershipSection');
+  const legacy = document.getElementById('legacyBilling');
+  const welcome = document.getElementById('welcomeCard');
+  if (!loaded.ready) {
+    section.style.display = 'none'; welcome.style.display = 'none';
+    legacy.style.display = '';
+    await paintBilling();
+    return;
+  }
+  legacy.style.display = 'none'; section.style.display = '';
+  document.getElementById('memStatus').innerHTML = cflMember.statusHtml(loaded);
+  document.getElementById('memPurchases').innerHTML = cflMember.purchasesHtml(loaded);
+  welcome.style.display = loaded.server.trial_available ? '' : 'none';
+
+  // Offer only what the member does not already pay for.
+  const paid = p => cflAccess.productAccess(loaded.state, p, loaded.now).via === 'subscription';
+  const beta = loaded.state.is_beta;
+  const rows = { market_monthly: !paid('market'), fight_monthly: !paid('fight'),
+                 all_access_monthly: !(paid('market') && paid('fight')) };
+  let any = false;
+  Object.keys(rows).forEach(id => {
+    const show = rows[id] && !beta;
+    document.querySelector('[data-buy-row="' + id + '"]').style.display = show ? '' : 'none';
+    any = any || show;
+  });
+  document.getElementById('memBuy').style.display = any ? '' : 'none';
+  document.getElementById('memBuyNote').textContent = cflMember.canCheckout()
+    ? (cflEntitlements.checkoutMayBeEnabled() ? '' : 'Preview: payments are simulated and the prices are proposed, not approved.')
+    : cflMember.checkoutOffReason();
+  cflMember.wireOffers(document, { onFail: memSay });
+
+  const hasBilling = !!loaded.server.has_billing_account;
+  document.getElementById('manageBillingBtn').style.display = hasBilling ? '' : 'none';
+  document.getElementById('manageNote').style.display = hasBilling ? '' : 'none';
+
+  if (/[?&]checkout=done/.test(location.search)) {
+    memSay('Thank you. Your purchase shows here as soon as the payment provider confirms it, usually within a minute.');
+  }
+}
+
+document.getElementById('startTrialBtn').addEventListener('click', async (e) => {
+  e.target.disabled = true;
+  const res = await cflMember.startTrial();
+  await paintMembership();
+  memSay(cflMember.trialOutcomeText(res));
+  e.target.disabled = false;
+});
+
+document.getElementById('manageBillingBtn').addEventListener('click', async (e) => {
+  e.target.disabled = true;
+  const res = await cflMember.manageBilling();
+  if (!res.ok) { memSay('The billing page could not be opened just now. Nothing has changed on your account.'); e.target.disabled = false; }
+});
+
 async function paint() {
   const user = cflAuth.getUser();
   const profile = cflAuth.getProfile();
 
   if (!user) {
     // Not signed in — redirect to login
-    window.location.href = '/login.html?next=' + encodeURIComponent('/account.html');
+    window.location.href = '/login.html?next=' + encodeURIComponent('/account.html' + window.location.search);
     return;
   }
 
@@ -239,7 +366,7 @@ async function paint() {
       year: 'numeric', month: 'long', day: 'numeric'
     }) : '—';
 
-  await paintBilling();
+  await paintMembership();
 
   document.getElementById('loadingState').style.display = 'none';
   document.getElementById('accountContent').style.display = 'block';

@@ -1,5 +1,19 @@
 # Stripe setup runbook — from no account to the first real subscription
 
+> **Read this first — changed 2026-12-07 ([D-034](../../coordination/DECISIONS.md)).**
+> The checkout function now sells **four** offers, each from its own price
+> secret: `STRIPE_PRICE_MARKET_MONTHLY`, `STRIPE_PRICE_FIGHT_MONTHLY`,
+> `STRIPE_PRICE_ALL_ACCESS_MONTHLY` (recurring, monthly) and
+> `STRIPE_PRICE_EVENT_BRIEF` (**one-time**, not recurring). `STRIPE_PRICE_ID`
+> below is still honoured as the all-access price. There is a third function,
+> `stripe-portal` (deploy **with** JWT verification on; it is called by a
+> signed-in member), and the Stripe customer portal must be switched on in the
+> Stripe dashboard for it to open. The webhook must also be subscribed to
+> `checkout.session.async_payment_succeeded` and `charge.refunded`. The draft
+> migration `product_access.DRAFT.sql` must be applied before any of this is
+> deployed: the new webhook calls functions that migration creates. None of
+> this has been run against Stripe.
+
 Written 2026-10-21. For **Reed (owner)**. Every step that spends money, sets a
 price, sets a secret or turns payments on is **L3** (`coordination/CRITICAL_GATES.md`
 items 6 and 7) and is marked **[owner]**. Nothing in this file has been done yet.

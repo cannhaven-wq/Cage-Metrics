@@ -1,5 +1,5 @@
 // =============================================================================
-// stripe-checkout — creates a Stripe Checkout Session for CFL Pro.
+// stripe-checkout — creates a Stripe Checkout Session for one CFL offer.
 // =============================================================================
 // IT REFUSES TO RUN. That is its current, intended behaviour.
 //
@@ -31,6 +31,17 @@ const CHECKOUT_BLOCKERS = [
   { id: 'T-048', what: 'no Terms of Service page exists' },
 ];
 
+// What can be bought. Mirrors entitlements.js::OFFERS; a test keeps the two
+// in step. `mode` is the whole difference between a subscription and a single
+// purchase: 'payment' can never renew, because Stripe creates no subscription
+// for it. The price ids come from this function's own secrets.
+const OFFERS: Record<string, { mode: 'subscription' | 'payment'; grants: string[]; secrets: string[] }> = {
+  market_monthly:     { mode: 'subscription', grants: ['market'],          secrets: ['STRIPE_PRICE_MARKET_MONTHLY'] },
+  fight_monthly:      { mode: 'subscription', grants: ['fight'],           secrets: ['STRIPE_PRICE_FIGHT_MONTHLY'] },
+  all_access_monthly: { mode: 'subscription', grants: ['market', 'fight'], secrets: ['STRIPE_PRICE_ALL_ACCESS_MONTHLY', 'STRIPE_PRICE_ID'] },
+  event_brief:        { mode: 'payment',      grants: [],                  secrets: ['STRIPE_PRICE_EVENT_BRIEF'] },
+};
+
 const CORS = {
   'Access-Control-Allow-Origin': 'https://cannonfightlab.com',
   'Access-Control-Allow-Headers': 'authorization, content-type',
@@ -59,11 +70,18 @@ Deno.serve(async (req: Request) => {
     }, 503);
   }
 
+  // ---- which offer -----------------------------------------------------------
+  let body: any = {};
+  try { body = await req.json(); } catch { body = {}; }
+  const offerId = String(body?.offer ?? '');
+  const offer = OFFERS[offerId];
+  if (!offer) return json({ error: 'unknown_offer' }, 400);
+
   // ---- GATE 2: fail closed without configuration --------------------------
   // Everything below is unreachable today. It is written, and tested, so that
   // turning checkout on is a configuration change rather than a build.
   const STRIPE_SECRET_KEY = Deno.env.get('STRIPE_SECRET_KEY');
-  const STRIPE_PRICE_ID = Deno.env.get('STRIPE_PRICE_ID');
+  const STRIPE_PRICE_ID = offer.secrets.map((n) => Deno.env.get(n)).find((v) => !!v);
   const SITE_URL = Deno.env.get('SITE_URL') ?? 'https://cannonfightlab.com';
   if (!STRIPE_SECRET_KEY || !STRIPE_PRICE_ID) {
     return json({ error: 'not_configured' }, 503);
@@ -82,12 +100,6 @@ Deno.serve(async (req: Request) => {
   if (userErr || !userData?.user) return json({ error: 'unauthenticated' }, 401);
   const user = userData.user;
 
-  // Already entitled? Do not sell the same thing twice.
-  const { data: ent } = await supabase.from('v_my_entitlement').select('*').maybeSingle();
-  if (ent?.entitlement === 'pro' && !ent?.is_beta) {
-    return json({ error: 'already_subscribed' }, 409);
-  }
-
   // Reuse an existing Stripe customer so a member does not accumulate them.
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
@@ -97,18 +109,56 @@ Deno.serve(async (req: Request) => {
     .from('profiles').select('stripe_customer_id').eq('id', user.id).maybeSingle();
 
   const form = new URLSearchParams();
-  form.set('mode', 'subscription');
   form.set('line_items[0][price]', STRIPE_PRICE_ID);
   form.set('line_items[0][quantity]', '1');
-  form.set('success_url', `${SITE_URL}/account.html?checkout=done`);
   form.set('cancel_url', `${SITE_URL}/pricing.html?checkout=cancelled`);
-  // Both of these carry the member id back to us on the webhook, so the
-  // subscription can be matched to an account without guessing from an email.
+  // These carry the member id back to us on the webhook, so the purchase can
+  // be matched to an account without guessing from an email.
   form.set('client_reference_id', user.id);
-  form.set('subscription_data[metadata][cfl_user_id]', user.id);
   form.set('metadata[cfl_user_id]', user.id);
+  form.set('metadata[cfl_offer]', offerId);
   if (profile?.stripe_customer_id) form.set('customer', profile.stripe_customer_id);
   else if (user.email) form.set('customer_email', user.email);
+
+  let idemScope = offerId;
+
+  if (offer.mode === 'payment') {
+    // ---- ONE EVENT'S BRIEF. One payment. It must never renew, so this
+    // branch sets mode=payment and sends no subscription field of any kind.
+    const eventId = Number(body?.event_id);
+    if (!Number.isInteger(eventId) || eventId <= 0) return json({ error: 'event_required' }, 400);
+    // Asked as the member, so the database's own rule answers both questions.
+    const { data: brief } = await supabase.from('v_event_brief_index')
+      .select('event_id, can_read').eq('event_id', eventId).maybeSingle();
+    if (!brief) return json({ error: 'no_published_brief' }, 404);
+    // Do not sell somebody something they can already read.
+    if (brief.can_read) return json({ error: 'already_has_access' }, 409);
+    form.set('mode', 'payment');
+    form.set('metadata[cfl_event_id]', String(eventId));
+    form.set('payment_intent_data[metadata][cfl_user_id]', user.id);
+    form.set('payment_intent_data[metadata][cfl_offer]', offerId);
+    form.set('payment_intent_data[metadata][cfl_event_id]', String(eventId));
+    // A customer record lets the member see the receipt in the billing portal.
+    if (!profile?.stripe_customer_id) form.set('customer_creation', 'always');
+    form.set('success_url', `${SITE_URL}/brief.html?event=${eventId}&checkout=done`);
+    idemScope = `${offerId}_${eventId}`;
+  } else {
+    // ---- A SUBSCRIPTION. Already paying for everything this offer grants?
+    // Do not sell the same thing twice.
+    const { data: subs } = await supabase.from('v_my_subscriptions').select('products, access_until');
+    const now = Date.now();
+    const held = new Set<string>();
+    for (const sub of subs ?? []) {
+      if (sub.access_until && Date.parse(sub.access_until) > now) for (const p of sub.products ?? []) held.add(p);
+    }
+    if (offer.grants.every((p) => held.has(p))) return json({ error: 'already_subscribed' }, 409);
+    form.set('mode', 'subscription');
+    form.set('subscription_data[metadata][cfl_user_id]', user.id);
+    form.set('subscription_data[metadata][cfl_offer]', offerId);
+    // No Stripe-side trial: the 14-day trial is ours, needs no card, and has
+    // already happened or not by the time anyone reaches a checkout.
+    form.set('success_url', `${SITE_URL}/account.html?checkout=done`);
+  }
 
   const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
@@ -116,8 +166,8 @@ Deno.serve(async (req: Request) => {
       Authorization: `Bearer ${STRIPE_SECRET_KEY}`,
       'Content-Type': 'application/x-www-form-urlencoded',
       // Stripe idempotency: a double-clicked button must not create two
-      // sessions, and therefore cannot create two subscriptions.
-      'Idempotency-Key': `cfl_checkout_${user.id}_${new Date().toISOString().slice(0, 13)}`,
+      // sessions, and therefore cannot create two purchases.
+      'Idempotency-Key': `cfl_checkout_${user.id}_${idemScope}_${new Date().toISOString().slice(0, 13)}`,
     },
     body: form.toString(),
   });

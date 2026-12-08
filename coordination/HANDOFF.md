@@ -11,6 +11,94 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-08 — First Fight Intelligence brief: UFC 335, saved as a draft
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-08
+
+- **Asked for:** the first complete brief for the next confirmed card, from
+  CFL's own data, checked against official sources, saved as a draft with a
+  readable preview of the free sample and the paid part. Nothing merged,
+  nothing published, checkout off, production unchanged.
+- **Written:** UFC 335: Oliveira vs. Lopes, 2026-12-12, 13 fights
+  (`research/briefs/drafts/ufc-335-oliveira-vs-lopes.draft.json`). The 13
+  bouts match the official UFC event page.
+- **Added to the composer to make a real brief possible:** records and layoffs
+  counted from fight results (the stored totals were wrong); career rates
+  labelled with their refresh date and left out under three fights, with no
+  reading allowed to rest on a rate the brief refuses to print; a "reported
+  developments" box that needs a named source and an https link per line and
+  is never mixed with measured lines; a movement figure can be withheld with
+  its reason.
+- **Left out on purpose:** rounds for any bout (no official page states
+  them), one unconfirmed report about Oliveira's weight cut, overall
+  professional records, and every storyline — none was written.
+- **Data problems found, not fixed:** T-113 (a stored movement figure of about
+  -27 points for Pereira vs Pavlovich that the raw prices do not support; it
+  may be on public pages) and T-114 (stale fighter totals, old career rates,
+  three wrong weight classes).
+- **CI:** the browser test failed on every pull request because the runner
+  image moved to Ubuntu 26.04 and the pinned Playwright would not install
+  there. The job is pinned to `ubuntu-24.04`.
+- **Checked:** every Node test file, the Python suite, the membership
+  click-through, and the draft preview opened in a real browser as visitor
+  (1 section, 12 locked) and as member (all 13 plus card notes).
+- **Not checked:** the publisher's database mode, which now also reads fight
+  history. It has never run against the real database. The draft was built
+  from rows read through the read-only SQL tool and copied by hand, and that
+  snapshot is not in the repo.
+
+## Next action
+
+Owner reads the draft preview and decides (a) whether this is worth the
+proposed $5 / $12 / $15 (T-109), and (b) what a brief must add before it is
+published (T-112). Claude's next buildable step, needing no decision: trace
+T-113, starting from the baseline rows for fight 53244 in `fight_odds`.
+
+---
+
+## 2026-12-07 — Two products, a trial and a single-event brief (preview only)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-07
+
+- **Asked for:** let a visitor try everything, then buy one product, both, or
+  one event's brief. Preview and pull request only; no merge, no production
+  migration, no live billing ([D-034](DECISIONS.md)).
+- **Built:** the offers and the trial (`entitlements.js`), the access rule
+  once in SQL and once in JavaScript with one shared set of cases run through
+  both (`access.js`, `product_access.DRAFT.sql`,
+  `tests/fixtures/access-cases.json`), pricing / sign-up / member page / brief
+  reader, the one-time payment path, a billing-portal function for cancelling,
+  and a brief composer that refuses unsourced lines, picks and profit claims.
+- **Fixed on the way:** the webhook dropped a retried event when its first
+  attempt had failed to write, so a member could pay and never get access. A
+  retry whose first attempt never finished is now processed.
+- **Safe to merge before the migration:** every new page asks the database
+  whether trials exist, and says "not open yet" when it does not answer.
+- **Checked:** every Node test file, the Python suite (372 passed, 3
+  skipped), 22 behaviour tests of the draft SQL on a throwaway Postgres, and a
+  16-step click-through of the preview in a real browser
+  (`tests/browser/membership-preview.walk.js`).
+- **Not checked, and cannot be from here:** Stripe itself (no key exists), the
+  deployed functions, the publisher against the real database, and the SQL on
+  production. The preview's backend is pretend; it proves the pages and the
+  shared rules, not the database.
+- **Market Intelligence:** the paid views are drafted and tested, but the live
+  market pages still read the ungated views. Switching them is T-061.
+
+## Next action
+
+Owner: open the preview and the pull request, then answer T-109 — approve or
+change the four proposed prices ($7 / $12 / $15 a month, $5 once). Nothing
+else can move until that and the legal review (T-054, T-048) are settled;
+after them come T-110 (apply the migration, decide the beta accounts), T-111
+(Stripe test-mode run) and T-112 (read and publish the first brief).
+
+---
+
 ## 2026-11-02 — Cancelled bouts come off the card (Brady vs. Bonfim)
 
 **From:** Claude
