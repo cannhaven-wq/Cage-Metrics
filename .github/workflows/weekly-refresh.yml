@@ -59,7 +59,7 @@ env:
   SCRAPER_REPO: cannhaven-wq/cage-metrics-event-scrapper
   # A full commit id, never a branch: the code that is handed the service key
   # is the code that was reviewed. Changing scrapers is a visible diff here.
-  SCRAPER_REF: e9251ebd4b57a1dd4f7625b05f5ebca4fc56ea0e
+  SCRAPER_REF: 6cba3496e972e4962c233abe967943b7be135b9f
 
 jobs:
   source-check:
@@ -80,6 +80,23 @@ jobs:
           cache: pip
 
       - run: pip install -q -r requirements.txt
+
+      # Not a secret: a repository variable. Printed on every run so anyone can
+      # see, without opening Settings, whether the write job is armed.
+      - name: Report the write switch
+        env:
+          WRITES: ${{ vars.WEEKLY_REFRESH_WRITES || '(unset)' }}
+          REPAIR: ${{ vars.WEEKLY_REFRESH_REPAIR_MAX || '(unset, so 0)' }}
+        run: |
+          echo "WEEKLY_REFRESH_WRITES = $WRITES"
+          echo "WEEKLY_REFRESH_REPAIR_MAX = $REPAIR"
+          {
+            echo "## Write switch"
+            echo ""
+            echo "- \`WEEKLY_REFRESH_WRITES\` = \`$WRITES\` (production writes run only when this is \`enabled\`)"
+            echo "- \`WEEKLY_REFRESH_REPAIR_MAX\` = \`$REPAIR\`"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Read UFCStats with the real parsers (no database)
         run: python source_check.py source-check.json

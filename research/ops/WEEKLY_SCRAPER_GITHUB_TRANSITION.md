@@ -1,8 +1,10 @@
 # Moving the Weekly Scraper from Railway to GitHub Actions
 
-Written 2026-12-08 (T-109). Status: **built, not switched on.** Railway is
-still the scheduled writer. Nothing in this document has been executed past
-"merge the two pull requests", and that is for the owner to do.
+Written 2026-12-08 (T-109). Status: **steps 1–3 done, GitHub writes off.**
+Railway is still the scheduled writer and is working again: the scraper fix was
+merged (`6cba349`) and one Railway run on 2026-12-08 completed 5 of 5 phases
+with 0 errors, filling the 2026-12-05 card (14 of 14 results, rounds on all
+14). Next is step 4, the three daily source checks.
 
 ## In one paragraph
 

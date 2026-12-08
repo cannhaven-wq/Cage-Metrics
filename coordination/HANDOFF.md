@@ -36,16 +36,19 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 - **Not done, on purpose:** nothing merged, no production write, no schema
   change, Railway untouched.
 
+- **Repaired on Railway, 2026-12-08 20:58 UTC:** #6 merged (`6cba349`), Railway
+  deployed it, one run started by hand: 5 of 5 phases, 111 pages fetched, 0
+  failed, 0 errors, 70 bouts written. The 2026-12-05 card has 14 of 14 results
+  and rounds on all 14 fights, each matching its ending round.
+
 ## Next action
 
-1. **Owner:** merge the `cage-metrics-event-scrapper` pull request. That alone
-   should stop the Railway alerts and bring in the 2026-12-05 results on
-   Railway's next run.
-2. **Claude, after that merge:** set `SCRAPER_REF` in `weekly-refresh.yml` to
-   the merged commit; then the owner merges the workflow pull request.
-3. **Owner, when ready to move off Railway:** follow steps 4–10 of
-   `research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md` in order. Railway's
-   schedule goes off before the variable goes on.
+1. **Claude:** collect three consecutive successful *scheduled* daily runs of
+   "Weekly refresh" (source check only; pull-request runs do not count), then
+   report readiness for the switch. First possible third pass: 2026-12-11.
+2. **Owner, only after that report:** steps 5–10 of
+   `research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md`. Until then: Railway's
+   schedule stays on, `WEEKLY_REFRESH_WRITES` stays unset, round repair stays 0.
 
 ---
 
