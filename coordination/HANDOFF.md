@@ -11,6 +11,42 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-08 — Weekly Scraper: why it is failing, and a GitHub copy that is off
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-08
+
+- **Cause of the Railway crash alerts and issue #136:** UFCStats rebuilt its
+  site. The scraper could not pass the new "Checking your browser" page, and
+  could not have read the new pages if it had. Every run saw zero events and
+  exited non-zero on purpose. Moving the job to GitHub unfixed would have moved
+  the failure with it.
+- **Fixed in `cage-metrics-event-scrapper`** (pull request open): the
+  challenge, relative links, `data-href`, the round tables, the placeholder
+  page. A run now fails on an empty list, any error or an unfinished phase,
+  and prints its counts. A fighter refresh no longer writes NULL over
+  division, last fight date and nickname.
+- **Built here** (pull request open, T-109): `weekly-refresh.yml`. A read-only
+  source check that is given no secret, and a write job that stays off until
+  the repository variable `WEEKLY_REFRESH_WRITES` is `enabled`.
+- **Checked from a real GitHub runner:** see the pull request for the run.
+- **Not done, on purpose:** nothing merged, no production write, no schema
+  change, Railway untouched.
+
+## Next action
+
+1. **Owner:** merge the `cage-metrics-event-scrapper` pull request. That alone
+   should stop the Railway alerts and bring in the 2026-12-05 results on
+   Railway's next run.
+2. **Claude, after that merge:** set `SCRAPER_REF` in `weekly-refresh.yml` to
+   the merged commit; then the owner merges the workflow pull request.
+3. **Owner, when ready to move off Railway:** follow steps 4–10 of
+   `research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md` in order. Railway's
+   schedule goes off before the variable goes on.
+
+---
+
 ## 2026-11-02 — Cancelled bouts come off the card (Brady vs. Bonfim)
 
 **From:** Claude

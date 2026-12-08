@@ -1,0 +1,150 @@
+name: Weekly refresh — cards, results, fighters, round stats (UFCStats)
+
+# The GitHub replacement for the Railway "Weekly Scraper". It runs the SAME
+# script Railway runs, weekly_refresh.py from cage-metrics-event-scrapper, at a
+# pinned commit: upcoming cards, cancelled bouts, results, fighter refreshes and
+# round-stat repairs. Nothing is reimplemented here.
+#
+# TWO JOBS, AND ONLY ONE OF THEM CAN WRITE.
+#
+#   source-check   Read-only. Fetches about ten UFCStats pages and runs the real
+#                  parsers over them. The job is given NO secret, and
+#                  source_check.py refuses to start if a database key is in its
+#                  environment. It runs on every trigger, so the question "can a
+#                  GitHub runner still read UFCStats?" is answered daily whether
+#                  or not writes are on.
+#
+#   refresh        Writes to production. OFF until the repository variable
+#                  WEEKLY_REFRESH_WRITES is set to exactly "enabled" — an owner
+#                  action in Settings, not something a merge does. It also needs
+#                  the source check to have passed in the same run.
+#
+# ONE WRITER AT A TIME. Railway's cron and this job upsert the same rows. Do not
+# set the variable while Railway's schedule is still on. The order is in
+# research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md, with the rollback.
+#
+# A green refresh means the database is current: the script exits non-zero on
+# an empty scrape, any error, or a phase that did not finish, after printing
+# its counts. tests/weekly-refresh-workflow.test.js pins the rules above.
+
+on:
+  schedule:
+    # Daily, 09:23 UTC. Saturday cards end around 06:00 UTC on Sunday, so this
+    # is the first run after the results exist. An odd minute because GitHub
+    # delays schedules on the hour; no rule here depends on the exact time.
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'source-check = read UFCStats only. refresh = also write (needs WEEKLY_REFRESH_WRITES=enabled).'
+        type: choice
+        options: [source-check, refresh]
+        default: source-check
+  # A change to this file proves source access again before it merges. A pull
+  # request never reaches the write job.
+  pull_request:
+    paths:
+      - '.github/workflows/weekly-refresh.yml'
+
+permissions:
+  contents: read
+
+# One run at a time, across every trigger. A second run waits; it is never
+# started beside the first and never cancels it mid-write.
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+env:
+  SCRAPER_REPO: cannhaven-wq/cage-metrics-event-scrapper
+  # A full commit id, never a branch: the code that is handed the service key
+  # is the code that was reviewed. Changing scrapers is a visible diff here.
+  SCRAPER_REF: 62261d8e5f033107d41a50b90a1c48fdc853df7f
+
+jobs:
+  source-check:
+    name: UFCStats source check (read-only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the scraper at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SCRAPER_REPO }}
+          ref: ${{ env.SCRAPER_REF }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - run: pip install -q -r requirements.txt
+
+      - name: Read UFCStats with the real parsers (no database)
+        run: python source_check.py source-check.json
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-refresh-source-check
+          path: source-check.json
+          if-no-files-found: warn
+
+  refresh:
+    name: Refresh production (writes)
+    needs: source-check
+    # Both must hold: the owner switched writes on, and this is the schedule or
+    # a manual run that asked for a refresh. Never a pull request.
+    if: >-
+      vars.WEEKLY_REFRESH_WRITES == 'enabled' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'refresh'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # Public endpoint (also committed in _shared.js).
+      SUPABASE_URL: https://uftancejftcryfvbggll.supabase.co
+      # The script reads SUPABASE_SECRET_KEY; map the repo's existing
+      # service-role secret onto it, as props-refresh.yml does.
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      REFRESH_JSON_OUT: weekly-refresh.json
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Check out the scraper at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SCRAPER_REPO }}
+          ref: ${{ env.SCRAPER_REF }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - run: pip install -q -r requirements.txt
+
+      - name: Guard — service key present
+        run: |
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::SUPABASE_SERVICE_ROLE_KEY secret is not set, so the refresh cannot authenticate."
+            exit 1
+          fi
+
+      - name: Weekly refresh
+        run: python weekly_refresh.py
+
+      - name: Report is present
+        if: always()
+        run: |
+          test -f weekly-refresh.json || { echo "::error::The run ended without writing its report, so it did not reach the end."; exit 1; }
+
+      - name: Upload counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-refresh-report
+          path: weekly-refresh.json
+          if-no-files-found: warn
