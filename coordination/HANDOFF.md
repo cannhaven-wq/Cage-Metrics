@@ -30,7 +30,9 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 - **Built here** (pull request open, T-109): `weekly-refresh.yml`. A read-only
   source check that is given no secret, and a write job that stays off until
   the repository variable `WEEKLY_REFRESH_WRITES` is `enabled`.
-- **Checked from a real GitHub runner:** see the pull request for the run.
+- **Checked from a real GitHub runner:** run 48154319718 (2026-12-08), 13 of 13
+  checks, one challenge met and solved, write job skipped. One pass is not a
+  track record; the transition asks for three daily passes.
 - **Not done, on purpose:** nothing merged, no production write, no schema
   change, Railway untouched.
 
