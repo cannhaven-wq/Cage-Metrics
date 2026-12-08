@@ -51,11 +51,17 @@ Two older defects, found while reading, also fixed in the scraper:
   had stored, for every fighter who had just fought. It now leaves a field
   alone when it could not read it.
 
-Not fixed, because they are not this job: `events_scraper.py`,
-`backfill_winners.py` and `verify_all_winners.py` in the same repo still use
-the old selectors, and `cage-metrics-scrapper` (the Railway fighter scraper)
-has its own copy of `challenge.py` with the old difficulty pattern, so it is
-almost certainly failing the same way.
+`events_scraper.py`, the repo's default start command, got the same fixes in
+the same pull request, so the repair does not depend on which of the two
+scripts the Railway service starts. It also now fails a run that read nothing;
+before, it finished green. (That is a hint about Railway: only
+`weekly_refresh.py` exited non-zero on an empty scrape, so the crash alerts
+suggest that is the script Railway runs. A hint, not a confirmation.)
+
+Not fixed, because they are not scheduled jobs: `backfill_winners.py` and
+`verify_all_winners.py` still use the old selectors. And `cage-metrics-scrapper`
+(the Railway fighter scraper) has its own copy of `challenge.py` with the old
+difficulty pattern, so it is almost certainly failing the same way.
 
 ## What was built
 
@@ -81,8 +87,14 @@ and round statistics for the last 14 days (phase 2), unresolved fighter ids
 
 Each step names who does it. Stop at any step that does not match what it says.
 
+0. **Owner, in Railway: read the Weekly Scraper's start command and cron** and
+   write them down. Both scripts are fixed, so either will work; what matters
+   is knowing which one production runs, and `events_scraper.py` without
+   `INCREMENTAL=true` is a full rescan of every card (hours, not minutes).
 1. **Owner: review and merge the scraper pull request** in
-   `cage-metrics-event-scrapper`. Railway deploys from that repo's `main`, so
+   `cage-metrics-event-scrapper`. Then start the Railway job once by hand (or
+   wait for its next run) and check that the 2026-12-05 card has 14 results
+   and 14 fights with rounds before going further. Railway deploys from that repo's `main`, so
    **this alone should stop the Railway crash alerts and let Railway fill in
    the 2026-12-05 results on its next run**. That is the safest first move: the
    writer that is already on gets fixed, and nothing new is switched on.
@@ -153,7 +165,7 @@ should check it against the Railway dashboard.
 | Railway service | repo | evidence it is alive | replaced by this work? |
 |---|---|---|---|
 | Weekly Scraper (`weekly_refresh.py`) | `cage-metrics-event-scrapper` | failing since the UFCStats rebuild | **Yes, once switched on** |
-| Event scraper (`events_scraper.py`, the repo's default start command) | `cage-metrics-event-scrapper` | unknown whether it exists as a separate service; the monitor describes "the event scraper at 00:00 UTC" while `weekly_refresh.py` documents 06:00 on four days | Not by this work. If it exists it has the same faults and is unfixed |
+| Event scraper (`events_scraper.py`, the repo's default start command) | `cage-metrics-event-scrapper` | unknown whether it exists as a separate service; the monitor describes "the event scraper at 00:00 UTC" while `weekly_refresh.py` documents 06:00 on four days | Fixed in the same pull request, but **not** moved to GitHub. If it is a second service, it is a second writer to turn off at step 5 |
 | Fighter scraper (`scraper.py`, nightly) | `cage-metrics-scrapper` | builds were failing from July; its `challenge.py` has the old pattern | **No** |
 | Odds scraper + Polymarket capture (`odds_scraper.py`, `polymarket/`) | `cage-metrics-odds-scrapper` | **alive**: Polymarket rows written 2026-12-08 15:08 UTC | **No.** `odds.yml` covers The Odds API only; nothing on GitHub captures Polymarket |
 | `cfl-snapshotter` (cron `0 18 * * 5`) | `cfl-snapshotter` | **alive**: wrote 16 rows on Friday 2026-12-04 18:02 UTC | **No** |

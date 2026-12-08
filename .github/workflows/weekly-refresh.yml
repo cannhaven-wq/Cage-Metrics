@@ -59,7 +59,7 @@ env:
   SCRAPER_REPO: cannhaven-wq/cage-metrics-event-scrapper
   # A full commit id, never a branch: the code that is handed the service key
   # is the code that was reviewed. Changing scrapers is a visible diff here.
-  SCRAPER_REF: 62261d8e5f033107d41a50b90a1c48fdc853df7f
+  SCRAPER_REF: e9251ebd4b57a1dd4f7625b05f5ebca4fc56ea0e
 
 jobs:
   source-check:

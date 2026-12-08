@@ -223,7 +223,10 @@ jobs:
   # hash. No secret is passed.
   browser:
     name: Browser test (Card Brief signup, mocked DB)
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest became 26.04 and Playwright 1.56.1 refuses to
+    # install its browser there, so this job failed before running a test.
+    # Move back to ubuntu-latest together with a Playwright bump.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout

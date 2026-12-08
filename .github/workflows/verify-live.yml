@@ -116,7 +116,7 @@ jobs:
 
   rendered-page:
     name: What a visitor sees
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56.1 does not install on 26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -148,7 +148,7 @@ jobs:
 
   fight-lab:
     name: Fight Lab against the live database
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56.1 does not install on 26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -181,7 +181,7 @@ jobs:
 
   stabilization:
     name: Stabilization checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56.1 does not install on 26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
