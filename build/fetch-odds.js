@@ -466,18 +466,30 @@ function shouldCaptureNow(candidateFights, now, hasCardInWindow, budget = {},
                ? 'card window but not the top of the hour'
                : 'card window, hourly cadence not due yet' };
   }
-  // The daily baseline stays anchored to BASELINE_HOUR_UTC so a quiet month
-  // captures at a predictable hour. With an elapsed clock the anchor becomes
-  // "at or after that hour", so a throttled wake at 08:41 still takes the
-  // baseline instead of skipping the day entirely.
-  const baselineDue = dueSinceLastCapture(lastCaptureAt, now, 1440);
-  if (baselineDue === null
+  // The daily baseline is ONE capture per baseline day, where a day runs from
+  // BASELINE_HOUR_UTC to the same hour tomorrow. Any wake whose last capture
+  // falls before the most recent boundary takes it.
+  //
+  // Corrected 2026-12-09. This used to need a full 24 hours since the last
+  // capture AND a wake at or after the anchor hour. GitHub delivers this
+  // workflow about twice a day at drifting times, so a wake 22 hours after the
+  // last capture skipped, the next one landed before the anchor hour and
+  // skipped too, and prices sat for two days (measured: 30 h and climbing when
+  // a manual run ended it). Still one credit a day; no longer dependent on
+  // when the wake happens to arrive.
+  const knownLast = dueSinceLastCapture(lastCaptureAt, now, 0) !== null;
+  const boundary = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(),
+    now.getUTCDate(), BASELINE_HOUR_UTC));
+  if (boundary > now) boundary.setUTCDate(boundary.getUTCDate() - 1);
+  if (!knownLast
         ? (now.getUTCHours() === BASELINE_HOUR_UTC && min < WAKE_INTERVAL_MIN)
-        : (now.getUTCHours() >= BASELINE_HOUR_UTC && baselineDue)) {
+        : lastCaptureAt < boundary) {
     return { yes: true, cadence: 1440, why: 'daily baseline capture' };
   }
   return { yes: false, cadence: null,
-           why: 'no card today or tomorrow and not the baseline hour' };
+           why: knownLast
+             ? 'no card today or tomorrow and today\'s baseline is already captured'
+             : 'no card today or tomorrow and not the baseline hour' };
 }
 
 // The authoritative credit count is the Odds API's own x-requests-remaining

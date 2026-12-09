@@ -448,7 +448,7 @@ The three tiers are:
   spending no credit.
 - Three tiers: a card **in flow** captures every 5 minutes, budget permitting; a
   card **today or tomorrow** captures hourly; otherwise **one baseline capture a
-  day** at 08:00 UTC.
+  day** on the first wake after 08:00 UTC.
 - A hard ceiling reads the provider's own `x-requests-remaining` (persisted in
   `odds_api_usage`), reserves the floor cost of each card still to come this
   month, and degrades 5 → 10 → 15 → 30 minutes to fit. **An unreadable ledger
