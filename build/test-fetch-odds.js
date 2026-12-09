@@ -980,3 +980,22 @@ test('an aliased feed name is priced on the right corner, both sides present', (
     assert.strictEqual(sides.B.american_odds, 150);
   }
 });
+
+test('the baseline does not need a full 24 hours, or a wake after the anchor hour', () => {
+  // The two wakes GitHub actually delivered on 2026-12-09/10, after a capture
+  // at 15:14 the day before. Both used to skip; prices went two days stale.
+  const last = new Date('2026-12-08T15:14:27Z');
+  assert.strictEqual(
+    shouldCaptureNow([], new Date('2026-12-09T12:59:00Z'), false, {}, last).yes, true,
+    '22 hours on, past 08:00, nothing captured today: capture');
+  // A wake before the anchor hour still takes a baseline day nobody captured.
+  assert.strictEqual(
+    shouldCaptureNow([], new Date('2026-12-10T01:19:00Z'), false, {}, last).yes, true);
+  // And once taken, every later wake in the same baseline day is quiet.
+  const taken = new Date('2026-12-09T12:59:30Z');
+  for (const t of ['2026-12-09T13:04:00Z', '2026-12-09T23:50:00Z', '2026-12-10T07:55:00Z']) {
+    assert.strictEqual(shouldCaptureNow([], new Date(t), false, {}, taken).yes, false, t);
+  }
+  assert.strictEqual(
+    shouldCaptureNow([], new Date('2026-12-10T08:03:00Z'), false, {}, taken).yes, true);
+});

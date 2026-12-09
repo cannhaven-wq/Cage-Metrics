@@ -3,7 +3,16 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
+
+**Odds capture no longer skips days, 2026-12-09.** Prices had gone 30 hours
+old with no card nearby. GitHub delivers the odds workflow about twice a day at
+drifting times (every schedule in this repository arrives 6 to 15 hours late),
+and the quiet-day rule needed a full 24 hours since the last capture and a wake
+after 08:00 UTC, so both of a day's wakes could skip. The rule is now one
+capture per day on the first wake after 08:00 UTC, whenever it arrives. Still
+one call a day. One capture was started by hand the same day. Why GitHub is this
+late is not established. See HANDOFF 2026-12-09.
 
 **Results are updating again, 2026-12-08.** UFCStats rebuilt its website and
 the Railway Weekly Scraper read nothing from about 2026-11-27: every run

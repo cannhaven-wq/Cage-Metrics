@@ -11,6 +11,39 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-09 — Odds went stale on quiet days; the daily capture rule is fixed
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-09
+
+- **What the owner saw:** prices on the site a day and more old; the pipeline
+  health check went red at 30 hours.
+- **Cause, two parts.** GitHub delivers `odds.yml` about twice a day, not every
+  five minutes, and every other schedule here 6 to 15 hours late (measured over
+  2026-12-05 to 12-09 from the scheduled-run history). On a day with no card
+  nearby, `shouldCaptureNow` then needed a full 24 hours since the last capture
+  and a wake at or after 08:00 UTC. A wake 22 hours on skipped; the next landed
+  before 08:00 and skipped too.
+- **Fix:** `build/fetch-odds.js` now takes the daily capture on the first wake
+  after the most recent 08:00 UTC boundary. One call a day, as before. New
+  test in `build/test-fetch-odds.js` replays the two wakes that skipped.
+- **Done by hand:** one manual capture, 2026-12-09 22:32 UTC, 232 quotes
+  across 18 fights.
+- **Not established:** why GitHub is delivering this repository's schedules so
+  late. The Weekly refresh source check (T-109) had not had its first scheduled
+  run by 22:35 UTC on its first day; the count stays 0 of 3.
+
+## Next action
+
+1. **Claude:** on the 2026-12-10 check, confirm the odds job captured on its
+   first wake after 08:00 UTC without help, and record whether the scheduled
+   source check arrived and how late.
+2. **Owner:** nothing. Railway's schedule stays on, `WEEKLY_REFRESH_WRITES`
+   stays unset, round repair stays 0.
+
+---
+
 ## 2026-12-08 — Weekly Scraper: why it is failing, and a GitHub copy that is off
 
 **From:** Claude

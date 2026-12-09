@@ -18,7 +18,7 @@ name: Fetch UFC odds
 #
 #   * card IN FLOW              -> every 5 minutes, budget permitting
 #   * a card today or tomorrow  -> hourly
-#   * otherwise                 -> one baseline capture a day at 08:00 UTC
+#   * otherwise                 -> one baseline capture a day on the first wake after 08:00 UTC
 #
 # "In flow" is the event-flow rule. A card is one scheduled start and then a
 # queue: only the first bout begins when the schedule says, and the twelfth
