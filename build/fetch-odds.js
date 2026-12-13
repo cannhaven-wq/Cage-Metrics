@@ -1158,12 +1158,25 @@ async function promoteClosers(candidateFights) {
   let promoted = 0, demoted = 0;
   for (const f of due) {
     const bell = new Date(f.start_at).toISOString();
-    const { data: caps, error } = await sb
-      .from('fight_odds')
-      .select('id, fighter_id, book_id, captured_at, is_closer')
-      .eq('fight_id', f.id);
-    if (error) throw new Error(`closer scan (fight ${f.id}): ${error.message}`);
-    if (!caps || !caps.length) continue;
+    // Read EVERY capture for the fight, a page at a time. One unpaged select
+    // stops at PostgREST's 1000 rows, and a heavily captured fight has more
+    // than that. The rows it never saw included existing closers, so they were
+    // never cleared, the new flag collided with them on uq_fight_odds_closer,
+    // and the job died before capturing anything (UFC 335 night, 2026-12-13,
+    // run 49070758924).
+    const caps = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb
+        .from('fight_odds')
+        .select('id, fighter_id, book_id, captured_at, is_closer')
+        .eq('fight_id', f.id)
+        .order('id', { ascending: true })
+        .range(from, from + 999);
+      if (error) throw new Error(`closer scan (fight ${f.id}): ${error.message}`);
+      caps.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    if (!caps.length) continue;
 
     // Winner per (fighter, book): latest capture strictly before the bell.
     const best = new Map();
