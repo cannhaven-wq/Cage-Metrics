@@ -11,6 +11,36 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-13 — UFC 335: captures by hand, and a closing-price defect fixed
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-13
+
+- **GitHub did not deliver the odds schedule on card day.** Two scheduled
+  wakes between 2026-12-12 16:00 and 2026-12-13 07:45 UTC. The owner approved
+  manual captures: 25 started by hand, 23 succeeded.
+- **Two failed (05:16 and 05:44 UTC), one cause.** `promoteClosers` in
+  `build/fetch-odds.js` read a fight's quotes with one unpaged select, which
+  stops at 1000 rows. Existing closing flags outside those rows were never
+  cleared, the new flag hit `uq_fight_odds_closer`, and the job exited before
+  inserting anything. It now pages. Verified by a run from the fix branch
+  (58 quotes, 14 closing flags corrected), then merged.
+- **Gap:** no capture between 04:44 and 05:46 UTC, during the main card.
+- **Weekly refresh (T-109):** three consecutive scheduled source checks passed
+  (slots due 12-09, 12-10, 12-11; each arrived 15 to 17 hours late). Reported
+  to the owner as ready, with the lateness as a caveat. Not switched.
+
+## Next action
+
+1. **Owner:** decide whether card-night odds capture moves off GitHub's
+   scheduler. Until then a card needs captures started by hand.
+2. **Owner:** decide on the Weekly refresh switch (steps 5-10 of
+   `research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md`). Until then Railway's
+   schedule stays on, `WEEKLY_REFRESH_WRITES` stays unset, round repair stays 0.
+
+---
+
 ## 2026-12-09 — Odds went stale on quiet days; the daily capture rule is fixed
 
 **From:** Claude

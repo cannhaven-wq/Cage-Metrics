@@ -3,7 +3,16 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-13
+
+**Odds capture during UFC 335, 2026-12-13.** GitHub woke the odds job twice in
+the 20 hours around the card, so captures were started by hand every 30 to 60
+minutes with the owner's approval (23 succeeded, 2 failed). The two failures
+were one defect, now fixed: the closing-price step read only the first 1000
+stored quotes for a fight, missed existing closing flags, and stopped the job
+before it captured anything. No capture landed between 04:44 and 05:46 UTC.
+Open: GitHub's schedule cannot carry card-night capture; that needs another
+scheduler and an owner decision. See HANDOFF 2026-12-13.
 
 **Odds capture no longer skips days, 2026-12-09.** Prices had gone 30 hours
 old with no card nearby. GitHub delivers the odds workflow about twice a day at
