@@ -213,7 +213,7 @@ async function loadBoard(){
   } catch (e) { error = e; }
   if(error){ renderEmpty('Could not load projections right now — please try again shortly.'); return; }
   if(!data || !data.length){
-    renderEmpty('No card is loaded yet. Prop projections post here on fight week, once the model runs on the next card.');
+    renderEmpty('No projections are stored for an upcoming card. This page is an archive of a retired feature and is not being updated.');
     return;
   }
 

@@ -542,14 +542,14 @@
           <button type="button" class="cfl-nav-menu-btn ${['parlay','cardio','props','track','fight','watchlist'].indexOf(active) !== -1 ? 'active' : ''}" aria-haspopup="true">More</button>
           <div class="cfl-nav-menu-panel">
             <a href="cardio.html" ${active === 'cardio' ? 'class="active"' : ''}>Cardio Scores</a>
-            <a href="parlay.html" ${active === 'parlay' ? 'class="active"' : ''}>Parlay Builder</a>
+            <a href="parlay.html" ${active === 'parlay' ? 'class="active"' : ''}>Parlay Calculator</a>
             <a href="watchlist.html" ${active === 'watchlist' ? 'class="active"' : ''}>My Watchlist</a>
             <a href="track-record.html" ${active === 'track' ? 'class="active"' : ''}>Model Archive</a>
           </div>
         </div>
         <a href="pricing.html" ${active === 'pricing' ? 'class="active"' : ''}>Pricing</a>
       </div>
-      <span class="cfl-nav-status" title="Sportsbook prices captured on a schedule"><span class="live-dot"></span>MARKET&nbsp;·&nbsp;LIVE</span>
+      <span class="cfl-nav-status" title="Sportsbook prices captured on a schedule"><span class="live-dot"></span>MARKET&nbsp;·&nbsp;TRACKED</span>
       <div class="cfl-nav-slot" id="cflNavSlot"></div>
       <button class="cfl-nav-burger" id="cflNavBurger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
