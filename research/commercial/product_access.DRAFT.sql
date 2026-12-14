@@ -514,6 +514,9 @@ CREATE TABLE IF NOT EXISTS public.event_briefs (
   title         text        NOT NULL,
   -- free to everyone: one complete section, so the sample is real research
   sample        jsonb       NOT NULL,
+  -- free to everyone: what the card is, how much of it has data behind it,
+  -- the four labels every line carries, and what kind of edition this is
+  overview      jsonb,
   -- the paid part: every section, each with its facts, readings and sources
   body          jsonb       NOT NULL,
   -- where the numbers came from, and what this brief cannot tell you. Public:
@@ -535,7 +538,7 @@ COMMENT ON TABLE public.event_briefs IS
   'roles read v_event_brief_index (free) and v_event_brief_full (gated).';
 
 CREATE OR REPLACE VIEW public.v_event_brief_index AS
-SELECT b.event_id, e.name AS event_name, e.event_date, b.title, b.sample,
+SELECT b.event_id, e.name AS event_name, e.event_date, b.title, b.sample, b.overview,
        b.sources, b.limitations, b.data_as_of, b.published_at, b.updated_at,
        (SELECT jsonb_agg(jsonb_build_object('id', s->>'id', 'title', s->>'title'))
           FROM jsonb_array_elements(b.body->'sections') s) AS section_titles,

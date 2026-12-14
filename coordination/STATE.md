@@ -18,6 +18,17 @@ switched on, no price is set, checkout is still off behind T-054 and T-048,
 and the database draft is still unapplied. The single-event brief is carried
 over and waits on the owner. See HANDOFF 2026-12-14.
 
+**UFC 335 brief extended into a sample, 2026-12-14: still a draft.** The card
+is over, so it is labelled a historical demonstration: built only from fights
+dated before 2026-12-12 plus the lines frozen on 2026-12-08, with no result in
+it. Each fight now also has recent form, opponents' records going in, strike
+and grappling rates from round data, round-by-round averages, how losses came
+and talking points; the card has an overview and unusual findings. Every line
+wears one of four labels and the brief states it holds no prediction. The v2
+draft and the rows it was built from are in `research/briefs/`. Found on the
+way: stored career rates for some fighters on the card no longer match what
+was frozen although their refresh date did not move (added to T-114).
+
 **First Fight Intelligence brief, 2026-12-08: a draft, not published.** UFC
 335: Oliveira vs. Lopes (2026-12-12), all 13 fights, sits in
 `research/briefs/drafts/`. The card was checked against the official UFC event

@@ -377,8 +377,26 @@ before touching any of it.
   drafts live in `research/briefs/drafts/` and `tests/brief.test.js` checks
   every one. Preview a draft with
   `node tools/preview/build-preview.js <out> --brief <draft.json>`.
+- **Every line wears one of four labels** (`brief.js::LABELS`): verified
+  statistic, calculated metric (with its method), editorial reading, reported
+  by others. A brief states that it holds no prediction. `validate` enforces
+  both for a format-2 brief.
+- **Fight-history blocks are counted from rows dated before the card.**
+  `build/brief-rows.js` writes the rows file (history, opponents' history,
+  round totals) and never asks for a result of a bout on the card;
+  `brief.js::profile` does the arithmetic with real fight time
+  (`fights.end_round` + `end_time`). Under three fights, a rate is replaced by
+  "not enough fights on record". **For a card that is already over, pass
+  `--from-draft`**: the market views and the stored fighter rates no longer
+  hold what was true before it, so those lines are read back from the brief
+  frozen then.
+- **A talking point restates a printed figure and nothing else.** It names the
+  block it came from, every number in it must be in that block, and
+  `TALKING_BANNED` refuses forecast, cause and quality words.
+- **`build/render-brief-md.js` prints a brief as Markdown** (free preview, then
+  the full brief). It copies; it writes no figure of its own.
 - **The sample, the sources and the limitations are public; the body is not.**
-  `v_event_brief_index` carries the first three, `v_event_brief_full` returns a
+  `v_event_brief_index` carries the overview and the first three, `v_event_brief_full` returns a
   row only to a reader who may read it. `brief.html` never reads the table.
 - **Pages degrade to "not open yet"** when `v_my_access` does not answer, so
   the site is safe to merge before the migration is applied.

@@ -78,10 +78,27 @@ function withHistory(fighters, history, eventDate) {
 }
 
 // Pure: rows in, brief out. Exported so tests can drive it without a database.
+//
+// `rows.history` / `rows.rounds` / `rows.opp_history` (written by
+// build/brief-rows.js) are the fights before the card. When they are there,
+// records and layoffs are counted from them and every section gains its
+// history blocks and talking points; when they are not, the brief is built
+// from the stored totals and the measured lines alone.
+//
+// `rows.age_as_of` fixes the day ages are worked out on, so a brief frozen on
+// one day can be re-issued later without a birthday changing a line.
+// `rows.edition` says what kind of issue this is (see brief.js::overview).
 function build(rows, nowIso, storylines, developments) {
   const fighters = {};
-  (rows.fighters || []).forEach(f => {
-    fighters[f.id] = Object.assign({}, f, { age: f.age != null ? f.age : ageOn(f.dob, nowIso) });
+  const hasHistory = Array.isArray(rows.history);
+  const ageDay = rows.age_as_of || nowIso;
+  const fighterRows = hasHistory ? withHistory(rows.fighters || [], rows.history, rows.event.event_date)
+                                 : (rows.fighters || []);
+  const stored = {};
+  (rows.fighters || []).forEach(f => { stored[f.id] = f; });
+  fighterRows.forEach(f => {
+    const given = (stored[f.id] || {}).age;
+    fighters[f.id] = Object.assign({}, f, { age: given != null ? given : ageOn(f.dob, ageDay) });
   });
   const market = {};
   (rows.market || []).forEach(m => { market[m.fight_id] = m; });
@@ -89,6 +106,9 @@ function build(rows, nowIso, storylines, developments) {
   (rows.fights || []).forEach(f => {
     const a = fighters[f.fighter_a_id], b = fighters[f.fighter_b_id];
     if (!a || !b) return;
+    // A brief re-issued from one frozen earlier keeps that brief's readings
+    // word for word: they were made from the figures as they stood then.
+    if (rows.readings && rows.readings[f.id]) { readings[f.id] = rows.readings[f.id]; return; }
     const m = market[f.id];
     // A reading may only rest on a number the brief also prints. Rates are
     // not printed for a fighter with too few fights, so they are not compared.
@@ -104,7 +124,9 @@ function build(rows, nowIso, storylines, developments) {
         .map(t => ({ text: t, basis: 'A limit on how much this fight\'s data can tell you.' })));
   });
   return Brief.compose({ event: rows.event, fights: rows.fights, fighters, market, readings,
-                         storylines: storylines || {}, developments: developments || {}, now: nowIso });
+                         storylines: storylines || {}, developments: developments || {}, now: nowIso,
+                         history: hasHistory ? rows.history : undefined, rounds: rows.rounds, oppHistory: rows.opp_history,
+                         edition: rows.edition || null });
 }
 
 // OFFLINE: build a draft from a rows file somebody already read out of the
@@ -112,11 +134,19 @@ function build(rows, nowIso, storylines, developments) {
 // brief is drafted where the migration that creates `event_briefs` has not
 // been applied, and how a person reads a draft before anything is published.
 //   node build/publish-brief.js --rows rows.json --developments dev.json --out draft.json
+// The rows file comes from build/brief-rows.js.
 function offline(nowIso) {
   const rows = JSON.parse(fs.readFileSync(path.resolve(arg('rows')), 'utf8'));
   const dPath = arg('developments'), sPath = arg('storylines');
   const devs = dPath && dPath !== true ? JSON.parse(fs.readFileSync(path.resolve(dPath), 'utf8')) : {};
   const stories = sPath && sPath !== true ? JSON.parse(fs.readFileSync(path.resolve(sPath), 'utf8')) : {};
+  // --historical <day the data was frozen>: this card is over, and the brief
+  // is being assembled afterwards from rows dated before it. Said on the page.
+  const hist = arg('historical');
+  if (hist && hist !== true) {
+    rows.edition = { kind: 'historical_demonstration', assembled_on: nowIso.slice(0, 10), data_frozen_on: hist };
+    if (!rows.age_as_of) rows.age_as_of = (rows.frozen_from && rows.frozen_from.built_at) || hist;
+  }
   const brief = build(rows, nowIso, stories, devs.developments || devs);
   const problems = Brief.validate(brief);
   if (problems.length) {
@@ -124,7 +154,8 @@ function offline(nowIso) {
     process.exit(1);
   }
   const draft = Object.assign({ status: 'draft', built_at: nowIso, published_at: null, updated_at: nowIso,
-    event_name: rows.event.name, event_date: rows.event.event_date }, brief);
+    event_name: rows.event.name, event_date: rows.event.event_date },
+    rows.edition ? { edition: rows.edition.kind === 'historical_demonstration' ? 'historical demonstration' : rows.edition.kind } : {}, brief);
   const out = arg('out');
   if (out && out !== true) {
     fs.writeFileSync(path.resolve(out), JSON.stringify(draft, null, 1) + '\n');
@@ -189,8 +220,8 @@ async function main() {
     return;
   }
   const publish = !!arg('publish');
-  const row = { event_id: event.id, title: brief.title, sample: brief.sample,
-                body: brief.body,
+  const row = { event_id: event.id, title: brief.title, sample: brief.sample, overview: brief.overview,
+                body: Object.assign({ format: brief.format }, brief.body),
                 sources: brief.sources, limitations: brief.limitations, data_as_of: brief.data_as_of,
                 updated_at: nowIso, status: publish ? 'published' : 'draft' };
   if (publish) {

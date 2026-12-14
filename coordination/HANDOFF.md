@@ -13,6 +13,8 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ## 2026-12-14 — Three products and five offers: the preview rebuilt to the new proposal (D-036)
 
+## 2026-12-14 — UFC 335 brief extended into a sellable sample (historical demonstration)
+
 **From:** Claude
 **To:** CFL Owner
 **Date:** 2026-12-14
@@ -47,6 +49,37 @@ it is not in the proposal? (3) Should Fight Lab Pro be listed before anything
 is built for it, and what should be built? (4) May the Intelligence Brief be
 offered before a brief is published and a schedule exists (T-112)? Claude's
 next buildable step, needing no decision: none on this branch; T-113 on main.
+
+- **Asked for:** the UFC 335 draft turned into the first sample worth selling
+  to podcasters, commentators and journalists, as a historical demonstration
+  built only from what was knowable before the card.
+- **Added to every fight:** last five results, current run, fights in the last
+  24 months, each recent opponent's record going in, strikes and takedowns and
+  control time over the last five fights (real fight time, not flat five-minute
+  rounds), round-by-round averages, how losses came, knockdowns, and up to five
+  talking points that only restate a printed figure.
+- **Added to the card:** an event overview, "unusual findings" (longest layoff,
+  biggest age and reach gaps, most and fewest fights, largest sportsbook
+  disagreement, largest printable move) and a note on what changed since.
+- **Every line now carries one of four labels** (verified statistic, calculated
+  metric with its method, editorial reading, reported by others), and the brief
+  states that it holds no prediction. The checker refuses forecast, cause or
+  quality words in a talking point, and any number not in the figure it cites.
+- **No hindsight:** `build/brief-rows.js` reads only fights dated before the
+  card. The market lines, ages, reach and career rates are the 2026-12-08
+  draft's own, read back word for word, because today's stored fighter rates
+  no longer match what was frozen. A test compares every frozen line.
+- **Files:** `research/briefs/drafts/ufc-335-oliveira-vs-lopes.v2.draft.json`
+  (still a draft), `research/briefs/ufc-335.rows.json`,
+  `build/render-brief-md.js` (prints the Markdown sample).
+- **Not done:** nothing published, nothing written to production, no storyline.
+
+## Next action
+
+Owner reads the Markdown sample (`FIRST_INTELLIGENCE_BRIEF.md`) and says
+whether this is the shape to sell. T-112 (publish) is still blocked on T-110.
+
+---
 
 ## 2026-12-08 — First Fight Intelligence brief: UFC 335, saved as a draft
 
