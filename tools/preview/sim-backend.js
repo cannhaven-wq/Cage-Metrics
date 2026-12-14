@@ -77,10 +77,10 @@
       });
     },
     v_my_billing: function (u) { return VIEWS.v_my_access(u); },
-    // Public half of a brief: sample, sources, limits, titles. Never the body.
+    // Public half of a brief: overview, sample, sources, limits, titles. Never the body.
     v_event_brief_index: function (u) {
       return BRIEFS.map(function (b) {
-        return { event_id: b.event_id, event_name: b.event_name, event_date: b.event_date, title: b.title, sample: b.sample,
+        return { event_id: b.event_id, event_name: b.event_name, event_date: b.event_date, title: b.title, sample: b.sample, overview: b.overview || null,
                  sources: b.sources, limitations: b.limitations, data_as_of: b.data_as_of, published_at: b.published_at,
                  updated_at: b.updated_at, section_titles: b.body.sections.map(function (s) { return { id: s.id, title: s.title }; }),
                  can_read: A.canReadBrief(S.stateFor(u), b.event_id, S.now()).allowed };

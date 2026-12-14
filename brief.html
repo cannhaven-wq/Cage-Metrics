@@ -58,13 +58,49 @@ const sourceName = {};
 
 function stamp(iso) { return cflBrief.stampUtc(iso) || '—'; }
 
+// The four labels. Every line on the page wears one, so a reader can always
+// tell a published figure from CFL's arithmetic, from CFL's reading, from
+// somebody else's report.
+function chip(kind) {
+  const l = cflBrief.LABELS[kind];
+  return l ? '<span class="brief-chip brief-chip-' + esc(kind) + '">' + esc(l.name) + '</span>' : '';
+}
+function srcLine(x) {
+  return '<span class="brief-src">Source: ' + esc(sourceName[x.source] || x.source) + (x.sample ? ' · ' + esc(x.sample) : '') +
+    (x.kind === 'calculated' && x.method ? ' · How: ' + esc(x.method) : '') + '</span>';
+}
+function lineHtml(x) { return '<li>' + chip(x.kind) + esc(x.text) + srcLine(x) + '</li>'; }
+
+function tableHtml(t) {
+  if (!t || !t.rows || !t.rows.length) return '';
+  return '<div class="brief-table-wrap"><table class="brief-table"><thead><tr>' + t.columns.map(c => '<th>' + esc(c) + '</th>').join('') +
+    '</tr></thead><tbody>' + t.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+function blockHtml(b) {
+  return '<div class="brief-block" data-block="' + esc(b.id) + '"><h3>' + chip(b.kind) + esc(b.title) + '</h3>' + tableHtml(b.table) +
+    ((b.lines || []).length ? '<ul>' + b.lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') +
+    (b.note ? '<p class="brief-block-note">' + esc(b.note) + '</p>' : '') + srcLine(b) + '</div>';
+}
+
+function talkingHtml(s) {
+  if (!s.talking_points) return '';
+  const titles = { measured: 'Measured' };
+  (s.blocks || []).forEach(b => { titles[b.id] = b.title; });
+  return '<div class="brief-part talking"><div class="brief-label">Talking points <span class="tag">each one restates a figure in this section, and none is a forecast</span></div><ul>' +
+    (s.talking_points.map(t => '<li>' + chip(t.kind) + esc(t.text) + '<span class="brief-src">From: ' +
+      esc((t.refs || []).map(r => titles[r] || r).join('; ')) + '</span></li>').join('') ||
+      '<li>No talking points for this fight: there are too few figures on record to restate.</li>') + '</ul></div>';
+}
+
 function sectionHtml(s, opts) {
   const o = opts || {};
-  const measured = (s.measured || []).map(m =>
+  const labelled = (s.measured || []).some(m => m.kind);
+  const measured = (s.measured || []).map(m => labelled ? lineHtml(m) :
     '<li>' + esc(m.text) + '<span class="brief-src">Source: ' + esc(sourceName[m.source] || m.source) +
     (m.sample ? ' · ' + esc(m.sample) : '') + '</span></li>').join('');
   const reading = (s.reading || []).map(r =>
-    '<li>' + esc(r.text) + '<span class="brief-src">' + esc(r.basis) + '</span></li>').join('');
+    '<li>' + (labelled ? chip('reading') : '') + esc(r.text) + '<span class="brief-src">' + esc(r.basis) + '</span></li>').join('');
   const story = s.storyline
     ? '<li>' + esc(s.storyline.text) + '<span class="brief-src">Written by ' + esc(s.storyline.author) +
       ', ' + esc(stamp(s.storyline.written_at)) + '. Opinion.</span></li>'
@@ -72,7 +108,10 @@ function sectionHtml(s, opts) {
   return '<div class="brief-section" data-section="' + esc(s.id) + '">' +
     (o.sample ? '<span class="brief-sample-tag">Free sample</span>' : '') +
     '<h2>' + esc(s.title) + '</h2><div class="brief-billing">' + esc(s.billing || '') + '</div>' +
+    talkingHtml(s) +
     '<div class="brief-part measured"><div class="brief-label">Measured <span class="tag">recorded numbers, each with its source</span></div><ul>' + measured + '</ul></div>' +
+    ((s.blocks || []).length ? '<div class="brief-part history"><div class="brief-label">Fight history <span class="tag">from fights before this card only</span></div>' +
+      s.blocks.map(blockHtml).join('') + '</div>' : '') +
     '<div class="brief-part reading"><div class="brief-label">CFL’s reading <span class="tag">interpretation, not a forecast</span></div><ul>' +
       (reading || '<li>No reading for this fight: the measured lines above do not differ enough to say anything.</li>') + '</ul></div>' +
     '<div class="brief-part developments"><div class="brief-label">Reported developments <span class="tag">what others reported, each with its source</span></div><ul>' +
@@ -82,10 +121,30 @@ function sectionHtml(s, opts) {
     '</div>';
 }
 
+// The public front of a brief: what the card is, the four labels, the
+// statement that there is no prediction in it, and what kind of edition it is.
+function overviewHtml(o) {
+  if (!o) return '';
+  return '<div class="brief-front" id="briefOverview">' +
+    (o.edition && o.edition.kind === 'historical_demonstration' ? '<span class="brief-sample-tag">Historical demonstration</span>' : '') +
+    '<h2>Event overview</h2><div class="brief-part"><ul>' + (o.lines || []).map(lineHtml).join('') +
+    (o.reported || []).map(devHtml).join('') + '</ul></div>' +
+    '<h3>How to read this brief</h3><ul class="brief-legend" id="briefLabels">' +
+    (o.labels || []).map(l => '<li>' + chip(l.id) + esc(l.what) + '</li>').join('') + '</ul>' +
+    '<p class="brief-nopred" id="noPredictions">' + esc(o.no_predictions || '') + '</p>' +
+    '<h3>What changed since this was written</h3><p id="sinceWritten">' + esc(o.since_written || '') + '</p></div>';
+}
+
+function unusualHtml(list) {
+  if (!list || !list.length) return '';
+  return '<div class="brief-front" id="briefUnusual"><h2>Unusual findings on this card</h2>' +
+    '<div class="brief-part"><ul>' + list.map(lineHtml).join('') + '</ul></div></div>';
+}
+
 // A link out is only ever https, and only ever the address the brief stored.
 function devHtml(d) {
   const url = /^https:\/\//.test(d.source_url || '') ? d.source_url : null;
-  return '<li>' + esc(d.text) + '<span class="brief-src">Reported by ' +
+  return '<li>' + chip('reported') + esc(d.text) + '<span class="brief-src">Reported by ' +
     (url ? '<a href="' + esc(url) + '" rel="noopener nofollow" target="_blank">' + esc(d.source_name) + '</a>' : esc(d.source_name)) +
     (d.reported_on ? ', ' + esc(d.reported_on) : '') + '. Not confirmed by CFL.</span></li>';
 }
@@ -160,12 +219,14 @@ async function showBrief(eventId) {
   document.title = b.title + ' — Cannon Fight Lab';
   let html = '<h1>' + esc(b.title) + '</h1><div class="brief-meta" id="briefMeta">' +
     esc(b.event_name) + ' · ' + esc(cfl.formatDate ? cfl.formatDate(b.event_date) : b.event_date) + '<br>' +
-    '<strong>Published</strong> ' + esc(stamp(b.published_at)) + ' · <strong>Last updated</strong> ' + esc(stamp(b.updated_at)) +
+    (b.published_at ? '<strong>Published</strong> ' + esc(stamp(b.published_at)) : '<strong>Not published</strong> (a draft)') + ' · <strong>Last updated</strong> ' + esc(stamp(b.updated_at)) +
     ' · <strong>Data as of</strong> ' + esc(stamp(b.data_as_of)) + '</div>';
 
+  html += overviewHtml(b.overview);
   if (full) {
     html += '<p class="mem-note" id="accessNote">' + esc(accessLine(loaded, eventId)) + '</p>';
-    html += cardNotesHtml(full.card_notes);
+    if (!b.overview) html += cardNotesHtml(full.card_notes);     // an older brief keeps its card notes in the paid part
+    html += unusualHtml(full.unusual);
     html += full.sections.map(s => sectionHtml(s)).join('');
   } else {
     html += b.sample ? sectionHtml(b.sample, { sample: true }) : '';

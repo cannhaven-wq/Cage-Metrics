@@ -1,0 +1,22 @@
+{
+  "_note": "Lines about the DOCUMENT, written by hand for build/render-brief-md.js. Nothing here is about a fight or a fighter: every figure in the rendered brief comes from the brief file.",
+  "produced": [
+    "**How it was produced:** `build/brief-rows.js` read fight history through the public read-only API, keeping only fights at events dated before 2026-12-12 and never asking for a result of a bout on this card. Market prices, ages, reach, stance and career rates were not re-read after the card: they are the lines of the brief frozen on 2026-12-08 from data as of 2026-12-07 (`research/briefs/drafts/ufc-335-oliveira-vs-lopes.draft.json`), read back word for word. `build/publish-brief.js` built the brief (`research/briefs/drafts/ufc-335-oliveira-vs-lopes.v2.draft.json`) from those rows (`research/briefs/ufc-335.rows.json`) and the sourced reports (`research/briefs/ufc-335.developments.json`), and `build/render-brief-md.js` printed this document from it. A test checks that every frozen line is still there unchanged.",
+    "**Branch:** `claude/loving-dirac-7yzbma-brief`. Nothing was written to the production database and nothing was published."
+  ],
+  "not_yet": [
+    "**No storyline.** No person has written one for any fight, and the brief does not write its own.",
+    "**It has not been reviewed for publication.** It is a draft. Publishing a brief is a decision for the owner of the site, and the tables a published brief lives in do not exist on production yet.",
+    "**Career rates are old.** The four career-rate lines per fighter (strikes landed and absorbed a minute, takedowns per 15 minutes, takedown defence) were last refreshed on 2026-05-01 for every fighter who has them, and each line says so. The rates in the fight-history blocks are newer: they are counted from round data up to each fighter's last fight before the card.",
+    "**Three fighters have no UFC data at all** (Chris Ewert, Quentin Pasley, Roque Conceicao), and five more have fewer than three fights on record (Ethyn Ewing, Cody Haddon, Michelle Montague, Shanelle Dyer, Nilson Rojas), so their rate, round-by-round and late-round blocks are left out in words. No Contender Series bout is in the rows CFL holds for any fighter on this card, so a fighter whose only earlier bouts were there shows as having none.",
+    "**Round 3 pace against round 1 pace is left out for twelve of the 26 fighters:** the three with no fights, and nine with fewer than three fights that reached a round 3 of at least a minute (Damian Pinas, Ethyn Ewing, Cody Haddon, Junior Tafa, Michelle Montague, Malcolm Wellmaker, John Yannis, Shanelle Dyer, Nilson Rojas).",
+    "**One movement figure is withheld and four more do not exist.** The stored movement figure for Pereira vs Pavlovich contradicted the captured prices and is not printed; the cause has not been found. Four other fights have no movement figure because CFL held too few captures to compare. Eight of 13 have one.",
+    "**Market figures are at printed precision.** The raw sportsbook rows cannot be read from outside, so the market lines are the frozen brief's own: whole percentages and one decimal place. There is no per-sportsbook table and no price history chart in this sample.",
+    "**Fights outside UFC events are not counted.** Records, form, opposition records and stoppage counts cover only the fights CFL holds from UFC events. A whole professional record is not in this brief.",
+    "**Opposition strength is a win-loss count only.** It does not weigh who those wins were against, the weight class, or how long ago they were.",
+    "**Not built into this sample, although the round data has them:** strike accuracy and defence, takedown accuracy and attempts, submission attempts, where strikes landed (head, body, leg) and from where (distance, clinch, ground).",
+    "**Scheduled rounds are not stated for any bout.** No official page stated them when the card was checked, and the stored column is not reliable.",
+    "**The venue is a reported line, not a measured one.** CFL's own event row holds the city only.",
+    "**Weight-class history is not shown.** The stored weight class was wrong for three bouts on this card, so the brief takes each bout's weight from the official list and does not say how many times a fighter has fought there."
+  ]
+}
