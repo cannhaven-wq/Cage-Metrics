@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Fight Intelligence briefs — Cannon Fight Lab</title>
+<title>Intelligence Briefs — Cannon Fight Lab</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://cannonfightlab.com/brief.html">
 <meta name="theme-color" content="#0a0a0a">
@@ -117,10 +117,10 @@ function paywallHtml(b, loaded) {
         '<span class="offer-price" data-offer-price="event_brief">Price not set</span>' +
         '<span class="offer-billing" data-offer-billing="event_brief">One payment. Does not renew.</span>' +
         '<button class="btn" data-offer="event_brief" data-event-id="' + esc(b.event_id) + '" disabled>Buy this brief</button></div>' +
-      '<div class="paywall-opt"><strong>Fight Intelligence</strong>' +
-        '<span class="offer-price" data-offer-price="fight_monthly">Price not set</span>' +
-        '<span class="offer-billing" data-offer-billing="fight_monthly">Renews every month until you cancel</span>' +
-        '<button class="btn" data-offer="fight_monthly" disabled>Subscribe</button></div>' +
+      '<div class="paywall-opt"><strong>Intelligence Brief</strong>' +
+        '<span class="offer-price" data-offer-price="brief_monthly">Price not set</span>' +
+        '<span class="offer-billing" data-offer-billing="brief_monthly">Renews every month until you cancel</span>' +
+        '<button class="btn" data-offer="brief_monthly" disabled>Subscribe</button></div>' +
       '<div class="paywall-opt"><strong>All Access</strong>' +
         '<span class="offer-price" data-offer-price="all_access_monthly">Price not set</span>' +
         '<span class="offer-billing" data-offer-billing="all_access_monthly">Renews every month until you cancel</span>' +
@@ -136,7 +136,7 @@ async function showList() {
     .order('event_date', { ascending: false });
   if (error) { root.innerHTML = '<h1>Briefs</h1><p class="mem-note">Briefs are not being published yet.</p>'; return; }
   if (!data || !data.length) { root.innerHTML = '<h1>Briefs</h1><p class="mem-note">No brief has been published yet.</p>'; return; }
-  root.innerHTML = '<h1>Fight Intelligence briefs</h1>' +
+  root.innerHTML = '<h1>Intelligence Briefs</h1>' +
     '<p class="brief-meta">One brief per card. Every one has a free sample section, its sources and its limits.</p>' +
     '<ul class="mem-list" id="briefList">' + data.map(b =>
       '<li><strong><a href="/brief.html?event=' + esc(b.event_id) + '">' + esc(b.event_name) + '</a></strong> ' +

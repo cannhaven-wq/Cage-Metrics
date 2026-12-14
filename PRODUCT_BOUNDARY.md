@@ -127,3 +127,37 @@ there as future hooks precisely so this document and that one cannot drift.
 
 Price, billing period, trial length, whether beta grantees are grandfathered,
 and whether Pro launches at all. All L3.
+
+## Proposed products, 2026-12-14 (D-036) — proposed, not approved, nothing on sale
+
+Added as a dated section. Everything above is left as written.
+
+The owner proposed three paid products in place of one "Pro": **Market Lab
+Pro**, **Fight Lab Pro** and the **Intelligence Brief**, with an All Access
+bundle and a 14-day trial. The prices and what each one includes are
+*"proposed, not approved for live publication"*. The surface table above is
+unchanged: no row moved from free to paid, and nothing is enforced.
+
+What each product would hold, checked against the code
+(`entitlements.js::PRODUCTS` is the list the pages read):
+
+| product | built and working today | built but not switched on | not built |
+|---|---|---|---|
+| Market Lab Pro | line-movement history older than 14 days; each sportsbook's past prices — both open to everyone today | the 14-day gate; market alerts by email; past-card market history in one place | "since your last visit"; further sportsbook comparisons |
+| Fight Lab Pro | nothing | nothing | every paid-only capability. Fight Lab is entirely free today |
+| Intelligence Brief | the brief for a card that has one, sourced line by line | a weekly schedule; talking points and storylines | downloads; original studies beyond the Factor Lab |
+
+Rules this adds:
+
+- A page prints as a feature only what is built and working. The rest is
+  listed as "Not available yet", with the reason.
+- A product with nothing built in it is not on sale: no buy button, the
+  preview included.
+- Watchlists and alerts stay free and ungated. Watchlists are shown as "free
+  for everyone today"; the proposal places them in Market Lab Pro, and moving
+  them there is a decision nobody has made.
+- The free email is described as "sign-up is open, first issue not sent", not
+  as a weekly newsletter.
+
+Still not decided: every price, whether the single-event brief stays, whether
+anything free today becomes paid, and whether Pro launches at all. All L3.

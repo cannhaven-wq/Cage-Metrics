@@ -44,9 +44,10 @@ FX.cases.forEach(c => t('shared case: ' + c.name, () => {
   const got = {
     market: A.hasProduct(s, 'market', NOW),
     fight: A.hasProduct(s, 'fight', NOW),
+    brief: A.hasProduct(s, 'brief', NOW),
     brief_1: A.canReadBrief(s, 1, NOW).allowed,
     brief_2: A.canReadBrief(s, 2, NOW).allowed,
-    pro: A.hasProduct(s, 'market', NOW) && A.hasProduct(s, 'fight', NOW),
+    pro: A.PRODUCTS.every(p => A.hasProduct(s, p, NOW)),
     trial_available: A.trialAvailable(s) && s.subscriptions.length === 0
   };
   eq(got, c.expect, c.name);
@@ -99,6 +100,26 @@ t('a subscription outranks the trial in what the member is told', () => {
     subscriptions: [{ offer_id: 'market_monthly', products: ['market'], status: 'active', access_until: at(27) }] };
   eq(A.productAccess(s, 'market', NOW).via, 'subscription', 'market');
   eq(A.productAccess(s, 'fight', NOW).via, 'trial', 'fight');
+  eq(A.productAccess(s, 'brief', NOW).via, 'trial', 'brief');
+});
+
+t('the brief belongs to the brief product: Fight Lab Pro and Market Lab Pro do not open one', () => {
+  const sub = (offer) => ({ subscriptions: [{ offer_id: offer, products: E.offer(offer).grants, status: 'active', access_until: at(20) }] });
+  eq(A.canReadBrief(sub('fight_monthly'), 1, NOW).allowed, false, 'Fight Lab Pro opened a brief');
+  eq(A.canReadBrief(sub('market_monthly'), 1, NOW).allowed, false, 'Market Lab Pro opened a brief');
+  eq(A.canReadBrief(sub('brief_monthly'), 1, NOW), { allowed: true, via: 'subscription', until: at(20) }, 'Intelligence Brief');
+  eq(A.hasProduct(sub('brief_monthly'), 'market', NOW), false, 'the brief opened market history');
+  eq(A.hasProduct(sub('brief_monthly'), 'fight', NOW), false, 'the brief granted Fight Lab Pro');
+  eq(A.canReadBrief(sub('all_access_monthly'), 2, NOW).allowed, true, 'All Access');
+});
+
+t('the headline says All Access only when all three products are paid for', () => {
+  const three = { subscriptions: ['market_monthly', 'fight_monthly', 'brief_monthly'].map(o =>
+    ({ offer_id: o, products: E.offer(o).grants, status: 'active', access_until: at(20) })) };
+  eq(A.summary(three, NOW).head, 'All Access', 'three separate subscriptions');
+  const two = { subscriptions: three.subscriptions.slice(0, 2) };
+  eq(A.summary(two, NOW).head, 'Market Lab Pro + Fight Lab Pro', 'two of three');
+  eq(A.productName('brief'), 'Intelligence Brief', 'name');
 });
 
 t('cancelling keeps access to the end of the paid period, and says so', () => {
@@ -119,7 +140,7 @@ t('a single-event purchase opens that event only and is not a subscription', () 
   const s = { event_purchases: [{ event_id: 7, refunded_at: null }] };
   eq(A.canReadBrief(s, 7, NOW), { allowed: true, via: 'event_purchase', until: null }, 'bought');
   eq(A.canReadBrief(s, 8, NOW).allowed, false, 'another event');
-  eq(A.hasProduct(s, 'fight', NOW), false, 'it granted the product');
+  eq(A.hasProduct(s, 'brief', NOW), false, 'it granted the product');
   eq(A.canReadBrief(s, 7, NOW + 3650 * DAY).allowed, true, 'it expired like a subscription');
 });
 

@@ -183,6 +183,7 @@ function priceMapFromEnv(): Record<string, string> {
   const pairs: Array<[string | undefined, string]> = [
     [Deno.env.get('STRIPE_PRICE_MARKET_MONTHLY'), 'market_monthly'],
     [Deno.env.get('STRIPE_PRICE_FIGHT_MONTHLY'), 'fight_monthly'],
+    [Deno.env.get('STRIPE_PRICE_BRIEF_MONTHLY'), 'brief_monthly'],
     [Deno.env.get('STRIPE_PRICE_ALL_ACCESS_MONTHLY') ?? Deno.env.get('STRIPE_PRICE_ID'), 'all_access_monthly'],
   ];
   const map: Record<string, string> = {};

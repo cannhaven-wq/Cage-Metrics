@@ -27,7 +27,7 @@
   const A = window.cflAccess, B = window.cflBilling, E = window.cflEntitlements;
   const DAY = 86400000;
   const BRIEFS = window.__SIM_BRIEFS;                       // built by build-preview.js
-  const PRICE = { market_monthly: 'price_sim_market', fight_monthly: 'price_sim_fight', all_access_monthly: 'price_sim_all' };
+  const PRICE = { market_monthly: 'price_sim_market', fight_monthly: 'price_sim_fight', brief_monthly: 'price_sim_brief', all_access_monthly: 'price_sim_all' };
   const PRICE_MAP = {}; Object.keys(PRICE).forEach(function (k) { PRICE_MAP[PRICE[k]] = k; });
 
   const S = window.SIM = {};
@@ -56,17 +56,29 @@
   };
   function has(u, product) { return A.hasProduct(S.stateFor(u), product, S.now()); }
   function liveSub(u) { return S.stateFor(u).subscriptions.some(function (s) { return s.access_until && Date.parse(s.access_until) > S.now(); }); }
+  function everything(u) { return A.PRODUCTS.every(function (p) { return has(u, p); }); }
+  // Made-up market history for one made-up fight: one point from an hour ago
+  // and one from 40 days ago. The gated copy follows the same rule as the SQL
+  // draft (older than 14 days needs the market product). The open view is
+  // what the live pages read today, so it answers everybody.
+  function chartRows() {
+    return [{ fight_id: 501, at: S.iso(S.now() - 3600000), market_p_a: 0.55 },
+            { fight_id: 501, at: S.iso(S.now() - 40 * DAY), market_p_a: 0.6 }];
+  }
+  function gatedChart(u) {
+    return chartRows().filter(function (r) { return Date.parse(r.at) >= S.now() - 14 * DAY || has(u, 'market'); });
+  }
   function trialAvailable(u) { return !!u && !S.db.trials[u.id] && !S.db.subs.some(function (s) { return s.user_id === u.id; }); }
 
   /* ------------------------------------------------------------ "views" */
   const VIEWS = {
     profiles: function (u) { return u ? [{ id: u.id, email: u.email, display_name: u.display_name, tier: 'free', tier_expires_at: null, beta_premium: false, is_admin: false, created_at: u.created_at }] : []; },
-    v_my_entitlement: function (u) { return [{ entitlement: (has(u, 'market') && has(u, 'fight')) ? 'pro' : 'free', is_beta: false, paid_tier: 'free', paid_tier_expired: false }]; },
+    v_my_entitlement: function (u) { return [{ entitlement: everything(u) ? 'pro' : 'free', is_beta: false, paid_tier: 'free', paid_tier_expired: false }]; },
     v_my_access: function (u) {
       const t = u ? S.db.trials[u.id] : null;
       return [{ user_id: u ? u.id : null, is_beta: false, trial_started_at: t ? t.started_at : null, trial_expires_at: t ? t.expires_at : null,
-                trial_available: trialAvailable(u), has_market: has(u, 'market'), has_fight: has(u, 'fight'),
-                entitlement: (has(u, 'market') && has(u, 'fight')) ? 'pro' : 'free',
+                trial_available: trialAvailable(u), has_market: has(u, 'market'), has_fight: has(u, 'fight'), has_brief: has(u, 'brief'),
+                entitlement: everything(u) ? 'pro' : 'free',
                 has_billing_account: !!(u && S.db.customers[u.id]), server_now: S.iso() }];
     },
     v_my_subscriptions: function (u) { return S.stateFor(u).subscriptions.map(function (s) { return Object.assign({}, s); }); },
@@ -77,6 +89,10 @@
       });
     },
     v_my_billing: function (u) { return VIEWS.v_my_access(u); },
+    v_fight_chart_series: function () { return chartRows(); },
+    v_fight_chart_books: function () { return chartRows(); },
+    v_market_fight_chart_series: gatedChart,
+    v_market_fight_chart_books: gatedChart,
     // Public half of a brief: sample, sources, limits, titles. Never the body.
     v_event_brief_index: function (u) {
       return BRIEFS.map(function (b) {
@@ -195,6 +211,21 @@
     if (action === 'cancel') S.deliver(stripeEvent('customer.subscription.updated', subObject(shape, 'active', true)));
     if (action === 'resume') S.deliver(stripeEvent('customer.subscription.updated', subObject(shape, 'active', false)));
     if (action === 'fail') S.deliver(stripeEvent('customer.subscription.updated', subObject(shape, 'past_due', row.cancel_at_period_end)));
+    // The provider gives up retrying the card. billing-lifecycle.js: access ends now.
+    if (action === 'unpaid') S.deliver(stripeEvent('customer.subscription.updated', subObject(shape, 'unpaid', false)));
+  };
+  // A payment event that was held up and arrives late: it says `status`, but it
+  // was created `daysAgo` days back, before the newest one already applied.
+  // The newest state must win. Returns what the "webhook" answered.
+  S.sendOld = function (subId, status, daysAgo) {
+    const row = S.db.subs.filter(function (s) { return s.stripe_subscription_id === subId; })[0];
+    if (!row) return 'no_such_subscription';
+    const shape = { user_id: row.user_id, stripe_subscription_id: subId, offer_id: row.offer_id, period_end: row.period_end };
+    const ev = stripeEvent('customer.subscription.updated', subObject(shape, status, false));
+    ev.created = Math.floor((S.now() - daysAgo * DAY) / 1000);
+    const r = S.deliver(ev);
+    note('A payment event from ' + daysAgo + ' days ago arrived late (' + status + '). Answer: ' + r + '.');
+    return r;
   };
   // Moving the clock is the only thing that "happens" on its own: when a paid
   // period ends, the provider either renews it or, if cancelled or unpaid,
@@ -226,10 +257,12 @@
     if (name !== 'stripe-checkout') return { data: null, error: { message: 'unknown' } };
     const offer = E.offer(body.offer);
     if (!offer) return { data: { error: 'unknown_offer' }, error: { message: 'unknown_offer' } };
+    // Same refusal as the real checkout function: nothing built, nothing sold.
+    if (!E.offerOnSale(offer)) return { data: { error: 'not_on_sale' }, error: { message: 'not_on_sale' } };
     if (offer.kind === 'one_time') {
       const id = Number(body.event_id);
       if (!BRIEFS.some(function (b) { return b.event_id === id; })) return { data: { error: 'no_published_brief' }, error: { message: 'x' } };
-      if (A.canReadBrief(S.stateFor(u), id, S.now()).via === 'event_purchase' || liveSubHas(u, 'fight')) return { data: { error: 'already_has_access' }, error: { message: 'x' } };
+      if (A.canReadBrief(S.stateFor(u), id, S.now()).via === 'event_purchase' || liveSubHas(u, 'brief')) return { data: { error: 'already_has_access' }, error: { message: 'x' } };
       return { data: { url: 'sim://checkout?offer=event_brief&event_id=' + id }, error: null };
     }
     if (offer.grants.every(function (p) { return liveSubHas(u, p); })) return { data: { error: 'already_subscribed' }, error: { message: 'x' } };

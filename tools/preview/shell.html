@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cannon Fight Lab — membership preview</title>
-<meta name="claude:search" content="A clickable preview of the Cannon Fight Lab membership pages: pricing, sign-up, the member page and a sample research brief. You create a pretend account, start a 14-day trial, make pretend purchases and move a pretend clock forward to see what expires. Dark page with a control bar on top. Nothing in it is real: no accounts, no payments, fictitious fighters, and the prices are proposals.">
+<meta name="claude:search" content="A clickable preview of the Cannon Fight Lab membership pages: pricing, sign-up, the member page and a sample research brief. You create a pretend account, start a 14-day trial, make pretend purchases and move a pretend clock forward to see what expires. Three proposed products (Market Lab Pro, Fight Lab Pro, Intelligence Brief), an All Access bundle and a single-event brief; a product with nothing built in it cannot be bought. Dark page with a control bar on top. Nothing in it is real: no accounts, no payments, fictitious fighters, and the prices are proposals.">
 <style>
   :root { --bg:#060708; --panel:#0d1015; --line:#252c36; --text:#eef2f6; --text2:#9aa4b0; --signal:#ff4d3d; --probe:#2fdccb; --amber:#ffb547; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
   body { display: flex; flex-direction: column; }
   .bar { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 14px; }
@@ -158,7 +159,9 @@
           (live ? '<div class="acts">' +
             (s.cancel_at_period_end ? '<button data-act="resume" data-sub="' + esc(s.stripe_subscription_id) + '">Keep subscription</button>'
               : '<button data-act="cancel" data-sub="' + esc(s.stripe_subscription_id) + '">Cancel subscription</button>') +
-            '<button data-act="fail" data-sub="' + esc(s.stripe_subscription_id) + '">Pretend the next card payment fails</button></div>' : '') + '</li>';
+            (s.status === 'past_due'
+              ? '<button data-act="unpaid" data-sub="' + esc(s.stripe_subscription_id) + '">Pretend the card is never fixed</button>'
+              : '<button data-act="fail" data-sub="' + esc(s.stripe_subscription_id) + '">Pretend the next card payment fails</button>') + '</div>' : '') + '</li>';
       }).join('') || '<li>No subscriptions. One-time purchases are not managed here: they never renew.</li>') +
       '</ul><div class="acts"><button class="primary" id="portalBack">Back to Cannon Fight Lab</button></div></div>';
     pay.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { S.portal(b.dataset.act, b.dataset.sub); showPortal(); });

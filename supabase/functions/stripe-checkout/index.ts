@@ -36,11 +36,22 @@ const CHECKOUT_BLOCKERS = [
 // purchase: 'payment' can never renew, because Stripe creates no subscription
 // for it. The price ids come from this function's own secrets.
 const OFFERS: Record<string, { mode: 'subscription' | 'payment'; grants: string[]; secrets: string[] }> = {
-  market_monthly:     { mode: 'subscription', grants: ['market'],          secrets: ['STRIPE_PRICE_MARKET_MONTHLY'] },
-  fight_monthly:      { mode: 'subscription', grants: ['fight'],           secrets: ['STRIPE_PRICE_FIGHT_MONTHLY'] },
-  all_access_monthly: { mode: 'subscription', grants: ['market', 'fight'], secrets: ['STRIPE_PRICE_ALL_ACCESS_MONTHLY', 'STRIPE_PRICE_ID'] },
-  event_brief:        { mode: 'payment',      grants: [],                  secrets: ['STRIPE_PRICE_EVENT_BRIEF'] },
+  market_monthly:     { mode: 'subscription', grants: ['market'],                   secrets: ['STRIPE_PRICE_MARKET_MONTHLY'] },
+  fight_monthly:      { mode: 'subscription', grants: ['fight'],                    secrets: ['STRIPE_PRICE_FIGHT_MONTHLY'] },
+  brief_monthly:      { mode: 'subscription', grants: ['brief'],                    secrets: ['STRIPE_PRICE_BRIEF_MONTHLY'] },
+  all_access_monthly: { mode: 'subscription', grants: ['market', 'fight', 'brief'], secrets: ['STRIPE_PRICE_ALL_ACCESS_MONTHLY', 'STRIPE_PRICE_ID'] },
+  // Carried over from D-034; not in the 2026-12-14 proposal (D-036). Kept
+  // working until the owner says keep or drop.
+  event_brief:        { mode: 'payment',      grants: [],                           secrets: ['STRIPE_PRICE_EVENT_BRIEF'] },
 };
+
+// Offers with nothing built behind them. Mirrors entitlements.js: an offer is
+// on sale only when a product it unlocks has something in `available_now`.
+// Fight Lab Pro has no paid-only capability today, so it is refused by name
+// even with checkout on and a price configured. Remove an entry only in the
+// pull request that ships the capability; tests/product-offers.test.js checks
+// this list against entitlements.js.
+const NOT_ON_SALE = ['fight_monthly'];
 
 const CORS = {
   'Access-Control-Allow-Origin': 'https://cannonfightlab.com',
@@ -76,6 +87,7 @@ Deno.serve(async (req: Request) => {
   const offerId = String(body?.offer ?? '');
   const offer = OFFERS[offerId];
   if (!offer) return json({ error: 'unknown_offer' }, 400);
+  if (NOT_ON_SALE.includes(offerId)) return json({ error: 'not_on_sale' }, 409);
 
   // ---- GATE 2: fail closed without configuration --------------------------
   // Everything below is unreachable today. It is written, and tested, so that

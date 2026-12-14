@@ -1,6 +1,37 @@
 # Stripe setup runbook — from no account to the first real subscription
 
-> **Read this first — changed 2026-12-07 ([D-034](../../coordination/DECISIONS.md)).**
+> **Read this first — changed 2026-12-14 ([D-036](../../coordination/DECISIONS.md)).**
+> The proposed structure is now **three products and five offers**, so a test
+> run needs **five test prices**. Nothing here has been run against Stripe, no
+> price is approved, and checkout stays off (T-054, T-048).
+>
+> | offer | Stripe price type | proposed amount (TEST mode only) | function secret |
+> |---|---|---|---|
+> | Market Lab Pro (`market_monthly`) | recurring, monthly | 7.99 USD | `STRIPE_PRICE_MARKET_MONTHLY` |
+> | Fight Lab Pro (`fight_monthly`) | recurring, monthly | 9.99 USD | `STRIPE_PRICE_FIGHT_MONTHLY` |
+> | Intelligence Brief (`brief_monthly`) | recurring, monthly | 14.99 USD | `STRIPE_PRICE_BRIEF_MONTHLY` |
+> | All Access (`all_access_monthly`) | recurring, monthly | 24.99 USD | `STRIPE_PRICE_ALL_ACCESS_MONTHLY` (or the older `STRIPE_PRICE_ID`) |
+> | Single-event brief (`event_brief`) | **one-time**, not recurring | 5.00 USD | `STRIPE_PRICE_EVENT_BRIEF` |
+>
+> - These amounts are **proposals**. Create them in **test mode** only. A live
+>   price is created in the same pull request that copies `proposed_cents` into
+>   `amount_cents` in `entitlements.js` (T-109), and not before.
+> - **Fight Lab Pro cannot be bought even with its price set.** Nothing
+>   paid-only is built for it, so `stripe-checkout` refuses it by name
+>   (`not_on_sale`). Create its test price only if you want the webhook to
+>   recognise a hand-made test subscription.
+> - The single-event brief is **carried over from D-034** and is not in the
+>   2026-12-14 proposal. It still works. Keeping or dropping it is the owner's
+>   call.
+> - The webhook maps each recurring price back to its offer. A price it does
+>   not know grants nothing.
+> - Set all five the same way as step 5 below, e.g.
+>   `supabase secrets set --project-ref <ref> STRIPE_PRICE_BRIEF_MONTHLY=price_...`
+> - `build/stripe-test-e2e.js` checks that each price variable that is set
+>   looks like a price id, and still refuses any live key.
+
+> **Earlier note, 2026-12-07 (D-034) — superseded by the table above where
+> they differ.**
 > The checkout function now sells **four** offers, each from its own price
 > secret: `STRIPE_PRICE_MARKET_MONTHLY`, `STRIPE_PRICE_FIGHT_MONTHLY`,
 > `STRIPE_PRICE_ALL_ACCESS_MONTHLY` (recurring, monthly) and

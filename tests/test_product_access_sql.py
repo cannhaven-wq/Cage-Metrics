@@ -178,9 +178,9 @@ class TestProductAccessDraft(PostgresCase):
                 if p["refunded"]:
                     self.assertEqual(self.as_service(f"select public.billing_refund_event_purchase('pi_{i}_{j}')"), "refunded")
             row = self.last(self.as_user(uid,
-                "select has_market, has_fight, public.current_user_can_read_brief(1), "
+                "select has_market, has_fight, has_brief, public.current_user_can_read_brief(1), "
                 "public.current_user_can_read_brief(2), entitlement = 'pro', trial_available from public.v_my_access"))
-            got = dict(zip(["market", "fight", "brief_1", "brief_2", "pro", "trial_available"],
+            got = dict(zip(["market", "fight", "brief", "brief_1", "brief_2", "pro", "trial_available"],
                            [v == "t" for v in row.split("|")]))
             self.assertEqual(got, c["expect"], c["name"])
 
@@ -190,7 +190,8 @@ class TestProductAccessDraft(PostgresCase):
         self.assertFalse(self.has(uid, "market"))
         out = self.last(self.as_user(uid, "select outcome, expires_at - started_at from public.start_trial()"))
         self.assertEqual(out, "started|14 days")
-        self.assertTrue(self.has(uid, "market") and self.has(uid, "fight"))
+        self.assertTrue(self.has(uid, "market") and self.has(uid, "fight") and self.has(uid, "brief"))
+        self.assertEqual(self.last(self.as_user(uid, "select entitlement from public.v_my_access")), "pro")
         first = self.last(self.as_user(uid, "select trial_expires_at from public.v_my_access"))
         again = self.last(self.as_user(uid, "select outcome, expires_at from public.start_trial()"))
         self.assertEqual(again, "already_used|" + first, "a second start moved the expiry date")
@@ -207,6 +208,7 @@ class TestProductAccessDraft(PostgresCase):
                 "expires_at = expires_at - interval '15 days'")
         self.assertFalse(self.has(uid, "market"))
         self.assertFalse(self.has(uid, "fight"))
+        self.assertFalse(self.has(uid, "brief"))
         self.assertEqual(self.last(self.as_user(uid, "select entitlement, trial_available from public.v_my_access")), "free|f")
         self.assertEqual(self.last(self.as_user(uid, "select outcome from public.start_trial()")), "already_used",
                          "an expired trial could be started again")
@@ -228,7 +230,7 @@ class TestProductAccessDraft(PostgresCase):
             "update public.product_trials set expires_at = now() + interval '900 days'",
             "truncate public.product_trials",
             f"insert into public.product_subscriptions (user_id, stripe_subscription_id, offer_id, products, status, access_until, last_event_at) "
-            f"values ('{uid}', 'sub_fake', 'all_access_monthly', array['market','fight'], 'active', now() + interval '900 days', now())",
+            f"values ('{uid}', 'sub_fake', 'all_access_monthly', array['market','fight','brief'], 'active', now() + interval '900 days', now())",
             "truncate public.product_subscriptions",
             f"insert into public.event_purchases (user_id, event_id, stripe_checkout_session_id) values ('{uid}', 1, 'cs_fake')",
             f"select public.billing_apply_subscription('{uid}', 'sub_fake', 'cus', 'all_access_monthly', 'active', now() + interval '900 days', false, now())",
@@ -250,13 +252,27 @@ class TestProductAccessDraft(PostgresCase):
     # -- each purchase grants the right access --------------------------------
     def test_each_subscription_grants_exactly_its_products(self):
         self.su(BRIEF)
-        for offer, market, fight in (("market_monthly", True, False), ("fight_monthly", False, True),
-                                     ("all_access_monthly", True, True)):
+        for offer, market, fight, brief in (("market_monthly", True, False, False), ("fight_monthly", False, True, False),
+                                            ("brief_monthly", False, False, True),
+                                            ("all_access_monthly", True, True, True)):
             self._n += 1
             uid = self.member(f"00000000-0000-0000-0000-00000000aa0{self._n}")
             self.assertEqual(self.sub(uid, f"sub_{offer}", offer, "active", 30), "applied")
-            self.assertEqual((self.has(uid, "market"), self.has(uid, "fight")), (market, fight), offer)
-            self.assertEqual(self.brief_rows(uid), 1 if fight else 0, offer)
+            self.assertEqual((self.has(uid, "market"), self.has(uid, "fight"), self.has(uid, "brief")),
+                             (market, fight, brief), offer)
+            self.assertEqual(self.brief_rows(uid), 1 if brief else 0, offer)
+            self.assertEqual(self.last(self.as_user(uid, "select entitlement from public.v_my_access")),
+                             "pro" if (market and fight and brief) else "free", offer)
+
+    def test_the_stored_products_must_match_the_offer(self):
+        # A row claiming more than its offer grants cannot exist, even written
+        # by the table owner: the CHECK compares it with cfl_offer_products().
+        uid = self.member()
+        self.psql("insert into public.product_subscriptions (user_id, stripe_subscription_id, offer_id, products, status, access_until, last_event_at) "
+                  f"values ('{uid}', 'sub_bad', 'fight_monthly', array['fight','brief'], 'active', now() + interval '30 days', now())",
+                  db=self.db, expect_error=True)
+        self.assertEqual(self.su("select public.cfl_offer_products('brief_monthly')"), "{brief}")
+        self.assertEqual(self.su("select public.cfl_offer_products('all_access_monthly')"), "{market,fight,brief}")
 
     def test_an_offer_the_database_does_not_sell_grants_nothing(self):
         uid = self.member()
@@ -311,7 +327,7 @@ class TestProductAccessDraft(PostgresCase):
         self.assertEqual(self.su("select count(*) from public.event_purchases"), "1", "a repeated payment event duplicated the purchase")
         self.assertEqual(self.su("select count(*) from public.product_subscriptions"), "0", "a one-off purchase created a subscription")
         self.assertEqual(self.su("select count(*) from public.product_trials"), "0")
-        self.assertFalse(self.has(uid, "fight"), "a one-off purchase granted the whole product")
+        self.assertFalse(self.has(uid, "brief"), "a one-off purchase granted the whole product")
         self.assertEqual(self.brief_rows(uid, 1), 1)
         self.assertEqual(self.last(self.as_user(uid, "select public.current_user_can_read_brief(2)")), "f")
         self.assertEqual(self.last(self.as_user(uid, "select entitlement from public.v_my_access")), "free")
@@ -327,12 +343,15 @@ class TestProductAccessDraft(PostgresCase):
         free, market_only, fight, trial = (self.member(), self.member(OTHER),
                                            self.member("00000000-0000-0000-0000-0000000000c3"),
                                            self.member("00000000-0000-0000-0000-0000000000c4"))
+        fight_lab = self.member("00000000-0000-0000-0000-0000000000c5")
         self.sub(market_only, "sub_mk", "market_monthly", "active", 30)
-        self.sub(fight, "sub_ft", "fight_monthly", "active", 30)
+        self.sub(fight, "sub_ft", "brief_monthly", "active", 30)
+        self.sub(fight_lab, "sub_fl", "fight_monthly", "active", 30)
+        self.assertEqual(self.brief_rows(fight_lab), 0, "Fight Lab Pro opened a brief")
         self.as_user(trial, "select * from public.start_trial()")
         self.assertEqual(self.brief_rows(None), 0, "a logged-out visitor read the full brief")
         self.assertEqual(self.brief_rows(free), 0, "a free member read the full brief")
-        self.assertEqual(self.brief_rows(market_only), 0, "Market Intelligence opened a Fight Intelligence brief")
+        self.assertEqual(self.brief_rows(market_only), 0, "Market Lab Pro opened a brief")
         self.assertEqual(self.brief_rows(fight), 1)
         self.assertEqual(self.brief_rows(trial), 1)
         self.assertNotIn("PAID-TEXT", self.as_user(free, "select * from public.v_event_brief_index"),
@@ -359,13 +378,16 @@ class TestProductAccessDraft(PostgresCase):
     # -- Market Intelligence ----------------------------------------------------
     def test_market_history_older_than_14_days_needs_the_market_product(self):
         free, market, fight = self.member(), self.member(OTHER), self.member("00000000-0000-0000-0000-0000000000c3")
+        brief = self.member("00000000-0000-0000-0000-0000000000c4")
         self.sub(market, "sub_mk", "market_monthly", "active", 30)
         self.sub(fight, "sub_ft", "fight_monthly", "active", 30)
+        self.sub(brief, "sub_br", "brief_monthly", "active", 30)
         for view in ("v_market_fight_chart_series", "v_market_fight_chart_books"):
             count = lambda uid: int(self.last(self.as_user(uid, f"select count(*) from public.{view}")))
             self.assertEqual(count(None), 1, view + ": logged out should see the recent row only")
             self.assertEqual(count(free), 1, view)
-            self.assertEqual(count(fight), 1, view + ": Fight Intelligence opened market history")
+            self.assertEqual(count(fight), 1, view + ": Fight Lab Pro opened market history")
+            self.assertEqual(count(brief), 1, view + ": the Intelligence Brief opened market history")
             self.assertEqual(count(market), 2, view)
         # drawn, not switched on: the ungated view still answers everybody
         self.assertEqual(int(self.last(self.as_user(free, "select count(*) from public.v_fight_chart_series"))), 2)
@@ -375,7 +397,7 @@ class TestProductAccessDraft(PostgresCase):
         self.su(f"insert into auth.users (id) values ('{NEW}'); insert into public.profiles (id) values ('{NEW}')")
         self.assertEqual(self.su(f"select beta_premium from public.profiles where id = '{NEW}'"), "f")
         beta = self.member(BETA, beta=True)
-        self.assertTrue(self.has(beta, "market") and self.has(beta, "fight"))
+        self.assertTrue(self.has(beta, "market") and self.has(beta, "fight") and self.has(beta, "brief"))
         self.assertEqual(self.last(self.as_user(beta, "select entitlement from public.v_my_billing")), "pro")
 
     def test_the_account_page_view_follows_the_subscription(self):

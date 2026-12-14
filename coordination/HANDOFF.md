@@ -11,6 +11,43 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-14 — Three products and five offers: the preview rebuilt to the new proposal (D-036)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-14
+
+- **Asked for:** the unmerged membership preview changed to the owner's new
+  proposal: Market Lab Pro, Fight Lab Pro, Intelligence Brief, All Access, a
+  14-day trial. Proposed, not approved. No unfinished capability advertised,
+  nothing free removed, no paywall added, nothing live.
+- **Done, on the branch only:** three product keys (`market`, `fight`,
+  `brief`); reading a brief moved from `fight` to `brief`; five offers as
+  proposals with every approved price still empty; pages, the access rule, the
+  database draft, the three payment functions, the runbook, the preview and
+  the tests all follow the same shape.
+- **What exists, said plainly on the pricing page:** Market Lab Pro has longer
+  history, and it is open to everyone today because the gate is off. Fight Lab
+  Pro has nothing paid-only, so it is "not on sale yet" with no buy button.
+  The Intelligence Brief has the brief itself; none is published and there is
+  no weekly schedule, no talking points and no download yet.
+- **Left free:** watchlists (shown as free today), alerts, and everything that
+  was free before.
+- **Not verified:** anything involving Stripe (no key has ever existed), and
+  the database draft on production (it is unapplied; it was run on a throwaway
+  Postgres). Whether a Cannon Card Brief email has ever gone out was read from
+  the repository (no sending key is set), not from production.
+- **Walk results:** `tools/preview/last-walk-results.json`.
+
+## Next action
+
+Owner: open the preview pricing page and answer four things. (1) Are the five
+proposed prices right (T-109)? (2) Does the single-event brief stay, now that
+it is not in the proposal? (3) Should Fight Lab Pro be listed before anything
+is built for it, and what should be built? (4) May the Intelligence Brief be
+offered before a brief is published and a schedule exists (T-112)? Claude's
+next buildable step, needing no decision: none on this branch; T-113 on main.
+
 ## 2026-12-08 — First Fight Intelligence brief: UFC 335, saved as a draft
 
 **From:** Claude

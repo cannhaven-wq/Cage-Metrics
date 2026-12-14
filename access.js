@@ -1,8 +1,8 @@
 /* ==========================================================================
    access.js — which products a member holds right now, and why.
 
-   PLAIN ENGLISH: a member can hold Market Intelligence, Fight Intelligence,
-   both, or neither. Access comes from one of four places — the beta grant, a
+   PLAIN ENGLISH: a member can hold Market Lab Pro, Fight Lab Pro, the
+   Intelligence Brief, any mix of them, or none. Access comes from one of four places — the beta grant, a
    running 14-day trial, a paid subscription, or a one-off purchase of a single
    event's brief. This file states that rule once, as a pure function, so the
    member page, the preview and the tests all read the same thing.
@@ -20,7 +20,7 @@
        - a subscription that includes P has access_until > T   (via 'subscription')
        - the trial exists and trial.expires_at > T         (via 'trial')
      may read event E's brief when:
-       - has product 'fight', or
+       - has product 'brief', or
        - bought E's brief and it was not refunded          (via 'event_purchase')
 
    `access_until` is written by the Stripe webhook from billing-lifecycle.js:
@@ -36,7 +36,7 @@
 
   const A = {};
 
-  A.PRODUCTS = ['market', 'fight'];
+  A.PRODUCTS = ['market', 'fight', 'brief'];
   A.TRIAL_DAYS = 14;
 
   function ms(v) {
@@ -76,8 +76,8 @@
   A.hasProduct = function (state, product, now) { return A.productAccess(state, product, now).has; };
 
   A.canReadBrief = function (state, eventId, now) {
-    const fight = A.productAccess(state, 'fight', now);
-    if (fight.has) return { allowed: true, via: fight.via, until: fight.until };
+    const brief = A.productAccess(state, 'brief', now);
+    if (brief.has) return { allowed: true, via: brief.via, until: brief.until };
     const bought = ((state && state.event_purchases) || []).some(p =>
       p && String(p.event_id) === String(eventId) && !p.refunded_at);
     return bought
@@ -118,7 +118,7 @@
     } catch (e) { return new Date(t).toISOString().slice(0, 10); }
   };
 
-  const PRODUCT_NAME = { market: 'Market Intelligence', fight: 'Fight Intelligence' };
+  const PRODUCT_NAME = { market: 'Market Lab Pro', fight: 'Fight Lab Pro', brief: 'Intelligence Brief' };
   A.productName = function (key) { return PRODUCT_NAME[key] || key; };
 
   /* ----------------------------------------------------------------------
@@ -161,13 +161,13 @@
                body: 'You have everything while CFL is in beta. Nothing is charged and no card is on file.' };
     }
     if (paid.length === A.PRODUCTS.length) {
-      return { kind: 'paid', head: 'All Access', body: 'You have both products.' };
+      return { kind: 'paid', head: 'All Access', body: 'You have all three products.' };
     }
     if (paid.length) {
       return { kind: 'paid', head: paid.map(A.productName).join(' + '),
                body: ts.status === 'active'
                  ? 'Your trial still covers the rest until ' + A.formatDay(ts.expiresAt) + '.'
-                 : 'You can add the other product any time.' };
+                 : 'You can add another product any time.' };
     }
     if (ts.status === 'active') {
       return { kind: 'trial', head: 'All Access trial',

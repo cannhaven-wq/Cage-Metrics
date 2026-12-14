@@ -3,7 +3,8 @@
 
    Prices are T-067, an owner decision (CRITICAL_GATES item 7), and none is
    approved. The owner PROPOSED four on 2026-12-07 "subject to owner approval
-   before live sales". So entitlements.js::OFFERS holds the proposal in
+   before live sales", and a new set on 2026-12-14: "These prices and
+   entitlements are proposed, not approved for live publication" (D-036). So entitlements.js::OFFERS holds the proposal in
    `proposed_cents`, which only the preview build draws, and null in
    `amount_cents`, which is all a live page reads. These assertions make three
    failures impossible to ship by accident:
@@ -40,10 +41,11 @@ const NONZERO_DOLLARS = /\$\s*(?!0(?:\.0+)?\b)\d/;
 
 /* ----------------------------------------------------------- the config */
 
-// The owner's proposed starting prices, 2026-12-07, in cents. PROPOSED: they
+// The owner's proposed prices, 2026-12-14 (D-036), in cents. event_brief is
+// carried over from the 2026-12-07 proposal (D-034); it is not in the new one. PROPOSED: they
 // live in `proposed_cents`, which no live page reads. Changing a proposal, or
 // approving one into `amount_cents`, is a deliberate edit to this table too.
-const PROPOSED = { market_monthly: 700, fight_monthly: 1200, all_access_monthly: 1500, event_brief: 500 };
+const PROPOSED = { market_monthly: 799, fight_monthly: 999, brief_monthly: 1499, all_access_monthly: 2499, event_brief: 500 };
 
 t('every offer has an id, a name, a kind — and NO approved price', () => {
   ok(Array.isArray(E.OFFERS) && E.OFFERS.length >= 1, 'no OFFERS in entitlements.js');
@@ -67,7 +69,10 @@ t('the proposed prices are the ones the owner proposed, and are only ever a prop
     eq(o.proposed_cents, PROPOSED[o.id], o.id + ' proposed price');
     ok(/\(proposed\)$/.test(E.proposedPriceLabel(o)), o.id + ': a proposed price is printed without the word "proposed"');
   });
-  eq(E.proposedPriceLabel(E.offer('market_monthly')), '$7 / month (proposed)', 'market');
+  eq(E.proposedPriceLabel(E.offer('market_monthly')), '$7.99 / month (proposed)', 'market');
+  eq(E.proposedPriceLabel(E.offer('fight_monthly')), '$9.99 / month (proposed)', 'fight');
+  eq(E.proposedPriceLabel(E.offer('brief_monthly')), '$14.99 / month (proposed)', 'brief');
+  eq(E.proposedPriceLabel(E.offer('all_access_monthly')), '$24.99 / month (proposed)', 'all access');
   eq(E.proposedPriceLabel(E.offer('event_brief')), '$5 once (proposed)', 'single event');
   eq(E.proposedPriceLabel({ proposed_cents: null }), 'Price not set', 'no proposal');
 });

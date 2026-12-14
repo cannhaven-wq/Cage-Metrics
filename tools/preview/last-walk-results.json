@@ -1,0 +1,135 @@
+{
+  "what": "tests/browser/membership-preview.walk.js — the membership preview clicked through in Chromium",
+  "proves": "the pages, the wording and the shared rules (access.js, billing-lifecycle.js) on a pretend backend",
+  "does_not_prove": "database enforcement (tests/test_product_access_sql.py does) or anything about Stripe itself",
+  "structure": "D-036, proposed 2026-12-14, not approved for live publication",
+  "passed": 25,
+  "failed": 0,
+  "scenarios": [
+    {
+      "group": "a visitor who has not signed up",
+      "scenario": "pricing: five offers, each marked as a proposal, and it says which ones renew",
+      "result": "pass"
+    },
+    {
+      "group": "a visitor who has not signed up",
+      "scenario": "pricing: Fight Lab Pro is \"not on sale yet\" with no buy button, even in the preview",
+      "result": "pass"
+    },
+    {
+      "group": "a visitor who has not signed up",
+      "scenario": "pricing: features are only what is built; the rest sits under \"Not available yet\"",
+      "result": "pass"
+    },
+    {
+      "group": "a visitor who has not signed up",
+      "scenario": "signed out: a brief shows the free sample, the sources and the limits, then the paywall",
+      "result": "pass"
+    },
+    {
+      "group": "a visitor who has not signed up",
+      "scenario": "signed out: the pretend database hands over no locked brief and no old market history",
+      "result": "pass"
+    },
+    {
+      "group": "the trial",
+      "scenario": "signing up lands on the member page, with the trial offered and nothing started",
+      "result": "pass"
+    },
+    {
+      "group": "the trial",
+      "scenario": "trial start: all three products, the end date shown, and no card asked for",
+      "result": "pass"
+    },
+    {
+      "group": "the trial",
+      "scenario": "one trial per account: a second start is refused",
+      "result": "pass"
+    },
+    {
+      "group": "the trial",
+      "scenario": "trial day 13: still on, and the page says 1 day left",
+      "result": "pass"
+    },
+    {
+      "group": "the trial",
+      "scenario": "trial day 15: back to free, nothing charged, no second trial offered",
+      "result": "pass"
+    },
+    {
+      "group": "buying one event",
+      "scenario": "single-event brief: one payment, that brief only, and no subscription",
+      "result": "pass"
+    },
+    {
+      "group": "buying one event",
+      "scenario": "duplicate payment event (one-time): no second purchase, and the brief stays readable",
+      "result": "pass"
+    },
+    {
+      "group": "buying each subscription",
+      "scenario": "Market Lab Pro: older market history opens; no brief; nothing else",
+      "result": "pass"
+    },
+    {
+      "group": "buying each subscription",
+      "scenario": "Fight Lab Pro: cannot be bought; a hand-made subscription opens no brief and no market history",
+      "result": "pass"
+    },
+    {
+      "group": "buying each subscription",
+      "scenario": "Intelligence Brief: every brief opens; older market history does not",
+      "result": "pass"
+    },
+    {
+      "group": "buying each subscription",
+      "scenario": "All Access: all three products, every brief, older market history",
+      "result": "pass"
+    },
+    {
+      "group": "buying each subscription",
+      "scenario": "duplicate payment event (subscription): still one subscription",
+      "result": "pass"
+    },
+    {
+      "group": "cancelling and failed payments",
+      "scenario": "cancel: access runs to the end of the paid month, then stops, and never renews",
+      "result": "pass"
+    },
+    {
+      "group": "cancelling and failed payments",
+      "scenario": "an uncancelled subscription renews on its own",
+      "result": "pass"
+    },
+    {
+      "group": "cancelling and failed payments",
+      "scenario": "failed payment (past due): access is kept to the end of the paid period, then stops",
+      "result": "pass"
+    },
+    {
+      "group": "cancelling and failed payments",
+      "scenario": "failed payment (unpaid): access ends at once",
+      "result": "pass"
+    },
+    {
+      "group": "cancelling and failed payments",
+      "scenario": "delayed payment event: an older \"active\" arriving after \"unpaid\" does not reopen access",
+      "result": "pass"
+    },
+    {
+      "group": "cancelling and failed payments",
+      "scenario": "buying during the trial: told they are a subscriber, and the trial still covers the rest",
+      "result": "pass"
+    },
+    {
+      "group": "on a phone (390px wide)",
+      "scenario": "mobile: pricing fits the screen, then sign-up, trial, and a pretend checkout all work",
+      "result": "pass"
+    },
+    {
+      "group": "the preview itself",
+      "scenario": "it needs no network and throws no script errors",
+      "result": "pass"
+    }
+  ]
+}

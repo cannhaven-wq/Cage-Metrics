@@ -2230,3 +2230,92 @@ shown, back to free when it ends.
 existing beta accounts when the migration lands (T-110). When, or whether,
 checkout opens (T-066).
 
+## D-036 — Three products and five offers, proposed: the preview is rebuilt, nothing is on sale
+
+| field | value |
+|---|---|
+| date | 2026-12-14 |
+| decided by | CFL Owner, in session (a proposed commercial structure, with the words "These prices and entitlements are proposed, not approved for live publication") |
+| task | T-109, T-110, T-111, T-112, T-061, T-066, T-067, T-068, T-073 |
+| level | L3 |
+| reversible | yes — nothing was merged, deployed, applied to production or charged. The change is commits on the unmerged membership branch |
+
+(D-035 is not missing: that number is claimed by another open pull request.)
+
+**Plain version.** The owner proposed a new shape for the paid side: three
+products instead of two, with new prices. The owner's own words fix what this
+is: *"These prices and entitlements are proposed, not approved for live
+publication."* And three constraints came with it: *"Do not advertise
+unfinished capabilities. Do not remove currently free features or introduce
+paywalls without explicit approval. Implement reversible previews and
+test-mode functionality."* So the preview was rebuilt to the new shape, every
+price is still a proposal, and each product now says what is built and what is
+not. This replaces the two-product shape of D-034. It does not un-defer price
+(D-033 A3) or Stripe (D-033 A4).
+
+**What was proposed.**
+
+| offer | proposed | the proposal's description |
+|---|---|---|
+| Free | $0 | basic fighter statistics, upcoming cards, basic market overview, limited research previews, free weekly newsletter |
+| Market Lab Pro | $7.99 / month | advanced market intelligence, historical line movement, advanced sportsbook comparisons, watchlists and available market alerts |
+| Fight Lab Pro | $9.99 / month | advanced fighter comparisons, historical matchup research, advanced performance metrics, available proprietary analytical tools |
+| Intelligence Brief | $14.99 / month | weekly fight intelligence package, original statistical research, matchup-specific findings, commentator-ready talking points, historical context, downloadable research where supported |
+| All Access | $24.99 / month | everything |
+| Free trial | 14 days | complete access |
+
+**What was checked against the code, product by product.** A page may print as
+a feature only what is in `available_now`; the rest goes under "Not available
+yet" with its reason. `tests/product-offers.test.js` holds the pricing page to
+this list.
+
+| product | available now | built, not switched on | not built |
+|---|---|---|---|
+| Market Lab Pro | line-movement history older than 14 days; each sportsbook's past prices. **Both are open to everyone today**, and the page says so | the 14-day gate itself (drafted and tested, live pages still read the open views, T-061); market alerts by email (built, free, no sending key, schedule off, T-073); past-card market history in one place (view drafted, no page reads it) | "what changed since your last visit"; sportsbook comparisons beyond the price table and history |
+| Fight Lab Pro | **nothing** | nothing | paid-only fighter comparisons, historical matchup research, further performance metrics, CFL's own analytical tools. Everything in Fight Lab is free today |
+| Intelligence Brief | the complete brief for a card CFL publishes one for; every statistic sourced with its sample size; measured facts apart from CFL's reading; reported developments with a named source | a brief every week (one draft exists, none published, T-112); commentator talking points and storylines (the slot exists, none written) | downloadable research (a brief is a page); original statistical studies beyond the free Factor Lab |
+
+**What changed in the repository.**
+
+- **Three product keys:** `market`, `fight`, `brief`. Reading a brief now
+  belongs to `brief`, not `fight`. All Access and the trial grant all three. A
+  single-event purchase still opens that one event's brief.
+- **Five offers**, all as proposals (`proposed_cents`); the approved price
+  (`amount_cents`) is `null` for every one, so every live page still says
+  "Price not set". `brief_monthly` is new, with the function secret name
+  `STRIPE_PRICE_BRIEF_MONTHLY`.
+- **A product with nothing built in it cannot be bought.** Fight Lab Pro reads
+  "Not on sale yet — nothing paid-only is built" and has no buy button on any
+  page, the preview included. The checkout function refuses it by name
+  (`not_on_sale`) behind the existing refusal.
+- **Watchlists stay free and ungated.** They are listed under Free as "free for
+  everyone today", not as a Market Lab Pro feature, because selling something
+  everybody already has would be the misleading choice. Alerts are listed as
+  not available yet, since no alert email is sent.
+- **The free email is described as it is:** sign-up open, first issue not sent.
+  The proposal's "free weekly newsletter" is not printed as weekly.
+- **"Pro" in the database draft now means all three products.**
+  `current_user_entitlement()` in the unapplied draft returns `pro` only for
+  the beta grant, a legacy paid tier, or all three products together.
+- The three checkout locks are untouched: the server refuses first, every buy
+  button is `disabled` in the served HTML, and `CHECKOUT_BLOCKERS` still lists
+  T-054 and T-048.
+- The database half is still an unapplied, guarded draft
+  (`research/commercial/product_access.DRAFT.sql`).
+
+**Not decided here.**
+
+- **Any price** (T-109). The five numbers are proposals.
+- **Whether the single-event brief stays.** It is carried over from D-034 at
+  its D-034 proposed price and is **not in the 2026-12-14 proposal**. It still
+  works. The owner keeps it or drops it.
+- **Whether anything free today becomes paid.** No free feature was removed
+  and no gate was switched on. The 14-day history line (D-033 A5) is still
+  drafted and still off (T-061). Watchlist and alert limits are still deferred.
+- **Whether Fight Lab Pro should be listed at all** before something is built
+  for it, and what would be built.
+- **Whether the Intelligence Brief may be sold before a brief is published**
+  and before there is a steady schedule (T-112).
+- What happens to the existing beta accounts (T-110), and when or whether
+  checkout opens (T-066).
+

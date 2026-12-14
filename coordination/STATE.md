@@ -3,7 +3,20 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-14
+
+**Membership preview rebuilt to a new proposal, 2026-12-14 (D-036): not live.**
+The owner proposed three products instead of two: Market Lab Pro, Fight Lab
+Pro and the Intelligence Brief, plus All Access and the 14-day trial, with new
+prices, all "proposed, not approved for live publication". The unmerged
+preview now follows that shape. Each product lists only what is built today
+and names the rest as not available yet. Fight Lab Pro has nothing paid-only
+built, so it reads "not on sale yet" and cannot be bought anywhere, the
+preview included. Market Lab Pro's history is still open to everyone because
+its gate is off. No brief is published. Nothing free was removed, no gate was
+switched on, no price is set, checkout is still off behind T-054 and T-048,
+and the database draft is still unapplied. The single-event brief is carried
+over and waits on the owner. See HANDOFF 2026-12-14.
 
 **First Fight Intelligence brief, 2026-12-08: a draft, not published.** UFC
 335: Oliveira vs. Lopes (2026-12-12), all 13 fights, sits in

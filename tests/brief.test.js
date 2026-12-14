@@ -1,5 +1,5 @@
 /* ==========================================================================
-   tests/brief.test.js — a Fight Intelligence brief invents nothing.
+   tests/brief.test.js — an Intelligence Brief invents nothing.
 
    PLAIN ENGLISH: a brief is built only from rows it is handed. This test
    hands it rows and checks that every number in the output was in the input,

@@ -83,7 +83,7 @@
       case 'started': return 'Your trial has started. You have everything until ' + day + '. No card is on file and nothing will be charged.';
       case 'already_used': return 'This account has already had its trial' + (day ? ' (it ran until ' + day + ')' : '') + '. There is one per account.';
       case 'already_has_everything': return 'Your account already has everything, free during beta.';
-      case 'already_a_customer': return 'The trial is for new accounts. You can subscribe to either product any time.';
+      case 'already_a_customer': return 'The trial is for new accounts. You can subscribe to a product any time.';
       case 'not_signed_in': return 'Sign in first, then start your trial.';
       default: return 'We could not start the trial just now. Nothing was charged. Try again in a minute.';
     }
@@ -95,6 +95,7 @@
      ---------------------------------------------------------------------- */
   M.buy = async function (offerId, eventId) {
     if (!M.canCheckout()) return { ok: false, reason: 'checkout_off' };
+    if (!E.offerOnSale(E.offer(offerId))) return { ok: false, reason: 'not_on_sale' };
     if (!window.cflAuth.isSignedIn()) {
       window.location.href = '/signup.html?next=' + encodeURIComponent(window.location.pathname + window.location.search);
       return { ok: false, reason: 'not_signed_in' };
@@ -122,6 +123,7 @@
   M.buyFailText = function (reason) {
     switch (reason) {
       case 'checkout_off': return M.checkoutOffReason();
+      case 'not_on_sale': return 'This is not on sale yet. Nothing paid-only is built for it, so there is nothing to buy.';
       case 'already_subscribed': return 'You already have everything this includes.';
       case 'already_has_access': return 'You can already read this brief.';
       case 'no_published_brief': return 'This brief has not been published yet, so it cannot be bought.';
@@ -132,7 +134,8 @@
 
   /* ----------------------------------------------------------------------
      wireOffers — every [data-offer] on the page: fill the price from the
-     config, and enable the button only when checkout may be enabled.
+     config, and enable the button only when checkout may be enabled AND
+     the offer has something built behind it (entitlements.js::offerOnSale).
      The buttons are DISABLED IN THE SERVED HTML; this can only ever turn
      one on, never be the thing that turns it off.
      ---------------------------------------------------------------------- */
@@ -152,7 +155,8 @@
       const id = btn.getAttribute('data-offer');
       const r = rows[id];
       if (!r) return;
-      const live = M.canCheckout() && (r.set || E.isPreview());
+      // An offer with nothing built behind it is never live, the preview included.
+      const live = M.canCheckout() && r.on_sale && (r.set || E.isPreview());
       btn.disabled = !live;
       btn.setAttribute('aria-disabled', live ? 'false' : 'true');
       if (!live || btn._wired) return;

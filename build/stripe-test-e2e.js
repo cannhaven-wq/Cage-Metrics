@@ -22,6 +22,12 @@
 //                                        value set as the function secret
 //   STRIPE_PRICE_ID        price_...     optional: checked to be a test-mode,
 //                                        recurring, active price
+//   STRIPE_PRICE_MARKET_MONTHLY, STRIPE_PRICE_FIGHT_MONTHLY,
+//   STRIPE_PRICE_BRIEF_MONTHLY, STRIPE_PRICE_ALL_ACCESS_MONTHLY,
+//   STRIPE_PRICE_EVENT_BRIEF             optional; the five TEST prices
+//                                        (D-036). Each one that is set must
+//                                        look like a price id. The replayed
+//                                        subscription uses the all-access one.
 //   CFL_TEST_EMAIL / CFL_TEST_PASSWORD   a dedicated test member account with
 //                                        beta_premium = false (see runbook)
 //   SUPABASE_URL / SUPABASE_KEY          optional; default to the project URL
@@ -97,6 +103,11 @@ const PERIOD_END_MOVED_IN = '2025-03-31';
 
 class Refusal extends Error {}
 
+// Every price the functions can be configured with: the legacy single price
+// and one per offer in entitlements.js::OFFERS.
+const PRICE_ENV_NAMES = ['STRIPE_PRICE_ID', 'STRIPE_PRICE_MARKET_MONTHLY', 'STRIPE_PRICE_FIGHT_MONTHLY',
+  'STRIPE_PRICE_BRIEF_MONTHLY', 'STRIPE_PRICE_ALL_ACCESS_MONTHLY', 'STRIPE_PRICE_EVENT_BRIEF'];
+
 function assertTestMode(env) {
   const key = env.STRIPE_SECRET_KEY || '';
   for (const [name, value] of Object.entries(env)) {
@@ -111,8 +122,10 @@ function assertTestMode(env) {
   if (!whsec.startsWith('whsec_')) {
     throw new Refusal('STRIPE_WEBHOOK_SECRET must be the endpoint signing secret (whsec_...).');
   }
-  if (env.STRIPE_PRICE_ID && !/^price_/.test(env.STRIPE_PRICE_ID)) {
-    throw new Refusal('STRIPE_PRICE_ID does not look like a price id (price_...).');
+  for (const name of PRICE_ENV_NAMES) {
+    if (env[name] && !/^price_/.test(env[name])) {
+      throw new Refusal(name + ' does not look like a price id (price_...).');
+    }
   }
   if (!env.CFL_TEST_EMAIL || !env.CFL_TEST_PASSWORD) {
     throw new Refusal('CFL_TEST_EMAIL and CFL_TEST_PASSWORD (a dedicated test member) are required.');

@@ -146,41 +146,127 @@
   };
 
   // ---------------------------------------------------------------- products
-  // What CFL sells access TO. Two products; everything else is free.
-  // `current_user_has_product()` in Postgres decides who holds one — this list
-  // only names them for the pages.
+  // What CFL would sell access TO. Three products (owner proposal 2026-12-14,
+  // D-036); everything else is free. `current_user_has_product()` in Postgres
+  // decides who holds one — this list only names them for the pages.
+  //
+  // HONESTY ABOUT WHAT EXISTS. The proposal describes each product in broad
+  // words. The owner also said: "Do not advertise unfinished capabilities." So
+  // every product carries three lists, and tests/product-offers.test.js holds
+  // the pages to them:
+  //
+  //   available_now          built and working today. The ONLY lines a page
+  //                          may print as a feature. `free_today: true` means
+  //                          every visitor can already see it, because the
+  //                          gate that would make it paid is not switched on.
+  //   built_not_switched_on  the code exists but is not delivering. Printed
+  //                          only under "Not available yet", with the reason.
+  //   not_built              does not exist. Printed only under "Not
+  //                          available yet". Never a feature.
+  //
+  // A product whose available_now list is empty is NOT ON SALE: no buy
+  // button anywhere, the preview included. `evidence` names the file that
+  // makes the claim true, so the next reader can check it.
   E.PRODUCTS = [
-    { key: 'market', name: 'Market Intelligence',
-      what: 'Sportsbook comparisons, market movement and historical market research.',
-      includes: [
-        'Line-movement history older than 14 days',
-        'Each sportsbook’s past prices, not just today’s',
-        'Past cards’ market history'
+    { key: 'market', name: 'Market Lab Pro',
+      what: 'Longer market history: how a line moved before the last two weeks, sportsbook by sportsbook.',
+      available_now: [
+        { text: 'Line-movement history older than 14 days', free_today: true,
+          evidence: 'v_fight_chart_series, drawn by market-chart.js' },
+        { text: 'Each sportsbook’s past prices, not just today’s', free_today: true,
+          evidence: 'v_fight_chart_books, drawn by market-chart.js' }
+      ],
+      built_not_switched_on: [
+        { text: 'Paid-only access to this history', task: 'T-061',
+          why: 'the 14-day gate is drafted and tested but not switched on, so the live pages still show all of it to everyone' },
+        { text: 'Market alerts by email', task: 'T-073',
+          why: 'built and free for every account, but email delivery is not set up and the schedule is off, so no alert is sent' },
+        { text: 'Market history for past cards in one place', task: 'T-061',
+          why: 'the view is drafted; no page reads it yet' }
+      ],
+      not_built: [
+        { text: 'A “what changed since your last visit” view', why: 'nothing behind it yet' },
+        { text: 'Sportsbook comparisons beyond the price table and history above', why: 'nothing behind it yet' }
       ] },
-    { key: 'fight', name: 'Fight Intelligence',
-      what: 'Weekly commentator-ready briefs, matchup research, sourced statistics and storylines.',
-      includes: [
-        'The complete brief for every card',
-        'Every statistic with its source and sample size',
-        'Measured facts kept apart from interpretation'
+    { key: 'fight', name: 'Fight Lab Pro',
+      what: 'Deeper matchup research. Nothing paid-only is built: everything in Fight Lab is free today.',
+      available_now: [],
+      built_not_switched_on: [],
+      not_built: [
+        { text: 'Fighter comparisons beyond the free Fight Lab page', why: 'Fight Lab shows every comparison CFL has, free' },
+        { text: 'Historical matchup research', why: 'nothing behind it yet' },
+        { text: 'Performance metrics beyond the free career and late-round numbers', why: 'nothing behind it yet' },
+        { text: 'CFL’s own analytical tools', why: 'none exists; the retired forecast is not for sale' }
+      ] },
+    { key: 'brief', name: 'Intelligence Brief',
+      what: 'A research brief for a card: every fight’s measured facts, with sources, kept apart from CFL’s reading.',
+      available_now: [
+        { text: 'The complete brief for each card CFL publishes one for',
+          evidence: 'brief.js, brief.html, build/publish-brief.js; tests/brief.test.js' },
+        { text: 'Every statistic with its source and sample size',
+          evidence: 'brief.js::validate refuses an unsourced line' },
+        { text: 'Measured facts kept apart from CFL’s reading',
+          evidence: 'brief.js::compose; separate boxes in brief.html' },
+        { text: 'Reported developments, each with a named source and link',
+          evidence: 'research/briefs/*.developments.json; brief.js::validate' }
+      ],
+      built_not_switched_on: [
+        { text: 'A brief every week',
+          why: 'one brief is written as a draft and none is published; each one is read by a person before it goes out' },
+        { text: 'Commentator talking points and storylines',
+          why: 'the brief has a place for them, written and signed by a person; none has been written yet' }
+      ],
+      not_built: [
+        { text: 'Downloadable research', why: 'a brief is a page; there is no file to download' },
+        { text: 'Original statistical studies beyond the free Factor Lab', why: 'nothing behind it yet' }
       ] }
   ];
+  E.PRODUCTS.forEach(p => { p.includes = p.available_now.map(c => c.text); });
   E.PRODUCT_KEYS = E.PRODUCTS.map(p => p.key);
+
+  E.product = function (key) { return E.PRODUCTS.filter(p => p.key === key)[0] || null; };
+
+  // A product is on sale only when something built and working is in it.
+  E.productOnSale = function (key) {
+    const p = E.product(key);
+    return !!p && p.available_now.length > 0;
+  };
+
+  // What a page may say under "Not available yet": both lists, with reasons.
+  E.notYet = function (key) {
+    const p = E.product(key);
+    return p ? p.built_not_switched_on.concat(p.not_built) : [];
+  };
 
   // What stays free whatever anyone buys. The pricing page prints this list.
   E.ALWAYS_FREE = [
-    'The current card, every fight, with today’s prices',
+    'The current card, every fight, with today’s prices at every sportsbook',
+    'Line movement for the last 14 days',
+    'Every fighter and event page, and Fight Lab for every matchup',
     'A sample section of every brief',
     'The Factor Lab, methodology and the Proof Center',
     'The public research record, including what failed'
   ];
 
+  // Free for everyone TODAY, and not promised either way. The 2026-12-14
+  // proposal lists watchlists and alerts under Market Lab Pro; they are free
+  // now, the owner said not to paywall a free feature without approval, and
+  // alert limits are deferred (D-033 A5). So the page says "free today" and
+  // nothing more. The email line says only what is true: the sign-up works
+  // and no issue has gone out (no sending key is configured).
+  E.FREE_TODAY = [
+    'Watchlists for the fights you follow (free for everyone today)',
+    'The Cannon Card Brief email: sign-up is open, and the first issue has not been sent yet'
+  ];
+
   // ------------------------------------------------------------------ offers
-  // What a visitor can buy. TWO PRICE FIELDS, ON PURPOSE:
+  // What a visitor could buy. TWO PRICE FIELDS, ON PURPOSE:
   //
-  //   proposed_cents  the owner's proposed starting price (2026-12-07). It is
-  //                   a proposal. It is drawn ONLY by the preview build, with
-  //                   the word "proposed" beside it. No live page reads it.
+  //   proposed_cents  the owner's proposed price (2026-12-14, D-036: "These
+  //                   prices and entitlements are proposed, not approved for
+  //                   live publication"). It is drawn ONLY by the preview
+  //                   build, with the word "proposed" beside it. No live page
+  //                   reads it.
   //   amount_cents    the approved price. NULL until the owner approves it
   //                   (T-067, CRITICAL_GATES item 7). Live pages read this
   //                   field and nothing else, so they say "Price not set".
@@ -194,27 +280,45 @@
   // in `payment` mode and tests/product-offers.test.js pins that.
   E.PRICE_DECISION = 'T-067';
   E.OFFERS = [
-    { id: 'market_monthly', name: 'Market Intelligence', kind: 'recurring', interval: 'month',
-      grants: ['market'], proposed_cents: 700, amount_cents: null, currency: 'usd',
+    { id: 'market_monthly', name: 'Market Lab Pro', kind: 'recurring', interval: 'month',
+      grants: ['market'], proposed_cents: 799, amount_cents: null, currency: 'usd',
       stripe_price_secret: 'STRIPE_PRICE_MARKET_MONTHLY' },
-    { id: 'fight_monthly', name: 'Fight Intelligence', kind: 'recurring', interval: 'month',
-      grants: ['fight'], proposed_cents: 1200, amount_cents: null, currency: 'usd',
+    { id: 'fight_monthly', name: 'Fight Lab Pro', kind: 'recurring', interval: 'month',
+      grants: ['fight'], proposed_cents: 999, amount_cents: null, currency: 'usd',
       stripe_price_secret: 'STRIPE_PRICE_FIGHT_MONTHLY' },
+    { id: 'brief_monthly', name: 'Intelligence Brief', kind: 'recurring', interval: 'month',
+      grants: ['brief'], proposed_cents: 1499, amount_cents: null, currency: 'usd',
+      stripe_price_secret: 'STRIPE_PRICE_BRIEF_MONTHLY' },
     { id: 'all_access_monthly', name: 'All Access', kind: 'recurring', interval: 'month',
-      grants: ['market', 'fight'], proposed_cents: 1500, amount_cents: null, currency: 'usd',
+      grants: ['market', 'fight', 'brief'], proposed_cents: 2499, amount_cents: null, currency: 'usd',
       // STRIPE_PRICE_ID is the name the first checkout build used; the function
       // still accepts it for this offer so the runbook stays true.
       stripe_price_secret: 'STRIPE_PRICE_ALL_ACCESS_MONTHLY', legacy_price_secret: 'STRIPE_PRICE_ID' },
+    // CARRIED OVER FROM D-034. The single-event brief is NOT in the 2026-12-14
+    // proposal. It is kept working, at its D-034 proposed price, until the
+    // owner says keep or drop (D-036, "not decided").
     { id: 'event_brief', name: 'Single-event brief', kind: 'one_time', interval: null,
       grants: [], grants_event_brief: true, proposed_cents: 500, amount_cents: null, currency: 'usd',
-      stripe_price_secret: 'STRIPE_PRICE_EVENT_BRIEF' }
+      stripe_price_secret: 'STRIPE_PRICE_EVENT_BRIEF',
+      carried_over: 'Carried over from D-034; not in the 2026-12-14 proposal; owner to keep or drop.' }
   ];
 
   // One trial per account, all products, no card. Mirrored by start_trial()
   // in Postgres, which is what actually enforces "one" and "14 days".
-  E.TRIAL = { days: 14, grants: ['market', 'fight'], card_required: false, per_account: 1 };
+  E.TRIAL = { days: 14, grants: ['market', 'fight', 'brief'], card_required: false, per_account: 1 };
 
   E.offer = function (id) { return E.OFFERS.filter(o => o.id === id)[0] || null; };
+
+  // An offer is on sale when something it unlocks is built. A subscription
+  // needs at least one product with something in it; the single-event brief
+  // needs the brief product. Not on sale = no buy button, the preview included,
+  // and the checkout function refuses it by name.
+  E.offerOnSale = function (offer) {
+    if (!offer) return false;
+    if (offer.grants_event_brief) return E.productOnSale('brief');
+    return offer.grants.some(E.productOnSale);
+  };
+  E.NOT_ON_SALE_TEXT = 'Not on sale yet — nothing paid-only is built';
 
   E.priceIsSet = function (offer) {
     return !!offer && Number.isInteger(offer.amount_cents) && offer.amount_cents > 0;
@@ -256,6 +360,7 @@
       grants_event_brief: !!o.grants_event_brief,
       price: (!E.priceIsSet(o) && preview) ? E.proposedPriceLabel(o) : E.priceLabel(o),
       set: E.priceIsSet(o),
+      on_sale: E.offerOnSale(o),
       recurring: o.kind === 'recurring',
       billing: o.kind === 'recurring' ? 'Renews every month until you cancel' : 'One payment. Does not renew.'
     }));

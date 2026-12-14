@@ -1,11 +1,13 @@
 -- =============================================================================
 -- product_access.DRAFT.sql — trial, products, purchases and the brief gate.
 -- DRAFT. NOT APPLIED. NOT TO BE APPLIED BY HABIT. Written 2026-12-07.
+-- Changed 2026-12-14 (D-036): three products instead of two. The brief is its
+-- own product ('brief'); Fight Lab Pro ('fight') no longer opens a brief.
 -- =============================================================================
 -- PLAIN ENGLISH: this teaches the database four things it does not know today.
 --   1. A new account can start ONE 14-day trial of everything, with no card.
---   2. A member can hold Market Intelligence, Fight Intelligence, or both, and
---      the database knows which, and until when.
+--   2. A member can hold Market Lab Pro, Fight Lab Pro, the Intelligence
+--      Brief, or any mix, and the database knows which, and until when.
 --   3. A member can buy ONE event's brief with a single payment that never
 --      renews.
 --   4. A brief's full text is only sent to somebody entitled to read it.
@@ -48,11 +50,19 @@
 --   4. A REFUNDED SINGLE-EVENT PURCHASE LOSES ACCESS. That is a default, chosen
 --      because the opposite (refund and keep it) is hard to defend. The refund
 --      policy itself belongs in the Terms (T-048).
---   5. MARKET INTELLIGENCE'S GATE IS DRAWN HERE BUT NOT SWITCHED ON. §8 makes
+--   5. MARKET LAB PRO'S GATE IS DRAWN HERE BUT NOT SWITCHED ON. §8 makes
 --      gated copies of the two chart views (history older than 14 days needs
 --      the product, per owner decision A5, D-033). It does NOT revoke the
 --      ungated views and no page reads the gated ones yet, so today nothing
 --      changes for a free reader. Flipping it is T-061.
+--   6. FIGHT LAB PRO GATES NOTHING. The product key 'fight' exists so the
+--      offers, the trial and the webhook all agree, but no view or policy in
+--      this file (or anywhere) asks for it: nothing paid-only is built for
+--      Fight Lab. The checkout function refuses to sell it (D-036).
+--   7. "PRO" NOW MEANS ALL THREE PRODUCTS. current_user_entitlement() reads
+--      'pro' for the beta grant, a legacy paid tier, or holding market AND
+--      fight AND brief. A member with two of the three reads as 'free' there
+--      and is still given exactly what they bought by the product gates.
 --
 -- Re-run safe. No DROP TABLE, no DELETE, no TRUNCATE, no RAISE NOTICE and no
 -- DROP TRIGGER IF EXISTS (CLAUDE.md: either hangs the Supabase MCP tool).
@@ -86,7 +96,8 @@ AS $$
   SELECT CASE p_offer
     WHEN 'market_monthly'     THEN ARRAY['market']
     WHEN 'fight_monthly'      THEN ARRAY['fight']
-    WHEN 'all_access_monthly' THEN ARRAY['market', 'fight']
+    WHEN 'brief_monthly'      THEN ARRAY['brief']
+    WHEN 'all_access_monthly' THEN ARRAY['market', 'fight', 'brief']
     ELSE NULL
   END;
 $$;
@@ -184,7 +195,7 @@ SET search_path TO 'public'
 AS $$
   SELECT CASE
     WHEN auth.uid() IS NULL THEN false
-    WHEN p_product IS NULL OR p_product NOT IN ('market', 'fight') THEN false
+    WHEN p_product IS NULL OR p_product NOT IN ('market', 'fight', 'brief') THEN false
     ELSE
       COALESCE((SELECT p.beta_premium FROM public.profiles p WHERE p.id = auth.uid()), false)
       OR EXISTS (SELECT 1 FROM public.product_subscriptions s
@@ -197,7 +208,7 @@ AS $$
 $$;
 
 COMMENT ON FUNCTION public.current_user_has_product(text) IS
-  'Does the calling user hold this product (market | fight) right now: beta '
+  'Does the calling user hold this product (market | fight | brief) right now: beta '
   'grant, a paid subscription inside its period, or a running trial. The one '
   'thing a product gate may call. Unknown product = false.';
 
@@ -208,7 +219,7 @@ STABLE
 SECURITY DEFINER
 SET search_path TO 'public'
 AS $$
-  SELECT public.current_user_has_product('fight')
+  SELECT public.current_user_has_product('brief')
       OR (auth.uid() IS NOT NULL AND EXISTS (
             SELECT 1 FROM public.event_purchases e
             WHERE e.user_id = auth.uid() AND e.event_id = p_event_id
@@ -216,7 +227,7 @@ AS $$
 $$;
 
 COMMENT ON FUNCTION public.current_user_can_read_brief(bigint) IS
-  'May the calling user read this event''s full brief: Fight Intelligence, or '
+  'May the calling user read this event''s full brief: the Intelligence Brief product, or '
   'a one-off purchase of this event that was not refunded.';
 
 REVOKE ALL ON FUNCTION public.current_user_has_product(text) FROM PUBLIC;
@@ -225,7 +236,7 @@ GRANT EXECUTE ON FUNCTION public.current_user_has_product(text) TO anon, authent
 GRANT EXECUTE ON FUNCTION public.current_user_can_read_brief(bigint) TO anon, authenticated, service_role;
 
 -- "Pro" keeps meaning what it meant — everything — and now has a third way to
--- be true: holding both products. The legacy tier columns still count, so
+-- be true: holding all three products. The legacy tier columns still count, so
 -- nothing that was Pro before this file stops being Pro because of it.
 CREATE OR REPLACE FUNCTION public.current_user_entitlement()
 RETURNS text
@@ -246,7 +257,8 @@ AS $$
         )
     ) THEN 'pro'
     WHEN public.current_user_has_product('market')
-     AND public.current_user_has_product('fight') THEN 'pro'
+     AND public.current_user_has_product('fight')
+     AND public.current_user_has_product('brief') THEN 'pro'
     ELSE 'free'
   END;
 $$;
@@ -444,6 +456,7 @@ SELECT
                                                AS trial_available,
   public.current_user_has_product('market')    AS has_market,
   public.current_user_has_product('fight')     AS has_fight,
+  public.current_user_has_product('brief')     AS has_brief,
   public.current_user_entitlement()            AS entitlement,
   (p.stripe_customer_id IS NOT NULL)           AS has_billing_account,
   now()                                        AS server_now
@@ -545,7 +558,7 @@ REVOKE ALL ON public.v_event_brief_index, public.v_event_brief_full FROM PUBLIC,
 GRANT SELECT ON public.v_event_brief_index, public.v_event_brief_full TO anon, authenticated;
 
 -- ---------------------------------------------------------------------------
--- 10. Market Intelligence — DRAWN, NOT SWITCHED ON (see consequence 5).
+-- 10. Market Lab Pro — DRAWN, NOT SWITCHED ON (see consequence 5).
 --     Owner decision A5 (D-033): the last 14 days of movement stay free;
 --     older history is the product. These are gated COPIES. The ungated views
 --     are not revoked here and no page reads these yet; that switch is T-061.

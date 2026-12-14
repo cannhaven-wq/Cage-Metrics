@@ -307,6 +307,26 @@ columns it names.
 database half is an unapplied draft.** Read [D-034](coordination/DECISIONS.md)
 before touching any of it.
 
+> **Amended 2026-12-14 ([D-036](coordination/DECISIONS.md)): three products,
+> five offers, still proposed and still not for sale.** Where the bullets
+> below say two products, read three: `market` (Market Lab Pro), `fight`
+> (Fight Lab Pro) and `brief` (Intelligence Brief). Offers: `market_monthly`,
+> `fight_monthly`, `brief_monthly`, `all_access_monthly` (all three), and
+> `event_brief` (carried over from D-034; the owner has not said keep or
+> drop). **Reading a brief belongs to `brief`, not `fight`.** "Pro" in the
+> database draft means all three.
+>
+> **Every product carries `available_now`, `built_not_switched_on` and
+> `not_built` in `entitlements.js::PRODUCTS`, and a page may print as a
+> feature only what is in `available_now`.** Everything else goes under "Not
+> available yet" with its reason. A product whose `available_now` is empty is
+> not on sale: no buy button on any page, the preview included, and
+> `stripe-checkout` refuses it by name (`NOT_ON_SALE`). Today that is Fight
+> Lab Pro — nothing paid-only is built for Fight Lab. Do not move an item into
+> `available_now` without the file that makes it true;
+> `tests/product-offers.test.js` checks the pricing page against these lists.
+> Watchlists and alerts stay free and ungated.
+
 - **Products:** `market` (Market Intelligence) and `fight` (Fight
   Intelligence). **Offers:** `market_monthly`, `fight_monthly`,
   `all_access_monthly` (both), and `event_brief` — **one payment for one
@@ -491,7 +511,7 @@ Recurring secrets live as environment variables on the Claude Code environment (
 | `STRIPE_SECRET_KEY` | `supabase/functions/stripe-checkout` | **Unset, deliberately.** A Supabase *function* secret, not a GitHub one. Setting it is part of T-066 (L3, owner). Missing → the function returns 503 `not_configured`. |
 | `STRIPE_WEBHOOK_SECRET` | `supabase/functions/stripe-webhook` | **Unset, deliberately.** The signature check *is* the webhook's authentication, so missing → 503 `not_configured` and no event is processed at all. Never make this optional. |
 | `STRIPE_PRICE_ID` | `supabase/functions/stripe-checkout` | **Unset, deliberately.** The price itself is an L3 owner decision — see `CRITICAL_GATES.md` item 7. |
-| `STRIPE_PRICE_MARKET_MONTHLY`, `STRIPE_PRICE_FIGHT_MONTHLY`, `STRIPE_PRICE_ALL_ACCESS_MONTHLY`, `STRIPE_PRICE_EVENT_BRIEF` | `stripe-checkout`, `stripe-webhook` | **Unset, deliberately** (T-109, T-111). One Stripe price per offer; the webhook maps a subscription's price back to its offer, and a price it does not know grants nothing. `STRIPE_PRICE_ID` is still honoured as the all-access price. |
+| `STRIPE_PRICE_MARKET_MONTHLY`, `STRIPE_PRICE_FIGHT_MONTHLY`, `STRIPE_PRICE_BRIEF_MONTHLY`, `STRIPE_PRICE_ALL_ACCESS_MONTHLY`, `STRIPE_PRICE_EVENT_BRIEF` | `stripe-checkout`, `stripe-webhook` | **Unset, deliberately** (T-109, T-111). One Stripe price per offer; the webhook maps a subscription's price back to its offer, and a price it does not know grants nothing. `STRIPE_PRICE_ID` is still honoured as the all-access price. |
 
 #### `odds.yml` is active, and its cron is not its capture rate
 

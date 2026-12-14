@@ -103,8 +103,8 @@
   <div class="account-section" id="welcomeCard" style="display:none; border-color: var(--red)">
     <h2>Welcome. Try everything for 14 days.</h2>
     <p style="color: var(--text-2); font-size: 14px; line-height: 1.65; margin: 0 0 12px">
-      Your trial covers both products: Market Intelligence and Fight
-      Intelligence. You do not enter a card. When the 14 days are up your
+      Your trial covers every product: Market Lab Pro, Fight Lab Pro and the
+      Intelligence Brief. You do not enter a card. When the 14 days are up your
       account goes back to free unless you choose a product, and nothing is
       charged either way. There is one trial per account, and the clock starts
       when you press the button.
@@ -125,14 +125,21 @@
       <h3 class="mem-h3">Add a product</h3>
       <ul class="mem-list">
         <li data-buy-row="market_monthly">
-          <strong>Market Intelligence</strong> <span class="mem-kind" data-offer-billing="market_monthly">Renews every month until you cancel</span><br>
+          <strong>Market Lab Pro</strong> <span class="mem-kind" data-offer-billing="market_monthly">Renews every month until you cancel</span><br>
           <span class="mem-line" data-offer-price="market_monthly">Price not set</span>
           <button class="btn ghost" data-offer="market_monthly" disabled style="float:right; padding:6px 14px; font-size:13px">Subscribe</button>
         </li>
+        <!-- No button, on purpose: nothing paid-only is built for Fight Lab
+             Pro (entitlements.js::productOnSale), so there is nothing to buy. -->
         <li data-buy-row="fight_monthly">
-          <strong>Fight Intelligence</strong> <span class="mem-kind" data-offer-billing="fight_monthly">Renews every month until you cancel</span><br>
-          <span class="mem-line" data-offer-price="fight_monthly">Price not set</span>
-          <button class="btn ghost" data-offer="fight_monthly" disabled style="float:right; padding:6px 14px; font-size:13px">Subscribe</button>
+          <strong>Fight Lab Pro</strong> <span class="mem-kind" data-offer-billing="fight_monthly">Renews every month until you cancel</span><br>
+          <span class="mem-line" data-offer-price="fight_monthly">Price not set</span><br>
+          <span class="offer-nosale" data-not-on-sale="fight">Not on sale yet — nothing paid-only is built</span>
+        </li>
+        <li data-buy-row="brief_monthly">
+          <strong>Intelligence Brief</strong> <span class="mem-kind" data-offer-billing="brief_monthly">Renews every month until you cancel</span><br>
+          <span class="mem-line" data-offer-price="brief_monthly">Price not set</span>
+          <button class="btn ghost" data-offer="brief_monthly" disabled style="float:right; padding:6px 14px; font-size:13px">Subscribe</button>
         </li>
         <li data-buy-row="all_access_monthly">
           <strong>All Access</strong> <span class="mem-kind" data-offer-billing="all_access_monthly">Renews every month until you cancel</span><br>
@@ -311,8 +318,8 @@ async function paintMembership() {
   // Offer only what the member does not already pay for.
   const paid = p => cflAccess.productAccess(loaded.state, p, loaded.now).via === 'subscription';
   const beta = loaded.state.is_beta;
-  const rows = { market_monthly: !paid('market'), fight_monthly: !paid('fight'),
-                 all_access_monthly: !(paid('market') && paid('fight')) };
+  const rows = { market_monthly: !paid('market'), fight_monthly: !paid('fight'), brief_monthly: !paid('brief'),
+                 all_access_monthly: !cflAccess.PRODUCTS.every(paid) };
   let any = false;
   Object.keys(rows).forEach(id => {
     const show = rows[id] && !beta;

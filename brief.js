@@ -1,5 +1,5 @@
 /* ==========================================================================
-   brief.js — what a Fight Intelligence brief is, and what may go in one.
+   brief.js — what an Intelligence Brief is, and what may go in one.
 
    PLAIN ENGLISH: a brief is one page per card that a commentator or a serious
    fan can read before the event. For every fight it has two clearly separate
@@ -243,7 +243,7 @@
     const now = input.now || new Date().toISOString();
     return {
       event_id: ev.id,
-      title: ev.name + ' — Fight Intelligence brief',
+      title: ev.name + ' — Intelligence Brief',
       data_as_of: latest || now,
       sample: sections[0] || null,
       body: { card_notes: cardNotes, sections: sections },

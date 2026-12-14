@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =============================================================================
-// publish-brief.js — build the Fight Intelligence brief for the next card.
+// publish-brief.js — build the Intelligence Brief for the next card.
 // =============================================================================
 // PLAIN ENGLISH: reads the next card's fighters and market from the database,
 // arranges them into a brief (brief.js), checks it (every number has a source,
