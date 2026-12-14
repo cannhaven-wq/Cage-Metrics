@@ -6,7 +6,7 @@
   <atom:link href="https://cannonfightlab.com/feed.xml" rel="self" type="application/rss+xml" />
   <description>Sportsbook odds, line movement and matchup research for every upcoming UFC event.</description>
   <language>en-us</language>
-  <lastBuildDate>Sun, 13 Dec 2026 10:56:50 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 02:58:29 GMT</lastBuildDate>
 
   <item>
     <title>UFC Fight Night: Rodriguez vs. Garcia</title>
@@ -42,6 +42,13 @@
     <guid isPermaLink="true">https://cannonfightlab.com/event.html?id=7035</guid>
     <pubDate>Sat, 13 Feb 2027 00:00:00 GMT</pubDate>
     <description>Sportsbook odds, line movement and matchup data for every fight on the UFC Fight Night: Pyfer vs. Nickal card — Cleveland, Ohio, USA.</description>
+  </item>
+  <item>
+    <title>UFC 337: Strickland vs. Imavov</title>
+    <link>https://cannonfightlab.com/event.html?id=7170</link>
+    <guid isPermaLink="true">https://cannonfightlab.com/event.html?id=7170</guid>
+    <pubDate>Sat, 20 Feb 2027 00:00:00 GMT</pubDate>
+    <description>Sportsbook odds, line movement and matchup data for every fight on the UFC 337: Strickland vs. Imavov card — Orlando, Florida, USA.</description>
   </item>
 
 </channel>
