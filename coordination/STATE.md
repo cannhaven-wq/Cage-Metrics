@@ -3,7 +3,17 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-16
+
+**Three checks went red with nothing broken, 2026-12-16.** Fighting style
+failed daily from 2026-12-10: its backfill had reached fighters who last fought
+in 2011-2012, whose UFC.com pages list no style, and 56 such pages in a row
+tripped the "not one style found" stop, so nothing was written for anyone. The
+backfill now reaches back six years only. Dead man and pipeline health failed
+daily from 2026-12-13 because no card falls in the next 10 or 14 days (UFC 335
+was 2026-12-12; the next card is 2027-01-16). Both now pass a real gap when a
+later card proves the read works; no card ahead at all still fails. See
+HANDOFF 2026-12-16.
 
 **Odds capture during UFC 335, 2026-12-13.** GitHub woke the odds job twice in
 the 20 hours around the card, so captures were started by hand every 30 to 60

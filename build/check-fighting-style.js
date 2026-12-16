@@ -40,6 +40,12 @@
 //                         is NULL for many active fighters: Buckley and Malott
 //                         were missed on 2026-10-19 for exactly that reason)
 //   STYLE_BACKFILL        how many other recently active fighters to try per run, default 60
+//   STYLE_BACKFILL_YEARS  backfill only fighters whose last fight is within this many years, default 6.
+//                         Added 2026-12-16: the backfill had worked back to fighters who last
+//                         fought in 2011-2012, whose UFC.com pages list no style (fill rate for
+//                         2018 and earlier: 2 of about 700 checked). 56 such pages in a row
+//                         with no style tripped the "not one style found" stop below every day
+//                         from 2026-12-10, so nothing was written, recent fighters included.
 //   STYLE_DRY_RUN         '1' = look and report, write nothing
 // =============================================================================
 'use strict';
@@ -48,6 +54,7 @@ const SUPABASE_URL = 'https://uftancejftcryfvbggll.supabase.co';
 const UFC = 'https://www.ufc.com/athlete/';
 const RETRY_DAYS = 30;
 const PAUSE_MS = 700;   // be a polite visitor
+const BACKFILL_YEARS = 6;
 
 // ---------------------------------------------------------------- pure logic
 
@@ -115,6 +122,17 @@ function needsLookup(f, now) {
   return (now - Date.parse(f.fighting_style_checked_at)) > RETRY_DAYS * 86400000;
 }
 
+// The earliest last_fight_date (YYYY-MM-DD) the backfill reaches back to.
+function backfillSince(now, years = BACKFILL_YEARS) {
+  return new Date(now - years * 365.25 * 86400000).toISOString().slice(0, 10);
+}
+
+// A run that read many first-time pages and found not one style is far likelier
+// to be UFC.com serving a different page than every fighter having none.
+function zeroFillStop(firstTimeLookups, fills) {
+  return firstTimeLookups >= 20 && fills === 0;
+}
+
 // ---------------------------------------------------------------- plumbing
 
 async function rest(key, path, init) {
@@ -148,6 +166,7 @@ async function main() {
   const days = Math.max(1, +process.env.STYLE_LOOKAHEAD_DAYS || 14);
   const recent = Math.max(0, process.env.STYLE_RECENT_DAYS == null ? 120 : +process.env.STYLE_RECENT_DAYS || 0);
   const backfill = Math.max(0, process.env.STYLE_BACKFILL == null ? 60 : +process.env.STYLE_BACKFILL || 0);
+  const backfillYears = Math.max(1, +process.env.STYLE_BACKFILL_YEARS || BACKFILL_YEARS);
   const dry = process.env.STYLE_DRY_RUN === '1';
   const now = Date.now();
   const iso = d => new Date(d).toISOString().slice(0, 10);
@@ -166,8 +185,10 @@ async function main() {
   }
 
   // 2. A batch of other recently active fighters nobody has looked up yet.
+  //    Only fighters who fought within `backfillYears`: older pages list no
+  //    style, and a batch of them reads exactly like a blocked site.
   const extra = backfill
-    ? await rest(key, `fighters?select=${cols}&fighting_style_src=is.null&fighting_style_checked_at=is.null&last_fight_date=not.is.null&order=last_fight_date.desc&limit=${backfill}`)
+    ? await rest(key, `fighters?select=${cols}&fighting_style_src=is.null&fighting_style_checked_at=is.null&last_fight_date=gte.${backfillSince(now, backfillYears)}&order=last_fight_date.desc&limit=${backfill}`)
     : [];
 
   const seen = new Set();
@@ -208,7 +229,7 @@ async function main() {
   const fresh = new Set(todo.filter(f => !f.fighting_style_checked_at).map(f => f.id));
   const firstTime = results.filter(r => fresh.has(r.id));
   const fills = firstTime.filter(r => r.action === 'fill').length;
-  if (firstTime.length >= 20 && fills === 0) {
+  if (zeroFillStop(firstTime.length, fills)) {
     console.error(`${firstTime.length} first-time pages read and not one fighting style found — treating this as a page we could not read. Nothing written.`);
     process.exit(1);
   }
@@ -233,7 +254,7 @@ async function main() {
   results.forEach(r => console.log(`  ${r.action.padEnd(12)} ${r.name}${r.style ? ' — ' + r.style : ''}${r.pageName ? ' — page is ' + r.pageName : ''}`));
 }
 
-module.exports = { ufcSlug, parseFightingStyle, parsePageName, hasBio, decide, needsLookup, RETRY_DAYS };
+module.exports = { ufcSlug, parseFightingStyle, parsePageName, hasBio, decide, needsLookup, backfillSince, zeroFillStop, RETRY_DAYS, BACKFILL_YEARS };
 
 if (require.main === module) {
   main().catch(err => { console.error('Fighting-style check could not finish: ' + err.message); process.exit(1); });
