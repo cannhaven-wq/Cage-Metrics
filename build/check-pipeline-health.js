@@ -21,8 +21,12 @@
 //               - no Odds API sportsbook quote captured within 30 hours;
 //               - a card dated 60+ hours ago still has most fights
 //                 with no result (the Railway event scraper writes results);
-//               - no UFC card on the calendar in the next 14 days (the same
-//                 scraper adds upcoming cards);
+//               - no UFC card on the calendar in the next 14 days AND none
+//                 within 45 days either (the same scraper adds upcoming
+//                 cards). Changed 2026-12-16: the UFC does go dark for
+//                 four or five weeks over the holidays (UFC 335 on
+//                 2026-12-12, next card 2027-01-16), and "nothing in 14
+//                 days" alone turned this red every day of that gap;
 //               - a fight on an upcoming card whose latest sportsbook capture
 //                 priced ONE corner only. Added 2026-10-19: the feed's "Alex
 //                 Volkanovski" was dropped for two weeks while Evloev's side
@@ -78,6 +82,9 @@ const RESULTS_GRACE_HOURS = 60;
 const RESULTS_LOOKBACK_DAYS = 10;
 const RESULTS_MISSING_SHARE = 0.5;
 const CALENDAR_LOOKAHEAD_DAYS = 14;
+// How far off the next card may be before an empty fortnight is an alarm. The
+// longest normal gap is the holiday break, about five weeks.
+const CALENDAR_MAX_GAP_DAYS = 45;
 
 // ---------------------------------------------------------------- decisions
 
@@ -86,6 +93,7 @@ const CALENDAR_LOOKAHEAD_DAYS = 14;
 //   lastOddsCapture: ISO | null,
 //   completedCards: [{ id, name, event_date, fights, withResult }],
 //   upcomingCards: [{ id, name, event_date }],
+//   nextCard: { id, name, event_date } | null,   // first card after the 14 days; read only when upcomingCards is empty
 //   oneSidedFights: [{ id, card, matchup, side }],  // side = the corner that HAS prices
 // }
 function assess(facts, now, workflows = WORKFLOWS) {
@@ -134,7 +142,13 @@ function assess(facts, now, workflows = WORKFLOWS) {
   }
 
   if (!(facts.upcomingCards || []).length) {
-    add('data:calendar:empty', `Calendar: no UFC card in the next ${CALENDAR_LOOKAHEAD_DAYS} days. The Railway event scraper adds upcoming cards; the UFC almost never goes two weeks dark.`);
+    const next = facts.nextCard;
+    const inDays = next ? (+new Date(next.event_date + 'T00:00:00Z') - t) / (24 * H) : Infinity;
+    if (inDays <= CALENDAR_MAX_GAP_DAYS) {
+      ok.push(`Calendar: no card in the next ${CALENDAR_LOOKAHEAD_DAYS} days; the next is ${next.name} on ${next.event_date}, a normal gap between cards.`);
+    } else {
+      add('data:calendar:empty', `Calendar: no UFC card in the next ${CALENDAR_LOOKAHEAD_DAYS} days, and ${next ? `the next one is not until ${next.name} on ${next.event_date}` : 'none on the calendar at all'}. The Railway event scraper adds upcoming cards; a gap longer than ${CALENDAR_MAX_GAP_DAYS} days usually means it stopped.`);
+    }
   } else ok.push(`Calendar: ${facts.upcomingCards.length} card(s) in the next ${CALENDAR_LOOKAHEAD_DAYS} days.`);
 
   const oneSided = facts.oneSidedFights || [];
@@ -197,6 +211,11 @@ async function load({ key, token, repo, now }) {
 
   const ahead = isoDay(t + CALENDAR_LOOKAHEAD_DAYS * 24 * H);
   facts.upcomingCards = await rest(`events?select=id,name,event_date&event_date=gte.${to}&event_date=lte.${ahead}`, key);
+  facts.nextCard = null;
+  if (!facts.upcomingCards.length) {
+    const next = await rest(`events?select=id,name,event_date&event_date=gt.${ahead}&order=event_date.asc&limit=1`, key);
+    facts.nextCard = next[0] || null;
+  }
 
   // One-sided capture: for each upcoming fight, the corners present at its
   // latest Odds API capture instant. A fight nobody prices yet is not an alarm.
@@ -238,4 +257,4 @@ async function main() {
 }
 
 if (require.main === module) main();
-module.exports = { assess, WORKFLOWS, ODDS_MAX_AGE_HOURS, RESULTS_GRACE_HOURS };
+module.exports = { assess, WORKFLOWS, ODDS_MAX_AGE_HOURS, RESULTS_GRACE_HOURS, CALENDAR_MAX_GAP_DAYS };

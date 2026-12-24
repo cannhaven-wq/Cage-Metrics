@@ -11,6 +11,36 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-16 — Three checks red over the holiday gap: fighting style, dead man, pipeline health
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-16
+
+- **Fighting style (failing since 2026-12-10).** Run logs end "56 first-time
+  pages read and not one fighting style found". The backfill had worked back
+  to fighters whose last fight was 2011-2012; UFC.com lists no style for them
+  (fill rate for 2018 and earlier: about 2 in 700). The guard read that as a
+  blocked site and wrote nothing, recent fighters included. Backfill now only
+  reaches fighters who fought in the last six years (`STYLE_BACKFILL_YEARS`).
+  The guard is unchanged. Four 403s on retired fighters' pages are harmless.
+- **Dead man (failing since 2026-12-13).** No card in the ten-day window, and
+  an empty window was always a failure. It now reads the next card after the
+  window: one found means the read works, so it reports the gap and passes.
+  No card ahead at all still fails. `pre_fight_snapshots` rules untouched.
+- **Pipeline health (failing since 2026-12-13).** The 14-day calendar check,
+  plus the dead man's red run. An empty fortnight now passes when the next
+  card is within 45 days; longer still breaches and names the card.
+- Not changed: odds age, results, workflow checks, Railway, Supabase.
+
+## Next action
+
+1. **Owner:** review and merge the pull request. After merge, the next
+   scheduled runs of all three should go green without a manual run.
+2. Then the two open owner decisions from 2026-12-13 below still stand.
+
+---
+
 ## 2026-12-13 — UFC 335: captures by hand, and a closing-price defect fixed
 
 **From:** Claude

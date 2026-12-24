@@ -80,6 +80,24 @@ t('an empty calendar is caught', () => {
   ok(/data:calendar:empty/.test(markers(assess(f, NOW))), 'empty calendar not reported');
 });
 
+t('a normal gap between cards is not an alarm (holiday break, 2026-12-16)', () => {
+  // UFC 335 on 2026-12-12, next card 2027-01-16: 31 days out from 12-16.
+  const now = '2026-12-16T12:00:00Z';
+  const f = healthy(); f.upcomingCards = []; f.nextCard = { id: 7031, name: 'UFC Fight Night', event_date: '2027-01-16' };
+  f.completedCards = []; f.lastOddsCapture = '2026-12-16T09:00:00Z';
+  Object.values(f.workflows).forEach(w => { w.runs[0].created_at = '2026-12-16T06:00:00Z'; });
+  const r = assess(f, now);
+  ok(!/data:calendar/.test(markers(r)), 'a 31-day gap was reported: ' + markers(r));
+  ok(r.ok.some(l => /2027-01-16/.test(l)), 'the next card is not named in the report');
+});
+
+t('a next card too far off is still caught', () => {
+  const f = healthy(); f.upcomingCards = []; f.nextCard = { id: 9, name: 'Far off', event_date: '2027-01-15' };
+  const r = assess(f, NOW);   // 95 days after 2026-10-12
+  ok(/data:calendar:empty/.test(markers(r)), 'a 95-day gap was not reported');
+  ok(/2027-01-15/.test(r.breaches.find(b => /calendar/.test(b.marker)).message), 'the far card is not named');
+});
+
 t('a fight priced on one corner only is caught, by name (2026-10-19)', () => {
   const f = healthy();
   f.oneSidedFights = [{ id: 48438, card: 'UFC 333, 2026-10-24', matchup: 'Alexander Volkanovski vs. Movsar Evloev', side: 'B' }];

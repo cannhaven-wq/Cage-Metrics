@@ -36,8 +36,10 @@
 // line, and the difference is the whole point of a dead man's handle. A
 // watchdog that cannot read the database must not report silence as health,
 // because "nothing is wrong" and "I never looked" are the two things it exists
-// to tell apart. Missing key, failed query, zero events visible — every one of
-// those exits non-zero.
+// to tell apart. Missing key, failed query, no card visible anywhere ahead —
+// every one of those exits non-zero. A gap between cards is different: when
+// the window is empty but the same read finds a later card, the read works and
+// there is simply nothing to watch yet, so it reports the gap and passes.
 //
 // -----------------------------------------------------------------------------
 // WHY PARTIAL COVERAGE IS NOT AN ALARM
@@ -315,6 +317,26 @@ function markerFor(c) {
 // off its own pagination. So a full page is treated as a read it cannot trust.
 const REST_PAGE_CAP = 1000;
 
+// The window [today, until] holds no card. `next` is the first card after it,
+// read the same way. A card ahead proves the read works: report the gap. No
+// card ahead at all means the calendar is empty or the read is broken, and a
+// watchdog cannot tell those apart, so it refuses to report health.
+function emptyWindow(today, until, next) {
+  if (!next || !next.event_date) {
+    throw new Error(
+      `no events found between ${today} and ${until}, and none after it either. `
+      + `Either the calendar is empty or this read is broken — a watchdog cannot `
+      + `tell those apart, so it refuses to report health.`);
+  }
+  return {
+    from: today,
+    until,
+    next: { id: next.id, name: next.name, event_date: next.event_date },
+    message: `No card between ${today} and ${until}; the next is ${next.name} on `
+      + `${next.event_date}. Nothing to watch yet.`,
+  };
+}
+
 async function rest(path, key) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     headers: {
@@ -345,14 +367,17 @@ async function load(key, now, lookaheadDays) {
     `events?select=id,name,event_date&event_date=gte.${today}`
     + `&event_date=lte.${until}&order=event_date.asc`, key);
 
-  // Zero visible cards is not "all clear". Either the schedule genuinely has no
-  // card in the next ten days (rare, and worth a human look) or the read is
-  // broken. Both are things to go and check, so neither is silent.
+  // Zero visible cards is not "all clear" on its own: the schedule may have a
+  // gap, or the read may be broken. One more read tells them apart: a card
+  // AFTER the window proves the same read works, so the window is a real gap
+  // between cards and there is nothing to watch yet. No card anywhere ahead
+  // is still a failure. (Before 2026-12-16 any empty window failed, so every
+  // gap of more than ten days between cards turned this build red for days.)
   if (!Array.isArray(events) || events.length === 0) {
-    throw new Error(
-      `no events found between ${today} and ${until}. Either the schedule is `
-      + `empty for ten days or this read is broken — a watchdog cannot tell `
-      + `those apart, so it refuses to report health.`);
+    const after = await rest(
+      `events?select=id,name,event_date&event_date=gt.${until}`
+      + `&order=event_date.asc&limit=1`, key);
+    return { events: [], gap: emptyWindow(today, until, after && after[0]) };
   }
 
   const ids = events.map(e => e.id);
@@ -380,13 +405,13 @@ async function load(key, now, lookaheadDays) {
   const writerCounts = {};
   for (const w of WRITERS) writerCounts[w.key] = tally(rows[w.key], 'fight_id');
 
-  return events.map(e => ({
+  return { events: events.map(e => ({
     id: e.id,
     name: e.name,
     event_date: e.event_date,
     fights: fightCount[e.id] || 0,
     counts: WRITERS.reduce((m, w) => (m[w.key] = writerCounts[w.key][e.id] || 0, m), {}),
-  }));
+  })), gap: null };
 }
 
 // ---------------------------------------------------------------------------
@@ -410,7 +435,8 @@ async function main() {
 
   console.log(`[coverage] as of ${now}, looking ${lookahead} days ahead`);
 
-  const events = await load(key, now, lookahead);
+  const { events, gap } = await load(key, now, lookahead);
+  if (gap) console.log(`[coverage] ${gap.message}`);
   const checks = assess(events, now);
   const breaches = checks.filter(c => c.breach);
 
@@ -425,7 +451,7 @@ async function main() {
   const out = process.env.COVERAGE_JSON_OUT;
   if (out) {
     fs.writeFileSync(out, JSON.stringify(
-      { now, lookahead, checks, breaches: breaches.map(c => ({ ...c, marker: markerFor(c), message: describe(c) })) },
+      { now, lookahead, gap, checks, breaches: breaches.map(c => ({ ...c, marker: markerFor(c), message: describe(c) })) },
       null, 2));
     console.log(`[coverage] wrote ${out}`);
   }
@@ -433,7 +459,9 @@ async function main() {
   const summary = process.env.GITHUB_STEP_SUMMARY;
   if (summary) {
     const lines = ['## Pre-fight record coverage', '', `As of \`${now}\`.`, ''];
-    if (breaches.length) {
+    if (gap) {
+      lines.push('### No card in the window', '', gap.message, '');
+    } else if (breaches.length) {
       lines.push(`### ${breaches.length} breach${breaches.length === 1 ? '' : 'es'}`, '');
       for (const c of breaches) lines.push(`- **${c.status.toUpperCase()}** — ${describe(c)}`);
     } else {
@@ -467,7 +495,7 @@ async function main() {
 }
 
 // Exported for tests/dead-man.test.js. The pure half is what is worth testing.
-module.exports = { deadlineFor, assess, describe, markerFor, WRITERS, THIN_RATIO };
+module.exports = { deadlineFor, assess, describe, markerFor, emptyWindow, WRITERS, THIN_RATIO };
 
 if (require.main === module) {
   main().catch(err => {
