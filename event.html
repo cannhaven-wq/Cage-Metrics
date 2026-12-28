@@ -1097,7 +1097,7 @@ function renderFight(fight, st) {
         ${renderFighterSide(a, 'left', aWon, bWon)}
         <div class="fight-vs">
           ${draw ? 'DRAW' : 'VS'}
-          <a class="compare" href="${cfl.h2hUrl(a.id, b.id)}">Compare →</a>
+          <a class="compare" href="fight.html?id=${encodeURIComponent(fight.id)}">Fight Lab →</a>
         </div>
         ${renderFighterSide(b, 'right', bWon, aWon)}
       </div>

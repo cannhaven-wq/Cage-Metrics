@@ -15,7 +15,7 @@
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="UFC Stat Finder — Cannon Fight Lab">
+<meta property="og:title" content="The Factor Lab: Which UFC Stats Actually Predict Fights — Cannon Fight Lab">
 <meta property="og:description" content="Data-backed UFC betting insights, searchable. Real numbers across thousands of fights.">
 <meta property="og:url" content="https://cannonfightlab.com/stats.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
@@ -26,7 +26,7 @@
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC Stat Finder — Cannon Fight Lab">
+<meta name="twitter:title" content="The Factor Lab: Which UFC Stats Actually Predict Fights — Cannon Fight Lab">
 <meta name="twitter:description" content="Data-backed UFC betting insights, searchable. Real numbers across thousands of fights.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
@@ -647,9 +647,9 @@ async function loadFactorLab() {
   const winners = factors.filter((f, i) => heads[i].verdict === 'real').map(displayLabel);
   const word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][winners.length] || String(winners.length);
   document.getElementById('fl-finding').innerHTML = winners.length
-    ? `Out of ${factors.length} stats people bet on, <b>${word.toLowerCase()}</b> actually helps: `
+    ? `Out of ${factors.length} stats people bet on, <b>${word.toLowerCase()}</b> actually ${winners.length === 1 ? 'helps' : 'help'}: `
       + `${cfl.escapeHtml(winners.join(', '))}.`
-    : `Out of ${factors.length} stats people bet on, <b>none</b> actually helps.`;
+    : `Out of ${factors.length} stats people bet on, <b>none</b> actually help.`;
   document.getElementById('fl-finding').hidden = false;
 
   body.innerHTML = factors.map((f, i) => {

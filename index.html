@@ -399,6 +399,14 @@
 #home .seg-sec button { padding: 8px 18px; }
 #home .sort-sel select { background: var(--bg-2); color: var(--text-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; font: 600 12.5px var(--font-display); cursor: pointer; }
 #home .filters .card-search { flex: 1 1 240px; margin: 0; }
+#home .hp-what { padding: 14px 0 0; }
+#home .hp-what p { color: var(--text-2); font-size: 14.5px; line-height: 1.5; margin: 0; max-width: 900px; }
+#home .hp-what p strong { color: #fff; }
+#home .hp-what-links { margin-top: 6px !important; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px !important; }
+#home .hp-what-links a { color: var(--red); text-decoration: none; font-weight: 600; }
+#home .hp-what-links a:hover { text-decoration: underline; }
+@media (max-width: 700px) { #home .filters .card-search, #home .filters .sort-sel { flex: 1 1 100%; } }
+
 #home .cs-wrap { position: relative; display: block; flex: 1; }
 #home .cs-ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: none; stroke: var(--text-3); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
 #home .filters .card-search input { padding-left: 34px; }
@@ -720,6 +728,12 @@
 
 <main id="home">
 
+  <!-- 0 · WHAT THIS IS — one line a first-time visitor can read in five seconds. -->
+  <section class="hp-what" id="what">
+    <p><strong>Cannon Fight Lab is free UFC research.</strong> For fans, bettors and anyone who talks about fights for a living: every sportsbook's price on every fight, how the line has moved, and the measured matchup facts, each with its source. We do not sell picks.</p>
+    <p class="hp-what-links"><a href="#next">See the card</a><a href="#brief">Get the free Cannon Card Brief</a><a href="about.html">How it works</a></p>
+  </section>
+
   <!-- 1 · THE CARD — the next UFC card as a compact list, first thing on the page. -->
   <section class="section" id="next">
     <div class="card-top">
@@ -853,7 +867,7 @@
 </main>
 
 <!-- Traffic-funnel widgets -->
-<div class="cfl-email-capture" data-source="home-bottom"></div>
+<div class="cfl-email-capture" id="brief" data-source="home-bottom"></div>
 <div class="cfl-funnel-cta" data-source="home-bottom"></div>
 
 <footer class="cfl-footer"></footer>
@@ -2081,7 +2095,7 @@ function renderOddsStatus() {
     el.classList.add('stale');
     return;
   }
-  if (!priced.length) { el.textContent = 'No sportsbook prices captured for this card yet.'; return; }
+  if (!priced.length) { el.textContent = 'No sportsbook prices captured for this card yet. Sportsbooks usually post UFC prices a few weeks before a card; they appear here once at least one book has them.'; return; }
   let latest = null, booksMin = null, booksMax = null;
   priced.forEach(r => {
     const t = r.read.lastUpdated ? new Date(r.read.lastUpdated).getTime() : NaN;

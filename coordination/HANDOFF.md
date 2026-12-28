@@ -11,6 +11,39 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-14 — Commercial launch sprint: audit, fixes on branches, owner list
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-14
+
+- **Live defect found and fixed on a branch:** every event page failed to
+  render. Fix, guard test and a batch of copy corrections are on
+  `claude/loving-dirac-7yzbma`; all tests pass; not deployed.
+- **Issues #142 and #143:** the UFC schedule is empty from 2026-12-12 to
+  2027-01-16. The last five cards have every result, round and pre-fight
+  record. No data was lost.
+- **New data defect, T-121:** in-fight prices are shown as the pre-fight
+  market on UFC 335 pages. Not fixed; the fix is a view change (L3).
+- **Membership:** `claude/loving-dirac-7yzbma-membership` updates the December
+  preview to the five proposed offers and includes the extended brief. 46
+  script suites, 373 tests and a 25-step browser walk pass. Stripe remains
+  unverified: no account exists.
+- **Documents at the repository root:** audit, scorecard, launch checklist,
+  owner actions, product entitlements, journey tests, data rights register,
+  first brief.
+- **Not done:** database security advisor, Railway health, signed-in pages,
+  anything needing Stripe or email.
+
+## Next action
+
+1. **Owner:** merge the site-fix pull request (item 1 of `OWNER_ACTIONS.md`),
+   then work down that file; items 2, 3, 4 and 10 take the longest to come back.
+2. **Claude, on approval of item 13:** read the `fight_odds` rows for fights
+   75610 and 75608, confirm the cause of T-121, and draft the view change.
+
+---
+
 ## 2026-12-13 — UFC 335: captures by hand, and a closing-price defect fixed
 
 **From:** Claude

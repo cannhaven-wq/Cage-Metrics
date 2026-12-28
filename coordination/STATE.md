@@ -3,7 +3,18 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
+
+**Commercial launch sprint, 2026-12-14 (T-122): written and built on branches, nothing merged.**
+Every event page on the live site was broken (`event.html` called a helper
+removed in October); fixed on `claude/loving-dirac-7yzbma` with a guard test.
+Issues #142 and #143 are one thing: no UFC card between 2026-12-12 and
+2027-01-16, not lost data. New defect T-121: prices taken during a fight are
+shown as the pre-fight market (UFC 335, moves of 60 and 31 points). The
+membership preview now carries the five proposed offers and says which have
+nothing to sell; a first Intelligence Brief sample exists. Readiness 42 of 100
+on production, 50 with the branches merged; paid launch: no. Start at
+`COMMERCIAL_READINESS_SCORECARD.md` and `OWNER_ACTIONS.md`.
 
 **Odds capture during UFC 335, 2026-12-13.** GitHub woke the odds job twice in
 the 20 hours around the card, so captures were started by hand every 30 to 60
