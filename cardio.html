@@ -67,7 +67,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -480,6 +480,32 @@
     .chart { height: 170px; gap: 7px; }
     .rlabels { gap: 7px; }
   }
+  /* Tight layout */
+  .cardio-hero { padding: 14px max(32px, calc((100% - var(--wrap)) / 2 + 32px)) 12px; text-align: left; }
+  .cardio-hero .eyebrow { margin-bottom: 4px; }
+  .cardio-hero h1 { font-size: 30px; margin-bottom: 4px; }
+  .cardio-hero .lede { max-width: none; margin: 0; font-size: 14px; }
+  .section { margin-bottom: 18px; }
+  .section h2 { font-size: 20px; margin-bottom: 4px; }
+  .section p { margin-bottom: 8px; font-size: 13.5px; }
+  .leaderboards { gap: 10px; }
+  .leaderboard-header { padding: 9px 14px; }
+  .leaderboard-title { font-size: 17px; }
+  .leaderboard-sub { margin-top: 0; }
+  .lb-row { padding: 6px 14px; }
+  .caveats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .caveat { padding: 10px 14px; margin: 0; }
+  .caveat p { margin: 0; }
+  .caveat-title { margin-bottom: 3px; }
+  .curve-tool { padding: 14px 16px; }
+  .curve-search { margin-bottom: 12px; }
+  .chart { height: 150px; margin-top: 18px; }
+  .curve-legend { margin-top: 10px; }
+  @media (max-width: 768px) {
+    .cardio-hero { padding: 12px 16px; }
+    .caveats { grid-template-columns: 1fr; }
+    .lb-meta { letter-spacing: 0; font-size: 10.5px; }
+  }
 </style>
 </head>
 <body>
@@ -537,6 +563,7 @@
   <!-- ============== How to read it ============== -->
   <div class="section">
     <h2>How to read the score</h2>
+    <div class="caveats">
     <div class="caveat"><div class="caveat-title">What the words mean</div>
       <p><strong>Tireless</strong> 115 and up. <strong>Steady</strong> 90 to 115. <strong>Tapers</strong> 70 to 90. <strong>Fades</strong> 50 to 70. <strong>Collapses</strong> under 50.</p></div>
     <div class="caveat"><div class="caveat-title">What we count</div>
@@ -545,6 +572,7 @@
       <p>Under 15 minutes of late-round fighting, we mark the score as a small sample. Treat it as a guess.</p></div>
     <div class="caveat"><div class="caveat-title">What it can't tell you</div>
       <p>Who wins. We tested it on fights with close odds and it was a coin flip. A fighter may also slow down because they are hurt, being held or already winning.</p></div>
+    </div>
   </div>
 
 </div>

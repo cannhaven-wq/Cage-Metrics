@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -72,7 +72,7 @@
    the shared component library in the shared stylesheet. Uses the shared design
    tokens (--bg, --bg-1, --line, --red, --green, ...).
    ===================================================================== */
-#home { width: 100%; max-width: clamp(1200px, 92vw, 2080px); margin: 0 auto; padding: 0 clamp(16px, 2.2vw, 40px); }
+#home { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
 /* ambient background now handled globally by .lab-bg in _shared.css */
 
 /* Section scaffolding */
@@ -702,6 +702,64 @@
 @media (max-width: 560px) { #home .mhw-row { grid-template-columns: 120px 1fr 30px; } }
 
 /* ===== Input weights (box graph) per fight ===== */
+/* ===== Tight layout — less empty space between and inside sections ===== */
+#home .section { padding: 12px 0; }
+#home .section#next { padding: 12px 0 4px; }
+#home .sec-head { margin-bottom: 8px; }
+#home .sec-head h2 { font-size: 20px; }
+#home .card-top { margin-bottom: 8px; }
+#home .filters { gap: 8px; margin: 0 0 6px; }
+#home .filters .card-search { flex: 1 1 130px; }
+#home .seg-sec button { padding: 7px 12px; }
+#home .seg-dir button { padding: 7px 11px; }
+#home .order-note { max-width: none; margin-bottom: 8px; }
+#home .model-def { margin-top: 8px; font-size: 12px; }
+#home .card-foot { margin-top: 6px; align-items: flex-start; }
+#home .cl { gap: 4px; }
+#home .cl-toggle { padding: 6px 4px 6px 0; }
+#home .cl-split { padding-bottom: 6px; }
+#home .fx-body { padding: 10px; gap: 10px; }
+#home .fx-3 { gap: 10px; }
+#home .panel { padding: 14px 16px; border-radius: 12px; box-shadow: none; }
+#home .panel-head { gap: 14px; margin-bottom: 10px; }
+#home .panel-head .panel-link { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--red); }
+#home .glance { grid-template-columns: repeat(4, 1fr); }
+#home .gap-hd { margin: 10px 0 5px; }
+#home .gap-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+#home .model-how { margin-top: 10px; padding-top: 9px; }
+#home .tools { gap: 10px; }
+#home .tool { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; }
+#home .tool-ic { width: 34px; height: 34px; margin: 0; grid-row: 1 / span 2; }
+#home .tool h3 { margin-bottom: 2px; }
+#home .tool p { margin: 0; }
+#home .tool .go { display: none; }
+#home .past-events-grid { gap: 10px; }
+#home .past-event-card { padding: 12px 14px; border-radius: 12px; }
+#home .past-event-name { font-size: 17px; margin: 3px 0; }
+#home .past-event-cta { margin-top: 6px; }
+#home .trust { padding: 12px 16px; border-radius: 12px; }
+#home .trust-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#home .trust-item .n { font-size: 24px; }
+#home .trust-item .l { margin-top: 3px; }
+#home .trust-foot { margin-top: 10px; font-size: 12px; }
+@media (max-width: 900px) {
+  #home { padding: 0 16px; }
+  #home .section#next { padding-top: 10px; }
+  #home .glance { grid-template-columns: repeat(2, 1fr); }
+  #home .gap-list { grid-template-columns: 1fr; gap: 4px; }
+  #home .trust-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #home .trust-item .n { font-size: 20px; }
+  #home .trust-item .l { font-size: 11px; }
+  #home .filters .dv-toggle { order: 4; }
+  #home .seg-dir { width: auto; flex: 1 1 0; }
+  #home .seg-dir button, #home .filters .dv-toggle button { padding: 7px 8px; font-size: 12px; white-space: nowrap; }
+  #home .seg-dir svg, #home .filters .dv-toggle svg { display: none; }
+}
+@media (max-width: 560px) {
+  #home .tools { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #home .tool { display: block; padding: 11px 12px; }
+  #home .tool-ic { display: none; }
+}
 </style>
 </head>
 <body>
@@ -770,21 +828,9 @@
   <!-- 2 · AT A GLANCE — sits under the card, which is what a visitor came for.
        The event name is filled in once the card loads; the static text is the
        fallback a crawler sees. -->
-  <section class="hero" id="hero">
-    <div>
-      <div class="hp-eyebrow" id="heroEyebrow">Next UFC card</div>
-      <h2 class="hero-title" id="heroTitle">The next UFC card. <span class="hl">All the odds in one place.</span></h2>
-      <p class="lede" id="heroLede">See the best price on each fighter, which sportsbook has it, and which way the odds are moving. We don’t tell you who to bet on.</p>
-      <div class="hero-cta">
-        <a href="market.html" class="btn btn-ghost btn-lg">Compare odds at every sportsbook</a>
-      </div>
-      <div class="hero-proofline" id="heroProofline">
-        <span class="pf" id="hpProof">No sportsbook pays us to rank its prices higher</span>
-        <a class="pf link" href="how-it-works.html">How this site works →</a>
-      </div>
-    </div>
+  <section class="section" id="hero">
     <aside class="panel">
-      <div class="panel-head"><span class="t">This card at a glance</span><span class="v" id="heroWhen"></span></div>
+      <div class="panel-head"><span class="t">This card at a glance</span><a class="panel-link" href="market.html">Compare every sportsbook →</a><span class="v" id="heroWhen"></span></div>
       <div id="heroGlance"><div class="models-loading">Loading the next card…</div></div>
       <details class="model-how" id="modelHow"><summary>Where these numbers come from</summary><div id="modelHowBody"></div></details>
     </aside>
@@ -793,7 +839,7 @@
   <!-- 3 · EXPLORE — one line per page, same names as the menu. -->
   <section class="section">
     <div class="sec-head"><div><h2>Explore the site</h2></div></div>
-    <div class="tools" style="margin-top:14px">
+    <div class="tools">
       <a class="tool" href="market.html">
         <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div>
         <h3>Compare Odds</h3><p>Every sportsbook’s price on every fight, side by side.</p><span class="go">Compare odds →</span>
@@ -822,7 +868,7 @@
   <!-- 5 · WHAT THE DATABASE HOLDS — counts, not claims. -->
   <section class="section">
     <div class="sec-head"><div><h2>What we track</h2></div></div>
-    <div class="trust" style="margin-top:14px">
+    <div class="trust">
       <div class="trust-grid">
         <div class="trust-item"><div class="n" id="tileBooks">—</div><div class="l">sportsbooks with odds on this card</div></div>
         <div class="trust-item"><div class="n" id="tileCaptures">—</div><div class="l">price checks on this card so far</div></div>
@@ -1053,27 +1099,12 @@ async function load() {
   if (!event) { showCardError('No events found in the database.'); return; }
 
   renderCardHead(event, phase);
-  renderHeroEvent(event, phase);
   await loadFights(event);
 }
 
 // The hero is the card. Once we know which event is next, the headline, the
 // eyebrow and the phone pitch strip name it; the static copy is the fallback
 // a crawler (or a visitor with a blocked database) sees.
-function renderHeroEvent(event, phase) {
-  const days = cfl.daysUntil(event.event_date);
-  const eyebrow = phase === 'happening' ? 'Fight night' : (phase === 'fallback' ? 'Most recent card' : (days === 0 ? 'Tonight' : 'Next UFC card'));
-  const set = (id, fn) => { const n = document.getElementById(id); if (n) fn(n); };
-  set('heroEyebrow', n => { n.textContent = eyebrow; });
-  set('heroTitle', n => { n.innerHTML = cfl.escapeHtml(event.name) + ' — <span class="hl">all the odds in one place.</span>'; });
-  set('mPitchTitle', n => { n.innerHTML = cfl.escapeHtml(event.name) + ' — <span class="hl">all the odds in one place.</span>'; });
-  set('heroLede', n => {
-    n.textContent = phase === 'fallback'
-      ? 'The most recent card, with the last sportsbook prices we saw before it started.'
-      : 'See the best price on each fighter, which sportsbook has it, and which way the odds are moving. We don’t tell you who to bet on.';
-  });
-}
-
 function showCardError(msg) {
   const list = document.getElementById('fightsList');
   if (list) list.innerHTML = '<div class="load-err">' + cfl.escapeHtml(msg) + '</div>';

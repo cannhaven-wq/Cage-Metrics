@@ -11,6 +11,29 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 (c) — Tighter layout
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "it feels like there is so much open space it feels clunky".
+- **One width:** `--wrap` in `_shared.css` sets the content width everywhere.
+  Do not give a page its own `max-width`; the menu, heading and footer line up
+  with it.
+- **Per page:** each page's overrides sit in a "Tight layout" block at the end
+  of its own `<style>`. The homepage lost the second copy of the event title;
+  event pages put the size and form rows between the two fighters; the full
+  matchup shows striking beside grappling; Fight Stats is two columns.
+- No data, wording rule or number changed.
+
+## Next action
+
+1. **CFL Owner:** look at the site on a phone and a computer and say what still
+   feels loose.
+
+---
+
 ## 2026-12-29 (b) — Sportsbook prices load reliably
 
 **From:** Claude

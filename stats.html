@@ -67,7 +67,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -344,6 +344,35 @@
     .fl-answer { margin-left: 44px; }
     .fl-proof-row { grid-template-columns: 1fr 60px; }
     .fl-proof-row span:nth-child(2) { display: none; }
+  }
+  /* Tight layout */
+  .lab-intro { max-width: none; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+  .lab-caveat { margin-top: 0; font-size: 13px; }
+  .fl-finding { margin-bottom: 10px; padding: 10px 16px; font-size: clamp(17px, 2vw, 20px); }
+  .fl-dv { margin-bottom: 8px; }
+  .fl-card { padding: 10px 14px; }
+  .fl-line { margin-top: 5px; }
+  .fl-bar { margin-top: 6px; }
+  .fl-toggle { padding-top: 4px; }
+  .lab-foot { max-width: none; margin-top: 8px; }
+  .section-h { font-size: 20px; margin: 16px 0 8px; }
+  .insights-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .insight-card { padding: 12px 14px; display: flex; flex-direction: column; }
+  .insight-eyebrow { margin-bottom: 4px; }
+  .insight-headline { font-size: 14px; margin-bottom: 8px; }
+  .insight-stat { font-size: 32px; margin: auto 0 4px; }
+  .insight-sample { letter-spacing: .03em; }
+  .insight-bar { margin-top: 8px; }
+  .div-table th { padding: 7px 14px; }
+  .div-table td { padding: 6px 14px; }
+  .disclaimer { margin-top: 14px; padding: 10px 14px; }
+  @media (min-width: 900px) { .fl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  @media (max-width: 1100px) { .insights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fl-top { flex-wrap: nowrap; }
+    .fl-ask { flex-basis: 0; }
+    .fl-answer { margin-left: 0; }
   }
 </style>
 </head>
