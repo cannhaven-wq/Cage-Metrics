@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== Primary SEO ===== -->
-<title>Cannon Fight Lab — Research the UFC Market</title>
-<meta name="description" content="The whole UFC card on one screen: vig-free sportsbook consensus, the best price and which book is posting it, how far the line has moved since we started watching, and how far apart the books are. Plus the measurable matchup factors worth checking. Research, not picks.">
-<meta name="keywords" content="UFC odds, UFC line movement, UFC odds comparison, sportsbook odds UFC, UFC market consensus, UFC matchup stats, UFC fight research">
+<title>Cannon Fight Lab — UFC Odds and Fight Stats</title>
+<meta name="description" content="Every fight on the next UFC card on one screen: the best price on each fighter, which sportsbook has it, and which way the odds are moving. Free. No picks.">
+<meta name="keywords" content="UFC odds, best UFC odds, UFC odds comparison, UFC line movement, UFC fight stats">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://cannonfightlab.com/">
@@ -15,8 +15,8 @@
 <!-- ===== Open Graph (Facebook, LinkedIn, Discord, iMessage) ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="Cannon Fight Lab — Research the UFC Market">
-<meta property="og:description" content="The whole UFC card on one screen: vig-free consensus, best available price and the book posting it, market movement since CFL first saw 3+ books, and how far apart the books are. Timestamped and sourced.">
+<meta property="og:title" content="Cannon Fight Lab — UFC Odds and Fight Stats">
+<meta property="og:description" content="Every fight on the next UFC card on one screen: the best price on each fighter, which sportsbook has it, and which way the odds are moving. Free. No picks.">
 <meta property="og:url" content="https://cannonfightlab.com/">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cannon Fight Lab — Research the UFC Market">
-<meta name="twitter:description" content="Every fight on the next UFC card: vig-free consensus, best price and which book has it, market movement since CFL first saw 3+ books, book disagreement. Plus the Factor Lab — which fight stats survive controlling for the betting line.">
+<meta name="twitter:title" content="Cannon Fight Lab — UFC Odds and Fight Stats">
+<meta name="twitter:description" content="Every fight on the next UFC card on one screen: the best price on each fighter, which sportsbook has it, and which way the odds are moving. Free. No picks.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -43,7 +43,7 @@
   "name": "Cannon Fight Lab",
   "alternateName": "CFL",
   "url": "https://cannonfightlab.com/",
-  "description": "A UFC research and market-intelligence tool. For every fight on the next card: the vig-free sportsbook consensus, the best price on offer and which book is posting it, how far the line has moved since we started capturing it, and how far apart the books are — each with its book count and timestamp. Plus the Factor Lab, which tests which fight stats still predict winners once the betting line is controlled for.",
+  "description": "Compare UFC odds across sportsbooks, see which way the odds are moving, and check the fight stats for every bout on the next card.",
   "applicationCategory": "SportsApplication",
   "operatingSystem": "Any",
   "creator": {
@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl3">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -297,7 +297,7 @@
 #home .past-event-cta { margin-top: 14px; font-size: 12px; color: var(--red); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 
 /* ===== Toolkit ===== */
-#home .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+#home .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 #home .tool { background: var(--bg-1); border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: .16s; text-decoration: none; color: inherit; display: block; }
 #home .tool:hover { border-color: var(--line-2); transform: translateY(-2px); }
 #home .tool-ic { width: 38px; height: 38px; border-radius: 10px; background: var(--bg-3); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
@@ -711,7 +711,7 @@
 <!-- Beta premium banner — logged-out only, dismissible. -->
 <div class="beta-banner" id="betaBanner">
   <span class="tag">Beta</span>
-  <span class="msg"><strong>Free during beta</strong> — every market and matchup panel unlocked, no card required.</span>
+  <span class="msg"><strong>Free during beta</strong> — every feature is open. No credit card needed.</span>
   <a class="cta" href="/signup.html">Create account →</a>
   <button class="dismiss" id="betaBannerDismiss" aria-label="Dismiss">&times;</button>
 </div>
@@ -725,7 +725,7 @@
     <div class="card-top">
       <div class="card-head" id="cardHead">
         <div class="eyebrow-live"><span class="dot"></span> Loading…</div>
-        <h1>Card Lab</h1>
+        <h1>Fight Card</h1>
       </div>
     </div>
     <div class="filters">
@@ -733,8 +733,8 @@
            are prelims (card-research.js — the split is not in our data). -->
       <div class="seg seg-sec" id="sectionSeg" role="group" aria-label="Card section">
         <button type="button" class="active" aria-pressed="true">Full Card</button>
-        <button type="button" disabled aria-disabled="true" title="The main card / prelims split is not in our data yet">Prelims</button>
-        <button type="button" disabled aria-disabled="true" title="The main card / prelims split is not in our data yet">Early Prelims</button>
+        <button type="button" disabled aria-disabled="true" title="We don’t have the prelims list yet">Prelims</button>
+        <button type="button" disabled aria-disabled="true" title="We don’t have the prelims list yet">Early Prelims</button>
       </div>
       <div class="card-search" role="search">
         <label class="sr-only" for="cardSearch">Search this card</label>
@@ -747,9 +747,9 @@
       </div>
       <label class="sort-sel"><span class="sr-only">Sort</span>
         <select id="sortSel" aria-label="Sort the card">
-          <option value="order" selected>Sort: card position</option>
-          <option value="move">Sort: biggest move</option>
-          <option value="spread">Sort: books disagree</option>
+          <option value="order" selected>Sort: card order</option>
+          <option value="move">Sort: biggest odds move</option>
+          <option value="spread">Sort: biggest price gap</option>
         </select>
       </label>
       <div class="dv-toggle" role="group" aria-label="Show data as charts or numbers"><button type="button" data-dv="charts" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20v-5M22 20H2"/></svg>Charts</button><button type="button" data-dv="numbers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Numbers</button></div>
@@ -763,7 +763,7 @@
     <div class="fights" id="fightsList"></div>
     <p class="model-def" id="hpModelDef"></p>
     <div class="card-foot">
-      <div class="fineprint">Prices are what sportsbooks were posting when we last captured them, not live quotes — check the book before you act on anything here. Nothing on this page is betting advice, and a line that has moved is not a line that is wrong.</div>
+      <div class="fineprint">These prices are not live. Check the sportsbook before you bet. Nothing here is betting advice.</div>
     </div>
   </section>
 
@@ -773,80 +773,62 @@
   <section class="hero" id="hero">
     <div>
       <div class="hp-eyebrow" id="heroEyebrow">Next UFC card</div>
-      <h2 class="hero-title" id="heroTitle">The next UFC card. <span class="hl">The whole market, one screen.</span></h2>
-      <p class="lede" id="heroLede">Every fight on the card with the sportsbook consensus (the book's cut removed), the best price on offer and who is posting it, how far the line has moved since we started watching, and how far apart the books are right now. Every number carries its book count and its timestamp. We do not tell you what to bet.</p>
+      <h2 class="hero-title" id="heroTitle">The next UFC card. <span class="hl">All the odds in one place.</span></h2>
+      <p class="lede" id="heroLede">See the best price on each fighter, which sportsbook has it, and which way the odds are moving. We don’t tell you who to bet on.</p>
       <div class="hero-cta">
-        <a href="market.html" class="btn btn-ghost btn-lg">Market Lab — every book, side by side</a>
+        <a href="market.html" class="btn btn-ghost btn-lg">Compare odds at every sportsbook</a>
       </div>
       <div class="hero-proofline" id="heroProofline">
-        <span class="pf" id="hpProof">Sportsbook prices captured on a schedule, stored with their source and timestamp, never overwritten</span>
-        <span class="pf">Best price means the best price in the data — never a paid placement</span>
-        <a class="pf link" href="methodology.html">How the numbers are built →</a>
+        <span class="pf" id="hpProof">No sportsbook pays us to rank its prices higher</span>
+        <a class="pf link" href="how-it-works.html">How this site works →</a>
       </div>
     </div>
     <aside class="panel">
       <div class="panel-head"><span class="t">This card at a glance</span><span class="v" id="heroWhen"></span></div>
       <div id="heroGlance"><div class="models-loading">Loading the next card…</div></div>
-      <div class="panel-foot" id="heroGlanceFoot">Counts and timestamps only. CFL reports what sportsbooks are posting and how it has changed — it does not tell you which side to take, and a line that moved is not a line that was wrong.</div>
       <details class="model-how" id="modelHow"><summary>Where these numbers come from</summary><div id="modelHowBody"></div></details>
     </aside>
   </section>
 
-  <!-- 3 · WHAT CHANGED — the model came off the public product in September
-       2026. Saying so plainly, on the homepage, is the point. -->
-  <section class="section" id="track">
-    <div class="sec-head"><div><h2>What changed, and why</h2><div class="sub">The research is public, including the part that did not work.</div></div><a href="proof.html">See the full record →</a></div>
-    <p class="track-note"><strong>We used to publish a model forecast for every fight.</strong> We tested whether that forecast beat the price the market was offering. It did not — our own benchmark has the engine landing inside a few points of the closing line without ever seeing one, which is a respectable model and is not an advantage you can bet. So in September 2026 the forecast came off the public product. Nothing was deleted: the engine still runs, still writes a locked record before every bell, and is still graded in the open on the <a href="proof.html">Proof Center</a>, wins and losses at the same size. If it ever earns its way back onto the card, the evidence will be published before the number is.</p>
-    <p class="track-note"><strong>What replaced it is what we were confident in all along:</strong> the market itself. Sportsbook prices, captured on a schedule, stored with their source and timestamp and never overwritten — so we can show you what a line was, what it is, and what moved in between. Alongside it the <a href="stats.html">Factor Lab</a>, which tests the fight stats everyone cites and reports which ones still hold up once you control for what the betting market already knew. Most of them do not, and it says so.</p>
-    <div class="past-events-grid" id="pastEventsGrid" hidden></div>
-  </section>
-
-  <!-- 4 · THE LABS -->
+  <!-- 3 · EXPLORE — one line per page, same names as the menu. -->
   <section class="section">
-    <div class="sec-head"><div><h2>The labs</h2><div class="sub">Four surfaces, one question each. Nothing here scores a fight for you.</div></div></div>
+    <div class="sec-head"><div><h2>Explore the site</h2></div></div>
     <div class="tools" style="margin-top:14px">
       <a class="tool" href="market.html">
         <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div>
-        <h3>Market Lab</h3><p>Every sportsbook we track, side by side, for every fight on the card. Best price, how far the books are apart, what moved in the last 24 hours and since we started capturing.</p><span class="go">Open Market Lab →</span>
+        <h3>Compare Odds</h3><p>Every sportsbook’s price on every fight, side by side.</p><span class="go">Compare odds →</span>
       </a>
       <a class="tool" href="stats.html">
         <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M6 20v-6"/><path d="M12 20V4"/><path d="M18 20v-9"/></svg></div>
-        <h3>Factor Lab</h3><p>Which fight stats actually predict winners, and which ones only repeat the betting line. Every factor measured twice — raw, and again on the fights the market priced as a coin flip.</p><span class="go">Open the Factor Lab →</span>
+        <h3>Fight Stats</h3><p>Does reach matter? Does age? See which stats really help and which don’t.</p><span class="go">See the stats →</span>
       </a>
       <a class="tool" href="cardio.html">
         <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <h3>Cardio scores</h3><p>Who holds their output into the late rounds and who falls off. It describes how long a fight is likely to stay competitive — it does not predict a winner, and we publish the measurement that shows it does not.</p><span class="go">Check cardio scores →</span>
+        <h3>Cardio</h3><p>Who keeps their pace late in fights, and who slows down.</p><span class="go">Check cardio →</span>
       </a>
-      <a class="tool" href="proof.html">
-        <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M9 3h6v4l4 8a4 4 0 0 1-4 6H9a4 4 0 0 1-4-6l4-8V3Z"/><path d="M8 3h8"/></svg></div>
-        <h3>Proof Center</h3><p>Everything CFL has ever tested, graded in public — including the test the model failed, which is why it is no longer on the card. Losses shown at the same size as wins.</p><span class="go">Open the Proof Center →</span>
+      <a class="tool" href="parlay.html">
+        <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
+        <h3>Parlay Calculator</h3><p>See what your parlay pays and how likely it is to hit.</p><span class="go">Build a parlay →</span>
       </a>
     </div>
+  </section>
+
+  <!-- 4 · RECENT CARDS — filled in by loadPastEvents. -->
+  <section class="section" id="track" hidden>
+    <div class="sec-head"><div><h2>Recent cards</h2></div></div>
+    <div class="past-events-grid" id="pastEventsGrid" hidden></div>
   </section>
 
   <!-- 5 · WHAT THE DATABASE HOLDS — counts, not claims. -->
   <section class="section">
-    <div class="sec-head"><div><h2>What's behind it</h2></div></div>
+    <div class="sec-head"><div><h2>What we track</h2></div></div>
     <div class="trust" style="margin-top:14px">
       <div class="trust-grid">
-        <div class="trust-item"><div class="n" id="tileBooks">—</div><div class="l">sportsbooks quoting this card</div></div>
-        <div class="trust-item"><div class="n" id="tileCaptures">—</div><div class="l">price captures on this card so far</div></div>
-        <div class="trust-item"><div class="n" id="tileFights">8,992</div><div class="l">fights in the database</div></div>
-        <div class="trust-item"><div class="n">Append-only</div><div class="l">a captured price is never edited or deleted</div></div>
+        <div class="trust-item"><div class="n" id="tileBooks">—</div><div class="l">sportsbooks with odds on this card</div></div>
+        <div class="trust-item"><div class="n" id="tileCaptures">—</div><div class="l">price checks on this card so far</div></div>
+        <div class="trust-item"><div class="n" id="tileFights">8,992</div><div class="l">past UFC fights on file</div></div>
       </div>
-      <div class="trust-foot">Odds come from The Odds API and fight statistics from UFCStats; both are inputs to CFL's own research, not the product. What CFL adds is the capture schedule, the provenance, the vig-free consensus, the movement history and the factor testing. <a href="methodology.html">Read the methodology →</a> · <a href="proof.html">See what we have tested</a></div>
-    </div>
-  </section>
-
-  <!-- 6 · THE FIGHT-WEEK WORKFLOW -->
-  <section class="section">
-    <div class="sec-head"><div><h2>How to work a card with CFL</h2></div></div>
-    <div class="steps" style="margin-top:14px">
-      <div class="step"><div class="num">1</div><div class="st">Read the consensus</div><div class="sd">The median sportsbook price with the book's cut taken out — what the market actually thinks, in plain probability.</div></div>
-      <div class="step"><div class="num">2</div><div class="st">Check what moved</div><div class="sd">How far the line has travelled since CFL first saw the fight priced by three or more sportsbooks, measured only across the books quoting then and now. Movement is information about the market, not a signal to follow.</div></div>
-      <div class="step"><div class="num">3</div><div class="st">See where the books split</div><div class="sd">How far apart the sportsbooks are right now, and who is posting the best number on each side.</div></div>
-      <div class="step"><div class="num">4</div><div class="st">Check the matchup facts</div><div class="sd">Age, reach, pace, takedown offence and defence, late-round output — with the Factor Lab's verdict on whether each one has ever mattered.</div></div>
-      <div class="step"><div class="num">5</div><div class="st">Decide for yourself</div><div class="sd">CFL does not tell you who wins and does not claim an advantage over the price. Research is the product; the bet is yours.</div></div>
+      <div class="trust-foot">Odds come from The Odds API. Fight stats come from UFCStats. <a href="how-it-works.html">How this site works →</a></div>
     </div>
   </section>
 
@@ -858,21 +840,21 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="card-research.js?v=2"></script>
+<script src="card-research.js?v=3"></script>
 <!-- Every market number on this page is formatted by market.js, so the rules
      about showing a price (book count, age, movement measured only across the
      books quoting at both ends, and never an "opening line") live in one file
      and cannot drift between surfaces. -->
-<script src="market.js?v=4"></script>
-<script src="market-chart.js?v=2"></script>
+<script src="market.js?v=5"></script>
+<script src="market-chart.js?v=3"></script>
 <script src="data-view.js?v=1"></script>
-<script src="fight-insights.js?v=9"></script>
-<script src="fight-lab.js?v=2"></script>
-<script src="alerts.js"></script>
-<script src="watchlist-ui.js"></script>
+<script src="fight-insights.js?v=10"></script>
+<script src="fight-lab.js?v=3"></script>
+<script src="alerts.js?v=2"></script>
+<script src="watchlist-ui.js?v=2"></script>
 <script>
 cfl.renderNav('home');
 cfl.renderFooter();
@@ -990,6 +972,8 @@ async function loadPastEvents() {
   }).join('');
 
   grid.hidden = false;
+  const sec = document.getElementById('track');
+  if (sec) sec.hidden = false;
 }
 
 loadHomepageStats().catch(err => {
@@ -1081,12 +1065,12 @@ function renderHeroEvent(event, phase) {
   const eyebrow = phase === 'happening' ? 'Fight night' : (phase === 'fallback' ? 'Most recent card' : (days === 0 ? 'Tonight' : 'Next UFC card'));
   const set = (id, fn) => { const n = document.getElementById(id); if (n) fn(n); };
   set('heroEyebrow', n => { n.textContent = eyebrow; });
-  set('heroTitle', n => { n.innerHTML = cfl.escapeHtml(event.name) + ' — <span class="hl">the whole market, one screen.</span>'; });
-  set('mPitchTitle', n => { n.innerHTML = cfl.escapeHtml(event.name) + ' — <span class="hl">the whole market, one screen.</span>'; });
+  set('heroTitle', n => { n.innerHTML = cfl.escapeHtml(event.name) + ' — <span class="hl">all the odds in one place.</span>'; });
+  set('mPitchTitle', n => { n.innerHTML = cfl.escapeHtml(event.name) + ' — <span class="hl">all the odds in one place.</span>'; });
   set('heroLede', n => {
     n.textContent = phase === 'fallback'
-      ? 'The most recent card, with the last sportsbook prices we captured before it started: the vig-free consensus, the best number on offer and which book had it, and how far each line travelled while the card was being priced.'
-      : 'Every fight on the card with the sportsbook consensus (the book’s cut removed), the best price on offer and who is posting it, how far the line has moved since we started watching, and how far apart the books are right now. Every number carries its book count and its timestamp. We do not tell you what to bet.';
+      ? 'The most recent card, with the last sportsbook prices we saw before it started.'
+      : 'See the best price on each fighter, which sportsbook has it, and which way the odds are moving. We don’t tell you who to bet on.';
   });
 }
 
@@ -1203,10 +1187,7 @@ async function loadFights(event) {
 function renderSourceNote() {
   const el = document.getElementById('hpModelDef');
   if (!el) return;
-  el.innerHTML = '<strong>Where this comes from:</strong> sportsbook prices via The Odds API, ' +
-    'captured on a schedule and stored with their book, source and capture time; fighter ' +
-    'statistics from UFCStats. The consensus, the de-vigging, the movement history and the ' +
-    'matchup comparisons are CFL’s. Prices are last captured, not live — always check the book.';
+  el.innerHTML = 'Odds from The Odds API. Fight stats from UFCStats.';
 }
 
 // ---------------------------------------------------------------------------
@@ -1269,7 +1250,7 @@ function renderOrderNote() {
   if (!el || !_cardState || !window.cflCard) return;
   const info = cflCard.orderInfo(_cardState.ro);
   el.textContent = _hpSortKey === 'order' ? (_hpDir === 'up' ? info.noteReversed : info.note)
-    : 'Sorted by the market, not by card position. ' + (info.official ? '' : 'The official running order, main card / prelims split and start times are not in our data yet.');
+    : 'Sorted by the odds, not by card order.';
   const seg = document.getElementById('dirSeg');
   if (seg) {
     const btns = seg.querySelectorAll('button');
@@ -1326,14 +1307,14 @@ function buildFightCard(fight, idx, fmap, eventId, event) {
   // ---- badges: each one labels a number already in the fight's panel
   const badges = [];
   if (!priced) {
-    badges.push('<span class="cbadge nomkt">No line yet</span>');
+    badges.push('<span class="cbadge nomkt">No odds yet</span>');
   } else {
     if (absMove != null && absMove >= MOVE_BADGE_PTS) {
       const toward = moveRead.moveSinceBaseline > 0 ? a : b;
       badges.push('<span class="cbadge move">Moved toward ' + esc(lastName(toward.name)) + '</span>');
     }
     if (spread != null && spread >= SPREAD_BADGE_PTS) {
-      badges.push('<span class="cbadge split">Books ' + spread.toFixed(1) + ' pts apart</span>');
+      badges.push('<span class="cbadge split">Sportsbooks ' + spread.toFixed(1) + ' points apart</span>');
     }
   }
   // Card facts, not market facts: a debut and a changed opponent.
@@ -1364,11 +1345,11 @@ function buildFightCard(fight, idx, fmap, eventId, event) {
   const crown = '<svg class="cl-crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
   const odds = (r, f, side) => {
     if (r && r.bestAmerican != null) {
-      return '<span class="cl-ob o' + side + '" title="' + esc('Best price for ' + f.name + ': ' + M.fmtAmerican(r.bestAmerican) + ' at ' + (r.bestBook || 'a tracked book') +
-        (r.bookCount ? ', best of ' + r.bookCount + ' sportsbooks' : '') + (r.fresh ? ', captured ' + r.fresh.when : '')) + '">' + crown +
+      return '<span class="cl-ob o' + side + '" title="' + esc('Best price for ' + f.name + ': ' + M.fmtAmerican(r.bestAmerican) + ' at ' + (r.bestBook || 'a sportsbook we track') +
+        (r.bookCount ? ', best of ' + r.bookCount + ' sportsbooks' : '') + (r.fresh ? ', checked ' + r.fresh.when : '')) + '">' + crown +
         '<b>' + esc(M.fmtAmerican(r.bestAmerican)) + '</b></span>';
     }
-    return '<span class="cl-ob none o' + side + '" title="' + esc(r ? 'No per-book quote for ' + f.name : 'No sportsbook line for this fight yet') + '"><b>—</b></span>';
+    return '<span class="cl-ob none o' + side + '" title="' + esc(r ? 'No price for ' + f.name : 'No odds on this fight yet') + '"><b>—</b></span>';
   };
   const corner = (f, side) => '<span class="cl-c ' + side + '">' + miniFlag(f) +
     '<span class="cl-nm">' + rowName(f) + '<span class="rc">' + esc(rowRecord(f)) + '</span></span></span>';
@@ -1390,7 +1371,7 @@ function buildFightCard(fight, idx, fmap, eventId, event) {
         '</button>' + starHtml +
       '</div>' +
       (priced && window.cflDataView
-        ? '<div class="cl-split dv-c">' + cflDataView.split(readA.prob, lastName(a.name), lastName(b.name), { thin: true, aria: 'Market chance' }) + '</div>' : '') +
+        ? '<div class="cl-split dv-c">' + cflDataView.split(readA.prob, lastName(a.name), lastName(b.name), { thin: true, aria: 'Chance to win, based on the odds' }) + '</div>' : '') +
       body +
     '</div>';
 
@@ -1452,13 +1433,13 @@ function matchupBodyHtml(fight, a, b, readA, readB, row, badges) {
   return flags + '<div class="fx-3">' +
       '<section class="fx-panel fx-p-tape"><h3 class="fx-ph fx-tabh"><span>Tale of the Tape</span></h3>' + tapeHtml(fight, a, b) + '</section>' +
       '<section class="fx-panel fx-p-odds"><h3 class="fx-ph">' + PANEL_IC + 'Betting Odds</h3>' + oddsPanelHtml(fight, a, b, readA, readB) + '</section>' +
-      '<section class="fx-panel fx-p-move"><h3 class="fx-ph">' + PANEL_IC + 'Line Movement</h3>' + movePanelHtml(fight, a, b, readA, readB) +
+      '<section class="fx-panel fx-p-move"><h3 class="fx-ph">' + PANEL_IC + 'How the Odds Moved</h3>' + movePanelHtml(fight, a, b, readA, readB) +
         (window.cflChart && cflChart.polymarketToggleHtml ? cflChart.polymarketToggleHtml(fight.id, lastName(a.name), lastName(b.name)) : '') + '</section>' +
     '</div>' +
     moreHtml(fight, a, b, readA, readB) +
     '<div class="fx-end">' +
-      '<button type="button" class="fx-close" data-fx="' + fid + '" aria-controls="fxb-' + fid + '">Collapse this fight ▴</button>' +
-      '<a class="fx-link" href="fight.html?id=' + fid + '">Every stat and chart in Fight Lab →</a>' +
+      '<button type="button" class="fx-close" data-fx="' + fid + '" aria-controls="fxb-' + fid + '">Close this fight ▴</button>' +
+      '<a class="fx-link" href="fight.html?id=' + fid + '">See the full matchup →</a>' +
     '</div>';
 }
 
@@ -1522,9 +1503,8 @@ function tapeHtml(fight, a, b) {
       '<div class="fx-tape-hd">' + nameBlock(a, 'a') + '<span class="fx-vs">VS</span>' + nameBlock(b, 'b') + '</div>' +
       '<div class="fx-tab">' + body + '</div>' +
     '</div>' +
-    '<p class="fx-note">The dot marks the bigger number — or the younger fighter for age. It marks a measurement, not an ' +
-    'advantage. Weight is the division limit; weigh-in weights are not in our data. A dash means we do not hold that figure. ' +
-    'The UFC record counts every completed UFC fight in our data.</p>';
+    '<p class="fx-note">The dot marks the bigger number, or the younger fighter for age. ' +
+    'Weight is the division limit. A dash means we don’t have it.</p>';
 }
 
 // Centre panel: every sportsbook's latest price (filled in on open), with
@@ -1538,17 +1518,16 @@ function oddsPanelHtml(fight, a, b, readA, readB) {
   const books = readA.bookCount;
   const stamp = readA.lastUpdated ? M.fmtStampUtc(readA.lastUpdated) : '';
   return '<div class="fx-psub' + (fresh && fresh.stale ? ' warn' : '') + '">' +
-      esc('Last updated: ' + (stamp || (fresh ? fresh.when : 'unknown')) + (fresh ? ' (' + fresh.when + (fresh.stale ? ', stale' : '') + ')' : '') +
+      esc('Last updated: ' + (stamp || (fresh ? fresh.when : 'unknown')) + (fresh ? ' (' + fresh.when + (fresh.stale ? ', may be out of date' : '') + ')' : '') +
         (books == null ? '' : ' · ' + books + ' sportsbook' + (books === 1 ? '' : 's'))) + '</div>' +
     '<div id="fxbooks-' + fight.id + '" class="fx-lazy">Loading each sportsbook’s price…</div>' +
-    '<p class="fx-note">Prices are what the books were posting when we captured them, not live quotes — check the book before you act.</p>';
+    '<p class="fx-note">These prices are not live. Check the sportsbook before you bet.</p>';
 }
 
 function noLineHtml() {
   return '<div class="fx-empty">' + (_marketLoadFailed
-    ? 'Prices didn’t load. This is on our side, not the market’s. Refresh in a moment.'
-    : 'No sportsbook has priced this fight in our capture window yet. Prices usually appear within a few days of the card, ' +
-      'and there is no line movement to show until they do.') + '</div>';
+    ? 'Prices didn’t load. That’s on us. Refresh in a moment.'
+    : 'No odds on this fight yet. They usually show up closer to the card.') + '</div>';
 }
 
 // Right panel: the movement chart for both fighters (filled in on open), then
@@ -1561,12 +1540,12 @@ function movePanelHtml(fight, a, b, readA, readB) {
   if (!readA || !readB) return noLineHtml();
   const nA = lastName(a.name), nB = lastName(b.name);
   const legend = '<div class="fx-leg"><span class="ka">' + esc(nA) + '</span><span class="kb">' + esc(nB) + '</span></div>';
-  const chart = legend + '<div id="fxchart-' + fight.id + '" class="fx-lazy">Loading the line…</div>';
+  const chart = legend + '<div id="fxchart-' + fight.id + '" class="fx-lazy">Loading the chart…</div>';
   if (readA.moveSinceBaseline == null) {
     return chart + '<p class="fx-note">' + esc(M.baselineCaveat(readA)) + '</p>';
   }
-  const towardWords = (pts) => pts == null ? 'not enough comparable books'
-    : (Math.abs(pts) < 0.5 ? 'held steady' : Math.abs(pts).toFixed(1) + ' pts toward ' + (pts > 0 ? nA : nB));
+  const towardWords = (pts) => pts == null ? 'not enough sportsbooks yet'
+    : (Math.abs(pts) < 0.5 ? 'held steady' : Math.abs(pts).toFixed(1) + ' points toward ' + (pts > 0 ? nA : nB));
   const fair = p => p == null || p <= 0 || p >= 1 ? '—' : esc(M.fmtAmerican(M.americanFromProb(p)));
   const pct = p => p == null ? '' : '<small>' + Math.round(p * 100) + '%</small>';
   const nowA = readA.matchedNowProb;
@@ -1577,15 +1556,13 @@ function movePanelHtml(fight, a, b, readA, readB) {
     '<td>' + fair(p0) + pct(p0) + '</td><td class="ar" aria-hidden="true">→</td><td>' + fair(p1) + pct(p1) + '</td></tr>';
   return chart +
     '<table class="fx-mvt"><thead><tr><th></th>' +
-      '<th>First broad capture<span>' + esc(M.fmtStampUtc(readA.baselineAt)) + '</span></th><th aria-hidden="true"></th>' +
-      '<th>Current, same ' + readA.matchedBooks + ' books<span>' + esc(fresh ? fresh.when : '') + '</span></th></tr></thead><tbody>' +
+      '<th>When we started (3+ sportsbooks)<span>' + esc(M.fmtStampUtc(readA.baselineAt)) + '</span></th><th aria-hidden="true"></th>' +
+      '<th>Now, same ' + readA.matchedBooks + ' sportsbooks<span>' + esc(fresh ? fresh.when : '') + '</span></th></tr></thead><tbody>' +
       tr(a, 'ka', baseA, nowA) + tr(b, 'kb', inv(baseA), inv(nowA)) +
     '</tbody></table>' +
-    '<p class="fx-mvline">Since then <b>' + esc(towardWords(readA.moveSinceBaseline)) + '</b> · last 24 h <b>' + esc(towardWords(readA.move24h)) + '</b></p>' +
-    '<details class="fx-why"><summary>How this is measured</summary><p class="fx-note">Fair odds: the middle price of the same sportsbooks with their cut removed — not a price you can bet. ' +
-      'The chart steps rather than slopes because a price stands until the book posts another. CFL does not see sportsbook openers: ' +
-      'the line starts when we first had the fight from three or more books. ' +
-      esc(M.baselineCaveat(readA)) + ' A line that moved is not a line that was wrong.</p></details>';
+    '<p class="fx-mvline">Since then <b>' + esc(towardWords(readA.moveSinceBaseline)) + '</b> · last 24 hours <b>' + esc(towardWords(readA.move24h)) + '</b></p>' +
+    '<details class="fx-why"><summary>How this is measured</summary><p class="fx-note">Sportsbooks build a cut into every price. We take that cut out and use the middle sportsbook, ' +
+      'so you can’t bet these exact numbers. ' + esc(M.baselineCaveat(readA)) + '</p></details>';
 }
 
 // Additional Analytics: collapsed until the reader asks. Every item here is
@@ -1601,10 +1578,10 @@ function moreHtml(fight, a, b, readA, readB) {
   const notes = I ? I.buildMatchupNotes(a, b, ctx) : [];
   const caveats = I ? I.buildMatchupCaveats(a, b, ctx) : [];
   const notesHtml = notes.length
-    ? '<div class="edges-hd">What stands out in this matchup</div><ul class="edges">' + notes.map(n =>
+    ? '<div class="edges-hd">What stands out</div><ul class="edges">' + notes.map(n =>
         '<li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>' + esc(n.text) + '</li>').join('') + '</ul>' +
       (I ? '<div class="insight-note">' + esc(I.MATCHUP_NOTE) + '</div>' : '')
-    : '<div class="fight-note">No measurable separation between these two on the stats we track — that is itself worth knowing.</div>';
+    : '<div class="fight-note">These two look about even on the stats we track.</div>';
   const caveatsHtml = caveats.length
     ? '<ul class="redflags"><span class="rf-hd">Read these with care</span>' + caveats.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>'
     : '';
@@ -1650,35 +1627,35 @@ function moreHtml(fight, a, b, readA, readB) {
   let marketHtml = '';
   if (readA && readB && M) {
     const best = r => r.bestAmerican == null ? null
-      : esc(M.fmtAmerican(r.bestAmerican)) + '<small>' + esc(r.bestBook || 'a tracked book') + '</small>';
+      : esc(M.fmtAmerican(r.bestAmerican)) + '<small>' + esc(r.bestBook || 'a sportsbook we track') + '</small>';
     const range = r => r.bestAmerican == null || r.worstAmerican == null ? null
-      : (r.worstAmerican === r.bestAmerican ? esc(M.fmtAmerican(r.bestAmerican)) + '<small>every book</small>'
+      : (r.worstAmerican === r.bestAmerican ? esc(M.fmtAmerican(r.bestAmerican)) + '<small>every sportsbook</small>'
         : esc(M.fmtAmerican(r.worstAmerican)) + ' to ' + esc(M.fmtAmerican(r.bestAmerican)));
     const v = (html, cls) => html == null ? '<span class="v na">—</span>' : '<span class="v' + (cls ? ' ' + cls : '') + '">' + html + '</span>';
     const line = (label, ha, hb, sub) => '<div class="fx-row"><div class="l">' + ha + '</div><div class="lbl">' + esc(label) +
       (sub ? '<span class="fx-diff">' + esc(sub) + '</span>' : '') + '</div><div class="r">' + hb + '</div></div>';
-    marketHtml = '<section class="fx-sec"><h3 class="fx-h">Market detail</h3>' +
+    marketHtml = '<section class="fx-sec"><h3 class="fx-h">More on the odds</h3>' +
       '<div class="fx-tab">' + namesRow +
-        line('Best price', v(best(readA), 'mono'), v(best(readB), 'mono'), 'highest number in the data') +
-        line('Market chance', v(Math.round(readA.prob * 100) + '%'), v(Math.round(readB.prob * 100) + '%'), 'median, book’s cut removed') +
-        line('Fair price', v(esc(M.fmtAmerican(readA.fairAmerican)), 'mono dim'), v(esc(M.fmtAmerican(readB.fairAmerican)), 'mono dim'), 'not a bettable number') +
-        line('Across books', v(range(readA), 'mono dim'), v(range(readB), 'mono dim'), 'worst to best') +
+        line('Best price', v(best(readA), 'mono'), v(best(readB), 'mono'), 'highest price we found') +
+        line('Chance to win', v(Math.round(readA.prob * 100) + '%'), v(Math.round(readB.prob * 100) + '%'), 'based on the odds') +
+        line('Price without the cut', v(esc(M.fmtAmerican(readA.fairAmerican)), 'mono dim'), v(esc(M.fmtAmerican(readB.fairAmerican)), 'mono dim'), 'what the odds would be if sportsbooks took nothing') +
+        line('Lowest and highest', v(range(readA), 'mono dim'), v(range(readB), 'mono dim'), 'price at any sportsbook') +
       '</div>' +
       '<div id="fxdet-' + fight.id + '" class="fx-lazy">Loading each sportsbook’s detail…</div></section>';
   }
 
   return '<details class="fx-more" data-more="' + fight.id + '"' + (_moreOpen.has(fight.id) ? ' open' : '') + '>' +
     '<summary><span class="fx-more-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg></span>' +
-      '<span class="fx-more-t">Additional Analytics<span class="fx-more-s">Striking, grappling, late rounds, matchup notes and sportsbook detail</span></span>' +
+      '<span class="fx-more-t">More stats<span class="fx-more-s">Striking, grappling, late rounds and more odds</span></span>' +
       '<span class="fx-more-c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="fx-more-b">' +
       '<div class="fx-sec">' + notesHtml + caveatsHtml + '</div>' +
       '<div class="fx-grid">' +
-        '<section class="fx-sec"><h3 class="fx-h">Striking and grappling rates</h3>' + ratesHtml +
-          '<p class="fx-note">Career UFC rates as published on each fighter’s UFCStats profile' +
-          (asOf ? ' (profiles last read ' + esc(cfl.formatDate(String(asOf).slice(0, 10))) + ')' : '') +
-          '. The dot marks the bigger number, or the lower one for strikes absorbed. Fight Lab rebuilds these from every fight record.</p></section>' +
+        '<section class="fx-sec"><h3 class="fx-h">Striking and grappling</h3>' + ratesHtml +
+          '<p class="fx-note">UFC career averages from UFCStats' +
+          (asOf ? ' (updated ' + esc(cfl.formatDate(String(asOf).slice(0, 10))) + ')' : '') +
+          '. The dot marks the better number.</p></section>' +
         '<section class="fx-sec"><h3 class="fx-h">Late rounds</h3>' + lateHtml +
-          '<p class="fx-note">' + esc(window.cflFightLab ? cflFightLab.LATE_ROUND_NOTE : 'Output from round three on, against the same fighter’s round one. It does not predict a winner.') +
+          '<p class="fx-note">' + esc(window.cflFightLab ? cflFightLab.LATE_ROUND_NOTE : 'Compares round three and later with the same fighter’s round one. It does not predict a winner.') +
           '</p></section>' +
       '</div>' + marketHtml +
     '</div></details>';
@@ -1830,7 +1807,7 @@ function moveChartHtml(ch, a, b) {
       '<path d="' + step(p => p) + '" class="la"/><path d="' + step(p => 1 - p) + '" class="lb"/>' +
       dot(last.p, 'da') + dot(1 - last.p, 'db') +
     '</svg>' +
-    '<p class="fx-note">Market chance, middle price of the same ' + v.cohortBooks + ' sportsbooks at every point, book’s cut removed.</p>';
+    '<p class="fx-note">Each fighter’s chance to win, based on the odds at the same ' + v.cohortBooks + ' sportsbooks the whole way.</p>';
 }
 
 // Short capture age for a table cell: "1h", "2d".
@@ -1845,7 +1822,7 @@ function shortAgo(ts) {
 function booksTableHtml(rows, a, b) {
   const M = MKT(), esc = cfl.escapeHtml;
   if (!rows || !rows.length) {
-    return '<div class="fx-empty">No per-sportsbook quote is on file for this fight right now. The consensus below is the latest we hold.</div>';
+    return '<div class="fx-empty">No prices from individual sportsbooks right now.</div>';
   }
   const bestA = Math.max.apply(null, rows.map(r => +r.american_odds_a));
   const bestB = Math.max.apply(null, rows.map(r => +r.american_odds_b));
@@ -1856,7 +1833,7 @@ function booksTableHtml(rows, a, b) {
       '<td class="bk">' + esc(r.book_name || 'Book') + '</td>' +
       '<td class="px' + (aBest ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</td>' +
       '<td class="px' + (bBest ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</td>' +
-      '<td class="ag' + (ts && ts.stale ? ' warn' : '') + '" title="' + esc(ts ? 'Captured ' + ts.when + ' · ' + M.fmtStampUtc(r.captured_at) : '') + '">' + esc(shortAgo(r.captured_at)) + '</td>' +
+      '<td class="ag' + (ts && ts.stale ? ' warn' : '') + '" title="' + esc(ts ? 'Checked ' + ts.when + ' · ' + M.fmtStampUtc(r.captured_at) : '') + '">' + esc(shortAgo(r.captured_at)) + '</td>' +
       '</tr>';
   }).join('');
   const DV = window.cflDataView;
@@ -1864,18 +1841,18 @@ function booksTableHtml(rows, a, b) {
     '<div class="dv-key"><span class="a">' + esc(lastName(a.name)) + '</span><span class="b">' + esc(lastName(b.name)) + '</span></div>' +
     rows.map(r => {
       const aBest = +r.american_odds_a === bestA, bBest = +r.american_odds_b === bestB;
-      const bar = r.fair_prob_a != null ? DV.split(+r.fair_prob_a, lastName(a.name), lastName(b.name), { aria: r.book_name || 'Book' }) : '<div class="fx-bc-na">No chance figure for this book</div>';
+      const bar = r.fair_prob_a != null ? DV.split(+r.fair_prob_a, lastName(a.name), lastName(b.name), { aria: r.book_name || 'Book' }) : '<div class="fx-bc-na">No chance shown for this sportsbook</div>';
       return '<div class="fx-bc">' +
         '<div class="fx-bc-hd"><span class="bk">' + esc(r.book_name || 'Book') + '</span>' +
           '<span class="px' + (aBest ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</span>' +
           '<span class="px' + (bBest ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</span>' +
           '<span class="ag">' + esc(shortAgo(r.captured_at)) + '</span></div>' + bar + '</div>';
     }).join('') +
-    '<p class="fx-note">Each bar is that sportsbook’s chance for each fighter, its cut removed. Highlighted prices are the best on each side — the highest American number in the data, nothing else.</p></div>' : '';
+    '<p class="fx-note">Each bar shows each fighter’s chance to win at that sportsbook’s odds. Highlighted prices are the best on each side.</p></div>' : '';
   return chart + '<div class="' + (DV ? 'dv-n' : '') + '"><div class="fx-tw"><table class="fx-bt fx-bt-c"><thead><tr><th>Sportsbook</th><th>' + esc(lastName(a.name)) + '</th><th>' + esc(lastName(b.name)) +
-    '</th><th title="How long ago we captured this price">Age</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
-    '<p class="fx-note">Highlighted: the best price on each side — the highest American number in the data, nothing else. ' +
-    'Age: when we captured that book’s price. A book not listed has not been captured on this fight.</p></div>';
+    '</th><th title="How long ago we checked this price">Checked</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="fx-note">Highlighted: the best price on each side. ' +
+    'If a sportsbook is missing, we don’t have its price for this fight.</p></div>';
 }
 
 // Additional Analytics: each book's own chance now (its cut removed) and the
@@ -1899,9 +1876,9 @@ function booksDetailHtml(rows, first, a, b) {
       '</tr>';
   }).join('');
   return '<div class="fx-tw"><table class="fx-bt"><thead><tr><th>Sportsbook</th>' +
-    '<th>' + esc(nA) + ' chance now</th><th>' + esc(nA) + ' at first capture</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
-    '<p class="fx-note">Chance columns have each book’s own cut removed so books compare on the same basis. “At first capture” is the earliest ' +
-    'price CFL holds from that book on this fight, with its date — the earliest we saw, which is not necessarily the first number the book posted.</p>';
+    '<th>' + esc(nA) + ' chance now</th><th>' + esc(nA) + ' when we first checked</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="fx-note">Chance to win, based on each sportsbook’s odds with its cut taken out. The date is when we first saw a price there. ' +
+    'The sportsbook may have posted one earlier.</p>';
 }
 
 // Surname for tight copy. Shared with fight-insights.js; a suffix ("Jr.",
@@ -1919,8 +1896,8 @@ function wireControls() {
     sel._wired = true;
     const hints = {
       order:  '',
-      move:   'Furthest from our first broad capture, either direction, across the books quoting at both ends. A move is not a signal.',
-      spread: 'Where the sportsbooks are furthest apart right now.',
+      move:   'Biggest change since 3+ sportsbooks first had odds.',
+      spread: 'Where sportsbooks disagree the most right now.',
     };
     sel.addEventListener('change', () => {
       if (sel.value !== _hpSortKey) cfl.track('market_sort_changed', { sort: sel.value, surface: 'card_lab' });
@@ -1998,7 +1975,7 @@ function renderHeroGlance(event) {
     if (r.read.captureCount != null) captures = Math.max(captures, r.read.captureCount);
   });
   const fresh = latest != null ? M.freshness(new Date(latest).toISOString(), _fightDay) : null;
-  const booksTxt = booksMin == null ? '' : (booksMin === booksMax ? `${booksMin} book${booksMin === 1 ? '' : 's'} each` : `${booksMin}–${booksMax} books`);
+  const booksTxt = booksMin == null ? '' : (booksMin === booksMax ? `${booksMin} sportsbook${booksMin === 1 ? '' : 's'} each` : `${booksMin}–${booksMax} sportsbooks`);
 
   const moved = priced.filter(r => r.read.moveSinceBaseline != null && Math.abs(r.read.moveSinceBaseline) >= MOVE_BADGE_PTS);
   const split = priced.filter(r => r.read.spreadPts != null && r.read.spreadPts >= SPREAD_BADGE_PTS);
@@ -2011,11 +1988,11 @@ function renderHeroGlance(event) {
 
   const cells = [
     { t: 'Fights', n: String(rows.length), s: 'on the card' },
-    { t: 'Priced', n: priced.length ? `${priced.length}/${rows.length}` : '—',
-      s: priced.length ? [booksTxt, fresh ? (fresh.stale ? 'stale — ' + fresh.when : 'updated ' + fresh.when) : ''].filter(Boolean).join(' · ') : 'no lines yet',
+    { t: 'With odds', n: priced.length ? `${priced.length}/${rows.length}` : '—',
+      s: priced.length ? [booksTxt, fresh ? (fresh.stale ? 'may be out of date, ' + fresh.when : 'updated ' + fresh.when) : ''].filter(Boolean).join(' · ') : 'no odds yet',
       stale: !!(fresh && fresh.stale) },
-    { t: 'Lines that moved', n: priced.length ? String(moved.length) : '—', s: priced.length ? `${MOVE_BADGE_PTS}+ points since our first broad capture` : 'needs 3+ comparable books' },
-    { t: 'Books split', n: priced.length ? String(split.length) : '—', s: priced.length ? `${SPREAD_BADGE_PTS}+ points apart right now` : 'needs two books' },
+    { t: 'Odds that moved', n: priced.length ? String(moved.length) : '—', s: priced.length ? `${MOVE_BADGE_PTS}+ points since 3+ sportsbooks had odds` : 'needs 3+ sportsbooks' },
+    { t: 'Prices far apart', n: priced.length ? String(split.length) : '—', s: priced.length ? `${SPREAD_BADGE_PTS}+ points between sportsbooks` : 'needs 2+ sportsbooks' },
   ];
   const cellsHtml = '<div class="glance">' + cells.map(c =>
     `<div class="cell${c.stale ? ' stale' : ''}"><div class="t">${cfl.escapeHtml(c.t)}</div><div class="n">${cfl.escapeHtml(c.n)}</div><div class="s">${cfl.escapeHtml(c.s)}</div></div>`
@@ -2023,16 +2000,16 @@ function renderHeroGlance(event) {
 
   let movesHtml;
   if (!priced.length) {
-    movesHtml = '<div class="gap-empty">No sportsbook prices captured for this card yet — they usually arrive a few days out.</div>';
+    movesHtml = '<div class="gap-empty">No odds for this card yet. They usually show up a few days before.</div>';
   } else {
     const ranked = priced.slice()
       .filter(r => r.read.moveSinceBaseline != null)
       .sort((x, y) => Math.abs(y.read.moveSinceBaseline) - Math.abs(x.read.moveSinceBaseline))
       .slice(0, 3);
     if (!ranked.length || Math.abs(ranked[0].read.moveSinceBaseline) < 1) {
-      movesHtml = '<div class="gap-hd">Biggest moves on this card</div><div class="gap-empty">Nothing has moved more than a point since we started capturing this card.</div>';
+      movesHtml = '<div class="gap-hd">Biggest odds moves</div><div class="gap-empty">Nothing has moved much on this card yet.</div>';
     } else {
-      movesHtml = '<div class="gap-hd">Biggest moves on this card</div><ul class="gap-list">' + ranked.map(r => {
+      movesHtml = '<div class="gap-hd">Biggest odds moves</div><ul class="gap-list">' + ranked.map(r => {
         // The percentages shown are the percentages of the fighter NAMED, so
         // a move toward corner B reads as B's own price rising rather than
         // A's falling. Reporting A's numbers under B's name was confusing
@@ -2044,7 +2021,7 @@ function renderHeroGlance(event) {
         const to   = Math.round((towardA ? r.read.prob     : 1 - r.read.prob)     * 100);
         return `<li><a href="#fight-${r.fight.id}">` +
           `<span class="gm">${cfl.escapeHtml(lastName(r.a.name))} vs ${cfl.escapeHtml(lastName(r.b.name))}</span>` +
-          `<span class="gl">${Math.abs(mv).toFixed(1)} pts</span>` +
+          `<span class="gl">${Math.abs(mv).toFixed(1)} points</span>` +
           `<span class="gn">toward ${cfl.escapeHtml(lastName(toward.name))} — ${from}% → ${to}%</span>` +
           `</a></li>`;
       }).join('') + '</ul>';
@@ -2057,12 +2034,11 @@ function renderHeroGlance(event) {
   const body = document.getElementById('modelHowBody');
   if (body) {
     body.innerHTML =
-      '<div class="mh-item"><span class="mh-v">MARKET</span><span class="mh-name">Sportsbook capture</span>' +
-      '<div class="mh-desc">Moneyline prices are pulled from The Odds API on a schedule that tightens as a card approaches, and written to an append-only table with the book, the source and the capture time. Each book is de-vigged against its own two-sided quote; the consensus is the median across books. A price is never edited or deleted after it is written, which is what makes the movement history trustworthy.</div></div>' +
-      '<div class="mh-item"><span class="mh-v">STATS</span><span class="mh-name">Fighter statistics</span>' +
-      '<div class="mh-desc">Career and per-round statistics come from UFCStats. CFL derives the comparisons, the cardio and style ratings, and the Factor Lab testing that says which of them survive controlling for the betting line.</div></div>' +
-      '<div class="mh-item"><span class="mh-v">NOT SHOWN</span><span class="mh-name">The forecasting engine</span>' +
-      '<div class="mh-desc">CFL runs a fight-forecasting model. It is not on this page. We could not show that its disagreement with the market was worth acting on, so it was taken off the public product in September 2026 and kept running privately against a locked, public record. Its results are on the Proof Center.</div></div>';
+      '<div class="mh-item"><span class="mh-name">Odds</span>' +
+      '<div class="mh-desc">We check sportsbook prices through The Odds API, more often as the card gets close. We save every price, so you can see what changed.</div></div>' +
+      '<div class="mh-item"><span class="mh-name">Fight stats</span>' +
+      '<div class="mh-desc">Fighter and round-by-round stats come from UFCStats.</div></div>' +
+      '<div class="mh-item"><a href="how-it-works.html">How this site works →</a></div>';
   }
 }
 
@@ -2077,11 +2053,11 @@ function renderOddsStatus() {
   const priced = rows.filter(r => r.read);
   el.classList.remove('stale');
   if (!priced.length && _marketLoadFailed) {
-    el.textContent = 'Prices didn\'t load. This is on our side, not the market\'s. Refresh in a moment.';
+    el.textContent = 'Prices didn\'t load. That\'s on us. Refresh in a moment.';
     el.classList.add('stale');
     return;
   }
-  if (!priced.length) { el.textContent = 'No sportsbook prices captured for this card yet.'; return; }
+  if (!priced.length) { el.textContent = 'No odds for this card yet.'; return; }
   let latest = null, booksMin = null, booksMax = null;
   priced.forEach(r => {
     const t = r.read.lastUpdated ? new Date(r.read.lastUpdated).getTime() : NaN;
@@ -2091,8 +2067,8 @@ function renderOddsStatus() {
   });
   const fresh = latest != null ? M.freshness(new Date(latest).toISOString(), _fightDay) : null;
   const booksTxt = booksMin == null ? '' : (booksMin === booksMax ? `${booksMin} sportsbook${booksMin === 1 ? '' : 's'} per fight` : `${booksMin}–${booksMax} sportsbooks per fight`);
-  const parts = [`Prices on ${priced.length} of ${rows.length} fights`, booksTxt, 'vig removed'];
-  if (fresh) parts.push(fresh.stale ? `stale — last capture ${fresh.when}` : `last capture ${fresh.when}`);
+  const parts = [`Odds on ${priced.length} of ${rows.length} fights`, booksTxt];
+  if (fresh) parts.push(fresh.stale ? `may be out of date, last checked ${fresh.when}` : `checked ${fresh.when}`);
   el.textContent = parts.filter(Boolean).join(' · ');
   if (fresh && fresh.stale) el.classList.add('stale');
 }

@@ -73,7 +73,7 @@ t('official order: main event first going down, first walkout first going up', (
   const ro = CR.runningOrder(card, obs);
   eq(CR.sortCard(card, ro, 'down').map(f => f.id).join(','), '13,11,10,12');
   eq(CR.sortCard(card, ro, 'up').map(f => f.id).join(','), '12,10,11,13');
-  eq(CR.boutLabel(ro, 12), 'Bout 1 of 4'); eq(CR.boutLabel(ro, 13), 'Bout 4 of 4');
+  eq(CR.boutLabel(ro, 12), 'Fight 1 of 4'); eq(CR.boutLabel(ro, 13), 'Fight 4 of 4');
 });
 
 t('without an official order nothing is placed by guesswork', () => {
@@ -87,14 +87,14 @@ t('without an official order nothing is placed by guesswork', () => {
 t('the wording follows the evidence', () => {
   const none = CR.orderInfo(CR.runningOrder(card, null));
   eq(none.official, false);
-  ok(/announced/i.test(none.note) && /does not hold the official running order/i.test(none.note));
+  ok(/announced/i.test(none.note) && /don’t have the official fight order/i.test(none.note));
   ok(/start times/i.test(none.note) && /prelims/i.test(none.note), 'start times and the prelim split must be named as not held');
   ok(!/first bout|open/i.test(none.labels.join(' ')), 'without a running order there is no "first bout" to sort by');
   const part = CR.orderInfo(CR.runningOrder(card, obs.slice(1)));
-  ok(/not complete/i.test(part.note) && /1 bout/.test(part.note), 'a partial order says how many are unplaced');
+  ok(/added after we last checked/i.test(part.note), 'a partial order says some fights are not placed');
   const off = CR.orderInfo(CR.runningOrder(card, obs));
-  eq(off.official, true); ok(/Official running order/.test(off.note) && /2026-10-12/.test(off.note));
-  eq(off.labels[1], 'First bout first');
+  eq(off.official, true); ok(/Official fight order/.test(off.note) && /2026-10-12/.test(off.note));
+  eq(off.labels[1], 'First fight first');
   ok(/start times/i.test(off.note), 'an official order still does not claim start times');
   eq(CR.orderInfo(null).official, false);
 });

@@ -209,13 +209,13 @@
   M.MOVE_NOTABLE_PTS = 2.0;   // below this we call it flat and say so
 
   M.moveWords = function (pts, name) {
-    if (pts == null) return { text: 'not enough comparable books yet', dir: 'none', notable: false };
+    if (pts == null) return { text: 'not enough sportsbooks yet', dir: 'none', notable: false };
     const abs = Math.abs(pts);
     if (abs < 0.5) return { text: 'unchanged', dir: 'flat', notable: false };
     const who = name ? ' ' + name : '';
     const dir = pts > 0 ? 'toward' : 'away';
     return {
-      text: abs.toFixed(1) + ' pts ' + (pts > 0 ? 'toward' + who : 'away from' + who),
+      text: abs.toFixed(1) + ' points ' + (pts > 0 ? 'toward' + who : 'away from' + who),
       dir,
       notable: abs >= M.MOVE_NOTABLE_PTS,
     };
@@ -234,11 +234,11 @@
 
   M.spreadWords = function (pts, bookCount) {
     if (pts == null || bookCount == null || bookCount < 2) {
-      return { text: 'one book quoting', wide: false };
+      return { text: 'only one sportsbook', wide: false };
     }
-    if (pts >= M.SPREAD_WIDE_PTS) return { text: pts.toFixed(1) + ' pts apart', wide: true };
-    if (pts >= 1.5)               return { text: pts.toFixed(1) + ' pts apart', wide: false };
-    return { text: 'books agree', wide: false };
+    if (pts >= M.SPREAD_WIDE_PTS) return { text: pts.toFixed(1) + ' points apart', wide: true };
+    if (pts >= 1.5)               return { text: pts.toFixed(1) + ' points apart', wide: false };
+    return { text: 'sportsbooks agree', wide: false };
   };
 
   // The provenance sentence that must accompany any movement number, and the
@@ -249,26 +249,23 @@
     if (sideRead.movementStatus !== 'ok') {
       const cur = sideRead.bookCount;
       return sideRead.movementStatus === 'no_broad_capture'
-        ? 'No movement figure: CFL has not yet seen this fight priced by ' +
-          M.MIN_MATCHED_BOOKS + ' sportsbooks at once' +
-          (cur ? ' (' + cur + ' quoting now)' : '') + '.'
-        : 'No movement figure: not enough comparable sportsbooks yet. We only ' +
-          'compare books quoting at both ends, and fewer than ' +
-          M.MIN_MATCHED_BOOKS + ' of them are.';
+        ? 'We start tracking changes once ' + M.MIN_MATCHED_BOOKS +
+          ' sportsbooks have odds on a fight' +
+          (cur ? ' (' + cur + ' so far)' : '') + '.'
+        : 'We only compare the same sportsbooks then and now, and fewer than ' +
+          M.MIN_MATCHED_BOOKS + ' match up so far.';
     }
     const m = sideRead.matchedBooks;
     const cur = sideRead.bookCount;
     const when = M.fmtStampUtc(sideRead.baselineAt);
     const extra = (cur != null && m != null && cur > m)
-      ? ' The other ' + (cur - m) + ' quoting now were not there at the start, ' +
-        'so they are left out — otherwise a change in who is quoting would read ' +
-        'as a change in the price.'
+      ? ' The other ' + (cur - m) + ' joined later, so we leave them out of the comparison.'
       : '';
-    return 'Measured across the ' + m + ' sportsbook' + (m === 1 ? '' : 's') +
-           ' quoting both at our first broad capture (' + when + ', when ' +
-           M.MIN_MATCHED_BOOKS + '+ books first had this fight priced) and now.' +
-           extra + ' That is when CFL started watching properly, not when the ' +
-           'market opened — we do not see openers.';
+    return 'Compares the same ' + m + ' sportsbook' + (m === 1 ? '' : 's') +
+           ' now and on ' + when + ', when ' +
+           M.MIN_MATCHED_BOOKS + '+ sportsbooks first had odds on this fight.' +
+           extra + ' That is when we started tracking, not the first price ' +
+           'ever posted.';
   };
 
   // ------------------------------------------------------------- loading

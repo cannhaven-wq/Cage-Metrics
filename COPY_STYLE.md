@@ -8,6 +8,25 @@ follows this file.
 These rules are already lived in `track-record.html` and `fight-insights.js`.
 When in doubt, copy their phrasing before you invent your own.
 
+## Words we swap (owner decision D-034, 2026-12-29)
+
+Checked by `tests/plain-words.test.js`. Where this conflicts with anything
+below, this wins on public pages.
+
+| don't write | write |
+|---|---|
+| vig-free consensus, market consensus | chance to win, based on the odds |
+| vig removed, de-vigged | with the sportsbook's cut taken out |
+| since first broad capture | since 3+ sportsbooks had odds |
+| captured | checked |
+| stale | may be out of date |
+| median | middle |
+| sample size, n= | how many fights |
+| output | pace |
+| R1, R3+ | round 1, round 3 and later |
+| ROI, P&L | profit per $100, profit / loss |
+| methodology | how it works |
+
 ## Who we're writing for
 
 A bettor, 21–30, who already speaks sportsbook English — moneyline, dog,

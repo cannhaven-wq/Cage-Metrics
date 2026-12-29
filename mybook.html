@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>My Book — Cannon Fight Lab</title>
+<title>My Bets — Cannon Fight Lab</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://cannonfightlab.com/mybook.html">
 <meta name="theme-color" content="#0a0a0a">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl3">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -191,16 +191,14 @@
 
 <nav class="cfl-nav"></nav>
 
-<div id="loadingState">Loading your book…</div>
+<div id="loadingState">Loading your bets…</div>
 
 <div class="book-wrap" id="bookContent" style="display:none">
 
   <div class="book-header">
-    <h1>My Book</h1>
+    <h1>My Bets</h1>
     <p class="lede">
-      Your private bet log. Pick from this week's consensus picks, log the price
-      you actually got at whichever book had the best number, and track your
-      real ROI. Bets settle automatically once the fight is graded.
+      Keep track of your own bets. Only you can see them. We mark them won or lost after the fight.
     </p>
   </div>
 
@@ -217,12 +215,12 @@
       <div class="val" id="bkInitial">—</div>
     </div>
     <div class="bk-cell">
-      <div class="lbl">Net P&L</div>
+      <div class="lbl">Profit / loss</div>
       <div class="val" id="bkNet">—</div>
       <div class="sub" id="bkNetPct">—</div>
     </div>
     <div class="bk-cell">
-      <div class="lbl">Open exposure</div>
+      <div class="lbl">Money on open bets</div>
       <div class="val" id="bkExposure">$0</div>
       <div class="sub" id="bkExposureN">no open bets</div>
     </div>
@@ -231,18 +229,19 @@
   <div class="bk-edit">
     <label>Set bankroll</label>
     <input type="number" id="bkSetInput" min="0" step="10" placeholder="1000">
-    <label>Kelly</label>
+    <!-- Saved settings the page no longer uses to size bets; kept so saving still works. -->
+    <span hidden>
     <select id="bkKelly">
       <option value="0.25">Quarter</option>
       <option value="0.5" selected>Half</option>
       <option value="1.0">Full</option>
     </select>
-    <label>Cap per fight</label>
     <select id="bkCap">
       <option value="0.02">2%</option>
       <option value="0.05" selected>5%</option>
       <option value="0.10">10%</option>
     </select>
+    </span>
     <span class="sep"></span>
     <button class="btn" id="bkSaveBtn">Save</button>
   </div>
@@ -251,10 +250,7 @@
   <div class="sec">
     <h2>Log a bet on this week's card</h2>
     <p class="desc">
-      Every fight on the next card, with the best price we currently track
-      pre-filled. Pick your book, enter the price you actually got, and set
-      your own stake. CFL does not suggest a side and does not size the bet
-      for you — this is your book, not our tip sheet.
+      Pick a fighter, then enter the odds you got and how much you bet.
     </p>
     <div id="weekPicks"></div>
   </div>
@@ -262,21 +258,21 @@
   <!-- Open bets -->
   <div class="sec">
     <h2>Open bets</h2>
-    <p class="desc">Bets awaiting result. Settle automatically when the fight grades.</p>
+    <p class="desc">Waiting on the result.</p>
     <div class="tbl-wrap" id="openTblWrap"></div>
   </div>
 
   <!-- Settled bets -->
   <div class="sec">
     <h2>Settled bets</h2>
-    <p class="desc">Your real history with running bankroll, how your price compared to the earliest CFL-observed price, and ROI on dollars at risk.</p>
+    <p class="desc">Your finished bets and how you did.</p>
     <div class="tbl-wrap" id="settledTblWrap"></div>
   </div>
 
   <!-- Performance -->
   <div class="sec">
     <h2>Performance</h2>
-    <p class="desc">Live numbers from your actual bets, and nothing else. CFL publishes no betting record of its own on this page and makes no claim about what your results should look like.</p>
+    <p class="desc">Based only on the bets you entered.</p>
     <div class="perf-grid" id="perfGrid"></div>
   </div>
 
@@ -284,9 +280,9 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js?v=mybook1"></script>
-<script src="market.js?v=3"></script>
+<script src="market.js?v=5"></script>
 <script>
 (async function () {
   cfl.renderNav('mybook');
@@ -570,7 +566,7 @@
     $('bkInitial').textContent = init > 0 ? money(init) : 'set below ↓';
     $('bkNet').textContent = init > 0 ? moneyDelta(net) : '—';
     $('bkNet').className = 'val ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '');
-    $('bkNetPct').textContent = init > 0 ? `${net >= 0 ? '+' : ''}${(net / init * 100).toFixed(1)}% vs initial` : '';
+    $('bkNetPct').textContent = init > 0 ? `${net >= 0 ? '+' : ''}${(net / init * 100).toFixed(1)}% since you started` : '';
     $('bkExposure').textContent = money(openExp);
     $('bkExposureN').textContent = openN === 0 ? 'no open bets' : `${openN} open bet${openN === 1 ? '' : 's'}`;
     $('bkSetInput').placeholder = String(cur || 1000);
@@ -581,7 +577,7 @@
   function renderWeekPicks() {
     const wrap = $('weekPicks');
     if (weekPicksData.length === 0) {
-      wrap.innerHTML = `<div class="logger empty">No upcoming card loaded yet. Check back once the next card is announced.</div>`;
+      wrap.innerHTML = `<div class="logger empty">No upcoming card yet. Check back soon.</div>`;
       return;
     }
     const alreadyBetFights = new Set(userBets.filter(b => b.status === 'open').map(b => b.fight_id + ':' + b.fighter_id));
@@ -592,7 +588,7 @@
         ? `<span class="meta"><span class="badge" style="background:rgba(99,102,241,0.14);color:#a5b4fc">Already logged</span></span>`
         : '';
       const bestTxt = p.best == null
-        ? 'no price captured yet'
+        ? 'no odds yet'
         : `best ${americanFmt(p.best)}${p.bestBook ? ' at ' + cfl.escapeHtml(p.bestBook) : ''}`;
       return `
       <div class="logger" data-i="${i}">
@@ -605,7 +601,7 @@
           <div class="meta">
             ${cfl.escapeHtml(p.eventName || p.event_date)} ·
             <span class="open-price">${bestTxt}</span> ·
-            <a href="fight.html?id=${p.fight_id}">research this fight →</a>
+            <a href="fight.html?id=${p.fight_id}">see this fight →</a>
           </div>
           ${headerBadge}
         </div>
@@ -628,7 +624,7 @@
             <input type="number" class="price-in" placeholder="${p.best != null ? (p.best > 0 ? '+' + p.best : p.best) : ''}" step="1">
           </div>
           <div class="field field-edge">
-            <label>vs best seen</label>
+            <label>vs best price</label>
             <div class="computed zero edge-out">—</div>
           </div>
           <div class="field field-stake">
@@ -679,8 +675,8 @@
           edgeOut.className = 'computed edge-out ' + (diff > 0 ? '' : 'neg');
         }
         kellyHint.textContent = diff > 0
-          ? 'better than the best price we have captured'
-          : (diff < 0 ? `our best captured was ${americanFmt(pick.best)}` : ' ');
+          ? 'better than the best price we found'
+          : (diff < 0 ? `our best was ${americanFmt(pick.best)}` : ' ');
       }
       priceIn.addEventListener('input', recompute);
       stakeIn.addEventListener('input', () => { stakeIn.dataset.dirty = '1'; });
@@ -725,7 +721,7 @@
           }
         } catch (e) {
           console.error(e);
-          showMsg('Failed to log: ' + (e.message || e), 'err');
+          showMsg('Couldn’t save: ' + (e.message || e), 'err');
           placeBtn.disabled = false; placeBtn.textContent = 'Log bet';
         }
       });
@@ -790,7 +786,7 @@
       (a, b) => (a.settled_at || '').localeCompare(b.settled_at || '')
     );
     if (settled.length === 0) {
-      wrap.innerHTML = `<div class="empty">No settled bets yet. They'll appear here automatically as fights grade.</div>`;
+      wrap.innerHTML = `<div class="empty">No settled bets yet. They show up here after the fight.</div>`;
       return;
     }
     let running = +bankroll.initial_deposit;
@@ -821,7 +817,7 @@
             <th>Settled</th><th>Pick</th><th>Book</th>
             <th class="num">Price</th><th class="num">Stake</th>
             <th>Status</th><th class="num">PnL</th>
-            <th class="num" title="Your price compared with the earliest CFL-observed price for that side">vs earliest CFL-observed</th><th class="num">Running</th>
+            <th class="num" title="Your odds compared with the first odds we saw on that fighter">vs first odds we saw</th><th class="num">Running</th>
           </tr>
         </thead>
         <tbody>${rows.reverse().join('')}</tbody>
@@ -850,19 +846,19 @@
         <div class="sub">${n > 0 ? winRate.toFixed(1) + '% win rate' : 'no settled bets'}</div>
       </div>
       <div class="perf-card">
-        <div class="lbl">ROI on $ at risk</div>
+        <div class="lbl">Profit per $100 bet</div>
         <div class="val ${roi > 0 ? 'pos' : roi < 0 ? 'neg' : ''}">${n > 0 ? (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%' : '—'}</div>
         <div class="sub">your own bets at your own stakes</div>
       </div>
       <div class="perf-card">
-        <div class="lbl">Avg vs earliest CFL-observed price</div>
+        <div class="lbl">Average vs first odds we saw</div>
         <div class="val ${avgClv > 0 ? 'pos' : avgClv < 0 ? 'neg' : ''}">${avgClv == null ? '—' : (avgClv >= 0 ? '+' : '') + avgClv.toFixed(1) + '%'}</div>
-        <div class="sub">positive = your price paid more than the earliest price CFL observed. Not a measure of value or profit</div>
+        <div class="sub">a plus means you got better odds than the first ones we saw. It is not profit</div>
       </div>
       <div class="perf-card">
         <div class="lbl">Total staked</div>
         <div class="val">${money(totalStake)}</div>
-        <div class="sub">across ${n} graded bet${n === 1 ? '' : 's'}</div>
+        <div class="sub">across ${n} finished bet${n === 1 ? '' : 's'}</div>
       </div>
     `;
   }

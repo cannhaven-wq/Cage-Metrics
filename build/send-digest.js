@@ -159,9 +159,8 @@ function lastName(n) {
 // is mirrored here, not required: market.js is a browser IIFE on `window`.
 // CFL has never seen a sportsbook opener, so this email never says otherwise
 // (tests/card-brief.test.js and tests/card-brief-confirm.test.js check it).
-const BASELINE_NOTE = 'Movement is measured from our first broad capture — the first time at least 3 ' +
-  'sportsbooks had this fight priced — and only across the books quoting both then and now. ' +
-  'That is when CFL started watching properly, not when the market opened. We do not see openers.';
+const BASELINE_NOTE = 'We start tracking a fight once 3 sportsbooks have odds on it, and we only compare ' +
+  'the same sportsbooks then and now. It is not the first price ever posted.';
 
 function fmtAmerican(n) {
   if (n == null || !isFinite(+n)) return '—';
@@ -181,10 +180,10 @@ function renderHtml({ event, lines, unsubscribeToken }) {
   const unsubUrl = `${SITE}/unsubscribe.html?token=${encodeURIComponent(unsubscribeToken || '')}`;
 
   const moveCell = (pts, toward) => {
-    if (pts == null) return '<span style="color:#777;">not enough books</span>';
+    if (pts == null) return '<span style="color:#777;">not enough sportsbooks</span>';
     if (Math.abs(pts) < 0.5) return '<span style="color:#777;">unchanged</span>';
     const col = pts > 0 ? '#2fdccb' : '#ffb547';
-    return `<span style="color:${col};font-weight:600;">${Math.abs(pts).toFixed(1)} pts</span>` +
+    return `<span style="color:${col};font-weight:600;">${Math.abs(pts).toFixed(1)} points</span>` +
            `<span style="color:#888;"> to ${escHtml(lastName(toward))}</span>`;
   };
 
@@ -195,7 +194,7 @@ function renderHtml({ event, lines, unsubscribeToken }) {
         ${l.flag ? ` <span style="color:#e63946;font-size:11px;font-weight:700;letter-spacing:1px;">[${l.flag}]</span>` : ''}
         <div style="color:#888;font-size:12px;margin-top:2px;">
           ${escHtml(l.favName)} ${l.favPct}% &middot; best ${escHtml(fmtAmerican(l.bestAmerican))}${l.bestBook ? ' at ' + escHtml(l.bestBook) : ''}
-          &middot; ${l.books || '?'} book${l.books === 1 ? '' : 's'}${l.spread != null ? ', ' + l.spread.toFixed(1) + ' pts apart' : ''}
+          &middot; ${l.books || '?'} sportsbook${l.books === 1 ? '' : 's'}${l.spread != null ? ', ' + l.spread.toFixed(1) + ' points apart' : ''}
         </div>
       </td>
       <td style="padding:10px 8px;border-bottom:1px solid #2a2a2a;white-space:nowrap;">${moveCell(l.move, l.moveToward)}</td>
@@ -221,41 +220,41 @@ function renderHtml({ event, lines, unsubscribeToken }) {
         <h1 style="margin:6px 0 4px;font-size:24px;color:#fff;line-height:1.25;">${escHtml(event.name)}</h1>
         <div style="color:#999;font-size:14px;">${escHtml(formatLongDate(event.event_date))}${event.location ? ' &middot; ' + escHtml(event.location) : ''}</div>
         <div style="color:#777;font-size:13px;margin-top:10px;line-height:1.55;">
-          What the sportsbooks have done to this card. Sorted by how far each line has moved since our first broad capture.
-          Last price captured ${escHtml(freshest)} — these are captures, not live quotes.
+          How the odds have moved on this card, biggest change first.
+          Last checked ${escHtml(freshest)}. These prices are not live.
         </div>
       </td></tr>
 
       <tr><td style="padding:20px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#111;border:1px solid #222;border-radius:8px;">
           <tr>
-            <th align="left" style="padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#999;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Fight &amp; market</th>
-            <th align="left" style="padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#999;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Since first broad capture</th>
-            <th align="left" style="padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#999;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;">24 h</th>
+            <th align="left" style="padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#999;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Fight and odds</th>
+            <th align="left" style="padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#999;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Since we started tracking</th>
+            <th align="left" style="padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#999;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;">Last 24 hours</th>
           </tr>
-          ${rows || '<tr><td colspan="3" style="padding:14px;color:#999;">No sportsbook prices captured on this card yet.</td></tr>'}
+          ${rows || '<tr><td colspan="3" style="padding:14px;color:#999;">No odds on this card yet.</td></tr>'}
         </table>
         <div style="color:#666;font-size:11.5px;line-height:1.5;margin-top:10px;">
-          ${escHtml(BASELINE_NOTE)} A line that moved is not a line that was wrong, and nothing in this email is a recommendation.
+          ${escHtml(BASELINE_NOTE)} None of this is a pick.
         </div>
       </td></tr>
 
       <tr><td style="padding:8px 20px 28px;">
-        <a href="${SITE}/market.html?event=${event.id}" style="color:#e63946;text-decoration:none;font-weight:600;">Open the full board in Market Lab →</a>
+        <a href="${SITE}/market.html?event=${event.id}" style="color:#e63946;text-decoration:none;font-weight:600;">Compare odds at every sportsbook →</a>
       </td></tr>
 
       <tr><td style="padding:0 20px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:linear-gradient(135deg,#e63946,#c1121f);border-radius:8px;">
           <tr><td style="padding:22px 24px;">
-            <div style="color:#fff;font-weight:700;font-size:16px;margin-bottom:6px;">Research the card in one screen</div>
-            <div style="color:#fff;opacity:0.9;font-size:13px;margin-bottom:14px;">Card Lab has every fight with the vig-free consensus, the best price and who is posting it, and the matchup facts worth checking. Free, no account needed.</div>
-            <a href="${SITE}/index.html#next" style="background:#fff;color:#c1121f;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;display:inline-block;font-size:14px;">Open Card Lab →</a>
+            <div style="color:#fff;font-weight:700;font-size:16px;margin-bottom:6px;">See the full card</div>
+            <div style="color:#fff;opacity:0.9;font-size:13px;margin-bottom:14px;">Every fight with the best odds and both fighters side by side. Free, no account needed.</div>
+            <a href="${SITE}/index.html#next" style="background:#fff;color:#c1121f;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;display:inline-block;font-size:14px;">See the fight card →</a>
           </td></tr>
         </table>
       </td></tr>
 
       <tr><td style="padding:28px 20px 8px;color:#666;font-size:12px;line-height:1.5;text-align:center;">
-        Cannon Fight Lab is an analytics publication, not a sportsbook. We do not sell picks. 21+ only. 1-800-GAMBLER.
+        Cannon Fight Lab is not a sportsbook. We do not sell picks. 21+ only. 1-800-GAMBLER.
       </td></tr>
       <tr><td style="padding:0 20px 20px;color:#555;font-size:11px;text-align:center;">
         You're subscribed to the Cannon Card Brief.
@@ -271,36 +270,35 @@ function renderHtml({ event, lines, unsubscribeToken }) {
 function renderText({ event, lines, unsubscribeToken }) {
   const unsubUrl = `${SITE}/unsubscribe.html?token=${unsubscribeToken || ''}`;
   const moveTxt = (pts, toward) => {
-    if (pts == null) return 'not enough books';
+    if (pts == null) return 'not enough sportsbooks';
     if (Math.abs(pts) < 0.5) return 'unchanged';
-    return `${Math.abs(pts).toFixed(1)} pts to ${lastName(toward)}`;
+    return `${Math.abs(pts).toFixed(1)} points to ${lastName(toward)}`;
   };
   const out = [];
   out.push(`THE CANNON CARD BRIEF — ${event.name}`);
   out.push(formatLongDate(event.event_date) + (event.location ? ' · ' + event.location : ''));
   out.push('');
-  out.push('What the sportsbooks have done to this card, biggest move first.');
-  out.push('These are captured prices, not live quotes. No picks.');
+  out.push('How the odds have moved on this card, biggest change first.');
+  out.push('These prices are not live. No picks.');
   out.push('');
   for (const l of lines) {
     const flag = l.flag ? ` [${l.flag}]` : '';
     out.push(`  ${l.aName} vs ${l.bName}${flag}`);
-    out.push(`    market: ${l.favName} ${l.favPct}% · best ${fmtAmerican(l.bestAmerican)}` +
-             `${l.bestBook ? ' at ' + l.bestBook : ''} · ${l.books || '?'} books` +
-             `${l.spread != null ? ', ' + l.spread.toFixed(1) + ' pts apart' : ''}`);
-    out.push(`    since our first broad capture: ${moveTxt(l.move, l.moveToward)} · last 24h: ${moveTxt(l.move24, l.move24Toward)}`);
+    out.push(`    odds: ${l.favName} ${l.favPct}% · best ${fmtAmerican(l.bestAmerican)}` +
+             `${l.bestBook ? ' at ' + l.bestBook : ''} · ${l.books || '?'} sportsbooks` +
+             `${l.spread != null ? ', ' + l.spread.toFixed(1) + ' points apart' : ''}`);
+    out.push(`    since we started tracking: ${moveTxt(l.move, l.moveToward)} · last 24h: ${moveTxt(l.move24, l.move24Toward)}`);
     out.push('');
   }
-  if (!lines.length) out.push('  No sportsbook prices captured on this card yet.\n');
-  out.push(`Full board: ${SITE}/market.html?event=${event.id}`);
+  if (!lines.length) out.push('  No odds on this card yet.\n');
+  out.push(`Compare odds: ${SITE}/market.html?event=${event.id}`);
   out.push(`The card: ${SITE}/index.html#next`);
   out.push('');
   out.push(BASELINE_NOTE);
-  out.push('A line that moved is not a line that was wrong.');
   out.push('');
   out.push('---');
   out.push(`Unsubscribe: ${unsubUrl}`);
-  out.push('Cannon Fight Lab is an analytics publication, not a sportsbook. We do not sell picks. 21+ only.');
+  out.push('Cannon Fight Lab is not a sportsbook. We do not sell picks. 21+ only.');
   return out.join('\n');
 }
 
@@ -397,7 +395,7 @@ async function markSent(emails) {
     // the last one still saying "picks". The Brief reports what the market did;
     // it has never reported a pick since the repositioning, and now it does not
     // say it does either.
-    const subject = `${event.name} — what the market did this week`;
+    const subject = `${event.name} — how the odds moved this week`;
     let sent = 0;
     let failed = 0;
     const sentEmails = [];

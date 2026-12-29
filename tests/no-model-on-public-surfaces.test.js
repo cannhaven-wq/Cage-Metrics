@@ -58,7 +58,8 @@ const PRODUCT = ['index.html', 'market.html', 'fight.html', 'event.html',
                  // Added 2026-10-12: legal and account pages are public too, and
                  // disclaimer.html's share text said "Stats and predictions".
                  'disclaimer.html', 'privacy.html', 'contact.html', 'login.html',
-                 'watchlist.html'];
+                 'watchlist.html',
+                 'how-it-works.html'];
 
 // Documented history. Exempt from the model ban, required to say so.
 const ARCHIVE = ['proof.html', 'track-record.html', 'predictor.html', 'edges.html',
@@ -157,10 +158,10 @@ const MARKET = strip(read('market.html'));
 const FIGHT  = strip(read('fight.html'));
 
 t('the homepage is the card, and the card is the market', () => {
-  ok(/Card Lab/.test(INDEX), 'the homepage no longer names Card Lab');
+  ok(/Fight Card/.test(INDEX), 'the homepage no longer names the Fight Card');
   ok(/v_fight_market_movement|loadCardMovement/.test(read('index.html')),
     'the homepage does not read the market movement view');
-  ok(/vig removed/i.test(INDEX), 'the homepage does not say the vig is removed');
+  ok(/take that cut out/i.test(INDEX), 'the homepage does not say the sportsbook’s cut is taken out');
 });
 
 t('every market surface routes through market.js', () => {
@@ -211,11 +212,11 @@ ARCHIVE.forEach(file => {
   });
 });
 
-t('the archive is still reachable, and still shows losses', () => {
+t('the Proof Center is kept but hidden (D-034), and still shows losses', () => {
   const proof = strip(read('proof.html'));
   ok(/Losses sit in the same list as wins/i.test(proof) || /losses/i.test(proof),
     'the Proof Center no longer mentions losses');
-  ok(/proof\.html/.test(read('_shared.js')), 'the Proof Center left the nav');
+  ok(!/proof\.html/.test(read('_shared.js')), 'the Proof Center is linked while it is meant to be hidden');
 });
 
 // ------------------------------------------------------------ the email

@@ -49,9 +49,9 @@ function fighterStub(f) {
   // queries ("<name> record / height") because the title/description led with
   // "Stats". The visible <title>, <meta description>, and <h1> are what drive
   // query matching — the Person/Athlete JSON-LD below stays for entity recognition.
-  const title = `${f.name} — UFC Stats, Odds & Matchup Data | Cannon Fight Lab`;
-  const description = `${f.name} UFC research page: career and UFC statistics, cardio and style reads, recent form, and the sportsbook market on their next fight. ${careerWLD} career${division}.`;
-  const ogTitle = `${f.name} — UFC Stats, Odds & Matchup Data`;
+  const title = `${f.name} — UFC Stats and Odds | Cannon Fight Lab`;
+  const description = `${f.name} UFC stats, cardio, fighting style, recent fights and the odds on their next fight. ${careerWLD} career${division}.`;
+  const ogTitle = `${f.name} — UFC Stats and Odds`;
 
   const athleteJsonLd = {
     '@context': 'https://schema.org',
@@ -70,7 +70,7 @@ function fighterStub(f) {
     '@type': 'BreadcrumbList',
     'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Card Lab', 'item': SITE + '/' },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Fight Card', 'item': SITE + '/' },
       { '@type': 'ListItem', 'position': 3, 'name': f.name, 'item': stubUrl }
     ]
   };
@@ -125,9 +125,9 @@ function fighterStub(f) {
 <body>
 <h1>${escapeHtml(f.name)}</h1>
 ${f.nickname ? `<div class="nick">"${escapeHtml(f.nickname)}"</div>` : ''}
-<div class="tag">UFC Stats, Odds &amp; Matchup Data</div>
+<div class="tag">UFC Stats and Odds</div>
 <div class="record">${careerWLD} career${division ? ' ' + escapeHtml(division.slice(2)) : ''}${ufcCount > 0 ? ' &middot; ' + ufcWLD + ' UFC' : ''}</div>
-<p><a href="${canonicalUrl}">View full stats, cardio score, and head-to-head matchups &rarr;</a></p>
+<p><a href="${canonicalUrl}">See full stats and cardio score &rarr;</a></p>
 <p class="loading">Redirecting&hellip;</p>
 <script>setTimeout(function(){location.replace(${JSON.stringify(canonicalUrl)});},120);</script>
 </body>
@@ -143,7 +143,7 @@ function eventStub(e, fighters) {
 
   const dateStr = formatDate(e.event_date);
   const status = e.is_upcoming ? 'Odds & Fight Card' : 'Results';
-  const verb = e.is_upcoming ? 'sportsbook odds, line movement and matchup data' : 'results, closing prices and matchup data';
+  const verb = e.is_upcoming ? 'odds and fight stats' : 'results and fight stats';
   const title = `${e.name} — UFC ${status} | Cannon Fight Lab`;
   const description = `${e.name}${dateStr ? ' on ' + dateStr : ''}${e.location ? ' in ' + e.location : ''}. Full card with ${verb} for every fight.`;
   const ogTitle = `${e.name} — Cannon Fight Lab`;
@@ -236,7 +236,7 @@ function eventStub(e, fighters) {
 <body>
 <h1>${escapeHtml(e.name)}</h1>
 <div class="meta">${escapeHtml(dateStr)}${e.location ? ' &middot; ' + escapeHtml(e.location) : ''}</div>
-<p><a href="${canonicalUrl}">View the full card with sportsbook odds and matchup data &rarr;</a></p>
+<p><a href="${canonicalUrl}">See the full card and odds &rarr;</a></p>
 <p class="loading">Redirecting&hellip;</p>
 <script>setTimeout(function(){location.replace(${JSON.stringify(canonicalUrl)});},120);</script>
 </body>

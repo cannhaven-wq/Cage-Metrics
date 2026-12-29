@@ -80,7 +80,7 @@ t('the window is the last five completed fights, and a fight with no rounds is n
   eq(rw.used.length, 2);
   eq(rw.skipped.length, 1);
   eq(rw.skipped[0].fightId, 3);
-  eq(rw.skipped[0].reason, 'no round data');
+  eq(rw.skipped[0].reason, 'no round stats');
 });
 
 t('rates read each round from the fighter’s own side and match the career units', () => {
@@ -133,7 +133,7 @@ t('evidence quotes the artifact, sample and range included', () => {
 });
 
 t('an untested metric says it is untested, and a difference is never called evidence', () => {
-  ok(/not tested/i.test(W.NOT_TESTED) && /not evidence/i.test(W.NOT_TESTED));
+  ok(/not tested/i.test(W.NOT_TESTED) && /may not matter/i.test(W.NOT_TESTED));
   ok(/does not tell you how this fight goes/i.test(W.ONE_FIGHT));
 });
 
@@ -169,9 +169,9 @@ t('the summary is grouped by the visitor’s importance and carries no tally or 
   W.addItem(s, { id: 'm:age', label: 'Age', a: '32', b: '34', imp: 'key', note: 'matters to me' });
   s.notes = 'my own words';
   const txt = W.summaryText(s, { title: 'X vs Y', nameA: 'X', nameB: 'Y' });
-  ok(txt.indexOf('KEY TO MY READ') < txt.indexOf('MINOR'), 'importance order lost');
+  ok(txt.indexOf('VERY IMPORTANT') < txt.indexOf('MINOR'), 'importance order lost');
   ok(/My note: matters to me/.test(txt) && /my own words/.test(txt), 'visitor notes missing');
-  ok(/publishes no pick/.test(txt), 'the summary lost its no-pick statement');
+  ok(/not a pick/.test(txt), 'the summary lost its no-pick statement');
   ok(!/\b(advantage|edge|favou?red|winner|leads? in|score:|total|\d+ of \d+ categories)\b/i.test(txt.replace(W.SUMMARY_FOOTER, '')),
     'the summary adds rows up or names a side');
 });
@@ -235,7 +235,7 @@ const compT = FL.completedFights(withTotals, events, ME, '2026-10-15');
 
 t('all-UFC rates are rebuilt from fight rows, from the fighter’s own side, and a row without totals is named', () => {
   const cw = W.careerWindow(compT, ME);
-  eq(cw.fights, 2); eq(cw.skipped.length, 1); eq(cw.skipped[0].reason, 'no fight totals');
+  eq(cw.fights, 2); eq(cw.skipped.length, 1); eq(cw.skipped[0].reason, 'no stats for that fight');
   near(cw.rates.slpm, (10 + 30) / 17.5, 'fight 1 is read from corner B');
   near(cw.rates.sapm, (2 + 36) / 17.5);
   eq(cw.last, '2026-06-01'); eq(cw.first, '2026-03-01');
@@ -299,13 +299,13 @@ t('key points come in three labelled kinds and never name a winner', () => {
     divisionLabel: 'welterweights', windowLabel: 'welterweight bouts since Oct 15, 2023' });
   ['fact', 'calc', 'read'].forEach(k => ok(pts.some(p => p.kind === k), 'no ' + k + ' point'));
   ok(pts.every(p => W.KIND_LABEL[p.kind]), 'every point has a label');
-  ok(pts.some(p => /Opponent change/.test(p.text)) && pts.some(p => /debut/.test(p.text)), 'context facts missing');
+  ok(pts.some(p => /New opponent/.test(p.text)) && pts.some(p => /debut/.test(p.text)), 'context facts missing');
   ok(pts.some(p => /higher than about 92%/.test(p.text)), 'percentile not stated as a plain share');
   // Regression (division rank like for like): the sentence quotes the WINDOW
   // figure that was ranked (6.10), names the window, and never the career 5.00.
   const rk = pts.find(p => /higher than about 92%/.test(p.text)).text;
   ok(/6\.10/.test(rk) && !/5\.00/.test(rk), 'rank sentence must quote the ranked window figure, not the career one: ' + rk);
-  ok(/welterweight bouts since/.test(rk) && /same window/.test(rk), 'rank sentence must name its window: ' + rk);
+  ok(/welterweight bouts since/.test(rk), 'rank sentence must name its window: ' + rk);
   pts.forEach(p => {
     ok(!/\b(will win|should win|favou?red to|edge|advantage in this fight|lock|pick|bet on)\b/i.test(p.text), 'key point reads as a pick: ' + p.text);
     ok(!/\b(he|she|his|her|him)\b/i.test(p.text), 'key point assumes a pronoun: ' + p.text);
@@ -317,7 +317,7 @@ t('Fight Lab loads the card rules before the workspace and shows fight context',
   const i = s => PAGE.indexOf(s);
   ok(i('<script src="card-research.js?v=') > 0 && i('<script src="card-research.js?v=') < i('<script src="fight-workspace.js?v='), 'card-research.js must load first');
   ok(PAGE.indexOf('id="secContext"') > 0 && PAGE.indexOf('id="secContext"') < PAGE.indexOf('id="secCompare"'), 'fight context missing or misplaced');
-  ok(/Not covered yet/.test(read('fight-workspace-ui.js')), 'the context must say what CFL does not cover');
+  ok(/We don’t cover injuries/.test(read('fight-workspace-ui.js')), 'the context must say what CFL does not cover');
   ok(/\bdob\b/.test(PAGE) && /ageOn\(/.test(PAGE), 'Fight Lab does not compute age from the date of birth');
 });
 
@@ -363,12 +363,12 @@ t('a fighter is ranked on the same measurement as the pool, not on the career fi
 
 t('a fighter outside the window or under the minimum is not ranked, and says why', () => {
   const base = W.divisionBaseline(ring, [1], WIN);
-  eq(W.divisionRank(base, 555).reason, 'no bouts in this weight class in the window');
+  eq(W.divisionRank(base, 555).reason, 'no recent fights at this weight');
   const short = ring.concat([Object.assign(poolBout(950, 1, 400, 10, 5, '2025-08-01'), { end_round: 1, end_time: '1:00' })]);
   const b2 = W.divisionBaseline(short, [1], WIN);
   ok(/under 15 minutes/.test(W.divisionRank(b2, 400).reason), 'one-minute fighter must not be ranked');
   eq(b2.fighters, 12, 'and must not enter the pool');
-  eq(W.divisionRank(W.divisionBaseline(ring.slice(0, 4), [1], WIN), 1).reason, 'too few fighters in the pool');
+  eq(W.divisionRank(W.divisionBaseline(ring.slice(0, 4), [1], WIN), 1).reason, 'too few fighters to compare');
 });
 
 t('the window is three years back from today, today excluded', () => {

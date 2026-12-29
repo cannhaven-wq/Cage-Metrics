@@ -7,8 +7,8 @@
 <!-- ===== Primary SEO =====
      Static defaults. Per-event values are overwritten at runtime by
      updateSEO() once the event loads from Supabase. -->
-<title>UFC Event Card — Odds, Line Movement and Matchup Data | Cannon Fight Lab</title>
-<meta name="description" content="The full UFC card with the market on every fight: vig-free sportsbook consensus, the best price on each side, how far the line has moved, and the measurable matchup differences between both corners.">
+<title>UFC Event Card — Odds and Stats | Cannon Fight Lab</title>
+<meta name="description" content="The full UFC card with the best odds on every fight, how the odds have moved, and how the fighters match up.">
 <meta name="keywords" content="UFC event card, UFC odds, UFC line movement, UFC fight stats, UFC fight breakdown">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cannon Fight Lab">
 <meta property="og:title" content="UFC Event Card — Cannon Fight Lab">
-<meta property="og:description" content="The full UFC card with sportsbook consensus, best available price, line movement and matchup data for every fight.">
+<meta property="og:description" content="The full UFC card with the best odds on every fight, how the odds have moved, and how the fighters match up.">
 <meta property="og:url" content="https://cannonfightlab.com/event.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="UFC Event Card — Cannon Fight Lab">
-<meta name="twitter:description" content="The full UFC card with sportsbook consensus, best available price, line movement and matchup data for every fight.">
+<meta name="twitter:description" content="The full UFC card with the best odds on every fight, how the odds have moved, and how the fighters match up.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl3">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -673,12 +673,12 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="card-research.js?v=2"></script>
-<script src="market.js?v=3"></script>
-<script src="fight-insights.js?v=8"></script>
+<script src="card-research.js?v=3"></script>
+<script src="market.js?v=5"></script>
+<script src="fight-insights.js?v=10"></script>
 <script>
 cfl.renderNav('home');
 cfl.renderFooter();
@@ -710,7 +710,7 @@ function injectJsonLd(id, data) {
 function updateEventSEO(event, fights, fighterMap) {
   const url = `https://cannonfightlab.com/event.html?id=${event.id}`;
   const dateStr = cfl.formatDate(event.event_date);
-  const verb = event.is_upcoming ? 'odds, line movement and matchup data' : 'results, closing prices and matchup data';
+  const verb = event.is_upcoming ? 'odds and fight stats' : 'results and fight stats';
   const title = `${event.name} — UFC ${event.is_upcoming ? 'Odds & Fight Card' : 'Results'} | Cannon Fight Lab`;
   const fightCount = (fights || []).length;
   const desc = `${event.name} on ${dateStr}${event.location ? ' in ' + event.location : ''}. Full card with sportsbook ${verb} for ${fightCount > 0 ? 'all ' + fightCount + ' fights' : 'every fight'}.`;
@@ -1068,7 +1068,7 @@ function renderFight(fight, st) {
   if (fight.is_title_fight) { tags.push('<span class="badge title">Title</span>'); cardClass += ' title'; }
   if (window.cflCard) {
     const ch = cflCard.opponentChanges(st.allBookings, fight);
-    if (ch.length && isUpcoming) tags.push('<span class="badge change" title="' + cfl.escapeHtml(ch.map(c => c.fighterName + ' was booked against ' + c.formerOpponent).join('; ')) + '">Opponent change</span>');
+    if (ch.length && isUpcoming) tags.push('<span class="badge change" title="' + cfl.escapeHtml(ch.map(c => c.fighterName + ' was booked against ' + c.formerOpponent).join('; ')) + '">New opponent</span>');
     if (isUpcoming) [a, b].forEach(f => { if (cflCard.isDebut(f)) tags.push('<span class="badge change">' + cfl.escapeHtml(f.name.split(' ').slice(-1)[0]) + ' UFC debut</span>'); });
   }
   const boutTxt = window.cflCard ? cflCard.boutLabel(st.ro, fight.id) : null;
@@ -1097,7 +1097,7 @@ function renderFight(fight, st) {
         ${renderFighterSide(a, 'left', aWon, bWon)}
         <div class="fight-vs">
           ${draw ? 'DRAW' : 'VS'}
-          <a class="compare" href="${cfl.h2hUrl(a.id, b.id)}">Compare →</a>
+          <a class="compare" href="fight.html?id=${fight.id}">Compare →</a>
         </div>
         ${renderFighterSide(b, 'right', bWon, aWon)}
       </div>
@@ -1120,18 +1120,18 @@ function renderResearchBands(a, b, fight, st) {
   let html = '';
 
   // ---- market band
-  const label = st.isUpcoming ? 'Market' : 'Last price we captured';
+  const label = st.isUpcoming ? 'Odds' : 'Last odds we saw';
   if (rA && rB) {
     const fav = rA.prob >= rB.prob ? rA : rB;
     const favName = rA.prob >= rB.prob ? a.name : b.name;
     const fresh = rA.fresh;
     const mv = rA.moveSinceBaseline;
-    const bits = [`${rA.bookCount} book${rA.bookCount === 1 ? '' : 's'}, vig removed`];
-    if (rA.spreadPts != null) bits.push(`${rA.spreadPts.toFixed(1)} pts apart`);
-    if (fresh) bits.push(fresh.stale ? 'stale — ' + fresh.when : fresh.when);
+    const bits = [`${rA.bookCount} sportsbook${rA.bookCount === 1 ? '' : 's'}`];
+    if (rA.spreadPts != null) bits.push(`${rA.spreadPts.toFixed(1)} points apart`);
+    if (fresh) bits.push(fresh.stale ? 'may be out of date, ' + fresh.when : fresh.when);
     let moveTxt = '';
     if (mv != null && Math.abs(mv) >= 0.5) {
-      moveTxt = `<span class="edge">${Math.abs(mv).toFixed(1)} pts toward ${esc(lastNameOf(mv > 0 ? a.name : b.name))} since our first broad capture</span>`;
+      moveTxt = `<span class="edge">${Math.abs(mv).toFixed(1)} points toward ${esc(lastNameOf(mv > 0 ? a.name : b.name))} since 3+ sportsbooks had odds</span>`;
     }
     html += `<div class="fight-verdict market">
       <span class="label">${esc(label)}</span>
@@ -1141,7 +1141,7 @@ function renderResearchBands(a, b, fight, st) {
     </div>`;
   } else {
     html += `<div class="fight-verdict too-close"><span class="label">${esc(label)}</span>` +
-      `<span class="pick">no sportsbook price captured</span></div>`;
+      `<span class="pick">no odds yet</span></div>`;
   }
 
   // ---- matchup band
@@ -1156,14 +1156,14 @@ function renderResearchBands(a, b, fight, st) {
     const li = t => `<li>${cfl.escapeHtml(t)}</li>`;
     html += `
       <details class="fight-why">
-        <summary>What stands out in this matchup</summary>
+        <summary>What stands out</summary>
         <div class="why-body">
           ${notes.length
             ? `<ul class="why-list">${notes.map(n => li(n.text)).join('')}</ul>`
-            : '<div class="why-none">Nothing separates these two by a meaningful margin on the statistics we track.</div>'}
+            : '<div class="why-none">These two look about even on the stats we track.</div>'}
           ${caveats.length ? `<div class="why-hd against">Read these with care</div><ul class="why-list against">${caveats.map(li).join('')}</ul>` : ''}
           <div class="insight-note">${cfl.escapeHtml(I.MATCHUP_NOTE)}</div>
-          <div class="why-mov"><a href="fight.html?id=${fight.id}">Open this fight in Fight Lab →</a></div>
+          <div class="why-mov"><a href="fight.html?id=${fight.id}">See the full matchup →</a></div>
         </div>
       </details>`;
   }

@@ -68,11 +68,11 @@ function matchupPreview({
   function cardioLine(cardio) {
     if (!cardio) return null;
     const labels = {
-      tireless:  '🟢 Tireless — output holds R3+',
+      tireless:  '🟢 Tireless: keeps the pace late',
       steady:    '🟢 Steady cardio',
       tapers:    '🟡 Tapers late',
-      fades:     '🟠 Fades in deep waters',
-      collapses: '🔴 Collapses R3+'
+      fades:     '🟠 Fades late',
+      collapses: '🔴 Slows down a lot late'
     };
     return labels[cardio] || null;
   }
@@ -80,7 +80,7 @@ function matchupPreview({
     if (!finish || !finish.total_fights || finish.total_fights < 5) return null;
     const fr = (finish.ko_tko_rate || 0) + (finish.sub_rate || 0);
     if (fr < 0.3) return null;
-    return `Finishes ${Math.round(fr * 100)}% of wins (${finish.total_fights} fights graded)`;
+    return `Finishes ${Math.round(fr * 100)}% of wins (${finish.total_fights} fights)`;
   }
 
   const aCardio = cardioLine(cardioA);
@@ -89,12 +89,11 @@ function matchupPreview({
   const bFinish = finishLine(finishB);
 
   // ---- meta ----
-  const title = `${fighterA.name} vs ${fighterB.name} — Odds, Stats & Matchup Data | Cannon Fight Lab`;
+  const title = `${fighterA.name} vs ${fighterB.name} — Odds and Stats | Cannon Fight Lab`;
   const description = (
     `${fighterA.name} vs ${fighterB.name}${flag ? ' (' + flag.trim() + ')' : ''} at ` +
     `${eventName}${dateLabel ? ' on ' + dateLabel : ''}. ${descVerdict}` +
-    `Sportsbook odds and line movement, cardio scores, finish rates and the measurable ` +
-    `differences between both fighters. No picks.`
+    `Compare odds from every sportsbook we track, cardio scores and fight stats. No picks.`
   ).trim();
 
   const sportsEventJsonLd = {
@@ -138,7 +137,7 @@ function matchupPreview({
       'name': `Does Cannon Fight Lab pick a winner in ${fighterA.name} vs ${fighterB.name}?`,
       'acceptedAnswer': {
         '@type': 'Answer',
-        'text': `No. Cannon Fight Lab is a research tool. For this fight it shows the vig-free sportsbook consensus, the best price on offer and which book is posting it, how far the line has moved since we started capturing it, and the measurable differences between the two fighters. It does not tell you who will win.`
+        'text': `No. For this fight we show each fighter’s chance to win based on the odds, the best price and who has it, how the odds have moved, and how the two fighters compare. It does not tell you who will win.`
       }
     }]
   };
@@ -163,7 +162,7 @@ function matchupPreview({
       <ul class="cfl-prev-bullets">
         ${cardioStr ? `<li>${escapeHtml(cardioStr)}</li>` : ''}
         ${finishStr ? `<li>${escapeHtml(finishStr)}</li>` : ''}
-        ${!cardioStr && !finishStr ? '<li>Profile loads on the full fighter page.</li>' : ''}
+        ${!cardioStr && !finishStr ? '<li>See their full page for stats.</li>' : ''}
       </ul>
     </article>
   `;
@@ -185,7 +184,7 @@ function matchupPreview({
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="${escapeHtml(`${fighterA.name} vs ${fighterB.name} — Odds & Matchup Data`)}">
+<meta property="og:title" content="${escapeHtml(`${fighterA.name} vs ${fighterB.name} — Odds and Stats`)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/og-image.png">
@@ -195,7 +194,7 @@ function matchupPreview({
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(`${fighterA.name} vs ${fighterB.name} — Odds & Matchup Data`)}">
+<meta name="twitter:title" content="${escapeHtml(`${fighterA.name} vs ${fighterB.name} — Odds and Stats`)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
 
@@ -256,18 +255,17 @@ ${jsonLdBlobs.map(j => `<script type="application/ld+json">${JSON.stringify(j)}<
   </div>
 
   <div class="cfl-prev-verdict">
-    <span class="cfl-prev-verdict-label">What CFL shows on this fight</span>
-    The vig-free sportsbook consensus, the best price on each side and which book is posting
-    it, how far the line has moved since we started capturing it, and the measurable
-    differences between the two fighters. Not a pick.
+    <span class="cfl-prev-verdict-label">What you’ll find</span>
+    The odds from every sportsbook we track, how they have moved, and how the two
+    fighters compare. Not a pick.
   </div>
 
   <div class="cfl-prev-cta">
     <div class="cfl-prev-cta-text">
-      <strong>Open this fight in Fight Lab</strong>
-      <span>Live odds from every sportsbook we track, line movement, and the full matchup breakdown. Free, no account needed.</span>
+      <strong>See the full matchup</strong>
+      <span>Odds from every sportsbook we track and both fighters side by side. Free, no account needed.</span>
     </div>
-    <a class="btn" href="${SITE}/fight.html?id=${fight.id}">Odds &amp; research →</a>
+    <a class="btn" href="${SITE}/fight.html?id=${fight.id}">Odds and stats →</a>
   </div>
 
   <div class="cfl-prev-grid">
@@ -276,15 +274,15 @@ ${jsonLdBlobs.map(j => `<script type="application/ld+json">${JSON.stringify(j)}<
   </div>
 
   <div class="cfl-prev-deeper">
-    <h3>Go deeper</h3>
-    <a href="${SITE}/fight.html?id=${fight.id}">Fight Lab: odds, movement &amp; matchup data →</a>
+    <h3>More</h3>
+    <a href="${SITE}/fight.html?id=${fight.id}">Full matchup →</a>
     <a href="${eventUrl}">Full card: ${escapeHtml(eventName)} →</a>
-    <a href="${SITE}/cardio.html">How the cardio score works →</a>
-    <a href="${SITE}/stats.html">Factor Lab — which fight stats actually hold up →</a>
+    <a href="${SITE}/cardio.html">Cardio scores →</a>
+    <a href="${SITE}/stats.html">Which stats help pick winners →</a>
   </div>
 
   <p class="cfl-prev-foot">
-    Cannon Fight Lab is an analytics publication, not a sportsbook. 21+ only.
+    Cannon Fight Lab is not a sportsbook. 21+ only.
     <a href="${SITE}/disclaimer.html">Disclaimer</a>
   </p>
 

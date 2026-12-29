@@ -62,15 +62,15 @@
   }
 
   function tested(ev) {
-    if (!ev) return '<span class="ws-tag untested">Not tested as a predictor</span>';
-    return '<span class="ws-tag v-' + esc(ev.verdict) + '">Tested: ' + esc(ev.verdictWords) + '</span>';
+    if (!ev) return '<span class="ws-tag untested">Not tested</span>';
+    return '<span class="ws-tag v-' + esc(ev.verdict) + '">Helps? ' + esc(ev.verdictWords) + '</span>';
   }
 
   function pinBtn(item) {
     registry[item.id] = item;
     const on = W.hasItem(sheet, item.id);
     return '<button type="button" class="ws-pin' + (on ? ' on' : '') + '" data-pin="' + esc(item.id) +
-      '" aria-pressed="' + on + '">' + (on ? '✓ On my sheet' : '+ Add to my sheet') + '</button>';
+      '" aria-pressed="' + on + '">' + (on ? '✓ In my notes' : '+ Add to my notes') + '</button>';
   }
 
   function ctxBtn(id) {
@@ -93,15 +93,15 @@
   }
 
   function evidenceBlock(ev, factorId, custom) {
-    if (custom) return '<p class="ws-ev"><b>Does it predict winners?</b> ' + esc(custom) + '</p>';
-    if (!ev) return '<p class="ws-ev"><b>Does it predict winners?</b> ' + esc(W.NOT_TESTED) + '</p>';
-    return '<p class="ws-ev"><b>Does it predict winners?</b> ' + esc(ev.line) +
+    if (custom) return '<p class="ws-ev"><b>Does it help pick winners?</b> ' + esc(custom) + '</p>';
+    if (!ev) return '<p class="ws-ev"><b>Does it help pick winners?</b> ' + esc(W.NOT_TESTED) + '</p>';
+    return '<p class="ws-ev"><b>Does it help pick winners?</b> ' + esc(ev.line) +
       esc(coverage(factorId)) + ' ' + esc(W.ONE_FIGHT) +
-      ' <a href="stats.html">See the full test in the Factor Lab</a>.</p>';
+      ' <a href="stats.html">See all the stats we tested</a>.</p>';
   }
 
   function recentSample(rw) {
-    if (!rw) return 'round data could not be loaded';
+    if (!rw) return 'round stats didn’t load';
     if (!rw.window) return 'no completed UFC fights';
     let s = rw.used.length + ' of last ' + rw.window + ' fight' + (rw.window === 1 ? '' : 's') +
       ', ' + Math.round(rw.minutes) + ' min';
@@ -117,7 +117,7 @@
   }
 
   function careerSample(cw) {
-    if (!cw) return 'fight records could not be loaded';
+    if (!cw) return 'fights didn’t load';
     if (!cw.fights) return 'no UFC fights with stats';
     return cw.fights + ' UFC fight' + (cw.fights === 1 ? '' : 's') + ', ' + Math.round(cw.minutes) + ' min' +
       (cw.skipped.length ? ' (' + cw.skipped.length + ' left out: ' + cw.skipped[0].reason + ')' : '');
@@ -134,7 +134,7 @@
     if (!has(ra) && !has(rb) && !(ra && ra.reason) && !(rb && rb.reason)) return null;
     const one = (p, r) => {
       if (has(r)) return last(p.name) + ' ' + W.fmt(r.rates[m.recent], m) + ' in ' + r.fights + ' fight' + (r.fights === 1 ? '' : 's') +
-        ' — higher than ' + r.pct[m.recent] + '%';
+        ' (higher than ' + r.pct[m.recent] + '% of the division)';
       return last(p.name) + ' not ranked (' + ((r && r.reason) || 'no figure') + ')';
     };
     return 'Division rank, ' + (C.windowLabel || 'this weight class') + ': ' + one(C.a, ra) + ' · ' + one(C.b, rb);
@@ -147,11 +147,11 @@
       if (v == null) return last(p.name) + ': none';
       const upd = p.updated_at ? String(p.updated_at).slice(0, 10) : null;
       const since = upd && cw ? cw.used.filter(u => u.date > upd).length : 0;
-      return last(p.name) + ' ' + W.fmt(v, m) + (upd ? ' (profile refreshed ' + monthYear(upd) +
+      return last(p.name) + ' ' + W.fmt(v, m) + (upd ? ' (updated ' + monthYear(upd) +
         (since ? '; ' + since + ' UFC fight' + (since === 1 ? '' : 's') + ' since, not included' : '') + ')' : '');
     };
-    return '<p class="ws-fine"><b>UFCStats profile figure.</b> ' + esc(one(C.a, C.careerA)) + ' · ' + esc(one(C.b, C.careerB)) +
-      '. CFL\u2019s "All UFC fights" line is rebuilt from the fight records, so it includes fights a stale profile misses.</p>';
+    return '<p class="ws-fine"><b>UFCStats says:</b> ' + esc(one(C.a, C.careerA)) + ' · ' + esc(one(C.b, C.careerB)) +
+      '.</p>';
   }
 
   // The fight-by-fight numbers behind a "last 5" figure.
@@ -175,8 +175,7 @@
     };
     return '<div class="ws-hist"><div class="ws-k">Fight by fight, last ' + W.RECENT_N + '</div>' +
       '<div class="ws-hgrid">' + col(C.a, C.recentA) + col(C.b, C.recentB) + '</div>' +
-      '<div class="ws-fine">One fight can swing a five-fight figure a long way — read the rows, not just the total. ' +
-      'Who they fought is not adjusted for.</div></div>';
+      '<div class="ws-fine">One fight can change these numbers a lot.</div></div>';
   }
 
   // ---- one statistical metric (striking, grappling, physical) ------------
@@ -186,7 +185,7 @@
     const lines = [];
     if (m.single) {
       const ln = W.line(m, W.n(C.a[m.career]), W.n(C.b[m.career]));
-      lines.push({ scope: 'Tale of the tape', ln, sample: m.key === 'age' ? 'computed from date of birth where we hold one' : 'fighter profile' });
+      lines.push({ scope: 'Tale of the tape', ln, sample: m.key === 'age' ? 'from date of birth' : 'fighter profile' });
     } else {
       // "All UFC fights" is CFL's own figure from every completed UFC fight in
       // our data, so it includes fights the scraped profile has not caught up
@@ -196,7 +195,7 @@
       ln.noTapeA = !(C.careerA && C.careerA.fights); ln.noTapeB = !(C.careerB && C.careerB.fights);
       const thin = [[C.a, C.careerA], [C.b, C.careerB]].filter(([, cw]) => cw && cw.fights > 0 && cw.fights < 3)
         .map(([p, cw]) => last(p.name) + ' ' + cw.fights + ' UFC fight' + (cw.fights === 1 ? '' : 's'));
-      lines.push({ scope: 'All UFC fights', ln, thin: thin.length ? 'Small sample: ' + thin.join(', ') + ' — treat as a rough guide' : null,
+      lines.push({ scope: 'All UFC fights', ln, thin: thin.length ? 'Small sample: ' + thin.join(', ') + ', treat as a rough guide' : null,
         sample: last(C.a.name) + ': ' + careerSample(C.careerA) + ' · ' + last(C.b.name) + ': ' + careerSample(C.careerB) });
     }
     if (m.recent) {
@@ -214,9 +213,9 @@
       id: 'm:' + m.key, cat, label: m.label,
       a: lines.map(l => (l.ln.aText || 'no data') + (m.single ? '' : ' ' + l.scope.toLowerCase())).join(' · '),
       b: lines.map(l => (l.ln.bText || 'no data') + (m.single ? '' : ' ' + l.scope.toLowerCase())).join(' · '),
-      source: m.single ? 'Fighter profile' : 'CFL, from every UFC fight in our data + the last ' + W.RECENT_N,
+      source: m.single ? 'Fighter profile' : 'All UFC fights and the last ' + W.RECENT_N,
       sample: rank,
-      evidence: ev ? ev.verdictWords + ' (Factor Lab, ' + ev.n + ' even-odds fights)' : 'Not tested as a predictor',
+      evidence: ev ? ev.verdictWords + ' (' + ev.n + ' past fights with close odds)' : 'Not tested',
     };
 
     return '<article class="ws-m">' +
@@ -224,12 +223,12 @@
       lines.map(l => '<div class="ws-line"><span class="ws-scope">' + esc(l.scope) + '</span>' + bfly(m, l.ln) +
         (l.thin ? '<div class="ws-rank thin">' + esc(l.thin) + '</div>' : '') + '</div>').join('') +
       (rank ? '<div class="ws-rank ws-rankrow">' + esc(rank) + '</div>' : '') +
-      '<div class="ws-gap">' + (gaps.length ? 'Measured difference — ' + esc(gaps.join(' · ')) : 'No difference can be measured: a figure is missing.') + '</div>' +
+      '<div class="ws-gap">' + (gaps.length ? 'Difference: ' + esc(gaps.join(' · ')) : 'We’re missing a number, so we can’t compare.') + '</div>' +
       '<div class="ws-acts">' + ctxBtn(id) + pinBtn(item) + '</div>' +
       '<div class="ws-ctx" id="' + id + '" hidden>' +
-        '<p><b>What it measures.</b> ' + esc(m.what) + '</p>' +
+        '<p><b>What it is.</b> ' + esc(m.what) + '</p>' +
         evidenceBlock(ev, m.factor) +
-        '<p class="ws-fine"><b>Sample.</b> ' + lines.map(l => esc(l.scope) + ': ' + esc(l.sample)).join('<br>') + '</p>' +
+        '<p class="ws-fine"><b>Based on:</b> ' + lines.map(l => esc(l.scope) + ': ' + esc(l.sample)).join('<br>') + '</p>' +
         (rank ? '<p class="ws-fine"><b>Division rank.</b> ' + esc(C.divNote || '') + '</p>' : '') +
         (m.career && !m.single ? profileNote(m) : '') +
         history(m) +
@@ -242,20 +241,19 @@
     const wc = C.fight.weight_class || null;
     const ra = FL.lateRoundRead(C.consRows, C.a.id, wc);
     const rb = FL.lateRoundRead(C.consRows, C.b.id, wc);
-    const m = { key: 'late', label: 'Late-round pace score', unit: '', dp: 0, max: 150 };
+    const m = { key: 'late', label: 'Late-round score', unit: '', dp: 0, max: 150 };
     const ln = W.line(m, ra ? ra.score : null, rb ? rb.score : null);
     const samp = (p, r) => r
       ? last(p.name) + ': ' + (r.fights != null ? r.fights + ' fights reached round 3, ' : '') +
         (r.lateMinutes != null ? Math.round(r.lateMinutes) + ' late-round minutes, ' : '') +
-        (r.thin ? 'thin sample' : 'solid sample') + ', ' + (r.scope === 'division' ? 'at ' + r.weightClass : 'all divisions')
+        (r.thin ? 'small sample' : 'good sample') + ', ' + (r.scope === 'division' ? 'at ' + r.weightClass : 'all divisions')
       : last(p.name) + ': not enough late-round fighting to score';
-    const custom = 'In CFL’s testing this score says something about how long fights go and nothing useful ' +
-      'about who wins them, so it is not offered as a reason to back either fighter.';
+    const custom = 'No. It says more about how long a fight goes than who wins.';
     const lateItem = {
-      id: 'm:late', cat: 'cardio', label: 'Late-round pace score (100 = kept round-one pace)',
+      id: 'm:late', cat: 'cardio', label: 'Late-round score (100 = same pace as round 1)',
       a: ra ? ra.score + ' — ' + ra.label : 'not scored', b: rb ? rb.score + ' — ' + rb.label : 'not scored',
-      source: 'CFL late-round score (v_fighter_consistency)', sample: [samp(C.a, ra), samp(C.b, rb)].join(' · '),
-      evidence: 'Not a predictor of who wins in CFL testing',
+      source: 'Late-round score', sample: [samp(C.a, ra), samp(C.b, rb)].join(' · '),
+      evidence: 'Does not help pick winners',
     };
     const lenM = { key: 'len', label: 'Average fight length, last ' + W.RECENT_N, unit: ' min', dp: 1, max: 25 };
     const avg = rw => rw && rw.used.length ? rw.minutes / rw.used.length : null;
@@ -263,7 +261,7 @@
     const distA = C.factsA, distB = C.factsB;
     const lenItem = {
       id: 'm:len', cat: 'cardio', label: lenM.label,
-      a: lenLn.aText || 'no data', b: lenLn.bText || 'no data', source: 'CFL round data',
+      a: lenLn.aText || 'no data', b: lenLn.bText || 'no data', source: 'UFC round stats',
       sample: last(C.a.name) + ': ' + recentSample(C.recentA) + ' · ' + last(C.b.name) + ': ' + recentSample(C.recentB),
     };
     const decItem = {
@@ -273,21 +271,20 @@
       source: 'Completed UFC fights',
     };
     return '<article class="ws-m">' +
-        '<header class="ws-mh"><h4>Late-round pace score</h4><span class="ws-tag untested">Describes fight length, not winners</span></header>' +
-        '<div class="ws-line"><span class="ws-scope">Recent, R3+ vs R1</span>' + bfly(m, ln) + '</div>' +
+        '<header class="ws-mh"><h4>Late-round score</h4><span class="ws-tag untested">About fight length, not winners</span></header>' +
+        '<div class="ws-line"><span class="ws-scope">Round 3+ vs round 1</span>' + bfly(m, ln) + '</div>' +
         '<div class="ws-gap">' + (ra && rb ? esc(last(C.a.name) + ': ' + ra.label + ' · ' + last(C.b.name) + ': ' + rb.label) : 'One or both fighters have too little late-round fighting to score.') + '</div>' +
         '<div class="ws-acts">' + ctxBtn('wsx-late') + pinBtn(lateItem) + '</div>' +
-        '<div class="ws-ctx" id="wsx-late" hidden><p><b>What it measures.</b> ' + esc(FL.LATE_ROUND_NOTE) + '</p>' +
+        '<div class="ws-ctx" id="wsx-late" hidden><p><b>What it is.</b> ' + esc(FL.LATE_ROUND_NOTE) + '</p>' +
           evidenceBlock(null, null, custom) +
-          '<p class="ws-fine"><b>Sample.</b> ' + esc(samp(C.a, ra)) + '<br>' + esc(samp(C.b, rb)) + '<br>' + esc(FL.SOLID_SAMPLE_NOTE) + '</p></div>' +
+          '<p class="ws-fine"><b>Based on:</b> ' + esc(samp(C.a, ra)) + '<br>' + esc(samp(C.b, rb)) + '<br>' + esc(FL.SOLID_SAMPLE_NOTE) + '</p></div>' +
       '</article>' +
       '<article class="ws-m">' +
-        '<header class="ws-mh"><h4>' + esc(lenM.label) + '</h4><span class="ws-tag untested">Not tested as a predictor</span></header>' +
+        '<header class="ws-mh"><h4>' + esc(lenM.label) + '</h4><span class="ws-tag untested">Not tested</span></header>' +
         '<div class="ws-line"><span class="ws-scope">Last ' + W.RECENT_N + '</span>' + bfly(lenM, lenLn) + '</div>' +
         '<div class="ws-gap">Went the distance: ' + esc(last(C.a.name) + ' ' + decItem.a + ' · ' + last(C.b.name) + ' ' + decItem.b) + '</div>' +
         '<div class="ws-acts">' + ctxBtn('wsx-len') + pinBtn(lenItem) + pinBtn(decItem) + '</div>' +
-        '<div class="ws-ctx" id="wsx-len" hidden><p><b>What it measures.</b> Minutes actually fought per fight across the recent window, ' +
-          'from the round each fight ended in and the clock it ended on. Short fights can mean finishing opponents or being finished — check the results in Recent form.</p>' +
+        '<div class="ws-ctx" id="wsx-len" hidden><p><b>What it is.</b> How many minutes their recent fights lasted. Short fights can mean they finish people or get finished.</p>' +
           evidenceBlock(null) + '</div>' +
       '</article>';
   }
@@ -297,7 +294,7 @@
     const chips = (p, list) => list && list.length
       ? '<div class="chips">' + list.map(r => '<span class="chip ' + esc(r.result) + '" title="' +
           esc(r.result + ' vs ' + r.opponentName + ' · ' + r.method) + '">' + esc(r.result) + '</span>').join('') + '</div>'
-      : '<div class="ws-fine">' + (C.formOk ? 'No completed UFC fights.' : 'History could not be loaded.') + '</div>';
+      : '<div class="ws-fine">' + (C.formOk ? 'No completed UFC fights.' : 'Their fights didn’t load.') + '</div>';
     const fa = C.factsA, fb = C.factsB;
     const rec = f => f ? f.ufcWins + '-' + f.ufcLosses + (f.ufcFights - f.ufcWins - f.ufcLosses ? ' (' + (f.ufcFights - f.ufcWins - f.ufcLosses) + ' D/NC)' : '') : null;
     const recM = { key: 'ufcwin', label: 'UFC win rate', unit: '%', dp: 0, max: 100 };
@@ -314,39 +311,37 @@
     const layoff = f => f && f.daysSinceLast != null ? Math.round(f.daysSinceLast / 30.4) + ' months (' + f.daysSinceLast + ' days)' : '—';
 
     const recItem = { id: 'm:ufcrec', cat: 'form', label: 'UFC record (UFC fights only)',
-      a: recLn.aText, b: recLn.bText, source: 'Completed UFC fights in CFL data',
-      evidence: evRec ? evRec.verdictWords + ' (Factor Lab, ' + evRec.n + ' even-odds fights)' : 'Not tested' };
+      a: recLn.aText, b: recLn.bText, source: 'UFC fight records',
+      evidence: evRec ? evRec.verdictWords + ' (' + evRec.n + ' past fights with close odds)' : 'Not tested' };
     const finItem = { id: 'm:finish', cat: 'form', label: 'UFC wins by KO/TKO or submission',
-      a: finLn.aText, b: finLn.bText, source: 'Completed UFC fights in CFL data',
-      evidence: evFin ? evFin.verdictWords + ' (Factor Lab, ' + evFin.n + ' even-odds fights)' : 'Not tested' };
+      a: finLn.aText, b: finLn.bText, source: 'UFC fight records',
+      evidence: evFin ? evFin.verdictWords + ' (' + evFin.n + ' past fights with close odds)' : 'Not tested' };
     const actItem = { id: 'm:activity', cat: 'form', label: 'Streak and time since last fight',
       a: streak(fa) + '; last fought ' + layoff(fa) + ' ago', b: streak(fb) + '; last fought ' + layoff(fb) + ' ago',
-      source: 'Completed UFC fights in CFL data' };
+      source: 'UFC fight records' };
 
     return '<article class="ws-m">' +
         '<header class="ws-mh"><h4>Last ' + W.RECENT_N + ' results, newest first</h4></header>' +
         '<div class="ws-form2"><div><div class="ws-k">' + esc(C.a.name) + '</div>' + chips(C.a, C.formA) + '</div>' +
           '<div><div class="ws-k">' + esc(C.b.name) + '</div>' + chips(C.b, C.formB) + '</div></div>' +
-        '<div class="ws-fine">Opponents differ in quality and none of this adjusts for it. The full list, with methods and opponents, is in <a href="#secForm">Last five fights</a>.</div>' +
+        '<div class="ws-fine">The full list is in <a href="#secForm">Last five fights</a>.</div>' +
       '</article>' +
       '<article class="ws-m">' +
         '<header class="ws-mh"><h4>UFC record</h4>' + tested(evRec) + '</header>' +
         '<div class="ws-line"><span class="ws-scope">All UFC fights</span>' + bfly(recM, recLn) + '</div>' +
-        '<div class="ws-gap">This is the UFC-only record, not the professional record across every promotion.</div>' +
+        '<div class="ws-gap">UFC fights only.</div>' +
         '<div class="ws-acts">' + ctxBtn('wsx-rec') + pinBtn(recItem) + '</div>' +
-        '<div class="ws-ctx" id="wsx-rec" hidden><p><b>What it measures.</b> Wins as a share of completed UFC fights, counted from the same fight list the page shows. ' +
-          'Draws and no contests count as fights but not wins. The professional record in the tale of the tape includes other promotions and is a different number.</p>' +
+        '<div class="ws-ctx" id="wsx-rec" hidden><p><b>What it is.</b> How many of their UFC fights they won. Their full pro record also counts other promotions.</p>' +
           evidenceBlock(evRec, 'ufc_record') + '</div>' +
       '</article>' +
       '<article class="ws-m">' +
         '<header class="ws-mh"><h4>Wins by finish</h4>' + tested(evFin) + '</header>' +
         '<div class="ws-line"><span class="ws-scope">All UFC wins</span>' + bfly(finM, finLn) + '</div>' +
         '<div class="ws-acts">' + ctxBtn('wsx-fin') + pinBtn(finItem) + '</div>' +
-        '<div class="ws-ctx" id="wsx-fin" hidden><p><b>What it measures.</b> The share of a fighter’s UFC wins that came by KO/TKO or submission rather than on the scorecards. ' +
-          'A fighter with two UFC wins can read 0% or 100%; the count beside the percentage is the sample.</p>' + evidenceBlock(evFin, 'finish_rate') + '</div>' +
+        '<div class="ws-ctx" id="wsx-fin" hidden><p><b>What it is.</b> How many of their UFC wins came by knockout or submission.</p>' + evidenceBlock(evFin, 'finish_rate') + '</div>' +
       '</article>' +
       '<article class="ws-m">' +
-        '<header class="ws-mh"><h4>Momentum and activity</h4><span class="ws-tag untested">Not tested as a predictor</span></header>' +
+        '<header class="ws-mh"><h4>Streak and time off</h4><span class="ws-tag untested">Not tested</span></header>' +
         '<dl class="ws-dl"><dt>Current UFC streak</dt><dd>' + esc(streak(fa)) + '</dd><dd>' + esc(streak(fb)) + '</dd>' +
           '<dt>Time since last UFC fight</dt><dd>' + esc(layoff(fa)) + '</dd><dd>' + esc(layoff(fb)) + '</dd></dl>' +
         '<div class="ws-acts">' + pinBtn(actItem) + '</div>' +
@@ -357,46 +352,43 @@
   function marketTab() {
     const rA = C.rA, rB = C.rB;
     if (!rA || !rB) {
-      return '<div class="empty">No sportsbook price captured for this fight yet, so there is nothing to compare. ' +
-        'Nothing is estimated in the meantime.</div>';
+      return '<div class="empty">No odds on this fight yet.</div>';
     }
-    const pm = { key: 'cons', label: 'Market consensus', unit: '%', dp: 0, max: 100 };
+    const pm = { key: 'cons', label: 'Chance to win', unit: '%', dp: 0, max: 100 };
     const ln = W.line(pm, rA.prob * 100, rB.prob * 100);
     const when = rA.fresh ? rA.fresh.when : M.fmtStampUtc(rA.lastUpdated);
-    const books = rA.bookCount != null ? rA.bookCount + ' book' + (rA.bookCount === 1 ? '' : 's') : 'books unknown';
+    const books = rA.bookCount != null ? rA.bookCount + ' sportsbook' + (rA.bookCount === 1 ? '' : 's') : 'sportsbooks';
     const mv = M.moveWords(rA.moveSinceBaseline, last(C.a.name));
     const pinDate = new Date().toISOString().slice(0, 10);
-    const consItem = { id: 'mk:cons', cat: 'market', label: 'Market consensus (vig removed)',
-      a: ln.aText, b: ln.bText, source: 'Sportsbook median, ' + books + ', captured ' + when, sample: 'added ' + pinDate };
-    const pxItem = { id: 'mk:px', cat: 'market', label: 'Best price and fair price',
-      a: 'best ' + M.fmtAmerican(rA.bestAmerican) + (rA.bestBook ? ' (' + rA.bestBook + ')' : '') + ', fair ' + M.fmtAmerican(rA.fairAmerican),
-      b: 'best ' + M.fmtAmerican(rB.bestAmerican) + (rB.bestBook ? ' (' + rB.bestBook + ')' : '') + ', fair ' + M.fmtAmerican(rB.fairAmerican),
-      source: 'Captured ' + when + '; fair price is not bettable', sample: 'added ' + pinDate };
-    const mvItem = { id: 'mk:move', cat: 'market', label: 'Market movement since first broad capture',
-      text: mv.text + (rA.matchedBooks ? ' (' + rA.matchedBooks + ' matched books)' : ''),
-      source: 'CFL captures; CFL has never seen a sportsbook opener', sample: 'added ' + pinDate };
+    const consItem = { id: 'mk:cons', cat: 'market', label: 'Chance to win, based on the odds',
+      a: ln.aText, b: ln.bText, source: books + ', checked ' + when, sample: 'added ' + pinDate };
+    const pxItem = { id: 'mk:px', cat: 'market', label: 'Best price',
+      a: 'best ' + M.fmtAmerican(rA.bestAmerican) + (rA.bestBook ? ' (' + rA.bestBook + ')' : '') + ', without the cut ' + M.fmtAmerican(rA.fairAmerican),
+      b: 'best ' + M.fmtAmerican(rB.bestAmerican) + (rB.bestBook ? ' (' + rB.bestBook + ')' : '') + ', without the cut ' + M.fmtAmerican(rB.fairAmerican),
+      source: 'Checked ' + when, sample: 'added ' + pinDate };
+    const mvItem = { id: 'mk:move', cat: 'market', label: 'How the odds moved since 3+ sportsbooks had odds',
+      text: mv.text + (rA.matchedBooks ? ' (' + rA.matchedBooks + ' sportsbooks)' : ''),
+      source: 'Checked ' + when, sample: 'added ' + pinDate };
     return '<article class="ws-m">' +
-        '<header class="ws-mh"><h4>Market consensus</h4><span class="ws-tag mkt">The market’s view, not CFL’s</span></header>' +
+        '<header class="ws-mh"><h4>Chance to win</h4><span class="ws-tag mkt">From the odds, not a pick</span></header>' +
         '<div class="ws-split" role="img" aria-label="' + esc(last(C.a.name) + ' ' + ln.aText + ', ' + last(C.b.name) + ' ' + ln.bText) + '">' +
           '<i class="a" style="width:' + (rA.prob * 100).toFixed(1) + '%"><span>' + esc(ln.aText) + '</span></i>' +
           '<i class="b" style="width:' + (rB.prob * 100).toFixed(1) + '%"><span>' + esc(ln.bText) + '</span></i></div>' +
-        '<div class="ws-gap">Median sportsbook price with each book’s margin removed · ' + esc(books) + ' · captured ' + esc(when) +
-          (rA.fresh && rA.fresh.stale ? ' — stale, check the book' : '') + '</div>' +
+        '<div class="ws-gap">Based on ' + esc(books) + ' · checked ' + esc(when) +
+          (rA.fresh && rA.fresh.stale ? ' (may be out of date)' : '') + '</div>' +
         '<div class="ws-acts">' + ctxBtn('wsx-cons') + pinBtn(consItem) + '</div>' +
-        '<div class="ws-ctx" id="wsx-cons" hidden><p><b>What it measures.</b> What the sportsbooks, taken together, are implying about this fight once their cut is taken out. ' +
-          'It is the market’s number, not a forecast of CFL’s, and CFL publishes no number of its own to set against it.</p>' +
-          '<p class="ws-ev"><b>Does it predict winners?</b> Favourites win more often than underdogs, which is what the price says already. ' +
-          'Whether a price is worth taking is a different question that this page does not answer.</p>' +
-          '<p class="ws-fine">Prices are captured on a schedule, not live. ' + esc(M.baselineCaveat(rA)) + '</p></div>' +
+        '<div class="ws-ctx" id="wsx-cons" hidden><p><b>What it is.</b> Each fighter’s chance to win based on the odds, with the sportsbook’s cut taken out. It is not our prediction.</p>' +
+          '<p class="ws-ev"><b>Does it help pick winners?</b> Favorites win more often, but the price already shows that.</p>' +
+          '<p class="ws-fine">Prices are not live. ' + esc(M.baselineCaveat(rA)) + '</p></div>' +
       '</article>' +
       '<article class="ws-m">' +
-        '<header class="ws-mh"><h4>Prices and movement</h4></header>' +
-        '<dl class="ws-dl"><dt>Best price</dt><dd>' + esc(pxItem.a.replace(/^best |, fair.*/g, '')) + '</dd><dd>' + esc(pxItem.b.replace(/^best |, fair.*/g, '')) + '</dd>' +
-          '<dt>Fair price (no vig, not bettable)</dt><dd>' + esc(M.fmtAmerican(rA.fairAmerican)) + '</dd><dd>' + esc(M.fmtAmerican(rB.fairAmerican)) + '</dd></dl>' +
-        '<div class="ws-gap">Since the first broad capture: ' + esc(mv.text) + ' · last 24 hours: ' +
-          esc(M.moveWords(rA.move24h, last(C.a.name)).text) + ' · books ' + esc(M.spreadWords(rA.spreadPts, rA.bookCount).text) + '</div>' +
+        '<header class="ws-mh"><h4>Prices</h4></header>' +
+        '<dl class="ws-dl"><dt>Best price</dt><dd>' + esc(pxItem.a.replace(/^best |, without.*/g, '')) + '</dd><dd>' + esc(pxItem.b.replace(/^best |, without.*/g, '')) + '</dd>' +
+          '<dt>Price without the sportsbook’s cut</dt><dd>' + esc(M.fmtAmerican(rA.fairAmerican)) + '</dd><dd>' + esc(M.fmtAmerican(rB.fairAmerican)) + '</dd></dl>' +
+        '<div class="ws-gap">Since 3+ sportsbooks had odds: ' + esc(mv.text) + ' · last 24 hours: ' +
+          esc(M.moveWords(rA.move24h, last(C.a.name)).text) + ' · ' + esc(M.spreadWords(rA.spreadPts, rA.bookCount).text) + '</div>' +
         '<div class="ws-acts">' + pinBtn(pxItem) + pinBtn(mvItem) + '</div>' +
-        '<div class="ws-fine">The full board, the movement chart and every sportsbook are further down in <a href="#secMarket">the market</a>.</div>' +
+        '<div class="ws-fine">See <a href="#secMarket">every sportsbook and the chart</a>.</div>' +
       '</article>';
   }
 
@@ -404,17 +396,17 @@
   // ---- key points -------------------------------------------------------
   function keyTab() {
     const pts = C.keyPoints || [];
-    if (!pts.length) return '<div class="empty">Not enough data on these two fighters to say anything with confidence.</div>';
+    if (!pts.length) return '<div class="empty">We don’t know enough about these two yet.</div>';
     const group = kind => {
       const list = pts.filter(p => p.kind === kind);
       if (!list.length) return '';
       return '<article class="ws-m ws-kp ' + kind + '"><header class="ws-mh"><h4>' + esc(W.KIND_LABEL[kind]) + '</h4>' +
-        '<span class="ws-tag k-' + kind + '">' + esc({ fact: 'From the record', calc: 'CFL’s numbers', read: 'Questions, not answers' }[kind]) + '</span></header>' +
+        '<span class="ws-tag k-' + kind + '">' + esc({ fact: 'From the record', calc: 'Compared with others', read: 'Worth asking' }[kind]) + '</span></header>' +
         '<ul class="ws-kpl">' + list.map((p, i) => '<li><span>' + esc(p.text) + '</span>' +
           pinBtn({ id: 'kp:' + kind + ':' + p.text.slice(0, 60), cat: 'key', label: W.KIND_LABEL[kind], text: p.text,
-                   source: kind === 'fact' ? 'CFL fight records' : kind === 'calc' ? 'Calculated by CFL from the fight records' : 'CFL interpretation — a question, not a forecast' }) +
+                   source: kind === 'fact' ? 'UFC fight records' : kind === 'calc' ? 'UFC fight records' : 'A question, not a prediction' }) +
           '</li>').join('') + '</ul>' +
-        (kind === 'read' ? '<div class="ws-fine">Each of these is a question the numbers raise. None of them says who wins, and none of them is a reason to bet.</div>' : '') +
+        (kind === 'read' ? '<div class="ws-fine">These are questions, not picks.</div>' : '') +
         (kind === 'calc' ? '<div class="ws-fine">' + esc(C.divNote || '') + '</div>' : '') +
       '</article>';
     };
@@ -434,14 +426,14 @@
     const T = { head: 'Head', body: 'Body', leg: 'Legs' }, P = { distance: 'At distance', clinch: 'In the clinch', ground: 'On the ground' };
     const legend = L => '<div class="ws-slegend">' + Object.keys(L).map((k, i) => '<span><b class="s' + i + '"></b>' + esc(L[k]) + '</span>').join('') + '</div>';
     const txt = (mix, which, L) => mix && mix[which] ? Object.keys(L).map(k => L[k].toLowerCase() + ' ' + Math.round(mix[which][k]) + '%').join(', ') : 'no data';
-    const item = { id: 'm:mix', cat: 'striking', label: 'Where significant strikes land (all UFC fights)',
+    const item = { id: 'm:mix', cat: 'striking', label: 'Where their strikes land (all UFC fights)',
       a: txt(mixA, 'target', T) + '; ' + txt(mixA, 'position', P), b: txt(mixB, 'target', T) + '; ' + txt(mixB, 'position', P),
-      source: 'CFL, from the fight records' };
+      source: 'UFC fight records' };
     const col = (p, mix) => '<div><div class="ws-k">' + esc(p.name) + (mix ? ' · ' + mix.landed + ' landed' : '') + '</div>' +
       bar(mix, 'target', T) + bar(mix, 'position', P) + '</div>';
-    return '<article class="ws-m"><header class="ws-mh"><h4>Where their strikes land</h4><span class="ws-tag untested">Not tested as a predictor</span></header>' +
+    return '<article class="ws-m"><header class="ws-mh"><h4>Where their strikes land</h4><span class="ws-tag untested">Not tested</span></header>' +
       '<div class="ws-form2">' + col(C.a, mixA) + col(C.b, mixB) + '</div>' + legend(T) + legend(P) +
-      '<div class="ws-gap">Shares of the significant strikes each fighter landed across all UFC fights. A style description, not a measure of how good it is.</div>' +
+      '<div class="ws-gap">Across all their UFC fights.</div>' +
       '<div class="ws-acts">' + pinBtn(item) + '</div></article>';
   }
 
@@ -466,25 +458,24 @@
       '<dt>Division limit</dt><dd>' + (lim ? lim + ' lb' : '—') + '</dd><dd></dd>' +
       '<dt>Stance</dt><dd>' + esc(C.a.stance || '—') + '</dd><dd>' + esc(C.b.stance || '—') + '</dd></dl>' +
       '<div class="ws-gap">The division limit is the most either fighter may weigh at the weigh-in (one pound over is allowed for non-title fights). ' +
-      'CFL does not capture weigh-in results, so a missed weight will not show here — check the official weigh-in.</div></article>';
+      'We don’t show weigh-in results.</div></article>';
   }
 
   // ---- round by round ----------------------------------------------------
   function roundsCard() {
     const ra = C.roundsA || [], rb = C.roundsB || [];
-    if (!ra.length && !rb.length) return '<article class="ws-m ws-wide"><header class="ws-mh"><h4>Round by round</h4></header><div class="ws-fine">No round data for either fighter.</div></article>';
+    if (!ra.length && !rb.length) return '<article class="ws-m ws-wide"><header class="ws-mh"><h4>Round by round</h4></header><div class="ws-fine">No round stats for either fighter.</div></article>';
     const tab = (p, rs) => '<div class="ws-hcol"><div class="ws-hhd">' + esc(p.name) + '</div>' + (rs.length
       ? '<table class="ws-rtab"><thead><tr><th>Round</th><th class="n">Landed</th><th class="n">Absorbed</th><th class="n">Fights</th></tr></thead><tbody>' +
         rs.map(r => '<tr><th>R' + r.round + '</th><td class="n">' + r.landedPm.toFixed(2) + '</td><td class="n">' + r.absorbedPm.toFixed(2) +
           '</td><td class="n mute">' + r.fights + '</td></tr>').join('') + '</tbody></table>'
-      : '<div class="ws-hnone">No round data.</div>') + '</div>';
+      : '<div class="ws-hnone">No round stats.</div>') + '</div>';
     const fmt = rs => rs.map(r => 'R' + r.round + ' ' + r.landedPm.toFixed(1) + '/' + r.absorbedPm.toFixed(1)).join(', ');
-    const item = { id: 'm:rounds', cat: 'cardio', label: 'Round by round: significant strikes landed/absorbed a minute (all UFC fights)',
-      a: fmt(ra) || 'no data', b: fmt(rb) || 'no data', source: 'CFL round data' };
-    return '<article class="ws-m ws-wide"><header class="ws-mh"><h4>Round by round</h4><span class="ws-tag untested">Not tested as a predictor</span></header>' +
+    const item = { id: 'm:rounds', cat: 'cardio', label: 'Round by round: strikes landed/absorbed a minute (all UFC fights)',
+      a: fmt(ra) || 'no data', b: fmt(rb) || 'no data', source: 'UFC round stats' };
+    return '<article class="ws-m ws-wide"><header class="ws-mh"><h4>Round by round</h4><span class="ws-tag untested">Not tested</span></header>' +
       '<div class="ws-hgrid">' + tab(C.a, ra) + tab(C.b, rb) + '</div>' +
-      '<div class="ws-gap">Significant strikes landed and absorbed a minute in each round, across every UFC fight that reached it. A final round counts only the minutes it lasted. ' +
-      'Rounds four and five come from five-round fights only, so they rest on fewer fights — the count is beside each one.</div>' +
+      '<div class="ws-gap">Strikes landed and absorbed a minute in each round. Rounds 4 and 5 come from fewer fights.</div>' +
       '<div class="ws-acts">' + pinBtn(item) + '</div></article>';
   }
 
@@ -522,10 +513,9 @@
     const s = list => (list || []).map(r => r.result + ' vs ' + r.opponentName + ' (' + (r.oppRecord ? (r.oppDebut ? 'debut' : r.oppRecord.w + '-' + r.oppRecord.l) : '?') + ')').join('; ');
     const item = { id: 'm:opp', cat: 'form', label: 'Last ' + W.RECENT_N + ' opponents and their UFC record at the time',
       a: s(C.oppA) || 'no data', b: s(C.oppB) || 'no data', source: 'Completed UFC fights' };
-    return '<article class="ws-m ws-wide"><header class="ws-mh"><h4>Who they beat, and who beat them</h4><span class="ws-tag untested">Not tested as a predictor</span></header>' +
+    return '<article class="ws-m ws-wide"><header class="ws-mh"><h4>Who they beat, and who beat them</h4><span class="ws-tag untested">Not tested</span></header>' +
       '<div class="ws-hgrid">' + col(C.a, C.oppA) + col(C.b, C.oppB) + '</div>' +
-      '<div class="ws-gap">Each opponent’s UFC record going into that fight, from our fight records — UFC fights only, so a strong record elsewhere reads as a debut. ' +
-      'A record is a rough guide to quality: it does not see who those wins came against.</div>' +
+      '<div class="ws-gap">Each opponent’s UFC record going into that fight. UFC fights only.</div>' +
       '<div class="ws-acts">' + pinBtn(item) + '</div></article>';
   }
 
@@ -536,26 +526,24 @@
     const facts = [];
     const f = C.fight;
     const lim = W.weightLimit(f.weight_class);
-    facts.push(['Bout', (f.is_main_event ? 'Main event · ' : '') + (f.is_title_fight ? 'Title fight · ' : '') + (f.weight_class || 'Weight class not recorded') +
+    facts.push(['Fight', (f.is_main_event ? 'Main event · ' : '') + (f.is_title_fight ? 'Title fight · ' : '') + (f.weight_class || 'Weight class unknown') +
       (lim ? ' (' + lim + ' lb limit)' : '') + (f.scheduled_rounds ? ' · ' + f.scheduled_rounds + ' rounds' : '')]);
     [[C.a, C.factsA], [C.b, C.factsB]].forEach(([p, fx]) => {
       if (!fx) return;
-      if (!fx.ufcFights) facts.push([last(p.name), 'UFC debut — no UFC fight data']);
+      if (!fx.ufcFights) facts.push([last(p.name), 'UFC debut']);
       else facts.push([last(p.name), 'last UFC fight ' + monthYear(fx.lastDate) + ' (' + Math.round(fx.daysSinceLast / 30.4) + ' months ago)' +
         (fx.daysSinceLast >= 365 ? ' — over a year out' : '')]);
     });
-    (C.changes || []).forEach(c => facts.push(['Card change', c.fighterName + ' was previously booked here against ' + c.formerOpponent + '; that booking is off the card.']));
+    (C.changes || []).forEach(c => facts.push(['Card change', c.fighterName + ' was first booked against ' + c.formerOpponent + '.']));
     [C.a, C.b].forEach(p => {
       const upd = p.updated_at ? String(p.updated_at).slice(0, 10) : null;
       const cw = p === C.a ? C.careerA : C.careerB;
       const since = upd && cw ? cw.used.filter(u => u.date > upd).length : 0;
-      if (since) facts.push(['Data note', last(p.name) + '’s scraped profile was last refreshed ' + monthYear(upd) + ' and misses ' + since +
-        ' UFC fight' + (since === 1 ? '' : 's') + '. The page uses CFL’s figures rebuilt from the fight records instead.']);
+      if (since) facts.push(['Note', 'Our numbers include ' + since + ' newer UFC fight' + (since === 1 ? '' : 's') + ' for ' + last(p.name) + ' that UFCStats averages miss.']);
     });
     el.innerHTML = '<div class="ctx">' +
       '<dl class="ctx-dl">' + facts.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl>' +
-      '<div class="ctx-gap"><b>Not covered yet.</b> CFL has no source for injuries, weigh-in results, short-notice timing or fight-week news, ' +
-      'so nothing here reports them. A booking change shows only once the UFCStats card changes. Check the UFC’s official channels for fight-week news.</div>' +
+      '<div class="ctx-gap">We don’t cover injuries, weigh-ins or fight-week news. Check the UFC for those.</div>' +
       '</div>';
   }
 
@@ -567,16 +555,16 @@
     { key: 'cardio',    label: 'Cardio' },
     { key: 'form',      label: 'Recent form' },
     { key: 'physical',  label: 'Physical' },
-    { key: 'market',    label: 'Market' },
+    { key: 'market',    label: 'Odds' },
   ];
   const TAB_NOTE = {
-    key:       'What stands out, sorted by how much to trust it: verified facts, numbers CFL calculated, and interpretation. Nothing here says who wins.',
-    striking:  '"All UFC fights" is rebuilt by CFL from every completed UFC fight in our data. "Last 5" is the five most recent. Division rank is like for like: each fighter\u2019s own bouts in this weight class over the last three years, against fighters measured the same way.',
-    grappling: 'Same sources as Striking: CFL\u2019s figures from the fight records, all UFC fights and the last five.',
-    cardio:    'Late-round output and fight length. Neither is a measure of who wins.',
-    form:      'Results and record are counted from completed UFC fights only — other promotions are not in our data.',
-    physical:  'Fixed facts off the tale of the tape.',
-    market:    'Where the sportsbooks have this fight. Prices are captured, not live.',
+    key:       'What stands out about these two. This is not a pick.',
+    striking:  'All their UFC fights, then just the last five.',
+    grappling: 'All their UFC fights, then just the last five.',
+    cardio:    'Late-round pace and how long their fights last. This does not tell you who wins.',
+    form:      'UFC fights only.',
+    physical:  'Size, reach and age.',
+    market:    'What the sportsbooks say. Prices are not live.',
   };
 
   function panel(key) {
@@ -643,30 +631,29 @@
               ? '<div class="sh-vals"><span><span class="sw a"></span>' + esc(last(C.a.name)) + ' <b>' + esc(i.a == null ? 'no data' : i.a) + '</b></span>' +
                 '<span><span class="sw b"></span>' + esc(last(C.b.name)) + ' <b>' + esc(i.b == null ? 'no data' : i.b) + '</b></span></div>' : '') +
             (i.text ? '<div class="sh-text">' + esc(i.text) + '</div>' : '') +
-            '<div class="sh-src">' + esc([i.source, i.sample, i.evidence ? 'Tested: ' + i.evidence : null].filter(Boolean).join(' · ')) + '</div>' +
+            '<div class="sh-src">' + esc([i.source, i.sample, i.evidence ? 'Helps pick winners? ' + i.evidence : null].filter(Boolean).join(' · ')) + '</div>' +
             '<textarea class="sh-note" data-note="' + esc(i.id) + '" rows="2" placeholder="Why this matters to you (optional)">' + esc(i.note || '') + '</textarea>' +
           '</li>').join('') + '</ol>'
-      : '<div class="sh-empty"><b>Your sheet is empty.</b> Use <span class="sh-k">+ Add to my sheet</span> on anything in the explorer or under ' +
-        '"What stands out", or write your own observation below. You decide what matters and how much — CFL does not rank, score or weigh anything you add.</div>';
+      : '<div class="sh-empty"><b>Nothing here yet.</b> Use <span class="sh-k">+ Add to my notes</span> on anything above or under ' +
+        '"What stands out", or write your own below.</div>';
 
     el.innerHTML =
       '<div class="sh">' + list +
-        '<div class="sh-add"><label for="shObs">Add your own observation</label>' +
+        '<div class="sh-add"><label for="shObs">Add your own note</label>' +
           '<div class="sh-addrow"><input id="shObs" type="text" maxlength="280" placeholder="e.g. Malott has not fought a southpaw in the UFC">' +
           '<button type="button" class="btn" id="shObsAdd">Add</button></div></div>' +
         '<div class="sh-add"><label for="shNotes">My notes</label>' +
           '<textarea id="shNotes" rows="4" placeholder="Anything else you want to remember about this fight.">' + esc(sheet.notes) + '</textarea></div>' +
         '<div class="sh-actions">' +
-          '<button type="button" class="btn" id="shCopy">Copy summary</button>' +
+          '<button type="button" class="btn" id="shCopy">Copy</button>' +
           '<button type="button" class="btn ghost" id="shDl">Download .txt</button>' +
           '<button type="button" class="btn ghost" id="shPrint">Print</button>' +
-          '<button type="button" class="btn ghost sh-clear" id="shClear"' + (items.length || sheet.notes ? '' : ' disabled') + '>Clear sheet</button>' +
+          '<button type="button" class="btn ghost sh-clear" id="shClear"' + (items.length || sheet.notes ? '' : ' disabled') + '>Clear notes</button>' +
           '<span class="sh-status" id="shStatus" role="status"></span></div>' +
-        '<details class="sh-prev"><summary>Preview the summary</summary><pre id="shPre"></pre></details>' +
+        '<details class="sh-prev"><summary>Preview</summary><pre id="shPre"></pre></details>' +
         '<pre class="sh-print" id="shPrintPre" aria-hidden="true"></pre>' +
-        '<div class="foot-note">Saved only in this browser, on this device — no account, nothing sent to CFL. ' +
-          'Values are copied when you add them, with the date, so a price you added earlier stays what it was then.' +
-          (storageOk ? '' : ' <b>This browser is not letting us save, so the sheet will be lost when you leave.</b>') + '</div>' +
+        '<div class="foot-note">Saved only in this browser. Prices stay as they were when you added them.' +
+          (storageOk ? '' : ' <b>This browser won’t let us save, so your notes will be lost when you leave.</b>') + '</div>' +
       '</div>';
     refreshSummary();
     updateCount();
@@ -684,10 +671,10 @@
     const fab = document.getElementById('wsFab');
     if (fab) {
       fab.hidden = n === 0;
-      fab.innerHTML = 'My research sheet <b>' + n + '</b>';
+      fab.innerHTML = 'My notes <b>' + n + '</b>';
     }
     const j = document.getElementById('jumpSheet');
-    if (j) j.textContent = 'My sheet' + (n ? ' (' + n + ')' : '');
+    if (j) j.textContent = 'My notes' + (n ? ' (' + n + ')' : '');
   }
 
   function status(msg) {
@@ -700,7 +687,7 @@
       const on = W.hasItem(sheet, b.getAttribute('data-pin'));
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
-      b.textContent = on ? '✓ On my sheet' : '+ Add to my sheet';
+      b.textContent = on ? '✓ In my notes' : '+ Add to my notes';
     });
   }
 
@@ -722,13 +709,13 @@
         if (!box) return;
         box.hidden = !box.hidden;
         t.setAttribute('aria-expanded', String(!box.hidden));
-        t.textContent = box.hidden ? 'What this means' : 'Hide context';
+        t.textContent = box.hidden ? 'What this means' : 'Hide';
         return;
       }
       if (t.dataset.pin) {
         const id = t.dataset.pin;
         if (W.hasItem(sheet, id)) { W.removeItem(sheet, id, nowIso()); commit(true); }
-        else if (registry[id]) { W.addItem(sheet, Object.assign({}, registry[id]), nowIso()); commit(true); status('Added to your sheet'); }
+        else if (registry[id]) { W.addItem(sheet, Object.assign({}, registry[id]), nowIso()); commit(true); status('Added to your notes'); }
         return;
       }
       if (t.dataset.rm) { W.removeItem(sheet, t.dataset.rm, nowIso()); commit(true); return; }
@@ -739,14 +726,14 @@
           const inp = document.getElementById('shObs');
           const v = (inp.value || '').trim();
           if (!v) { inp.focus(); return; }
-          W.addItem(sheet, { id: 'obs:' + Date.now(), cat: 'mine', label: 'My observation', text: v, imp: 'note' }, nowIso());
+          W.addItem(sheet, { id: 'obs:' + Date.now(), cat: 'mine', label: 'My note', text: v, imp: 'note' }, nowIso());
           commit(true);
           const again = document.getElementById('shObs'); if (again) again.focus();
           return;
         }
         case 'shCopy': {
           const txt = refreshSummary();
-          const done = () => status('Summary copied');
+          const done = () => status('Copied');
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(done, () => { fallbackCopy(txt); done(); });
           } else { fallbackCopy(txt); done(); }
@@ -769,7 +756,7 @@
           setTimeout(() => document.body.classList.remove('ws-printing'), 500);
           return;
         case 'shClear':
-          if (!window.confirm('Clear everything on your research sheet for this fight?')) return;
+          if (!window.confirm('Clear all your notes for this fight?')) return;
           sheet = W.emptySheet(C.fight.id);
           commit(true);
           return;

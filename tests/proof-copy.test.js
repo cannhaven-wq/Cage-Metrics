@@ -242,11 +242,13 @@ t('the no-CTA rule still holds on the proof page', function () {
   });
 });
 
-t('the page is indexable, and every description tag agrees on its scope', function () {
-  // Was noindex while the branch was unreviewed. Now published, so the check
-  // flips: an accidental noindex would silently delist the trust page.
-  if (/content="noindex/i.test(RAW)) throw new Error('proof.html is noindex — it is meant to be published');
-  present(/<meta name="robots" content="index, follow/, 'an explicit index directive');
+t('the page is hidden while the models are retired (D-034), and every description tag agrees on its scope', function () {
+  // The owner hid this page on 2026-12-29 until the models come back (D-034).
+  // The content is kept, so everything else in this file still applies. When
+  // the page returns, delete the HIDDEN-PAGE block and flip this check.
+  present(/HIDDEN-PAGE/, 'the hidden-page block');
+  present(/<meta name="robots" content="noindex/, 'a noindex directive while hidden');
+  present(/location\.replace\(/, 'the redirect while hidden');
   present(/<link rel="canonical" href="https:\/\/cannonfightlab\.com\/proof\.html">/, 'the canonical URL');
   const tags = RAW.match(/<meta [^>]*(?:name="description"|property="og:description"|name="twitter:description")[^>]*>/g) || [];
   if (tags.length < 3) throw new Error('expected description, og:description and twitter:description — found ' + tags.length);
@@ -255,16 +257,16 @@ t('the page is indexable, and every description tag agrees on its scope', functi
   });
 });
 
-t('proof.html is in the sitemap and in the generator that rebuilds it', function () {
-  // The sitemap is regenerated every 6 hours, so a hand-added entry alone would
-  // be wiped. Both have to carry it.
+t('proof.html is in neither the sitemap nor the generator while it is hidden', function () {
+  // The sitemap is regenerated every 6 hours, so both have to leave it out,
+  // or the next run would list a page that only redirects.
   const map = read('sitemap.xml');
-  if (map.indexOf('https://cannonfightlab.com/proof.html') === -1) {
-    throw new Error('proof.html is missing from sitemap.xml');
+  if (map.indexOf('https://cannonfightlab.com/proof.html') !== -1) {
+    throw new Error('sitemap.xml lists the hidden proof.html');
   }
   const gen = read('build/prerender.js');
-  if (!/\{\s*loc:\s*'\/proof\.html'/.test(gen)) {
-    throw new Error("proof.html is missing from build/prerender.js staticPages — the next cron run would drop it from the sitemap");
+  if (/\{\s*loc:\s*'\/proof\.html'/.test(gen)) {
+    throw new Error("build/prerender.js still lists the hidden proof.html");
   }
 });
 

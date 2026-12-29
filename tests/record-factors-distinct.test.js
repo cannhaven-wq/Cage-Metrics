@@ -69,9 +69,9 @@ t('the Factor Lab factor is point-in-time, not career totals', () => {
 
 t('stats.html says the Factor Lab record is not the engine record', () => {
   const html = read('stats.html');
-  ok(/not the record our pick engine uses/i.test(html),
+  ok(/means UFC fights only/i.test(html),
     'stats.html must say plainly that this is not the engine’s record factor');
-  ok(/whole professional career/i.test(html),
+  ok(/whole-career pro records/i.test(html),
     'stats.html must describe the engine’s record as whole-career professional');
   ok(/coin flip/i.test(html),
     'stats.html must say the engine’s version lands on a coin flip');
@@ -79,8 +79,9 @@ t('stats.html says the Factor Lab record is not the engine record', () => {
 
 t('stats.html does not present a green light as covering the engine', () => {
   const html = read('stats.html');
-  ok(/not a green light for/i.test(html),
-    'the caveat must refuse the inference, not merely describe the difference');
+  ok(/pro records, and they were a coin flip/i.test(html),
+    'the note must say the whole-career version failed the same test');
+  ok(!/pick engine/i.test(html), 'stats.html talks about the hidden engine');
 });
 
 t('edges.html keeps the engine record unsupported, in the same breath', () => {
@@ -162,8 +163,8 @@ t('no public page still claims the Factor Lab refreshes on a timer', () => {
   ok(!/Every number computed live from the full UFC history/i.test(stats),
     'stats.html still says every number is computed live');
   // It must say what IS true, not merely drop the false claim.
-  ok(/not on a timer|published after review|when we review/i.test(stats),
-    'stats.html should say the factor table is refreshed on review');
+  ok(/Last updated \$\{when\}/.test(stats),
+    'stats.html should print the date of the measurement');
 });
 
 t('CLAUDE.md no longer documents the Factor Lab as running on the cron', () => {

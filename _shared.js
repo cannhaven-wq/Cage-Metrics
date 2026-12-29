@@ -517,7 +517,18 @@
 
   // --------- Nav renderer ---------
   // Marks active link based on current page
+  // One flat menu, same words as the page titles. `keys` are the names pages
+  // pass to renderNav; `short` is the label on the phone tab strip.
+  const NAV_PAGES = [
+    { href: 'index.html#next', label: 'Fight Card',        short: 'Card',   keys: ['home', 'cardlab', 'fight'] },
+    { href: 'market.html',     label: 'Compare Odds',      short: 'Odds',   keys: ['market'] },
+    { href: 'stats.html',      label: 'Fight Stats',       short: 'Stats',  keys: ['stats'] },
+    { href: 'cardio.html',     label: 'Cardio',            short: 'Cardio', keys: ['cardio'] },
+    { href: 'parlay.html',     label: 'Parlay Calculator', short: 'Parlay', keys: ['parlay'] },
+  ];
+
   cfl.renderNav = function (active) {
+    const isOn = p => p.keys.indexOf(active) !== -1;
     // DOM order matters on mobile: slot comes before burger so the flex layout
     // ends up [logo] ......... [slot][burger] with burger as the far-right tap
     // target (standard mobile pattern). The drawer is position:fixed so its
@@ -528,28 +539,10 @@
         <span class="short">C<span class="accent">F</span>L</span>
       </a>
       <div class="cfl-nav-links" id="cflNavLinks">
-        <a class="cfl-nav-cta-link ${active === 'home' || active === 'cardlab' ? 'active' : ''}" href="index.html#next">Card Lab</a>
-        <a href="market.html" ${active === 'market' ? 'class="active"' : ''}>
-          <span class="full">Market Lab</span><span class="short">Market</span>
-        </a>
-        <a href="stats.html" ${active === 'stats' ? 'class="active"' : ''}>
-          <span class="full">Factor Lab</span><span class="short">Factors</span>
-        </a>
-        <a href="proof.html" ${active === 'proof' ? 'class="active"' : ''}>
-          <span class="full">Proof Center</span><span class="short">Proof</span>
-        </a>
-        <div class="cfl-nav-menu">
-          <button type="button" class="cfl-nav-menu-btn ${['parlay','cardio','props','track','fight','watchlist'].indexOf(active) !== -1 ? 'active' : ''}" aria-haspopup="true">More</button>
-          <div class="cfl-nav-menu-panel">
-            <a href="cardio.html" ${active === 'cardio' ? 'class="active"' : ''}>Cardio Scores</a>
-            <a href="parlay.html" ${active === 'parlay' ? 'class="active"' : ''}>Parlay Builder</a>
-            <a href="watchlist.html" ${active === 'watchlist' ? 'class="active"' : ''}>My Watchlist</a>
-            <a href="track-record.html" ${active === 'track' ? 'class="active"' : ''}>Model Archive</a>
-          </div>
-        </div>
-        <a href="pricing.html" ${active === 'pricing' ? 'class="active"' : ''}>Pricing</a>
+        ${NAV_PAGES.map(p => `<a href="${p.href}"${isOn(p) ? ' class="active" aria-current="page"' : ''}>${p.label}</a>`).join('')}
+        <a href="watchlist.html" data-auth-only="true" style="display:none"${active === 'watchlist' ? ' class="active" aria-current="page"' : ''}>My Watchlist</a>
+        <a href="mybook.html" data-auth-only="true" style="display:none"${active === 'mybook' ? ' class="active" aria-current="page"' : ''}>My Bets</a>
       </div>
-      <span class="cfl-nav-status" title="Sportsbook prices captured on a schedule"><span class="live-dot"></span>MARKET&nbsp;·&nbsp;LIVE</span>
       <div class="cfl-nav-slot" id="cflNavSlot"></div>
       <button class="cfl-nav-burger" id="cflNavBurger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -558,6 +551,17 @@
     const navEl = document.querySelector('nav.cfl-nav');
     if (navEl) {
       navEl.innerHTML = navHtml;
+      // Phones: the five main pages stay one tap away instead of hiding behind
+      // the menu button. CSS shows this strip only at drawer widths.
+      if (!document.querySelector('.cfl-tabs')) {
+        const tabs = document.createElement('div');
+        tabs.className = 'cfl-tabs';
+        tabs.setAttribute('role', 'navigation');
+        tabs.setAttribute('aria-label', 'Main pages');
+        tabs.innerHTML = NAV_PAGES.map(p =>
+          `<a href="${p.href}"${isOn(p) ? ' class="active" aria-current="page"' : ''}>${p.short}</a>`).join('');
+        navEl.insertAdjacentElement('afterend', tabs);
+      }
       // Wire the auth slot once cflAuth is available. cflAuth handles its own
       // re-rendering on auth state change so we don't need to call this again.
       if (window.cflAuth) {
@@ -587,12 +591,12 @@
   cfl.renderFooter = function () {
     const footerHtml = `
       <div class="footer-logo">Cannon Fight <span class="accent">Lab</span></div>
-      <div class="cfl-footer-text">Cannon Fight Lab is an analytics publication, not a sportsbook. Statistics describe historical patterns and do not predict individual fight outcomes. 21+ only. Problem gambling? Call 1-800-GAMBLER or the Tennessee REDLINE at 1-800-889-9789.</div>
+      <div class="cfl-footer-text">Cannon Fight Lab is not a sportsbook. Past stats don’t tell you who will win. 21+ only. Problem gambling? Call 1-800-GAMBLER or the Tennessee REDLINE at 1-800-889-9789.</div>
       <div class="cfl-footer-links">
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="proof.html">Proof Center</a>
-        <a href="methodology.html">Methodology</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pricing.html">Pricing</a>
         <a href="disclaimer.html">Disclaimer</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -662,8 +666,8 @@
       // T-036 / the September 2026 repositioning: this used to promise "every
       // edge factor unlocked" and "every model verdict", both of which describe
       // a product CFL no longer ships. The offer is the research surface.
-      const headline = el.getAttribute('data-headline') || 'Free during beta — every market panel unlocked.';
-      const sub = el.getAttribute('data-sub') || 'Create a free account for full sportsbook comparison, line movement and matchup detail on every card — and the Cannon Card Brief before fight night.';
+      const headline = el.getAttribute('data-headline') || 'Free during beta. Every feature is open.';
+      const sub = el.getAttribute('data-sub') || 'Make a free account to follow fights, get odds alerts and track your bets.';
       el.innerHTML = `
         <div class="cfl-funnel-cta-inner">
           <div class="cfl-funnel-cta-copy">
@@ -705,7 +709,7 @@
       // "get our picks" — there are none, and the list is worth more to a
       // researcher than to someone waiting to be told what to back.
       const headline = el.getAttribute('data-headline') || 'The Cannon Card Brief.';
-      const sub = el.getAttribute('data-sub') || 'One email before each UFC card: the biggest line moves, where the sportsbooks disagree, and what changed during fight week. No picks.';
+      const sub = el.getAttribute('data-sub') || 'One email before each UFC card with the biggest odds moves and best prices. No picks.';
       el.innerHTML = `
         <div class="cfl-email-capture-inner">
           <div class="cfl-email-capture-copy">
