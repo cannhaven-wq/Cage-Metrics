@@ -58,6 +58,33 @@
       });
   }
 
+  // The one physical difference worth a line on the card: the biggest of age,
+  // reach and height, measured against the gap where each starts to be
+  // noticeable. A fact about two people, never a lean toward one of them.
+  // '' when nothing we hold says anything.
+  function cardFact(a, b, last) {
+    if (!a || !b) return '';
+    const L = last || (n => n);
+    const num = v => { const x = +v; return v == null || !isFinite(x) || x <= 0 ? null : x; };
+    const gap = (k, from, say) => {
+      const x = num(a[k]), y = num(b[k]);
+      if (x == null || y == null) return null;
+      const d = Math.abs(x - y);
+      return { size: d / from, text: d ? say(L((x > y ? a : b).name), Math.round(d * 10) / 10) : '' };
+    };
+    const inches = d => d + (d === 1 ? ' inch' : ' inches');
+    const all = [
+      gap('age', 5, (n, d) => n + ' is ' + d + (d === 1 ? ' year' : ' years') + ' older'),
+      gap('reach_in', 3, (n, d) => n + ' has ' + inches(d) + ' more reach'),
+      gap('height_in', 3, (n, d) => n + ' is ' + inches(d) + ' taller'),
+    ];
+    const top = all.filter(Boolean).sort((x, y) => y.size - x.size)[0];
+    if (top && top.size >= 1) return top.text;
+    const st = [a.stance, b.stance].sort().join();
+    if (st === 'Orthodox,Southpaw') return 'Lefty against righty';
+    return all.every(Boolean) ? 'Close in age, height and reach' : '';
+  }
+
   // A UFC debut, from the counted UFC record (ufc-record.js). Unknown when the
   // record could not be loaded — never guessed.
   function isDebut(f) {
@@ -169,7 +196,7 @@
     return words.every(w => hay.indexOf(w) >= 0);
   }
 
-  const api = { ageOn, applyAges, opponentChanges, isDebut, RUNNING_ORDER_LIVE, runningOrder, sortCard, boutLabel, orderInfo,
+  const api = { ageOn, applyAges, opponentChanges, isDebut, cardFact, RUNNING_ORDER_LIVE, runningOrder, sortCard, boutLabel, orderInfo,
                 loadRunningOrder, norm, fightMatches };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.cflCard = api;

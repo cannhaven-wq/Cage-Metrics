@@ -52,6 +52,8 @@ permissions:
 jobs:
   served-bytes:
     name: Served bytes match this checkout
+    # Nothing is served remotely when a checkout is being tested on localhost.
+    if: ${{ !startsWith(github.event.inputs.base_url, 'http://localhost') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -97,6 +99,10 @@ jobs:
           compare "/card-research.js" card-research.js "card-research.js (card facts, T-095)"
           compare "/fight-workspace-ui.js" fight-workspace-ui.js "fight-workspace-ui.js (research workspace UI)"
           compare "/_shared.js" _shared.js "_shared.js"
+          compare "/_shared.css" _shared.css "_shared.css"
+          compare "/parlay.html" parlay.html "parlay.html"
+          compare "/stats.html" stats.html "stats.html"
+          compare "/cardio.html" cardio.html "cardio.html"
           compare "/proof-gates.js" proof-gates.js "proof-gates.js"
           compare "/event.html" event.html "event.html"
           compare "/fighter.html" fighter.html "fighter.html"
@@ -132,6 +138,14 @@ jobs:
           npm init -y >/dev/null
           npm install --no-audit --no-fund playwright@1.56.1
           npx playwright install --with-deps chromium
+
+      # Dispatch with base_url http://localhost:8080 to open THIS checkout
+      # against the live database, before it is merged.
+      - name: Serve this checkout
+        if: startsWith(github.event.inputs.base_url, 'http://localhost')
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
 
       - name: Load the live page and report
         env:
@@ -190,6 +204,7 @@ jobs:
 
   stabilization:
     name: Stabilization checks
+    if: ${{ !startsWith(github.event.inputs.base_url, 'http://localhost') }}
     runs-on: ubuntu-24.04  # Playwright 1.56.1 does not install on 26.04
     steps:
       - name: Checkout

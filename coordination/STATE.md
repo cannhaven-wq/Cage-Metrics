@@ -5,6 +5,11 @@ entry point to the rest of `coordination/`.
 
 Last updated: 2026-12-29
 
+**Easier to get around, 2026-12-29 (D-038).** Four menu links, fixed to the
+bottom of a phone screen. One tap on a fight opens its own page with tabs for
+odds, compare, past fights and last five, plus Next and Prev. Picks can be
+added to a parlay from the odds. Colours unchanged. See HANDOFF 2026-12-29 (f).
+
 **Site audit fixed, 2026-12-29.** Sign-in links can no longer send people to
 another site, old prices are never marked best, and the odds and matchup pages
 fit a phone. The database

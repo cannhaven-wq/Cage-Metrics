@@ -295,13 +295,22 @@ t('Fight Lab loads fight-lab.js', () => {
   ok(/<script src="fight-lab\.js\?v=\d+"><\/script>/.test(PAGE), 'fight.html does not load fight-lab.js');
 });
 
-t('Fight Lab answers who, then how they compare, then the market', () => {
+t('the fight page has four tabs, and each section sits in its own', () => {
   const at = id => PAGE.indexOf('id="' + id + '"');
-  const order = ['secWho', 'secCompare', 'secStats', 'secLate', 'secForm', 'secMarket', 'secChart', 'secBooks'];
-  order.forEach(id => ok(at(id) > 0, `fight.html lost section ${id}`));
-  for (let i = 1; i < order.length; i++) {
-    ok(at(order[i - 1]) < at(order[i]), `${order[i - 1]} no longer comes before ${order[i]}`);
-  }
+  const pane = k => PAGE.indexOf('data-pane="' + k + '"', PAGE.indexOf('<body'));
+  const panes = { odds: ['secBet', 'secBooks', 'secChart', 'secMarket', 'secAlerts'],
+    compare: ['secStats', 'secMatchup', 'secLate', 'secWho', 'secOverview', 'secContext', 'secExplore', 'secSheet'],
+    past: ['secSimilar'], last5: ['secForm'] };
+  const keys = Object.keys(panes);
+  keys.forEach((k, i) => {
+    ok(pane(k) > 0, 'tab lost: ' + k);
+    const end = i + 1 < keys.length ? pane(keys[i + 1]) : Infinity;
+    let last = pane(k);
+    panes[k].forEach(id => {
+      ok(at(id) > last && at(id) < end, `${id} is missing or out of place in ${k}`);
+      last = at(id);
+    });
+  });
 });
 
 t('the late-round panel shows its sample and its caveat', () => {

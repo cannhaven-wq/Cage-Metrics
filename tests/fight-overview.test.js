@@ -166,11 +166,10 @@ t('the module exports no comparison or scoring function', () => {
 
 // ---- the page -----------------------------------------------------------------
 const PAGE = read('fight.html');
-t('the overview sits above every detailed section', () => {
+t('where to bet opens the fight page, and the habits follow the main comparison', () => {
   const at = id => PAGE.indexOf('id="' + id + '"');
-  ok(at('secOverview') > 0, 'secOverview missing');
-  ['secWho', 'secContext', 'secCompare', 'secMarket', 'secChart', 'secBooks', 'secSheet'].forEach(id =>
-    ok(at('secOverview') < at(id), 'overview is not above ' + id));
+  ok(at('secBet') > 0 && at('secBet') < at('secBooks'), 'the best prices are not first');
+  ok(at('secOverview') > at('secStats'), 'habits come before the side-by-side table');
 });
 
 t('fight.html loads fight-overview.js after the rules it builds on', () => {
@@ -181,13 +180,15 @@ t('fight.html loads fight-overview.js after the rules it builds on', () => {
 
 t('the overview reuses the existing rate builders rather than its own', () => {
   const body = PAGE.slice(PAGE.indexOf('function renderOverview'), PAGE.indexOf('function monthsAgo'));
-  ['W.careerWindow', 'W.strikeMix', 'FL.disciplineRead', 'FL.lateRoundRead', 'M.readSide', 'O.tendencies'].forEach(s =>
+  ['W.careerWindow', 'W.strikeMix', 'FL.disciplineRead', 'FL.lateRoundRead', 'O.tendencies'].forEach(s =>
     ok(body.includes(s), 'renderOverview does not use ' + s));
-  ok(/bookCount/.test(body) && /fresh\.when/.test(body), 'a price is shown without its book count or age');
+  const where = PAGE.slice(PAGE.indexOf('function renderWhere'), PAGE.indexOf('function addButton'));
+  ok(where.length > 500 && /M\.readSide/.test(where) && /M\.whereToBet/.test(where), 'the best prices do not come from market.js');
+  ok(/bookCount/.test(where) && /fresh\.when/.test(where), 'a price is shown without its book count or age');
 });
 
-t('a failed load hides the overview too', () => {
-  ok(/\['secOverview', 'secWho'/.test(PAGE), 'fail() does not hide the overview');
+t('a failed load hides every tab', () => {
+  ok(/'#fl \.pane, #flTabs'/.test(PAGE), 'fail() does not hide the tabs');
 });
 
 if (failures.length) {

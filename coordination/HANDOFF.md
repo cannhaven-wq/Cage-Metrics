@@ -11,6 +11,31 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 (f) — New navigation (T-116, D-038)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "The color scheme is realy not the problem is that
+  navigation", then "Yes, put it on the site" on the working preview.
+- **Menu:** Fights, Odds, Stats, Parlay. Fixed to the bottom on phones. Cardio is
+  a tab inside Stats. Find a fighter is on every page.
+- **Fight page:** the only place for a fight. Four tabs, Prev and Next, the card
+  list down the left on a computer. The tab you are on is kept between fights.
+- **Fight Card:** a row is one link; nothing opens in place. Back returns to the
+  same spot.
+- **Parlay:** Add to parlay beside each best price. The list is kept in the
+  browser. It shows what the parlay pays at each single sportsbook.
+- **Stats and Cardio:** each starts from the next card and links to its fights.
+- No database change, no pick, no colour change.
+
+## Next action
+
+1. **CFL Owner:** use it on a phone and say what is still hard to find.
+
+---
+
 ## 2026-12-29 (e) — Site audit: security and design fixes
 
 **From:** Claude

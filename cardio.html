@@ -67,7 +67,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl5">
+<link rel="stylesheet" href="_shared.css?v=rl6">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -506,6 +506,7 @@
     .caveats { grid-template-columns: 1fr; }
     .lb-meta { letter-spacing: 0; font-size: 11px; }
   }
+  @media (min-width: 760px) { .card-late { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } }
 </style>
 </head>
 <body>
@@ -516,9 +517,19 @@
   <div class="eyebrow">Cardio</div>
   <h1>Who slows down late?</h1>
   <p class="lede">This score compares round 3 and later with a fighter's own round 1. 100 means they kept the same pace.</p>
+  <nav class="cfl-sub" aria-label="Stats pages">
+    <a href="stats.html">Which stats help</a>
+    <a href="cardio.html" aria-current="page">Who slows down late</a>
+  </nav>
 </div>
 
 <div class="page">
+
+  <div class="section" id="cardLate" hidden>
+    <h2>On the next card</h2>
+    <p id="cardLateSub"></p>
+    <div class="cfl-golist card-late" id="cardLateBody"></div>
+  </div>
 
   <div class="section">
     <h2>Best and worst right now</h2>
@@ -579,8 +590,9 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl8"></script>
-<script src="_auth.js"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
+<script src="fight-lab.js?v=3"></script>
 <script src="ufc-record.js?v=1"></script>
 <script>
 cfl.renderNav('cardio');
@@ -697,6 +709,30 @@ function errorRow(msg) {
 }
 
 loadLeaderboards();
+
+// The next card's fighters, slowest finishers first, each one a way into that
+// fight. The score and the words come from fight-lab.js, which picks this
+// weight class first and says when the sample is small.
+async function loadCardLate() {
+  const card = await cfl.loadNextCard();
+  if (!card || !card.fights.length) return;
+  const who = card.fights.flatMap(f => [
+    { f, id: f.fighter_a_id, name: f.fighter_a_name, opp: f.fighter_b_name },
+    { f, id: f.fighter_b_id, name: f.fighter_b_name, opp: f.fighter_a_name }]).filter(x => x.id);
+  const { data, error } = await window.cflSupabase.from('v_fighter_consistency')
+    .select('fighter_id, weight_class, recent_fights, r1_minutes, r3p_minutes, consistency_score, cardio_tier, confidence_tier, r1_sig_str_per_min')
+    .in('fighter_id', who.map(x => x.id));
+  if (error || !data) return;
+  const rows = who.map(x => ({ x, r: cflFightLab.lateRoundRead(data, x.id, x.f.weight_class || null) }))
+    .filter(y => y.r).sort((p, q) => p.r.score - q.r.score).slice(0, 10);
+  if (!rows.length) return;
+  document.getElementById('cardLateSub').textContent = card.event.name + '. Who slows down the most is first. This helps guess how long a fight goes, not who wins. Tap one to open the fight.';
+  document.getElementById('cardLateBody').innerHTML = rows.map(({ x, r }) =>
+    '<a href="' + cfl.fightUrl(x.f.id, 'compare') + '"><b>' + cfl.escapeHtml(x.name) + '</b><span>' +
+    cfl.escapeHtml(r.score + ' · ' + r.label + (r.thin ? ' (small sample)' : '')) + '</span></a>').join('');
+  document.getElementById('cardLate').hidden = false;
+}
+loadCardLate().catch(err => console.warn('[cardio] next card failed', err));
 
 // =============================================================================
 // CAREER CARDIO CURVE — interactive, pulled live from v_fighter_cardio_curve

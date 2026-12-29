@@ -67,7 +67,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl5">
+<link rel="stylesheet" href="_shared.css?v=rl6">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -374,6 +374,11 @@
     .fl-ask { flex-basis: 0; }
     .fl-answer { margin-left: 0; }
   }
+  /* The next card's biggest gaps, each one a way into that fight. */
+  .gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+  .gap-box { background: var(--bg-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 6px; min-width: 0; }
+  .gap-box h3 { font: 700 18px var(--font-display); color: #fff; margin: 0; }
+  .gap-box p { font-size: 13.5px; color: var(--text-2); margin: 2px 0 8px; }
 </style>
 </head>
 <body>
@@ -384,6 +389,10 @@
   <div class="eyebrow">Fight Stats</div>
   <h1>Which stats help pick winners?</h1>
   <p>Some stats matter. Others only tell you who the favorite is.</p>
+  <nav class="cfl-sub" aria-label="Stats pages">
+    <a href="stats.html" aria-current="page">Which stats help</a>
+    <a href="cardio.html">Who slows down late</a>
+  </nav>
 </div>
 
 <div class="page">
@@ -398,6 +407,13 @@
 
   <div class="fl-finding" id="fl-finding" hidden></div>
 
+  <section id="cardGaps" hidden>
+    <h2 class="section-h">On the next card</h2>
+    <p class="lab-intro" id="cardGapsSub"></p>
+    <div class="gap-grid" id="cardGapsBody"></div>
+  </section>
+
+  <h2 class="section-h">Every stat we checked</h2>
   <div class="fl-dv"><div class="dv-toggle" role="group" aria-label="Show data as charts or numbers"><button type="button" data-dv="charts" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20v-5M22 20H2"/></svg>Charts</button><button type="button" data-dv="numbers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Numbers</button></div></div>
   <div class="fl-list dv-c" id="labBody"><div class="lab-loading">Loading…</div></div>
   <div class="fl-table dv-n" id="labTable"><div class="lab-loading">Loading…</div></div>
@@ -475,9 +491,11 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl8"></script>
-<script src="_auth.js"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
 <script src="data-view.js?v=2"></script>
+<script src="card-research.js?v=4"></script>
+<script src="fight-insights.js?v=11"></script>
 <script>
 cfl.renderNav('stats');
 cfl.renderFooter();
@@ -617,6 +635,7 @@ async function loadFactorLab() {
   }
 
   const floor = d.rules.min_sample;
+  loadCardGaps(d.factors).catch(err => console.warn('[stats] next card failed', err));
 
   // Two different numbers, and the page used to print the first one into a
   // sentence that described the second — it said we tested each factor on
@@ -723,6 +742,44 @@ async function loadFactorLab() {
     `${d.dataset.fights_scored.toLocaleString()} UFC fights, ${d.dataset.first_event} to ${d.dataset.last_event}. `
     + `"Even odds" means both fighters were between -${d.rules.even_band_american} and +${d.rules.even_band_american}. `
     + `We don't show a number for fewer than ${floor} fights. Last updated ${when}.`;
+}
+
+// The next card, put through the same stats: where the gaps are widest, and
+// what our own test said about that stat. The answer comes from the verdict in
+// factor-rates.json, never from this page.
+async function loadCardGaps(factors) {
+  const card = await cfl.loadNextCard();
+  if (!card || !card.fights.length) return;
+  const ids = card.fights.flatMap(f => [f.fighter_a_id, f.fighter_b_id]).filter(Boolean);
+  const { data } = await sb.from('fighters').select('id, name, dob, age, reach_in, td_def, td_avg, slpm').in('id', ids);
+  if (!data || !data.length) return;
+  cflCard.applyAges(data, cfl.eventWindow().todayStr);
+  const by = {}; data.forEach(f => { by[f.id] = f; });
+  const last = cflInsights.lastName;
+  const box = (id, title, val, say) => {
+    const f = factors.find(x => x.id === id);
+    if (!f) return '';
+    const v = (f.buckets.find(b => b.headline) || f.buckets[0]).verdict;
+    const rows = card.fights.map(x => {
+      const a = by[x.fighter_a_id], b = by[x.fighter_b_id];
+      const va = a && val(a), vb = b && val(b);
+      return va == null || vb == null || va === vb ? null : { x, a, b, va, vb, d: Math.abs(va - vb) };
+    }).filter(Boolean).sort((p, q) => q.d - p.d).slice(0, 3);
+    if (!rows.length) return '';
+    return '<div class="gap-box"><h3>' + title + '</h3><p>' + ANSWER[v] + '. ' + BECAUSE[v] + '</p><div class="cfl-golist">' +
+      rows.map(r => '<a href="' + cfl.fightUrl(r.x.id, 'compare') + '"><b>' + cfl.escapeHtml(last(r.a.name) + ' vs ' + last(r.b.name)) + '</b><span>' +
+        cfl.escapeHtml(say(r)) + '</span></a>').join('') + '</div></div>';
+  };
+  const n = v => v == null || !(+v > 0) ? null : +v;
+  const html =
+    box('age', 'Does age matter?', f => n(f.age), r => r.va + ' and ' + r.vb + ' years old') +
+    box('reach', 'Does reach matter?', f => n(f.reach_in), r => last((r.va > r.vb ? r.a : r.b).name) + ' has ' + (Math.round(r.d * 10) / 10) + '" more') +
+    // A 0% or missing figure is nearly always "nobody has tried", not a measurement.
+    box('td_def', 'Does stopping takedowns matter?', f => n(f.td_def), r => 'They stop ' + r.va + '% and ' + r.vb + '%');
+  if (!html) return;
+  document.getElementById('cardGapsSub').textContent = card.event.name + '. The widest gaps, and whether that stat really helps. Tap a fight to open it.';
+  document.getElementById('cardGapsBody').innerHTML = html;
+  document.getElementById('cardGaps').hidden = false;
 }
 
 async function loadYounger() {

@@ -76,9 +76,9 @@ t('nothing links to a hidden page', () => {
     Object.keys(HIDDEN).forEach(h => ok(!new RegExp('(?<![\\w-])' + h.replace('.', '\\.')).test(src), f + ' links to ' + h));
   });
 });
-t('the menu is five plain names', () => {
+t('the menu is four plain names', () => {
   const nav = read('_shared.js');
-  ['Fight Card', 'Compare Odds', 'Fight Stats', 'Cardio', 'Parlay Calculator'].forEach(n => ok(nav.includes("'" + n + "'"), 'menu lost ' + n));
+  ['Fights', 'Odds', 'Stats', 'Parlay'].forEach(n => ok(nav.includes("label: '" + n + "'"), 'menu lost ' + n));
 });
 
 t('no page calls a shared helper that does not exist', () => {
