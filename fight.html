@@ -398,6 +398,40 @@
   #fl .ov-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+#fl .wb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+#fl .wb-c { background: var(--bg-1); border: 1px solid var(--line); border-left: 3px solid var(--ws-a); border-radius: 10px; padding: 11px 13px; min-width: 0; } #fl .wb-c.b { border-left-color: var(--ws-b); }
+#fl .wb-n { font: 700 14px var(--font-display); color: #fff; }
+#fl .wb-p { font-size: 13.5px; color: var(--text); margin-top: 4px; } #fl .wb-p b { font: 600 18px var(--font-mono); color: var(--probe); }
+#fl .wb-s { font-size: 12px; color: var(--text-3); line-height: 1.45; margin-top: 3px; } #fl .wb-s.old { color: var(--amber); }
+#fl .ov-det { margin-top: 18px; } #fl .ov-det > summary { cursor: pointer; font: 600 14px var(--font-display); color: var(--text); padding: 8px 0; }
+/* Similar past fights */
+#fl .sf-first { font-size: 13px; color: var(--text-2); margin-top: 12px; }
+#fl .sf-box, #fl .sf-card { background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }
+#fl .sf-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+#fl .sf-card { margin: 0; padding: 11px 13px; min-width: 0; }
+#fl .sf-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-2); }
+#fl .sf-tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--probe); white-space: nowrap; }
+#fl .sf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+#fl .sf-pair > div { min-width: 0; }
+#fl .sf-f { border-left: 3px solid var(--ws-a); padding-left: 9px; } #fl .sf-f.b { border-color: var(--ws-b); }
+#fl .sf-like { font-size: 11px; color: var(--text-3); }
+#fl .sf-n, #fl .sf-t { font: 700 14.5px/1.3 var(--font-display); color: #fff; }
+#fl .sf-n a, #fl .sf-t a, #fl .sf-line a { color: inherit; } #fl .sf-n a:hover, #fl .sf-t a:hover, #fl .sf-line a:hover { color: var(--red); }
+#fl .sf-w { font-size: 11px; color: #6fd39c; }
+#fl .sf-s { font-size: 12px; color: var(--text-3); line-height: 1.45; margin-top: 2px; }
+#fl .sf-row { padding: 11px 14px; border-top: 1px solid var(--line); } #fl .sf-row:first-child { border-top: none; }
+#fl .sf-line { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 13px; color: var(--text); line-height: 1.35; }
+#fl .sf-line .chip { width: 24px; height: 24px; font-size: 11px; flex-shrink: 0; } #fl .sf-line i { font-style: normal; font-size: 12px; color: var(--text-3); }
+#fl .sf-more summary { cursor: pointer; font-size: 13px; color: var(--text-2); padding: 10px 0 0; }
+#fl .sf-tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#fl .sf-tab th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--text-2); padding: 9px 6px 9px 14px; }
+#fl .sf-tab td, #fl .sf-tab thead th + th { text-align: right; padding: 9px 14px 9px 4px; vertical-align: top; }
+#fl .sf-tab td, #fl .sf-tab thead th { white-space: nowrap; }
+#fl .sf-tab tbody tr > * { border-top: 1px solid var(--line); }
+#fl .sf-tab td b { font: 700 15px var(--font-display); color: #fff; } #fl .sf-tab td.na { color: var(--text-3); }
+#fl .sf-tab span { display: block; font-size: 11px; font-weight: 500; color: var(--text-3); }
+@media (max-width: 760px) { #fl .sf-list { grid-template-columns: 1fr; } }
+
 @media print {
   body.ws-printing > *:not(#fl), body.ws-printing #fl > *:not(#secSheet), body.ws-printing .ws-fab { display: none !important; }
   body.ws-printing #secSheet .sh > *:not(.sh-print) { display: none !important; }
@@ -454,7 +488,7 @@
     <div class="fl-sub" id="flSub"></div>
     <div id="flStar" style="margin-top:10px"></div>
     <nav class="jump" aria-label="On this page">
-      <a href="#secOverview">Overview</a><a href="#secWho">The fighters</a><a href="#secCompare">Compare</a><a href="#secForm">Last five</a><a href="#secMarket">Odds</a><a href="#secChart">How the odds moved</a><a href="#secSheet" id="jumpSheet">My notes</a>
+      <a href="#secOverview">Overview</a><a href="#secSimilar">Similar past fights</a><a href="#secWho">The fighters</a><a href="#secCompare">Compare</a><a href="#secForm">Last five</a><a href="#secMarket">Odds</a><a href="#secChart">How the odds moved</a><a href="#secSheet" id="jumpSheet">My notes</a>
     </nav>
   </header>
 
@@ -464,6 +498,12 @@
     <h2>Overview</h2>
     <div class="sec-sub">Both fighters at a glance.</div>
     <div id="flOverview"><div class="empty">Loading the overview…</div></div>
+  </section>
+
+  <section class="sec" id="secSimilar">
+    <h2>Similar past fights</h2>
+    <div class="sec-sub">What happened when two fighters built like these two met at this weight.</div>
+    <div id="flSimilar"><div class="empty">Loading past fights…</div></div>
   </section>
 
   <section class="sec" id="secWho">
@@ -552,7 +592,7 @@
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=6"></script>
+<script src="market.js?v=7"></script>
 <script src="market-chart.js?v=3"></script>
 <script src="fight-insights.js?v=10"></script>
 <script src="fight-lab.js?v=3"></script>
@@ -560,6 +600,7 @@
 <script src="fight-workspace.js?v=4"></script>
 <script src="fight-workspace-ui.js?v=4"></script>
 <script src="fight-overview.js?v=2"></script>
+<script src="similar-fights.js?v=1"></script>
 <script src="alerts.js?v=2"></script>
 <script src="watchlist-ui.js?v=2"></script>
 <script>
@@ -701,7 +742,7 @@ async function load() {
   const [evR, ftR, mvt, books] = await Promise.all([
     sb.from('events').select('id, name, event_date, location').eq('id', fight.event_id).limit(1),
     sb.from('fighters')
-      .select('id, name, nickname, age, dob, height_in, reach_in, stance, wins, losses, draws, slpm, str_acc, sapm, str_def, td_avg, td_acc, td_def, sub_avg, country, country_code, updated_at, fighting_style, fighting_style_src')
+      .select('id, name, nickname, sex, age, dob, height_in, reach_in, stance, wins, losses, draws, slpm, str_acc, sapm, str_def, td_avg, td_acc, td_def, sub_avg, country, country_code, updated_at, fighting_style, fighting_style_src')
       .in('id', [fight.fighter_a_id, fight.fighter_b_id].filter(x => x != null))
       // ufc_* comes from v_fighter_ufc_record (T-084); it feeds hasTape.
       .then(async r => r.error ? r : { data: await cflUfcRecord.attach(sb, r.data || []) }),
@@ -754,11 +795,13 @@ async function load() {
   renderStats(a, b);
   renderLate(a, b, fight, consRows);
   renderForm(a, b, formA, formB, form.ok);
-  try { renderOverview({ fight, event, a, b, mvt, mvtFailed, form, formA, formB, styleRows, consRows, today, opts }); }
+  try { renderOverview({ fight, event, a, b, mvt, mvtFailed, books, form, formA, formB, styleRows, consRows, today, opts }); }
   catch (err) {
     console.warn('[fight-lab] overview failed', err);
     document.getElementById('flOverview').innerHTML = '<div class="empty">The overview didn’t load. Try refreshing.</div>';
   }
+  // On its own: the past-fight pool is the page's biggest read, so nothing waits for it.
+  renderSimilar({ fight, event, a, b, form, today, opts });
   // The research workspace. Its round data is one more read, made only after
   // the fight list says which five fights each corner's "last 5" is.
   await mountWorkspace({ fight, event, a, b, form, today, opts, formA, formB, consRows, styleRows, mvt, factorRates });
@@ -899,7 +942,7 @@ async function renderWatch(fight, a, b) {
 function fail(title, sub) {
   document.getElementById('flTitle').textContent = title;
   document.getElementById('flSub').innerHTML = sub;
-  ['secOverview', 'secWho', 'secContext', 'secCompare', 'secMarket', 'secChart', 'secBooks', 'secSheet'].forEach(id => {
+  ['secOverview', 'secWho', 'secContext', 'secSimilar', 'secCompare', 'secMarket', 'secChart', 'secBooks', 'secSheet'].forEach(id => {
     const n = document.getElementById(id); if (n) n.hidden = true;
   });
 }
@@ -1446,6 +1489,51 @@ function renderForm(a, b, formA, formB, formOk) {
     '</div>';
 }
 
+// ---- similar past fights ---------------------------------------------------
+// Every rule is in similar-fights.js; this only reads and places.
+const SIM_BODY = '(id, name, sex, height_in, reach_in, stance, dob, fighting_style)';
+function similarRows(shape) {
+  return cfl.fetchAll(() => shape(window.cflSupabase.from('fights')
+    .select('id, winner_id, method, end_round, end_time, is_active, events!inner(event_date), ' +
+            'fa:fighters!fights_fighter_a_id_fkey!inner' + SIM_BODY + ', fb:fighters!fights_fighter_b_id_fkey!inner' + SIM_BODY)
+    .not('winner_id', 'is', null).gte('events.event_date', window.cflSimilar.SINCE)).order('id'));
+}
+
+let _touched = false;   // once they scroll, the page stops moving itself
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, () => { _touched = true; }, { once: true, passive: true }));
+
+async function renderSimilar(x) {
+  const el = document.getElementById('flSimilar');
+  const S = window.cflSimilar, FL = window.cflFightLab;
+  try {
+    const { a, b, fight, form, today } = x;
+    const wc = fight.weight_class || '';
+    const o = { today, fightId: fight.id, weightClass: wc, fightDate: (x.event && x.event.event_date) || today };
+    const listed = S.STRIKING.concat(S.GRAPPLING);
+    const wantStyles = S.styleGroup(a.fighting_style) && S.styleGroup(b.fighting_style);
+    const [rows, styleRows] = await Promise.all([
+      wc && !/catch/i.test(wc) ? similarRows(q => q.eq('weight_class', wc)).catch(() => null) : Promise.resolve([]),
+      wantStyles ? similarRows(q => q.in('fa.fighting_style', listed).in('fb.fighting_style', listed)).catch(() => null) : Promise.resolve(null),
+    ]);
+    const comp = f => form.ok ? FL.completedFights(form.fights, form.events, f.id, today, x.opts) : [];
+    const compA = comp(a), compB = comp(b);
+    const match = rows && rows.length ? S.match(rows, a, b, o) : null;
+    el.innerHTML = S.html({
+      a, b, weightClass: wc, formOk: form.ok, poolOk: rows !== null, match,
+      vsA: match ? S.versusType(match.all, a, b, o.fightDate) : null,
+      vsB: match ? S.versusType(match.all, b, a, o.fightDate) : null,
+      styles: styleRows ? S.styles(styleRows, a, b, o) : null,
+      meetings: S.meetings(compA, a.id, b.id), shared: S.shared(compA, compB, a.id, b.id),
+    }, { esc, last: lastName, date: d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }), height: cfl.formatHeight, reach: cfl.formatReach,
+         fighterUrl: cfl.fighterUrl, resultFor: FL.resultFor, shortMethod: FL.shortMethod });
+  } catch (err) {
+    console.warn('[fight-lab] similar fights failed', err);
+    el.innerHTML = '<div class="empty">Past fights didn’t load. Try refreshing.</div>';
+  }
+  // Arriving on #secSimilar: the page above has filled in since the browser jumped.
+  if (location.hash === '#secSimilar' && !_touched) document.getElementById('secSimilar').scrollIntoView();
+}
+
 // ---- matchup overview -------------------------------------------------------
 // One screen, both corners, everything a visitor needs to start. The numbers
 // are the same ones the sections below use — rebuilt career rates
@@ -1526,6 +1614,21 @@ function renderOverview(x) {
           ? ' · moved ' + Math.abs(rA.moveSinceBaseline).toFixed(1) + ' points toward ' + esc(lastName(rA.moveSinceBaseline > 0 ? a.name : b.name)) : '') +
       '</span><span>' + esc(lastName(b.name)) + ' ' + pb + '%</span></div></div>';
   }
+
+  // Where each best price is, and what it pays. market.js orders and ages it.
+  const where = (f, key) => {
+    const w = x.books ? M.whereToBet(x.books, key) : null;
+    if (!w) return '';
+    const age = q => (M.freshness(new Date(q.at).toISOString(), fightDay) || {}).when || '';
+    return '<div class="wb-c ' + key + '"><div class="wb-n">' + esc(f.name) + '</div>' +
+      '<div class="wb-p"><b>' + esc(M.fmtAmerican(w.best.american)) + '</b> at ' + esc(w.tied.map(q => q.book).join(' and ')) + '</div>' +
+      '<div class="wb-s">$100 wins $' + Math.round(M.profitOn100(w.best.american)) + ' · checked ' + esc(age(w.best)) + '</div>' +
+      (w.next.length ? '<div class="wb-s">Next best: ' + w.next.slice(0, 2).map(q => esc(q.book + ' ' + M.fmtAmerican(q.american))).join(', ') + '</div>' : '') +
+      (w.older ? '<div class="wb-s old">' + esc(w.older.book) + ' had ' + esc(M.fmtAmerican(w.older.american)) + ' ' + esc(age(w.older)) + '. It may be gone.</div>' : '') +
+    '</div>';
+  };
+  const whereHtml = where(a, 'a') + where(b, 'b');
+  const wb = whereHtml ? '<div class="ov-grp-h">Where the best price is</div><div class="wb">' + whereHtml + '</div>' : '';
 
   // -- comparison rows (the tape's layout, so phones get the same treatment)
   const tapeA = A.stats.source !== 'none', tapeB = B.stats.source !== 'none';
@@ -1637,12 +1740,15 @@ function renderOverview(x) {
   };
 
   el.innerHTML =
-    '<div class="ov-top">' + head(A) + head(B) + '</div>' + split +
+    '<div class="ov-top">' + head(A) + head(B) + '</div>' + split + wb +
+    '<div class="ov-more"><a href="#secSimilar">Similar past fights ↓</a><a href="#secMarket">All the odds ↓</a></div>' +
     '<div class="ov-cols">' + col(A) + col(B) + '</div>' +
+    // Folded on a phone: the same stats sit one tap away under Compare.
+    '<details class="ov-det"' + (window.matchMedia('(max-width: 760px)').matches ? '' : ' open') + '><summary>Striking, grappling and late rounds</summary>' +
     '<div class="ov-grp-h">Striking</div><div class="ov-grp-s">' + srcLine + '</div>' + striking +
     '<div class="ov-dist">' + distCard(A) + distCard(B) + '</div>' +
     '<div class="ov-grp-h">Grappling</div><div class="ov-grp-s">Control time is how long they hold a dominant position in every 15 minutes.</div>' + grappling +
-    '<div class="ov-grp-h">Late rounds</div><div class="ov-grp-s">A late-round score of 100 means they kept the same pace as round 1.</div>' + late +
+    '<div class="ov-grp-h">Late rounds</div><div class="ov-grp-s">A late-round score of 100 means they kept the same pace as round 1.</div>' + late + '</details>' +
     '<div class="foot-note">' + esc(O.OVERVIEW_NOTE) + ' Prices are not live. Check the sportsbook before you bet.</div>' +
     '<div class="ov-more"><a href="#secExplore">Compare more stats ↓</a><a href="#secMarket">All the odds ↓</a>' +
       '<a href="#secChart">How the odds moved ↓</a><a href="#secSheet">My notes ↓</a></div>';

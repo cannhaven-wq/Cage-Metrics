@@ -358,6 +358,24 @@
     return done(res.data, res.failed);
   };
 
+  // Where to get the best price on one corner. `rows` are loadByBook rows.
+  // Ordered by the American number and nothing else. A price last checked
+  // more than WHERE_MAX_AGE_H before the newest check on this fight is not
+  // offered as a place to go: it comes back as `older`, and only when it beats
+  // every current one, so the page can say why it is not on the list.
+  M.WHERE_MAX_AGE_H = 24;
+  M.whereToBet = function (rows, side) {
+    const key = side === 'a' ? 'american_odds_a' : 'american_odds_b';
+    const all = (rows || []).filter(r => r && r[key] != null && isFinite(+r[key]) && r.captured_at)
+      .map(r => ({ book: r.book_name || 'a sportsbook', american: +r[key], at: new Date(r.captured_at).getTime() }))
+      .sort((x, y) => y.american - x.american || y.at - x.at);
+    if (!all.length) return null;
+    const cut = Math.max.apply(null, all.map(q => q.at)) - M.WHERE_MAX_AGE_H * 3600000;
+    const current = all.filter(q => q.at >= cut);
+    const older = all.find(q => q.at < cut && q.american > current[0].american) || null;
+    return { best: current[0], tied: current.filter(q => q.american === current[0].american), next: current.filter(q => q.american < current[0].american), older };
+  };
+
   // Is the card today or tomorrow? Decides the staleness bar only.
   M.isFightDay = function (eventDate) {
     if (!eventDate) return false;

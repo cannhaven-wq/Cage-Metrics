@@ -19,6 +19,7 @@ it died is usually worth more than the task was.
 
 | id | task | level | owner | status |
 |---|---|---|---|---|
+| T-112 | **Similar past fights on the matchup page** ([D-036](DECISIONS.md)): closest past fights by body, how they went, earlier meetings, shared opponents, style against style, and a box saying where the best price is. | L2 | Claude | done |
 | T-110 | **Plain words, simpler menu, old-model pages hidden** ([D-034](DECISIONS.md)). Also fixed event pages that had stopped loading. | L2 | Claude | done |
 | T-109 | **Move the Weekly Scraper from Railway to GitHub Actions.** Built 2026-12-08, **not switched on**: `weekly-refresh.yml` reads UFCStats daily and writes nothing until the repository variable `WEEKLY_REFRESH_WRITES` is `enabled`. The Railway crashes and issue #136 were a scraper fault (UFCStats rebuilt its site), fixed in the `cage-metrics-event-scrapper` pull request. Waits on the owner: merge both pull requests, turn the Railway schedule off, set the variable. Steps and rollback: [`research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md`](../research/ops/WEEKLY_SCRAPER_GITHUB_TRANSITION.md) | L2 | Claude | blocked |
 | T-108 | Write the DUR-001 amendments the owner approved — (f) checkpoint rule, (g) terminology, (j) `market_last_update` required for a closer, (k) no `-dirty` locks — into the preregistration as dated amendments, prospectively only. Rejected (a)–(e) stay out ([D-033](DECISIONS.md)) | L2 | Claude | proposed |
