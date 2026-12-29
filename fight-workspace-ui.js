@@ -388,7 +388,7 @@
         '<div class="ws-gap">Since 3+ sportsbooks had odds: ' + esc(mv.text) + ' · last 24 hours: ' +
           esc(M.moveWords(rA.move24h, last(C.a.name)).text) + ' · ' + esc(M.spreadWords(rA.spreadPts, rA.bookCount).text) + '</div>' +
         '<div class="ws-acts">' + pinBtn(pxItem) + pinBtn(mvItem) + '</div>' +
-        '<div class="ws-fine">See <a href="#secMarket">every sportsbook and the chart</a>.</div>' +
+        '<div class="ws-fine">See <a href="#secBooks">every sportsbook and the chart</a>.</div>' +
       '</article>';
   }
 

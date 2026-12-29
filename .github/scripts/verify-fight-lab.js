@@ -157,10 +157,27 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       market: txt(document.getElementById('flMarket')),
       chart: txt(document.getElementById('flChart')),
       similar: txt(document.getElementById('flSimilar')),
-      where: txt(document.querySelector('#flOverview .wb')),
+      where: txt(document.querySelector('#flWhere .wb')),
       books: [...document.querySelectorAll('#flBooks tbody tr')].map(r => txt(r)),
       checks,
     };
+  });
+  // T-116: every tab opens, fits the screen and shows something; Next works.
+  report.tabs = {};
+  for (const k of ['odds', 'compare', 'past', 'last5']) {
+    await page.click('#flTabs [data-tab="' + k + '"]').catch(() => {});
+    await page.waitForTimeout(150);
+    report.tabs[k] = await page.evaluate(t => {
+      const p = document.querySelector('.pane[data-pane="' + t + '"]');
+      return !!p && p.offsetHeight > 100 && document.querySelectorAll('.pane:not([hidden])').length === 1 &&
+        document.documentElement.scrollWidth <= window.innerWidth;
+    }, k);
+    report.checks['tab_' + k] = report.tabs[k];
+    await page.screenshot({ path: path.join(OUT, 'fight-' + id + '-' + name + '-' + k + '.png') });
+  }
+  report.checks.wayToOtherFights = await page.evaluate(() => {
+    const seen = s => { const n = document.querySelector(s); return !!n && n.offsetHeight > 0; };
+    return seen('#flNext') && (seen('#flSide a') || seen('#flStep a'));
   });
   report.rendered = rendered;
   report.chartMsAfterPage = chartMs;

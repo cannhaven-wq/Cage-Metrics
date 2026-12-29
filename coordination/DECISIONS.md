@@ -2252,3 +2252,21 @@ newest check on that fight.
   a dash.
 - **What did not change:** the three-sportsbook minimum, and every fight that
   had no old price.
+
+## D-038 — One page per fight, four menu links
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner, tapping "Yes, put it on the site" after using the working preview |
+| task | T-116 |
+| level | L2 |
+| reversible | yes, revert the pull request; no data change |
+
+**Plain version.** The owner said the colours were fine and getting around was
+the problem. A fight used to be spread over three places. Now it has one page.
+
+- **Menu:** Fights, Odds, Stats, Parlay, always on screen on a phone.
+- **A fight:** one tap from the card, four tabs, Next and Prev.
+- **Replaces:** fights opening in place on the homepage (T-098) and the
+  five-link menu in D-034. The plain-words rule in D-034 still holds.

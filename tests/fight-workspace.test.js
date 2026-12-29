@@ -207,11 +207,10 @@ t('fight.html loads the workspace after fight-lab.js, rules before UI', () => {
   ok(i('<script src="fight-workspace.js?v=') < i('<script src="fight-workspace-ui.js?v='), 'order: workspace, ui');
 });
 
-t('the explorer sits inside "How do they compare?" before the tale of the tape, and the sheet has a home', () => {
+t('the explorer and the sheet sit in Compare, after the side-by-side table', () => {
   const at = id => PAGE.indexOf('id="' + id + '"');
-  ok(at('secCompare') < at('secExplore') && at('secExplore') < at('secStats'), 'explorer misplaced');
-  ok(at('secSheet') > at('secBooks'), 'sheet section missing or misplaced');
-  ok(/'secSheet'\]\.forEach/.test(PAGE), 'a failed load must hide the sheet too');
+  ok(at('secStats') > 0 && at('secStats') < at('secExplore'), 'explorer misplaced');
+  ok(at('secSheet') > at('secExplore'), 'sheet section missing or misplaced');
 });
 
 t('round data is read through the public table with the columns the rates need', () => {
@@ -316,7 +315,7 @@ t('key points come in three labelled kinds and never name a winner', () => {
 t('Fight Lab loads the card rules before the workspace and shows fight context', () => {
   const i = s => PAGE.indexOf(s);
   ok(i('<script src="card-research.js?v=') > 0 && i('<script src="card-research.js?v=') < i('<script src="fight-workspace.js?v='), 'card-research.js must load first');
-  ok(PAGE.indexOf('id="secContext"') > 0 && PAGE.indexOf('id="secContext"') < PAGE.indexOf('id="secCompare"'), 'fight context missing or misplaced');
+  ok(PAGE.indexOf('id="secContext"') > 0, 'fight context missing or misplaced');
   ok(/We don’t cover injuries/.test(read('fight-workspace-ui.js')), 'the context must say what CFL does not cover');
   ok(/\bdob\b/.test(PAGE) && /ageOn\(/.test(PAGE), 'Fight Lab does not compute age from the date of birth');
 });

@@ -60,11 +60,8 @@ t('the switch sends no analytics event', () => {
   ok(/dv-c/.test(src) && /dv-n|cflDataView/.test(src), 'nothing on the page responds to the switch');
 }));
 
-t('Card Lab keeps the sportsbook table as the Numbers view', () => {
-  const src = read('index.html');
-  const fn = src.slice(src.indexOf('function booksTableHtml'), src.indexOf('function booksDetailHtml'));
-  ok(/'dv-n'/.test(fn) && /<table class="fx-bt fx-bt-c">/.test(fn), 'the per-book table is not the numbers view');
-  ok(/dv-c fx-bchart/.test(fn), 'the per-book chart is missing');
+t('the Fight Card shows the odds bar in the Charts view only', () => {
+  ok(/class="cl-split dv-c"/.test(read('index.html')), 'the odds bar is not the charts view');
 });
 
 t('Factor Lab renders a table of the same stored values', () => {

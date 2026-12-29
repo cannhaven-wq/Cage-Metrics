@@ -133,10 +133,12 @@ const TIMEOUT = { data: null, error: { message: 'canceling statement due to stat
     assert.strictEqual(rows.find(r => r.book_name === 'Old').is_current, false);
     assert.strictEqual(JSON.stringify(M.bestCurrent(rows)), JSON.stringify({ a: 124, b: -135 }));
   }
-  for (const f of ['index.html', 'market.html', 'fight.html', 'parlay.html', 'mybook.html']) {
+  for (const f of ['market.html', 'fight.html', 'parlay.html', 'mybook.html']) {
     const src = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
     assert.ok(/is_current/.test(src) && !/Math\.max\.apply\(null, \w+\.map\(r => \+r\.american_odds/.test(src), f + ' marks an old price as best');
   }
+  // The Fight Card has no table of its own: its best prices come through market.js.
+  assert.ok(/loadCardMovement\(/.test(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8')), 'the Fight Card does not read best prices through market.js');
   assert.ok(/useCurrentBest/.test(fs.readFileSync(path.join(__dirname, '..', 'watchlist.html'), 'utf8')), 'the watchlist shows an old best price');
   console.log('market-load-retry: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });

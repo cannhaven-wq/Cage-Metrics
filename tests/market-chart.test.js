@@ -298,8 +298,7 @@ t('Polymarket: the switch starts OFF and fetches nothing until pressed', () => {
   ok(/data-pm-body hidden/.test(h), 'Polymarket body is visible before the switch is pressed');
 });
 
-t('Polymarket: both pages carry the switch', () => {
-  ok(/polymarketToggleHtml\(/.test(INDEX), 'Card Lab has no Polymarket switch');
+t('Polymarket: the fight page carries the switch', () => {
   ok(/polymarketToggleHtml\(/.test(FIGHT), 'Fight Lab has no Polymarket switch');
 });
 

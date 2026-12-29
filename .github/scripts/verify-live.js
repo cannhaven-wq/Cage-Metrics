@@ -32,19 +32,14 @@ async function shoot(browser, { name, viewport, mobile }) {
   const headers = res ? res.headers() : {};
   // Card Lab is a compact list since T-100/T-101 (2026-10-16): one
   // `.cl-item` per fight in #fightsList, both corners' best price as `.cl-ob`
-  // in the row, and the main event opens on arrival with its Line Movement
-  // panel (`.fx-p-move`). This script waited for the pre-redesign `.fight` /
+  // in the row. Since T-116 (2026-12-29) a row is one link to the fight's page
+  // and nothing opens in place. This script waited for the pre-redesign `.fight` /
   // `.probs` markup until 2026-10-21 and so reported a healthy page as "card
   // did not render" — the selectors below are the current markup.
   let rendered = true;
   try {
     await page.waitForFunction(() => document.querySelectorAll('#fightsList .cl-item').length >= 1 && !!document.querySelector('#heroGlance .glance'), null, { timeout: 45000 });
   } catch (e) { rendered = false; }
-  // The opened fight's panels load after the row; give the movement panel time.
-  await page.waitForFunction(() => {
-    const m = document.querySelector('#fightsList .cl-item.open .fx-p-move');
-    return !!m && !/Loading/.test(m.textContent.replace(/Loading the line…/, ''));
-  }, null, { timeout: 20000 }).catch(() => {});
   await page.waitForTimeout(800);
   const report = await page.evaluate(() => {
     const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : null;
@@ -59,11 +54,10 @@ async function shoot(browser, { name, viewport, mobile }) {
       sortOptions: [...document.querySelectorAll('#sortSel option')].map(o => o.value),
       fights: items.map(f => ({
         id: f.id,
-        open: f.classList.contains('open'),
+        href: (f.querySelector('.cl-toggle') || {}).href || null,
         row: txt(f.querySelector('.cl-row')),
         bestPrices: [...f.querySelectorAll('.cl-row .cl-ob')].map(o => txt(o) + (o.classList.contains('none') ? ' [' + (o.getAttribute('title') || '') + ']' : '')),
       })),
-      openMovement: txt(document.querySelector('#fightsList .cl-item.open .fx-p-move')),
       scripts: [...document.querySelectorAll('script[src]')].map(s => s.getAttribute('src')),
       checks: (() => {
         // Visible text only: inline scripts carry comments that document the
@@ -71,7 +65,8 @@ async function shoot(browser, { name, viewport, mobile }) {
         const clone = document.body.cloneNode(true);
         clone.querySelectorAll('script, style, noscript, template').forEach(n => n.remove());
         const body = clone.textContent;
-        const open = document.querySelector('#fightsList .cl-item.open .fx-p-move');
+        const bar = document.querySelector('.cfl-tabs');
+        const phone = window.innerWidth <= 768;
         return {
           // --- nothing sells a bet ---------------------------------------
           noValueAlert: !/Value alert/.test(body),
@@ -93,12 +88,11 @@ async function shoot(browser, { name, viewport, mobile }) {
           // CFL has never observed a sportsbook opener and may not imply it.
           noOpeningLineClaim:
             !/since open\b/i.test(body) && !/opening line/i.test(body),
-          mainEventOpensOnArrival: !!document.querySelector('#fightsList .cl-item.is-main.open'),
-          // Either the figure is labelled, or there is no figure and the page
-          // says why: under three matching sportsbooks is a correct answer.
-          movementIsLabelledAsACapture: !!open && (/When we started/i.test(open.textContent) ||
-            (/only compare the same sportsbooks|start tracking changes once/i.test(open.textContent) &&
-             !/held steady|moved toward/i.test(open.textContent))),
+          // --- getting around (T-116) -----------------------------------
+          everyRowOpensItsFight: items.length > 0 && items.every(f => /fight\.html\?id=\d+/.test((f.querySelector('a.cl-toggle') || {}).href || '')),
+          fourMenuLinks: document.querySelectorAll(phone ? '.cfl-tabs a' : '.cfl-nav a.cfl-main, .cfl-nav .cfl-main a').length === 4,
+          menuStaysOnPhone: !phone || (!!bar && getComputedStyle(bar).position === 'fixed' && Math.abs(bar.getBoundingClientRect().bottom - window.innerHeight) < 2),
+          findAFighter: !!document.getElementById('cflFind'),
           // --- layout ---------------------------------------------------
           noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
         };
