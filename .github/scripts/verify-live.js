@@ -39,6 +39,8 @@ async function shoot(browser, { name, viewport, mobile }) {
   let rendered = true;
   try {
     await page.waitForFunction(() => document.querySelectorAll('#fightsList .cl-item').length >= 1 && !!document.querySelector('#heroGlance .glance'), null, { timeout: 45000 });
+    // Stories wait for the price history, so give them their own time.
+    await page.waitForFunction(() => document.querySelectorAll('#alStories .al-s').length > 0, null, { timeout: 20000 }).catch(() => {});
   } catch (e) { rendered = false; }
   await page.waitForTimeout(800);
   const report = await page.evaluate(() => {
@@ -50,6 +52,7 @@ async function shoot(browser, { name, viewport, mobile }) {
       heroEyebrow: txt(document.querySelector('.hero .eyebrow, .eyebrow')),
       heroTitle: txt(document.querySelector('h1')),
       glance: [...document.querySelectorAll('#heroGlance .glance .cell')].map(c => txt(c)),
+      moving: { tape: txt(document.querySelector('.al-run > span')), stories: [...document.querySelectorAll('.al-s h2')].map(h => txt(h)), news: [...document.querySelectorAll('.al-new li')].map(n => txt(n)) },
       gaps: [...document.querySelectorAll('#heroGlance .gap-list li')].map(li => txt(li)),
       sortOptions: [...document.querySelectorAll('#sortSel option')].map(o => o.value),
       fights: items.map(f => ({
@@ -92,6 +95,10 @@ async function shoot(browser, { name, viewport, mobile }) {
           everyRowOpensItsFight: items.length > 0 && items.every(f => /fight\.html\?id=\d+/.test((f.querySelector('a.cl-toggle') || {}).href || '')),
           fourMenuLinks: document.querySelectorAll(phone ? '.cfl-tabs a' : '.cfl-nav a.cfl-main, .cfl-nav .cfl-main a').length === 4,
           menuStaysOnPhone: !phone || (!!bar && getComputedStyle(bar).position === 'fixed' && Math.abs(bar.getBoundingClientRect().bottom - window.innerHeight) < 2),
+          // --- the moving parts loaded from live data (D-039) -----------
+          storiesLoaded: document.querySelectorAll('#alStories .al-s').length >= 2,
+          factsOnFights: document.querySelectorAll('#fightsList .al-hk').length > 0,
+          everyUpcomingCard: document.querySelectorAll('#cardDates button').length >= 2 || document.getElementById('cardDates').hidden,
           findAFighter: !!document.getElementById('cflFind'),
           // --- layout ---------------------------------------------------
           noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
