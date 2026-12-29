@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -40,7 +40,7 @@
 /* =====================================================================
    MARKET LAB — the whole card's market on one board. Scoped under #ml.
    ===================================================================== */
-#ml { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 clamp(14px, 2.4vw, 32px) 44px; }
+#ml { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px 12px; }
 
 #ml .ml-head { padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
 #ml .ml-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
@@ -120,6 +120,23 @@
 @media (max-width: 760px) {
   #ml .strip { grid-template-columns: repeat(2, 1fr); }
   #ml .chg { grid-template-columns: 1fr; }
+}
+/* Tight layout */
+#ml .ml-head { padding: 14px 0 12px; }
+#ml h1 { font-size: clamp(26px, 3vw, 34px); margin: 4px 0; }
+#ml .ml-meta { margin-top: 4px; }
+#ml .strip { margin-top: 12px; gap: 8px; }
+#ml .mcell { padding: 9px 12px; }
+#ml .mcell .v { font-size: 21px; margin-top: 0; }
+#ml .sec { padding-top: 18px; }
+#ml .sec-sub { margin-top: 2px; }
+#ml .chg { margin-top: 8px; grid-template-columns: repeat(3, 1fr); }
+#ml .chg li a { padding: 8px 12px; }
+#ml .boardwrap { margin-top: 8px; }
+#ml .board td { padding: 7px 12px; }
+@media (max-width: 760px) {
+  #ml { padding: 0 16px 8px; }
+  #ml .chg { grid-template-columns: 1fr; gap: 6px; }
 }
 </style>
 </head>
