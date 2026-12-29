@@ -52,10 +52,10 @@
   // contrast ≥ 3:1.
   const INK = {
     consensus: '#2fdccb',   // --probe
-    book:      '#6b7480',   // --text-3, recessive
+    book:      '#8590a0',   // --text-3, recessive
     selected:  '#ffb547',   // --amber, one highlighted book
     grid:      '#1a1f27',   // --line
-    axis:      '#6b7480',
+    axis:      '#8590a0',
     surface:   '#0b0e12'    // --panel-2
   };
 
@@ -375,7 +375,7 @@
      Source: v_fight_polymarket_series (polymarket_chart_view.sql), which
      already refuses live, closed, post-bell and settled-looking prices.
      ---------------------------------------------------------------------- */
-  C.PM_INK = { a: '#ff4d57', b: '#4f8dff', grid: '#1a1f27', label: '#6b7480' };
+  C.PM_INK = { a: '#ff4d57', b: '#4f8dff', grid: '#1a1f27', label: '#8590a0' };
   C.PM_NOTE = 'Polymarket is a prediction market, not a sportsbook. Its price is what ' +
     'traders last paid, not an offer from a book, and it is not part of any sportsbook number on this page.';
 

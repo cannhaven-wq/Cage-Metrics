@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -51,7 +51,7 @@
 
 #ml .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
 #ml .mcell { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; }
-#ml .mcell .k { font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#ml .mcell .k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #ml .mcell .v { font-family: var(--font-display); font-weight: 800; font-size: 25px; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
 #ml .mcell .v.sm { font-size: 17px; }
 #ml .mcell .s { font-size: 11px; color: var(--text-3); line-height: 1.35; margin-top: 3px; }
@@ -74,18 +74,18 @@
 #ml .boardwrap { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line); border-radius: 12px; }
 #ml table.board { width: 100%; border-collapse: collapse; min-width: 860px; font-variant-numeric: tabular-nums; }
-#ml .board th { position: sticky; top: 0; background: var(--bg-2); text-align: right; font-size: 9.5px; letter-spacing: .08em;
+#ml .board th { position: sticky; top: 0; background: var(--bg-2); text-align: right; font-size: 11px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--line-2); white-space: nowrap; z-index: 1; }
 #ml .board th:first-child, #ml .board td:first-child { text-align: left; }
 #ml .board td { text-align: right; font-size: 13px; color: var(--text-2); padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 #ml .board tr.fightrow:hover td { background: var(--bg-1); }
 #ml .board .mu { color: #fff; font-weight: 600; font-size: 13.5px; }
-#ml .board .mu .wt { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#ml .board .mu .wt { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #ml .board .px { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
-#ml .board .bk { display: block; font-size: 10px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
+#ml .board .bk { display: block; font-size: 11px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
 #ml .board .mv { font-family: var(--font-display); font-weight: 800; font-size: 15px; }
 #ml .board .mv.up { color: var(--probe); } #ml .board .mv.down { color: var(--amber); } #ml .board .mv.flat { color: var(--text-3); }
-#ml .board .mv .who { display: block; font-size: 10px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
+#ml .board .mv .who { display: block; font-size: 11px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
 #ml .board .sp.wide { color: var(--probe); font-weight: 700; }
 /* Charts view (data-view.js): a market split per fight, a bar for each move
    (red toward the first-named fighter, blue toward the second), a meter for
@@ -103,7 +103,7 @@
 #ml .board .exp:hover { color: #fff; border-color: #3a424e; }
 #ml .board tr.books td { padding: 0 12px 14px; }
 #ml .board tr.books table { width: 100%; border-collapse: collapse; }
-#ml .board tr.books th { position: static; background: transparent; font-size: 9px; padding: 6px 8px; }
+#ml .board tr.books th { position: static; background: transparent; font-size: 11px; padding: 6px 8px; }
 #ml .board tr.books td { font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 #ml .board .best { color: var(--probe); }
 #ml .board .noline td { color: var(--text-3); font-style: italic; }
@@ -137,6 +137,25 @@
 @media (max-width: 760px) {
   #ml { padding: 0 16px 8px; }
   #ml .chg { grid-template-columns: 1fr; gap: 6px; }
+}
+/* Eight columns only fit a wide screen: let headings wrap, and stack the button. */
+#ml .board th { white-space: normal; vertical-align: bottom; }
+#ml .board .age .exp { display: block; margin: 5px 0 0 auto; }
+/* On a phone every fight is its own block, so the prices are never off to the side. */
+@media (max-width: 760px) {
+  #ml table.board { min-width: 0; display: block; }
+  #ml .board > thead { display: none; }
+  #ml .board > tbody { display: block; }
+  #ml .board tr.fightrow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; padding: 12px; border-bottom: 1px solid var(--line-2); }
+  #ml .board tr.fightrow > td { display: block; padding: 0; border: 0; text-align: left; white-space: normal; min-width: 0; grid-column: span 2; }
+  #ml .board tr.fightrow > td:first-child, #ml .board tr.fightrow > td.cs, #ml .board tr.fightrow > td[colspan] { grid-column: 1 / -1; }
+  #ml .board tr.fightrow > td.px[data-l] { grid-column: span 3; background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 18px; }
+  #ml .board tr.fightrow > td[data-l]::before { content: attr(data-l); display: block; font: 600 11px/1.3 var(--font-body); color: var(--text-3); margin-bottom: 2px; }
+  #ml .board tr.fightrow > td.age { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  #ml .board .age .exp { margin: 0; min-height: 40px; padding: 8px 16px; font-size: 13px; }
+  #ml .board tr.books, #ml .board tr.books > td { display: block; }
+  #ml .board tr.books > td { padding: 4px 6px 12px; white-space: normal; }
+  #ml .board tr.books th:nth-child(4), #ml .board tr.books td:nth-child(4) { display: none; }
 }
 </style>
 </head>
@@ -182,9 +201,9 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
-<script src="market.js?v=6"></script>
-<script src="data-view.js?v=1"></script>
-<script src="fight-insights.js?v=10"></script>
+<script src="market.js?v=8"></script>
+<script src="data-view.js?v=2"></script>
+<script src="fight-insights.js?v=11"></script>
 <script>
 cfl.renderNav('market');
 cfl.renderFooter();
@@ -363,12 +382,12 @@ function renderBoard(rows) {
       return `<tr class="fightrow noline">${matchup}<td colspan="7">no odds yet</td></tr>`;
     }
 
-    const mvCell = (pts, why) => {
-      if (pts == null) return '<td class="mv flat">—<span class="who">' + esc(why || 'no history') + '</span></td>';
+    const mvCell = (label, pts, why) => {
+      if (pts == null) return '<td class="mv flat" data-l="' + label + '">—<span class="who">' + esc(why || 'no history') + '</span></td>';
       const flat = Math.abs(pts) < 0.5;
       const cls = flat ? 'flat' : (pts > 0 ? 'up' : 'down');
       const who = flat ? 'unchanged' : 'to ' + lastName(pts > 0 ? r.nameA : r.nameB);
-      return `<td class="mv ${cls}">${flat ? '0.0' : Math.abs(pts).toFixed(1)}<span class="who">${esc(who)}</span>` +
+      return `<td class="mv ${cls}" data-l="${label}">${flat ? '0.0' : Math.abs(pts).toFixed(1)}<span class="who">${esc(who)}</span>` +
         (DV ? `<span class="dv-c">${DV.move(pts, 10)}</span>` : '') + `</td>`;
     };
 
@@ -376,17 +395,17 @@ function renderBoard(rows) {
     const chancePair = `${Math.round(r.read.prob * 100)}% / ${Math.round(r.readB.prob * 100)}%`;
     return `<tr class="fightrow" data-fid="${f.id}">
       ${matchup}
-      <td class="px cs">${DV ? `<span class="dv-c">${DV.split(r.read.prob, lastName(r.nameA), lastName(r.nameB), { aria: 'Chance to win, based on the odds' })}</span><span class="dv-n">${chancePair}</span>` : chancePair}<span class="bk">${r.read.bookCount} sportsbooks</span></td>
-      <td class="px">${esc(M.fmtAmerican(r.read.bestAmerican))}<span class="bk">${esc(r.read.bestBook || '—')}</span></td>
-      <td class="px">${esc(M.fmtAmerican(r.readB.bestAmerican))}<span class="bk">${esc(r.readB.bestBook || '—')}</span></td>
-      ${mvCell(r.read.moveSinceBaseline,
+      <td class="px cs">${DV ? `<span class="dv-c">${DV.split(r.read.prob, lastName(r.nameA), lastName(r.nameB), { aria: 'Chance to win, based on the odds' })}</span><span class="dv-n">${chancePair}</span>` : chancePair}<span class="bk">${r.read.bookCount} sportsbook${r.read.bookCount === 1 ? '' : 's'}</span></td>
+      <td class="px pa" data-l="${esc(lastName(r.nameA))}, best price">${esc(M.fmtAmerican(r.read.bestAmerican))}<span class="bk">${r.read.bestBook ? M.bookHtml(r.read.bestBook) : '—'}</span></td>
+      <td class="px pb" data-l="${esc(lastName(r.nameB))}, best price">${esc(M.fmtAmerican(r.readB.bestAmerican))}<span class="bk">${r.readB.bestBook ? M.bookHtml(r.readB.bestBook) : '—'}</span></td>
+      ${mvCell('Odds moved', r.read.moveSinceBaseline,
                r.read.movementStatus === 'no_broad_capture' ? 'under 3 sportsbooks'
                                                             : 'not enough yet')}
-      ${mvCell(r.read.move24h,
+      ${mvCell('Last 24 hours', r.read.move24h,
                r.read.movementStatus24h === 'insufficient_matched_books'
                  ? 'not enough yet' : 'under 24 hours')}
-      <td class="sp${r.read.spreadPts >= M.SPREAD_WIDE_PTS ? ' wide' : ''}">${r.read.spreadPts == null ? '—' : r.read.spreadPts.toFixed(1)}${DV ? `<span class="dv-c">${DV.meter(r.read.spreadPts, M.SPREAD_WIDE_PTS)}</span>` : ''}</td>
-      <td class="age${fresh && fresh.stale ? ' stale' : ''}">${esc(fresh ? fresh.when : '—')}
+      <td class="sp${r.read.spreadPts >= M.SPREAD_WIDE_PTS ? ' wide' : ''}" data-l="Price gap">${r.read.spreadPts == null ? '—' : r.read.spreadPts.toFixed(1)}${DV ? `<span class="dv-c">${DV.meter(r.read.spreadPts, M.SPREAD_WIDE_PTS)}</span>` : ''}</td>
+      <td class="age${fresh && fresh.stale ? ' stale' : ''}"><span class="ck">${esc(fresh ? fresh.when : '—')}</span>
         <button class="exp" type="button" data-fid="${f.id}" aria-expanded="false">All prices</button></td>
     </tr>`;
   }).join('');
@@ -430,7 +449,7 @@ function toggleBooks(btn, rows) {
       '</th><th>' + esc(lastName(row.nameA)) + ' chance</th><th>Checked</th></tr></thead><tbody>' +
       books.map(r => {
         const fa = M.freshness(r.captured_at, _fightDay);
-        return '<tr><td style="color:#fff;font-weight:600">' + esc(r.book_name || 'Book') + '</td>' +
+        return '<tr><td style="color:#fff;font-weight:600">' + M.bookHtml(r.book_name) + '</td>' +
           '<td class="px' + (+r.american_odds_a === bestA ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</td>' +
           '<td class="px' + (+r.american_odds_b === bestB ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</td>' +
           '<td>' + (r.fair_prob_a != null ? (r.fair_prob_a * 100).toFixed(1) + '%' +

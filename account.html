@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -113,7 +113,7 @@
     </div>
     <p id="billingBody" style="color: var(--text-2); font-size: 13px; margin-top: 14px; line-height: 1.6">—</p>
     <p id="billingNoCharge" style="color: var(--text-3); font-size: 12px; margin-top: 10px; line-height: 1.6">
-      It\'s free right now. You have not been charged. <a href="/pricing.html" style="color: var(--text-2)">See pricing</a>.
+      It’s free right now. You have not been charged. <a href="/pricing.html" style="color: var(--text-2)">See pricing</a>.
     </p>
   </div>
 
@@ -242,6 +242,17 @@ async function paint() {
 
   document.getElementById('loadingState').style.display = 'none';
   document.getElementById('accountContent').style.display = 'block';
+}
+
+// Arriving from a password reset email: say what to do and go to the box.
+if (new URLSearchParams(window.location.search).has('reset')) {
+  cflAuth.ready().then(paint).then(() => {
+    if (!cflAuth.isSignedIn()) return;
+    showMessage('Choose a new password in the Security box below.', 'success');
+    const box = document.getElementById('newPasswordInput');
+    box.scrollIntoView({ block: 'center' });
+    box.focus({ preventScroll: true });
+  });
 }
 
 cflAuth.ready().then(paint);

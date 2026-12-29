@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -46,7 +46,7 @@
     </form>
 
     <div class="auth-footer">
-      Already have an account? <a href="/login.html">Sign in</a>
+      Already have an account? <a href="/login.html" id="loginLink">Sign in</a>
     </div>
   </div>
 </div>
@@ -63,10 +63,25 @@ const msgArea = document.getElementById('msgArea');
 const form = document.getElementById('signupForm');
 const submitBtn = document.getElementById('submitBtn');
 
-// If already signed in, bounce home
+// Only ever go to a page on this site. The browser reads "\\" as "/" and drops
+// tabs, so checking the first characters is not enough: resolve the address
+// the way the browser will, then compare the site it lands on.
+function safeNext(raw) {
+  if (!raw || raw[0] !== '/') return '/';
+  try {
+    const u = new URL(raw, window.location.origin);
+    if (u.origin !== window.location.origin) return '/';
+    const path = u.pathname + u.search + u.hash;
+    return path.startsWith('//') ? '/' : path;
+  } catch (e) { return '/'; }
+}
+const goTo = safeNext(new URLSearchParams(window.location.search).get('next'));
+if (goTo !== '/') document.getElementById('loginLink').href = '/login.html?next=' + encodeURIComponent(goTo);
+
+// If already signed in, go where they were heading
 cflAuth.ready().then(() => {
   if (cflAuth.isSignedIn()) {
-    window.location.href = '/';
+    window.location.href = goTo;
   }
 });
 
@@ -98,6 +113,8 @@ form.addEventListener('submit', async (e) => {
   // Supabase by default requires email confirmation. Show a success message
   // telling the user to check their inbox.
   if (data.user && !data.session) {
+    // login.html reads this once the email is confirmed.
+    try { if (goTo !== '/') localStorage.setItem('cfl-next', goTo); } catch (e) { /* fine */ }
     form.style.display = 'none';
     msgArea.innerHTML = `
       <div class="auth-success">
@@ -110,7 +127,7 @@ form.addEventListener('submit', async (e) => {
 
   // If email confirmation is disabled in Supabase settings, the user is signed in immediately
   if (data.session) {
-    window.location.href = '/';
+    window.location.href = goTo;
   }
 });
 </script>

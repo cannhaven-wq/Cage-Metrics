@@ -358,6 +358,23 @@
     return done(res.data, res.failed);
   };
 
+  // A sportsbook's name, linked to its front page when it is licensed in US
+  // states. Plain links that pay us nothing (disclaimer.html says so). Offshore
+  // books keep their name and price and get no link.
+  const BOOK_URLS = {
+    draftkings: 'https://sportsbook.draftkings.com/',
+    fanduel: 'https://sportsbook.fanduel.com/',
+    betmgm: 'https://sports.betmgm.com/',
+    betrivers: 'https://www.betrivers.com/'
+  };
+  M.bookHtml = function (name) {
+    const n = String(name || 'a sportsbook');
+    const safe = n.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const key = n.toLowerCase().replace(/[^a-z]/g, '');
+    const url = Object.prototype.hasOwnProperty.call(BOOK_URLS, key) ? BOOK_URLS[key] : null;
+    return url ? '<a class="book-link" href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + safe + '</a>' : safe;
+  };
+
   // Where to get the best price on one corner. `rows` are loadByBook rows.
   // Ordered by the American number and nothing else. A price last checked
   // more than WHERE_MAX_AGE_H before the newest check on this fight is not

@@ -239,8 +239,8 @@ const FACTORS = [
   },
   {
     id: 'td_def',
-    label: 'Takedown defence',
-    question: 'Does the fighter with better takedown defence win?',
+    label: 'Takedown defense',
+    question: 'Does the fighter with better takedown defense win?',
     basis: 'point-in-time',
     note: 'Takedowns stuffed as a share of takedowns faced, over prior fights only.',
     buckets: [
