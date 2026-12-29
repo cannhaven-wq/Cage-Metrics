@@ -309,6 +309,17 @@
     return out;
   };
 
+  // The same row for a list of fights on any cards, for the price strip.
+  // Pass only fights that have a price: each one costs the database work.
+  M.loadMovementFor = async function (ids) {
+    const sb = window.cflSupabase;
+    if (!sb || !ids || !ids.length) return [];
+    const res = await readWithRetry(() => sb.from('v_fight_market_movement').select('*').in('fight_id', ids));
+    if (res.failed) throw new Error('prices did not load');
+    await useCurrentBest(res.data);
+    return res.data;
+  };
+
   // opts.onFailed is called when the row could not be read at all, as distinct
   // from a fight that simply has no price yet (both return null).
   M.loadFightMovement = async function (fightId, opts) {

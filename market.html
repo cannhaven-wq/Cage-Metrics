@@ -33,6 +33,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared.css?v=rl6">
+<link rel="stylesheet" href="alive.css?v=1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -162,6 +163,7 @@
 <body>
 
 <nav class="cfl-nav"></nav>
+<div class="al-tape" id="alTape" aria-label="Latest odds"></div>
 <div class="lab-bg" aria-hidden="true"><div class="grid"></div><div class="scan"></div></div>
 
 <main id="ml">
@@ -201,9 +203,11 @@
 
 <script src="_shared.js?v=rl9"></script>
 <script src="_auth.js?v=2"></script>
-<script src="market.js?v=9"></script>
+<script src="market.js?v=10"></script>
 <script src="data-view.js?v=2"></script>
 <script src="fight-insights.js?v=11"></script>
+<script src="alive.js?v=1"></script>
+<script>cflAlive.mountTape();</script>
 <script>
 cfl.renderNav('market');
 cfl.renderFooter();

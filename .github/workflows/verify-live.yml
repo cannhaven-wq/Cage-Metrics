@@ -91,6 +91,7 @@ jobs:
           compare "/market.html" market.html "market.html (Market Lab)"
           compare "/fight.html" fight.html "fight.html (Fight Lab)"
           compare "/market.js" market.js "market.js"
+          compare "/alive.js" alive.js "alive.js (stories, price strip, facts, D-039)"
           compare "/market-movement.js" market-movement.js "market-movement.js"
           compare "/fight-insights.js" fight-insights.js "fight-insights.js (plain path)"
           compare "/fight-lab.js" fight-lab.js "fight-lab.js (Fight Lab helpers)"

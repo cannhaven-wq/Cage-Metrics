@@ -329,37 +329,71 @@
   };
 
   /* ----------------------------------------------------------------------
-     Loading. Single fight only — see §Performance in market_chart_views.sql.
-     A literal fight_id is 22 ms; twelve fights is 4.6 s and a subquery does
-     not push down at all. Do not batch this.
+     The line itself, from each sportsbook's own prices. Same sum as the
+     v_fight_chart_series view: only the books that count at both ends
+     (in_cohort, decided in SQL), one point each time any of them was checked
+     from the first shared check on, and at each point the middle of the
+     prices then standing.
+
+     Why it is done here: that view reads the whole history again for every
+     point. A fight checked 54 times took 39 seconds on 2026-12-29, and the
+     browser is cut off at 8, so the page said "not enough history" about
+     fights with weeks of it. The same rows straight from v_fight_chart_books
+     take about a second. tests/market-chart.test.js holds a real fight where
+     both ways give the same line.
      ---------------------------------------------------------------------- */
-  C.load = async function (fightId) {
-    const out = { meta: null, series: [], books: [] };
-    const sb = window.cflSupabase;
-    if (!sb || !fightId) return out;
-    try {
-      const [meta, series] = await Promise.all([
-        sb.from('v_fight_chart_meta').select('*').eq('fight_id', fightId).maybeSingle(),
-        sb.from('v_fight_chart_series').select('at, market_p_a, cohort_books')
-          .eq('fight_id', fightId).order('at', { ascending: true })
-      ]);
-      out.meta = meta && meta.data ? meta.data : null;
-      out.series = (series && series.data) || [];
-    } catch (e) {
-      console.warn('[market-chart] series unavailable:', e.message);
+  C.seriesFromBooks = function (rows, windowStart) {
+    const start = Date.parse(windowStart);
+    if (!isFinite(start)) return [];
+    const quotes = (rows || []).filter(r => r.in_cohort)
+      .map(r => ({ t: Date.parse(r.at), at: r.at, book: r.book_id, p: num(r.fair_a) }))
+      .filter(q => isFinite(q.t) && q.p !== null).sort((x, y) => x.t - y.t);
+    const standing = {}, out = [];
+    for (let i = 0; i < quotes.length; i += 1) {
+      standing[quotes[i].book] = quotes[i].p;
+      if (quotes[i].t < start || (quotes[i + 1] && quotes[i + 1].t === quotes[i].t)) continue;
+      const v = Object.keys(standing).map(k => standing[k]).sort((x, y) => x - y), h = v.length >> 1;
+      out.push({ at: quotes[i].at, market_p_a: v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2, cohort_books: v.length });
     }
     return out;
   };
 
-  C.loadBooks = async function (fightId) {
+  /* Loading. Single fight only. Do not batch this. Never filter on in_cohort in
+     the query: asked for as a column it is worked out once, as a filter it is
+     worked out again for every row (30 seconds on a busy fight). */
+  C.load = async function (fightId) {
+    const out = { meta: null, series: [], books: [] };
     const sb = window.cflSupabase;
-    if (!sb || !fightId) return [];
-    try {
-      const { data } = await sb.from('v_fight_chart_books')
-        .select('book_id, book_name, at, fair_a, in_cohort')
-        .eq('fight_id', fightId).order('at', { ascending: true });
-      return data || [];
-    } catch (e) { return []; }
+    if (!sb || !fightId) return out;
+    const [meta, books] = await Promise.all([
+      sb.from('v_fight_chart_meta').select('*').eq('fight_id', fightId).maybeSingle(),
+      C.loadBooks(fightId)
+    ]);
+    if (meta.error) throw meta.error;
+    out.meta = meta.data || null;
+    // Could not look is not the same as nothing to show.
+    if (books === null) throw new Error('price history did not load');
+    out.books = books;
+    if (out.meta && out.meta.series_status === 'ok') out.series = C.seriesFromBooks(books, out.meta.window_start);
+    return out;
+  };
+
+  // The checked line for one fight: { ok, points, cohortBooks }, or null.
+  C.loadPoints = async function (fightId) {
+    try { const d = await C.load(fightId); return C.validateSeries(d.series, d.meta); }
+    catch (e) { console.warn('[market-chart] series unavailable:', e.message); return null; }
+  };
+
+  // Every price from every sportsbook, oldest first. null when it did not load.
+  const _books = {};
+  C.loadBooks = function (fightId) {
+    const sb = window.cflSupabase;
+    if (!sb || !fightId) return Promise.resolve([]);
+    if (!_books[fightId]) _books[fightId] = cfl.fetchAll(() => sb.from('v_fight_chart_books')
+      .select('book_id, book_name, at, fair_a, in_cohort')
+      .eq('fight_id', fightId).order('at', { ascending: true }).order('book_id'))
+      .catch(e => { delete _books[fightId]; console.warn('[market-chart] prices unavailable:', e.message); return null; });
+    return _books[fightId];
   };
 
   /* ----------------------------------------------------------------------

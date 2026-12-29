@@ -20,6 +20,7 @@ it died is usually worth more than the task was.
 | id | task | level | owner | status |
 |---|---|---|---|---|
 | T-115 | **Site audit fixes** (security and design): safe sign-in redirects, Compare Odds on a phone, folded matchup page, readable greys and buttons, sportsbook links, own 404 page. Tests: `tests/audit-fixes.test.js`. | L2 | Claude | done |
+| T-117 | **A home page that moves.** Price strip, stories, What's new, every upcoming card, facts and last-five bars on each fight, upsets and this day in UFC history ([D-039](DECISIONS.md)) | L2 | Claude | done |
 | T-116 | **New navigation.** Four menu links fixed to the bottom on phones, one page per fight with four tabs and Next / Prev, Find a fighter everywhere, Add to parlay beside the odds ([D-038](DECISIONS.md)) | L2 | Claude | done |
 | T-114 | **Old prices leave the database views too.** `market_current_t114.sql` counts a sportsbook as current only within 24 h of the newest check on that fight, in the three market views (chance, price gap, movement, alerts, email, posts). Checked read-only 2026-12-29: changes 15 of 205 fights. **Applied 2026-12-29** ([D-037](DECISIONS.md)). Undo: `market_current_t114.rollback.sql` | L3 | Owner | done |
 | T-113 | **An old price is never the best price.** `market.js` takes the best and worst price only from prices checked within 24 hours of the newest check on that fight, on every page. No database change; the email digest and alerts still read the view. | L2 | Claude | done |
