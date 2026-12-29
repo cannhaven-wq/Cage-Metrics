@@ -5,6 +5,11 @@ entry point to the rest of `coordination/`.
 
 Last updated: 2026-12-29
 
+**Tighter layout, 2026-12-29.** Owner said the site had too much open space.
+Every page now shares one content width (`--wrap` in `_shared.css`), section
+gaps are roughly halved, and wide pages use side-by-side columns. Layout only.
+See HANDOFF 2026-12-29 (c).
+
 **Sportsbook prices load reliably, 2026-12-29.** The per-sportsbook read
 sometimes timed out because it scanned every stored quote. The pages now ask by
 fight (about 17 ms, was 600), retry once, and say so if a load fails. No

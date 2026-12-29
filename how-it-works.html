@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -115,6 +115,16 @@
     color: #fff;
     font-weight: 800;
   }
+  /* Tight layout: two columns on a computer, so the page is not one thin strip. */
+  .prose { max-width: none; }
+  .prose h2 { font-size: 19px; margin: 0 0 6px; padding-top: 12px; break-after: avoid; }
+  .prose p, .prose li { font-size: 14px; line-height: 1.6; }
+  .prose p, .prose ul { margin-bottom: 8px; }
+  .prose li { margin-bottom: 4px; }
+  .prose .lead { font-size: 16px; margin-bottom: 4px; }
+  .stat-callout { padding: 10px 16px; margin: 6px 0 10px; break-inside: avoid; }
+  .stat-callout strong { font-size: 18px; }
+  @media (min-width: 900px) { .prose { columns: 2; column-gap: 44px; } .prose .lead { column-span: all; } }
 </style>
 </head>
 <body>

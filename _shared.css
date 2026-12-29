@@ -43,6 +43,10 @@
   --radius-sm: 8px;
   --shadow:    0 16px 44px rgba(0,0,0,.55);
 
+  /* One content width for every page, so the menu, headings, content and
+     footer line up on a wide screen. */
+  --wrap: 1440px;
+
   /* Type roles */
   --font-display: 'Saira Semi Condensed', system-ui, sans-serif;
   --font-body:    'IBM Plex Sans', system-ui, sans-serif;
@@ -104,7 +108,7 @@ nav.cfl-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  height: 56px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -143,7 +147,7 @@ nav.cfl-nav {
 .cfl-nav-links a.active::after {
   content: '';
   position: absolute;
-  bottom: -19px;
+  bottom: -17px;
   left: 0;
   right: 0;
   height: 2px;
@@ -555,8 +559,8 @@ footer.cfl-footer {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 60px;
+  gap: 6px 24px;
+  margin-top: 28px;
 }
 .cfl-footer .footer-logo {
   font-family: var(--font-display);
@@ -578,26 +582,27 @@ footer.cfl-footer {
 .page-hero {
   background: var(--bg-2);
   border-bottom: 1px solid var(--border);
-  padding: 32px 32px 28px;
+  padding: 18px 32px 16px;
 }
 .page-hero h1 {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 800;
   color: #fff;
-  line-height: 1.05;
-  margin-bottom: 8px;
+  line-height: 1.1;
+  margin-bottom: 4px;
 }
 .page-hero p {
   font-size: 14px;
   color: var(--text-2);
-  max-width: 560px;
+  max-width: 760px;
 }
+.page-hero .eyebrow { margin-bottom: 4px; }
 
 /* Page container for content under hero */
 .page {
-  padding: 28px 32px 0;
-  max-width: 1400px;
+  padding: 18px 32px 0;
+  max-width: var(--wrap);
   margin: 0 auto;
 }
 
@@ -699,9 +704,9 @@ footer.cfl-footer {
 
   .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
   .stats-grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .page-hero { padding: 24px 16px; }
+  .page-hero { padding: 14px 16px; }
   .page-hero h1 { font-size: 28px; }
-  .page { padding: 20px 16px 0; }
+  .page { padding: 14px 16px 0; }
   footer.cfl-footer { padding: 20px 16px; flex-direction: column; align-items: flex-start; }
   /* The footer's children are flex items and were not allowed to shrink, so
      the six-link row and the responsible-gambling paragraph both measured
@@ -784,11 +789,11 @@ footer.cfl-footer {
 
 /* --- Auth pages (login / signup / reset / account) --- */
 .auth-page {
-  min-height: calc(100vh - 56px);
+  min-height: calc(100vh - 160px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 28px 20px;
 }
 .auth-card {
   background: var(--bg-2);
@@ -978,7 +983,7 @@ footer.cfl-footer {
 .pricing-page {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 48px 32px 80px;
+  padding: 24px 32px 28px;
 }
 .pricing-page h1 {
   font-family: var(--font-display);
@@ -994,7 +999,7 @@ footer.cfl-footer {
   color: var(--text-2);
   font-size: 16px;
   max-width: 640px;
-  margin: 0 auto 48px;
+  margin: 0 auto 26px;
 }
 .pricing-grid {
   display: grid;
@@ -1103,7 +1108,7 @@ footer.cfl-footer {
 @media (max-width: 600px) {
   .auth-card { padding: 28px 22px; }
   .pricing-grid { grid-template-columns: 1fr; }
-  .pricing-page { padding: 32px 16px 48px; }
+  .pricing-page { padding: 20px 16px 24px; }
   .pricing-page h1 { font-size: 36px; }
 }
 
@@ -1113,16 +1118,17 @@ footer.cfl-footer {
    ============================================================================= */
 .cfl-funnel-cta,
 .cfl-email-capture {
-  margin: 28px auto;
-  max-width: 880px;
+  margin: 12px auto;
+  max-width: var(--wrap);
+  padding: 0 32px;
 }
 .cfl-funnel-cta-inner {
   background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
   color: #fff;
-  padding: 22px 26px;
-  border-radius: 8px;
+  padding: 14px 18px;
+  border-radius: 10px;
   display: flex;
-  gap: 22px;
+  gap: 12px 22px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -1155,11 +1161,11 @@ footer.cfl-footer {
 .cfl-email-capture-inner {
   background: var(--bg-2);
   border: 1px solid var(--border);
-  padding: 22px 24px;
-  border-radius: 8px;
+  padding: 14px 18px;
+  border-radius: 10px;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 18px;
+  gap: 8px 18px;
   align-items: center;
 }
 .cfl-email-capture-copy strong {
@@ -1208,14 +1214,16 @@ footer.cfl-footer {
 .cfl-email-capture-msg {
   grid-column: 1 / -1;
   font-size: 13px;
-  min-height: 1em;
 }
+.cfl-email-capture-msg:empty { display: none; }
 .cfl-email-capture-msg.ok  { color: var(--green); }
 .cfl-email-capture-msg.err { color: var(--red); }
 
 @media (max-width: 640px) {
   .cfl-funnel-cta-inner,
-  .cfl-email-capture-inner { padding: 18px; grid-template-columns: 1fr; }
+  .cfl-email-capture-inner { padding: 14px; grid-template-columns: 1fr; }
+  .cfl-funnel-cta,
+  .cfl-email-capture { padding: 0 16px; }
   .cfl-email-capture-form { flex-direction: column; }
   .cfl-email-capture-form input[type=email] { min-width: 0; width: 100%; }
 }
@@ -1438,3 +1446,18 @@ footer.cfl-footer {
   color: var(--text); padding: 8px 10px; font-size: 13px; font-family: inherit;
 }
 .alert-form .err { color: var(--red); font-size: 12px; }
+
+/* Line the full-width bars up with the content on wide screens. */
+@media (min-width: 769px) {
+  nav.cfl-nav, footer.cfl-footer, .page-hero {
+    padding-left: max(32px, calc((100% - var(--wrap)) / 2 + 32px)); padding-right: max(32px, calc((100% - var(--wrap)) / 2 + 32px));
+  }
+}
+
+/* Between phone and laptop the five page names need the room: short logo, and
+   nothing in the bar may wrap. */
+.cfl-logo, nav.cfl-nav a { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 960px) {
+  .cfl-logo .full { display: none; }
+  .cfl-logo .short { display: inline; }
+}

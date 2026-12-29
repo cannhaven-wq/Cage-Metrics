@@ -15,14 +15,14 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
 
 <style>
-  .book-wrap { max-width: 1100px; margin: 28px auto 64px; padding: 0 20px; }
-  .book-header { margin-bottom: 28px; }
+  .book-wrap { max-width: var(--wrap); margin: 16px auto 24px; padding: 0 32px; }
+  .book-header { margin-bottom: 14px; }
   .book-header h1 {
     font-family: var(--font-display);
     font-size: 38px; font-weight: 800; color: var(--text);
@@ -61,7 +61,7 @@
   .bk-edit .sep { flex: 1; }
 
   /* --- Section ---------------------------------------------------------- */
-  .sec { margin-top: 28px; }
+  .sec { margin-top: 18px; }
   .sec h2 {
     font-family: var(--font-display); font-size: 22px;
     font-weight: 700; color: var(--text); margin: 0 0 6px;
@@ -185,6 +185,7 @@
   .msg { padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 13px; }
   .msg.ok  { background: rgba(34,197,94,0.10); color: #86efac; border: 1px solid rgba(34,197,94,0.30); }
   .msg.err { background: rgba(239,68,68,0.10); color: #fca5a5; border: 1px solid rgba(239,68,68,0.30); }
+  @media (max-width: 768px) { .book-wrap { padding: 0 16px; } }
 </style>
 </head>
 <body>

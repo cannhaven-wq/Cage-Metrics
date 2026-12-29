@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl3">
+<link rel="stylesheet" href="_shared.css?v=rl4">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -43,7 +43,7 @@
    FIGHT LAB — one matchup, two questions: what does the market say, and
    what does the matchup data say. Scoped under #fl.
    ===================================================================== */
-#fl { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px) 40px; }
+#fl { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px 12px; }
 
 #fl .crumb { font-size: 12px; color: var(--text-3); padding: 18px 0 0; }
 #fl .crumb a { color: var(--text-2); }
@@ -438,6 +438,46 @@
   #fl .ctx-dl { grid-template-columns: 1fr; gap: 2px; }
   #fl .ctx-dl dd { margin-bottom: 6px; }
   #fl { padding-bottom: 72px; }
+}
+/* ===== Tight layout — less empty space, stats side by side on a computer ===== */
+#fl .crumb { padding-top: 10px; }
+#fl .fl-head { padding: 6px 0 12px; }
+#fl h1 { font-size: clamp(26px, 3vw, 36px); margin: 4px 0 2px; }
+#fl .jump { gap: 6px; margin-top: 10px; }
+#fl .jump a { padding: 4px 11px; }
+#fl .sec { padding-top: 18px; }
+#fl .sub { padding-top: 14px; }
+#fl .sec-sub, #fl .sub-sub { margin-top: 1px; }
+#fl .ov-top, #fl .ov-cols, #fl .ov-dist, #fl .who, #fl .form-grid, #fl .late-grid { gap: 10px; margin-top: 10px; }
+#fl .ov-corner, #fl .who-card { padding: 12px 14px; gap: 8px; border-radius: 12px; }
+#fl .ov-fact { padding: 5px 8px; }
+#fl .ov-facts { grid-template-columns: 3fr 4fr 4fr 6fr; }
+#fl .ov-px { padding-top: 8px; }
+#fl .ov-split { margin-top: 10px; }
+#fl .ov-col .hd { padding: 8px 14px; }
+#fl .ov-col .blk { padding: 9px 14px; }
+#fl .ov-tend { margin-top: 4px; gap: 5px; }
+#fl .ov-l5 .form-row { padding: 6px 0; }
+#fl .form-row .how, #fl .form-row .when { display: inline; margin: 0; }
+#fl .form-row .how + .when::before { content: ' · '; }
+#fl .ov-grps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+#fl .ov-grp-h { margin-top: 16px; font-size: 17px; }
+#fl .ov-grps .tape { margin-top: 8px; }
+#fl .tape-head { padding: 8px 14px; }
+#fl .tape-row { padding: 6px 14px; }
+#fl .mcell { padding: 9px 12px; }
+#fl .strip, #fl .ws, #fl .btable, #fl .notes, #fl .ctx, #fl .sh { margin-top: 10px; }
+#fl .ws-m { padding: 11px 14px; }
+@media (max-width: 960px) { #fl .ov-grps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  #fl { padding: 0 16px 60px; }
+  #fl .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  #fl .jump a { flex-shrink: 0; padding: 6px 12px; }
+  #fl .ov-facts { grid-template-columns: 3fr 4fr 4fr 6fr; gap: 4px; }
+  #fl .ov-fact { padding: 5px 6px; }
+  #fl .ov-fact * { font-size: 13px; }
+  #fl .ov-fact > :first-child { font-size: 9.5px; }
+  #fl .ov-split .cap > :nth-child(2) { order: 3; flex-basis: 100%; }
 }
 </style>
 </head>
@@ -1639,10 +1679,10 @@ function renderOverview(x) {
   el.innerHTML =
     '<div class="ov-top">' + head(A) + head(B) + '</div>' + split +
     '<div class="ov-cols">' + col(A) + col(B) + '</div>' +
-    '<div class="ov-grp-h">Striking</div><div class="ov-grp-s">' + srcLine + '</div>' + striking +
-    '<div class="ov-dist">' + distCard(A) + distCard(B) + '</div>' +
-    '<div class="ov-grp-h">Grappling</div><div class="ov-grp-s">Control time is how long they hold a dominant position in every 15 minutes.</div>' + grappling +
-    '<div class="ov-grp-h">Late rounds</div><div class="ov-grp-s">A late-round score of 100 means they kept the same pace as round 1.</div>' + late +
+    '<div class="ov-grps"><div><div class="ov-grp-h">Striking</div><div class="ov-grp-s">' + srcLine + '</div>' + striking +
+    '<div class="ov-dist">' + distCard(A) + distCard(B) + '</div></div>' +
+    '<div><div class="ov-grp-h">Grappling</div><div class="ov-grp-s">Control time is how long they hold a dominant position in every 15 minutes.</div>' + grappling +
+    '<div class="ov-grp-h">Late rounds</div><div class="ov-grp-s">A late-round score of 100 means they kept the same pace as round 1.</div>' + late + '</div></div>' +
     '<div class="foot-note">' + esc(O.OVERVIEW_NOTE) + ' Prices are not live. Check the sportsbook before you bet.</div>' +
     '<div class="ov-more"><a href="#secExplore">Compare more stats ↓</a><a href="#secMarket">All the odds ↓</a>' +
       '<a href="#secChart">How the odds moved ↓</a><a href="#secSheet">My notes ↓</a></div>';
