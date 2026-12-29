@@ -2230,3 +2230,25 @@ like these two, who won them and how they ended.
   section ends "This is history, not a pick."
 - **Style** uses only what UFC.com lists (D-030). MMA and Freestyle are not
   treated as a style.
+
+## D-037 — An old price is not a current price, in the database too
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner, tapping "Yes, change it" on the card "OK to change the database so old prices stop counting everywhere?" |
+| task | T-114 |
+| level | L3 |
+| reversible | yes, `market_current_t114.rollback.sql`; views only, no stored price touched |
+
+**Plain version.** If a sportsbook stopped listing a fight, its last price kept
+counting for ever. Now a price counts only if it was checked within a day of the
+newest check on that fight.
+
+- **Where:** win chance, price gap, odds movement, alerts, the email, posts and
+  the movement chart. It is the rule the site already used for the best price.
+- **What changed:** 15 of 205 fights. Rodriguez vs. Garcia no longer says "held
+  steady" since the start: only one sportsbook is left to compare, so it shows
+  a dash.
+- **What did not change:** the three-sportsbook minimum, and every fight that
+  had no old price.

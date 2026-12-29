@@ -28,13 +28,13 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
   (`--red-btn`), nothing public under 11px, larger tap areas.
 - **Sportsbook links:** `market.js::bookHtml` links DraftKings, FanDuel, BetMGM
   and BetRivers. They pay nothing. Offshore books get no link.
+- **Database (T-114, D-037):** applied after the owner's yes. Win chance, price
+  gap, movement, alerts, email and posts ignore old prices too.
 - `lab.html` now sends visitors home. The site has its own 404 page.
 
 ## Next action
 
-1. **CFL Owner:** answer the card about the database change (T-114). If yes,
-   Claude applies `market_current_t114.sql` and records the owner's words.
-2. **CFL Owner:** in Supabase, Authentication, turn on the leaked password check.
+1. **CFL Owner:** in Supabase, Authentication, turn on the leaked password check.
 
 ---
 
