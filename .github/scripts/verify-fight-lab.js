@@ -137,7 +137,7 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       workspaceScriptsLoaded: !!window.cflWorkspace && !!window.cflWorkspaceUI,
       explorerRendered: document.querySelectorAll('#flExplore .ws-tabs [role="tab"]').length >= 6 &&
         document.querySelectorAll('#flExplore .ws-m').length > 0,
-      explorerShowsSample: /Verified fact|Calculated by CFL|All UFC fights|Last 5/.test(txt(document.getElementById('flExplore')) || ''),
+      explorerShowsSample: /Facts|How they compare|All UFC fights|Last 5/.test(txt(document.getElementById('flExplore')) || ''),
       sheetRendered: !!document.querySelector('#flSheet .sh'),
       // T-095: fight context names what is not covered; Key points renders.
       contextRendered: /We don’t cover injuries/.test(txt(document.getElementById('flContext')) || ''),
