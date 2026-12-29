@@ -59,6 +59,31 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 (b) — Similar past fights and where the best price is (D-036)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- `fight.html` has a "Similar past fights" section. Rules and words are in
+  `similar-fights.js` (pure, tested); the page only reads and places. It reads
+  `fights` with both fighters embedded, one weight class, since 2005.
+- "Where the best price is" (`market.js::whereToBet`) does not send anyone to a
+  price last seen more than 24 hours before the newest check; it names it as
+  possibly gone. The "best price" on the corner cards still comes from
+  `v_fight_market_movement`, which has no age limit, so the two can differ.
+- On a phone the overview's stat tables start folded.
+- `verify-live.yml` can open an unmerged branch against the live database:
+  dispatch it on the branch with `base_url` `http://localhost:8080`.
+
+## Next action
+
+1. **CFL Owner:** open a fight on a phone and say what is missing or too much.
+2. **Claude, if wanted:** give the "best price" everywhere the same 24-hour
+   limit. That changes a database view, so it needs a yes.
+
+---
+
 ## 2026-12-29 — Plain words, simpler menu, old-model pages hidden (D-034)
 
 **From:** Claude

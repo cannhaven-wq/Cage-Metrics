@@ -2205,3 +2205,28 @@ does not show visitors pages about a model we no longer offer.
   saw". The rule behind it stands: never value, profit or edge.
 - **Not touched:** the disclaimer and privacy pages (legal wording).
 - `tests/plain-words.test.js` keeps the words, the menu and the hidden pages.
+
+## D-036 — Similar past fights, counted and never turned into a pick
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner: "i want pople to be able to see historical matchups similar to the one they see ... get enough information pre fight to make a bet and know where without us giving a pick" |
+| task | T-112 |
+| level | L2 |
+| reversible | yes, one script, one page section, no database change |
+
+**Plain version.** On a fight, you can see past fights between two people built
+like these two, who won them and how they ended.
+
+- **Two groups, as the owner chose on 2026-08-28:** a dead-on match however few
+  fights that is, and a wider one that loosens until it holds 50 fights. The
+  page prints how loose it got.
+- **What was fixed before looking at any result:** the ladder of match rules,
+  the 50-fight target, and leaving out of the "won" rows any fight that fits
+  both ways round.
+- **What it is not:** a chance to win, a comparison with the odds, or a claim
+  that body type predicts winners. Every number carries its count, and the
+  section ends "This is history, not a pick."
+- **Style** uses only what UFC.com lists (D-030). MMA and Freestyle are not
+  treated as a style.
