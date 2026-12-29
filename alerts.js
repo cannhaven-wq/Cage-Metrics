@@ -310,22 +310,20 @@
         head: who + ' reached ' + A.fmtAmerican(value),
         body: 'Best price across ' + books + ' sportsbooks was ' +
               A.fmtAmerican(value) + ' at ' + (book || 'a book') +
-              ', captured ' + ageTxt + '. You asked to hear at ' +
+              ', checked ' + ageTxt + '. You asked to hear at ' +
               A.fmtAmerican(alert.target_american) + ' or better. ' +
-              'Check the sportsbook before you act — this is the last price CFL ' +
-              'captured, not a live quote.'
+              'This price is not live. Check the sportsbook first.'
       };
     }
     const toward = Number(market.movement_pts_a) >= 0 ? A_ : B_;
     return {
-      head: 'The ' + A_ + ' v ' + B_ + ' market moved ' +
+      head: 'The ' + A_ + ' v ' + B_ + ' odds moved ' +
             Math.abs(Number(market.movement_pts_a)).toFixed(1) + ' points',
-      body: 'Measured across the ' + Number(market.matched_book_count) +
-            ' sportsbooks quoting at both ends, the market has moved ' +
+      body: 'At the same ' + Number(market.matched_book_count) +
+            ' sportsbooks, the odds have moved ' +
             Math.abs(Number(market.movement_pts_a)).toFixed(1) +
-            ' points toward ' + toward + ' since CFL first held three books on ' +
-            'this fight. Prices captured ' + ageTxt + '. This is what the market ' +
-            'did — not a view on who wins.'
+            ' points toward ' + toward + ' since three sportsbooks first had odds. ' +
+            'Checked ' + ageTxt + '. This is not a pick.'
     };
   };
 

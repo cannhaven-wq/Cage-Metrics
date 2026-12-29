@@ -94,7 +94,7 @@ async function shoot(browser, { name, viewport, mobile }) {
           noOpeningLineClaim:
             !/since open\b/i.test(body) && !/opening line/i.test(body),
           mainEventOpensOnArrival: !!document.querySelector('#fightsList .cl-item.is-main.open'),
-          movementIsLabelledAsACapture: !!open && /first broad capture/i.test(open.textContent),
+          movementIsLabelledAsACapture: !!open && /When we started/i.test(open.textContent),
           // --- layout ---------------------------------------------------
           noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
         };

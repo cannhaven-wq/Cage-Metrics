@@ -156,8 +156,8 @@ t('late-round output is never worded as fatigue or cardio', () => {
     ok(!words.test(v.label), `label "${v.label}" reads as a fatigue claim`);
     ok(!words.test(v.line), `line "${v.line}" reads as a fatigue claim`);
   });
-  ok(/not a measurement of tiredness/i.test(FL.LATE_ROUND_NOTE), 'the note no longer says the score is not tiredness');
-  ok(/nothing useful about who wins/i.test(FL.LATE_ROUND_NOTE), 'the note no longer says it does not pick winners');
+  ok(/mean tired, but also/i.test(FL.LATE_ROUND_NOTE), 'the note no longer says the score is not tiredness');
+  ok(/does not tell you who wins/i.test(FL.LATE_ROUND_NOTE), 'the note no longer says it does not pick winners');
 });
 
 t('every tier the view can emit has a plain-English label', () => {
@@ -284,8 +284,8 @@ t('the score caps and the minimum late minutes match the view', () => {
   ok(new RegExp('r3p_minutes >= ' + FL.MIN_LATE_MINUTES + '\\b').test(SQL), 'minimum late minutes drifted from the SQL');
 });
 
-t('the score is explained as a weighted, capped blend and never shown as a percentage', () => {
-  ok(/weighted/i.test(FL.LATE_ROUND_NOTE) && /capped/i.test(FL.LATE_ROUND_NOTE), 'the note no longer says weighted and capped');
+t('the score is explained in plain words and never shown as a percentage', () => {
+  ok(/own round 1/i.test(FL.LATE_ROUND_NOTE) && /does not tell you who wins/i.test(FL.LATE_ROUND_NOTE), 'the note no longer says what the score compares and what it cannot tell you');
   ok(!/%/.test(FL.LATE_ROUND_NOTE), 'the note prints a percentage');
   const late = PAGE.slice(PAGE.indexOf('function renderLate'), PAGE.indexOf('function renderForm'));
   ok(!/r\.score \+ '%/.test(late) && !/keptPct/.test(late), 'the late-round card prints the score as a percentage');
@@ -342,7 +342,7 @@ t('no page copy still describes the retired calculated style (D-030)', () => {
     ok(!stale.test(src), f + ' still explains the retired calculated style');
   });
   const page = fs.readFileSync(path.join(__dirname, '..', 'fight.html'), 'utf8');
-  ok(/UFC\.com athlete page/.test(page), 'fight.html no longer names where the fighting style comes from');
+  ok(/UFC\.com page/.test(page), 'fight.html no longer names where the fighting style comes from');
 });
 
 if (failures.length) {

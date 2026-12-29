@@ -443,10 +443,9 @@ function regenerateSitemap(fighterUrls, eventUrls, previewUrls, cardUrls) {
     { loc: '/market.html',     priority: '0.9', changefreq: 'hourly' },
     { loc: '/stats.html',      priority: '0.9', changefreq: 'weekly' },
     { loc: '/cardio.html',     priority: '0.9', changefreq: 'weekly' },
-    { loc: '/proof.html',      priority: '0.8', changefreq: 'weekly' },
-    { loc: '/track-record.html', priority: '0.8', changefreq: 'weekly' },
-    { loc: '/methodology.html', priority: '0.7', changefreq: 'monthly' },
-    { loc: '/edges.html',      priority: '0.7', changefreq: 'monthly' },
+    // proof, track-record, methodology and edges are hidden pages (D-034).
+    // They redirect, so they must not be listed here until they come back.
+    { loc: '/how-it-works.html', priority: '0.6', changefreq: 'monthly' },
     { loc: '/pricing.html',    priority: '0.5', changefreq: 'monthly' },
     { loc: '/about.html',      priority: '0.5', changefreq: 'monthly' },
     { loc: '/contact.html',    priority: '0.4', changefreq: 'monthly' },

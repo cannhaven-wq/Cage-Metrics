@@ -97,7 +97,7 @@ t('pricing.html says "price not set" in its own words while amounts are null', (
   const txt = noHtmlComments(PRICING).replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   ok(/Price not set/.test(txt), 'the visible page never says the price is not set');
-  ok(/no price has been set/i.test(txt), 'the FAQ does not say no price has been set');
+  ok(/no price yet/i.test(txt), 'the FAQ does not say no price has been set');
   [/expected (starting )?price/i, /around \$/i, /starting at/i, /from \$/i, /founding (rate|price)/i]
     .forEach(re => ok(!re.test(txt), 'pricing.html anticipates a price: ' + re));
 });

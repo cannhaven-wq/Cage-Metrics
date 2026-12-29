@@ -85,7 +85,7 @@ t('the Brief never calls the baseline an opener', () => {
   const body = stripComments(DIGEST);
   const m = body.match(/since open|opening line|\bopener\b|opened at/i);
   ok(!m, 'send-digest.js says "' + (m && m[0]) + '" — the baseline is our first broad capture');
-  ok(/first broad capture/.test(body), 'the Brief no longer names the first broad capture');
+  ok(/once 3 sportsbooks have odds/.test(body) && /not the first price ever posted/.test(body), 'the Brief no longer says when tracking starts');
   ok(/const BASELINE_NOTE = /.test(body) && (body.match(/BASELINE_NOTE/g) || []).length >= 3,
      'the HTML and text versions no longer share BASELINE_NOTE');
 });

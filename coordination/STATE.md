@@ -3,7 +3,12 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-29
+
+**Simpler site, 2026-12-29 (D-034).** Jargon removed from every public page,
+five-item menu, and the Proof Center plus the other old-model pages hidden
+until the models come back. The engine still runs and still locks its record.
+Event pages, which had stopped loading, work again. See HANDOFF 2026-12-29.
 
 **Odds capture during UFC 335, 2026-12-13.** GitHub woke the odds job twice in
 the 20 hours around the card, so captures were started by hand every 30 to 60

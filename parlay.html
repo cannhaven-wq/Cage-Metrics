@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== Primary SEO ===== -->
-<title>UFC Parlay Calculator — Best Prices and True Payout | Cannon Fight Lab</title>
-<meta name="description" content="Price a UFC parlay honestly. Each leg is pre-filled with the best number across the sportsbooks we track, and the slip shows the combined payout beside the combined chance of it actually landing.">
+<title>UFC Parlay Calculator | Cannon Fight Lab</title>
+<meta name="description" content="Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.">
 <meta name="keywords" content="UFC parlay calculator, MMA parlay odds, UFC parlay payout, best UFC odds, fight parlay calculator">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,19 +15,19 @@
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="UFC Parlay Builder — Cannon Fight Lab">
-<meta property="og:description" content="Price a UFC parlay with the best number we track on every leg, and see the combined chance beside the payout.">
+<meta property="og:title" content="UFC Parlay Calculator">
+<meta property="og:description" content="Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.">
 <meta property="og:url" content="https://cannonfightlab.com/parlay.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cannon Fight Lab — UFC parlay builder">
+<meta property="og:image:alt" content="Cannon Fight Lab — UFC parlay calculator">
 <meta property="og:locale" content="en_US">
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC Parlay Builder — Cannon Fight Lab">
-<meta name="twitter:description" content="Price a UFC parlay with the best number we track on every leg, and see the combined chance beside the payout.">
+<meta name="twitter:title" content="UFC Parlay Calculator">
+<meta name="twitter:description" content="Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -40,9 +40,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "UFC Parlay Builder",
+  "name": "UFC Parlay Calculator",
   "url": "https://cannonfightlab.com/parlay.html",
-  "description": "Price a UFC parlay with the best sportsbook number on every leg and see the combined chance beside the payout.",
+  "description": "Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.",
   "applicationCategory": "SportsApplication",
   "operatingSystem": "Any",
   "isPartOf": {
@@ -59,7 +59,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl3">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -481,10 +481,10 @@
 <nav class="cfl-nav"></nav>
 
 <div class="page-hero">
-  <div class="eyebrow">Price it honestly</div>
+  <div class="eyebrow">Parlay Calculator</div>
   <h1>UFC Parlay Calculator</h1>
-  <p>Pick fighters from the upcoming card — each leg is pre-filled with the <strong>best number across the sportsbooks we track</strong>, edit it if your book has a better one. The combined payout and the combined chance update together, which is the whole point.</p>
-  <p style="margin-top:14px; padding:10px 14px; border-left:3px solid var(--amber); background:var(--bg-1); border-radius:8px; font-size:13px; color:var(--text-2); line-height:1.55; max-width:640px;">Heads up: every leg you add makes the parlay much less likely to hit. A 4-leg parlay at even odds cashes about <strong>1 time in 16</strong>. Bigger payouts mean longer odds, not free money.</p>
+  <p>Tap fighters to build a parlay. We fill in the best odds we found. You can type in your own.</p>
+  <p style="margin-top:14px; padding:10px 14px; border-left:3px solid var(--amber); background:var(--bg-1); border-radius:8px; font-size:13px; color:var(--text-2); line-height:1.55; max-width:640px;">Every fighter you add makes the parlay harder to hit. Four picks at even odds hit about 1 time in 16.</p>
 </div>
 
 <div class="page">
@@ -510,7 +510,7 @@
       <div class="slip-body-wrap">
         <h3>Your parlay</h3>
         <div id="slipBody">
-          <div class="slip-empty">No legs yet. Click a fighter on the left to add them.</div>
+          <div class="slip-empty">Nothing here yet. Tap a fighter to add them.</div>
         </div>
       </div>
     </div>
@@ -519,9 +519,9 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
-<script src="market.js?v=3"></script>
+<script src="market.js?v=5"></script>
 <script>
 cfl.renderNav('parlay');
 cfl.renderFooter();
@@ -767,7 +767,7 @@ document.addEventListener('click', e => {
 function renderSlip() {
   const slipBody = document.getElementById('slipBody');
   if (legs.length === 0) {
-    slipBody.innerHTML = '<div class="slip-empty">No legs yet. Click a fighter on the left to add them.</div>';
+    slipBody.innerHTML = '<div class="slip-empty">Nothing here yet. Tap a fighter to add them.</div>';
     updateSlipHandle();
     return;
   }
@@ -826,8 +826,8 @@ function renderSlip() {
       </div>
     </div>
     <div class="help-box">
-      Each leg is pre-filled with the <strong>best price available across books right now</strong> (we shop DraftKings, FanDuel, BetMGM, Bovada, BetOnline, BetUS, Polymarket, and others). Type over it with your own book's price if you got an even better number.<br>
-      Implied % shows what the price is pricing in. Combined % is the chance all your picks hit at once.
+      We fill in the <strong>best odds we found</strong>. Type over them if your sportsbook is different.<br>
+        "Chance it hits" is the chance every pick wins, based on the odds.
     </div>
   `;
   updateSlipHandle();

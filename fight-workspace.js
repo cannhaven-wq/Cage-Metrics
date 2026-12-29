@@ -135,11 +135,11 @@
         winnerId: f.winner_id, method: f.method || '',
       };
       if (!rows.length || mins == null) {
-        skipped.push(Object.assign(base, { reason: !rows.length ? 'no round data' : 'fight length not recorded' }));
+        skipped.push(Object.assign(base, { reason: !rows.length ? 'no round stats' : 'fight length not recorded' }));
         return;
       }
       const t = sideTotals(rows, fighterId);
-      if (!t.rounds) { skipped.push(Object.assign(base, { reason: 'no round data' })); return; }
+      if (!t.rounds) { skipped.push(Object.assign(base, { reason: 'no round stats' })); return; }
       used.push(Object.assign(base, { minutes: mins, totals: t, rates: rates(t, mins) }));
       totals = totals ? addTotals(totals, t) : t;
       minutes += mins;
@@ -170,7 +170,7 @@
     (completed || []).forEach(({ f, e }) => {
       const mins = fightMinutes(f);
       if (mins == null || f.a_sig_str_attempted == null) {
-        skipped.push({ fightId: f.id, date: e.event_date, reason: mins == null ? 'fight length not recorded' : 'no fight totals' });
+        skipped.push({ fightId: f.id, date: e.event_date, reason: mins == null ? 'fight length not recorded' : 'no stats for that fight' });
         return;
       }
       const t = sideTotals([f], fighterId);
@@ -336,11 +336,11 @@
   // One fighter's rank, measured exactly the way the pool was. Returns the
   // window figure that was ranked (so the page can show it), or a reason.
   function divisionRank(base, fighterId) {
-    if (!base) return { reason: 'no division data' };
-    if (base.fighters < 10) return { reason: 'too few fighters in the pool' };
+    if (!base) return { reason: 'no numbers for this weight class' };
+    if (base.fighters < 10) return { reason: 'too few fighters to compare' };
     const me = base.byFighter[fighterId];
-    if (!me) return { reason: 'no bouts in this weight class in the window' };
-    if (!me.counted) return { reason: 'under ' + MIN_DIV_MINUTES + ' minutes in this weight class in the window', fights: me.fights, minutes: me.minutes };
+    if (!me) return { reason: 'no recent fights at this weight' };
+    if (!me.counted) return { reason: 'under ' + MIN_DIV_MINUTES + ' minutes at this weight lately', fights: me.fights, minutes: me.minutes };
     const pct = {};
     DIV_KEYS.forEach(k => { pct[k] = percentile(base[k], me.rates[k]); });
     return { pct, fights: me.fights, minutes: me.minutes, rates: me.rates };
@@ -411,9 +411,9 @@
     // facts
     if (fight.is_title_fight) add('fact', 'Title fight, scheduled for five rounds.', 'context');
     else if (+fight.scheduled_rounds === 5) add('fact', 'Scheduled for five rounds.', 'context');
-    [A, B].forEach(x => { if (x.debut) add('fact', x.last + ' makes a UFC debut: there is no UFC fight data for them.', 'context'); });
-    (ctx.changes || []).forEach(c => add('fact', 'Opponent change: ' + c.fighterName + ' was previously booked on this card against ' +
-      c.formerOpponent + '; that booking is no longer on the card.', 'context'));
+    [A, B].forEach(x => { if (x.debut) add('fact', x.last + ' makes a UFC debut: we have no UFC stats for them.', 'context'); });
+    (ctx.changes || []).forEach(c => add('fact', 'New opponent: ' + c.fighterName + ' was first booked against ' +
+      c.formerOpponent + '.', 'context'));
     gap(A.reach, B.reach, 2, (hi, lo, hv, lv) => hi.last + ' has a ' + Math.round(hv - lv) + '-inch reach advantage (' + Math.round(hv) + '″ to ' + Math.round(lv) + '″).');
     gap(A.height, B.height, 2, (hi, lo, hv, lv) => hi.last + ' is ' + Math.round(hv - lv) + ' inches taller (' + Math.round(hv) + '″ to ' + Math.round(lv) + '″).');
     gap(A.age, B.age, 3, (hi, lo, hv, lv) => lo.last + ' is ' + Math.round(hv - lv) + ' years younger (' + lv + ' to ' + hv + ').');
@@ -434,9 +434,9 @@
     });
 
     // calculations
-    const PCT_LABEL = { slpm: 'significant strikes landed a minute', str_def: 'striking defence',
+    const PCT_LABEL = { slpm: 'strikes landed a minute', str_def: 'striking defence',
                         td_avg: 'takedowns landed per 15 minutes', td_def: 'takedown defence',
-                        sapm: 'significant strikes absorbed a minute' };
+                        sapm: 'strikes absorbed a minute' };
     [A, B].forEach(x => {
       // A rank describes the fighter's figure INSIDE the pool's window — the
       // same bouts, years and weight class as everyone it is ranked against —
@@ -449,20 +449,20 @@
           const unitless = k === 'str_def' || k === 'td_def';
           add('calc', x.last + '’s ' + PCT_LABEL[k] + ' in ' + (ctx.windowLabel || 'this weight class') + ' (' +
             (unitless ? Math.round(v) + '%' : v.toFixed(2)) + ', ' + rk.fights + ' fights) is higher than about ' + p + '% of ' +
-            (ctx.divisionLabel || 'the division') + ', measured over the same window.', 'rank');
+            (ctx.divisionLabel || 'the division') + '.', 'rank');
         });
       }
       if (!x.career || !x.career.rates || x.career.fights < 3) return;
       const c = x.career.rates, r = x.recent && x.recent.rates;
       if (r && x.recent.used.length >= 3 && x.career.fights >= x.recent.used.length + 2 && c.slpm > 0 && r.slpm != null) {
         const ch = (r.slpm - c.slpm) / c.slpm;
-        if (Math.abs(ch) >= 0.25) add('calc', x.last + ' has landed ' + r.slpm.toFixed(2) + ' significant strikes a minute over the last ' +
+        if (Math.abs(ch) >= 0.25) add('calc', x.last + ' has landed ' + r.slpm.toFixed(2) + ' strikes a minute over the last ' +
           x.recent.used.length + ' fights, ' + (ch > 0 ? 'up' : 'down') + ' from ' + c.slpm.toFixed(2) + ' across all ' + x.career.fights + ' UFC fights.', 'trend');
       }
       if (c && c.slpm != null && c.sapm != null && x.career.fights >= 3) {
         const d = c.slpm - c.sapm;
         if (Math.abs(d) >= 1) add('calc', x.last + ' has ' + (d > 0 ? 'landed ' : 'absorbed ') + Math.abs(d).toFixed(1) +
-          ' more significant strikes a minute than ' + (d > 0 ? 'absorbed' : 'landed') + ' across ' + x.career.fights + ' UFC fights.', 'striking');
+          ' more strikes a minute than ' + (d > 0 ? 'absorbed' : 'landed') + ' across ' + x.career.fights + ' UFC fights.', 'striking');
       }
     });
 
@@ -471,27 +471,26 @@
     if ((sty(A) === 'striker' && sty(B) === 'grappler') || (sty(A) === 'grappler' && sty(B) === 'striker')) {
       const g = sty(A) === 'grappler' ? A : B, k = g === A ? B : A;
       add('read', 'Where does this fight happen? In round one of their last ' + RECENT_N + ' fights, ' + g.last +
-        '’s output was mostly takedowns and control and ' + k.last + '’s mostly striking. Which of those this fight becomes is a ' +
-        'question the numbers can help with, not answer.', 'style');
+        ' mostly wrestled and ' + k.last + ' mostly struck. Who gets their kind of fight?', 'style');
     }
     [[A, B], [B, A]].forEach(([w, d]) => {
       const tw = w.career && w.career.rates, td = d.career && d.career.rates;
       if (!tw || !td || tw.td_avg == null || td.td_def == null || w.career.fights < 3 || d.career.fights < 3) return;
       if (tw.td_avg >= 1.5) add('read', 'Can ' + w.last + '’s takedowns (' + tw.td_avg.toFixed(1) + ' landed per 15 minutes) get past ' +
-        d.last + '’s takedown defence (' + Math.round(td.td_def) + '% stopped)? Both numbers come from different opponents.', 'grappling');
+        d.last + '’s takedown defence (' + Math.round(td.td_def) + '% stopped)?', 'grappling');
     });
     if (A.late && B.late && A.late.tier && B.late.tier && A.late.tier !== B.late.tier &&
         ((A.late.score >= 100) !== (B.late.score >= 100))) {
       const held = A.late.score >= 100 ? A : B, dropped = held === A ? B : A;
-      add('read', 'If it goes past round two: ' + held.last + '’s output has held late in fights and ' + dropped.last +
-        '’s has dropped. CFL’s testing found this says more about how long fights go than who wins them.', 'cardio');
+      add('read', 'If it goes past round two: ' + held.last + ' keeps the pace late in fights and ' + dropped.last +
+        ' slows down. This says more about how long fights go than who wins.', 'cardio');
     }
     return out;
   }
 
   const KIND_LABEL = {
-    fact: 'Verified fact',
-    calc: 'Calculated by CFL',
+    fact: 'Facts',
+    calc: 'How they compare',
     read: 'Interpretation',
   };
 
@@ -538,12 +537,12 @@
   // returns null and the page says "not tested" — it never borrows a nearby
   // factor's result.
   const VERDICT_WORDS = {
-    real:         'Holds up when the odds are even',
+    real:         'Yes, even when the odds are close',
     lean:         'Can’t tell yet',
-    proxy:        'Mostly repeats the betting line',
-    inverted:     'Points the wrong way',
-    unproven:     'Too few even-odds fights to say',
-    insufficient: 'Too few fights to say',
+    proxy:        'Mostly just points to the favorite',
+    inverted:     'No, it points the wrong way',
+    unproven:     'Not enough fights to say',
+    insufficient: 'Not enough fights to say',
   };
 
   function evidence(factorRates, factorId) {
@@ -554,17 +553,17 @@
     const floor = factorRates.rules ? factorRates.rules.min_sample : 100;
     const ev = head && head.even;
     const shown = !!(ev && ev.n >= floor);
-    let line = 'CFL\u2019s Factor Lab asked: ' + f.question.charAt(0).toLowerCase() + f.question.slice(1) + ' ' +
+    let line = f.question + ' ' +
       (VERDICT_WORDS[head.verdict] || head.verdict) + '. ';
     if (shown) {
-      line += 'On ' + ev.n.toLocaleString('en-US') + ' past UFC fights the odds priced as even, it won ' +
-        Math.round(ev.pct) + ' out of 100; the likely range is ' + Math.round(ev.ci_lo) + ' to ' +
-        Math.round(ev.ci_hi) + '.';
-      if (head.verdict === 'real') line += ' That range sits above a coin flip.';
-      else if (head.verdict === 'inverted') line += ' That range sits below a coin flip.';
-      else line += ' That range includes a coin flip.';
+      line += 'On ' + ev.n.toLocaleString('en-US') + ' past UFC fights with close odds, it won ' +
+        Math.round(ev.pct) + ' out of 100 (likely between ' + Math.round(ev.ci_lo) + ' and ' +
+        Math.round(ev.ci_hi) + ').';
+      if (head.verdict === 'real') line += ' That is better than a coin flip.';
+      else if (head.verdict === 'inverted') line += ' That is worse than a coin flip.';
+      else line += ' That could just be a coin flip.';
     } else {
-      line += 'There are not enough even-odds fights to put a number on it.';
+      line += 'There are not enough fights with close odds to put a number on it.';
     }
     return {
       id: f.id, label: f.label, verdict: head.verdict,
@@ -575,12 +574,10 @@
   }
 
   const NOT_TESTED =
-    'CFL has not tested whether this predicts winners once the betting line is ' +
-    'accounted for. A difference here is a measurement, not evidence that it decides fights.';
+    'We have not tested this one. It may not matter.';
 
   const ONE_FIGHT =
-    'Even a result that holds up is measured over hundreds of fights and moves the ' +
-    'odds by a few points. It does not tell you how this fight goes.';
+    'This is a small help over hundreds of fights. It does not tell you how this fight goes.';
 
   // ---- the metric catalog -------------------------------------------------
   // `career` reads the fighters row; `recent` reads recentWindow().rates.
@@ -589,49 +586,49 @@
   // the pair would make a 0.1 gap look like a chasm.
   const METRICS = {
     striking: [
-      { key: 'slpm', label: 'Significant strikes landed a minute', unit: '', dp: 2, max: 8,
+      { key: 'slpm', label: 'Strikes landed a minute', unit: '', dp: 2, max: 8,
         career: 'slpm', recent: 'slpm', factor: 'strike_volume',
-        what: 'How many significant strikes (the ones UFCStats counts as meaningful, not pitter-patter) a fighter lands per minute of fighting. It measures volume, not damage.' },
+        what: 'How many clean strikes a fighter lands each minute. It counts how many, not how hard.' },
       { key: 'str_acc', label: 'Striking accuracy', unit: '%', dp: 0, max: 100,
         career: 'str_acc', recent: 'str_acc',
-        what: 'Of the significant strikes a fighter throws, the share that land.' },
-      { key: 'sapm', label: 'Significant strikes absorbed a minute', unit: '', dp: 2, max: 8,
+        what: 'How many of their strikes land.' },
+      { key: 'sapm', label: 'Strikes absorbed a minute', unit: '', dp: 2, max: 8,
         career: 'sapm', recent: 'sapm',
-        what: 'How many significant strikes their opponents land on them per minute. Lower means they get hit less — it also depends on who they fought.' },
+        what: 'How many clean strikes they take each minute. Lower is better.' },
       { key: 'str_def', label: 'Striking defence', unit: '%', dp: 0, max: 100,
         career: 'str_def', recent: 'str_def',
-        what: 'Of the significant strikes thrown at them, the share that miss.' },
+        what: 'How many of the strikes thrown at them miss.' },
       { key: 'kd15', label: 'Knockdowns per 15 minutes', unit: '', dp: 2, max: 2,
         career: null, recent: 'kd15',
-        what: 'Knockdowns scored per 15 minutes of fighting. UFCStats publishes no career figure for this; both lines are CFL\u2019s, from the fight records. Knockdowns are rare — one more or less moves this a lot.' },
+        what: 'How often they knock someone down in every 15 minutes. Knockdowns are rare, so one more changes this a lot.' },
     ],
     grappling: [
       { key: 'td_avg', label: 'Takedowns landed per 15 minutes', unit: '', dp: 2, max: 6,
         career: 'td_avg', recent: 'td_avg',
-        what: 'Successful takedowns per 15 minutes of fighting (one three-round fight).' },
+        what: 'Takedowns they land in every 15 minutes, which is one three-round fight.' },
       { key: 'td_acc', label: 'Takedown accuracy', unit: '%', dp: 0, max: 100,
         career: 'td_acc', recent: 'td_acc',
-        what: 'Of the takedowns a fighter attempts, the share that succeed. A fighter who rarely shoots can read 0% or 100% off a handful of attempts.' },
+        what: 'How many of their takedown tries work. If they rarely try, this can look extreme.' },
       { key: 'td_def', label: 'Takedown defence', unit: '%', dp: 0, max: 100,
         career: 'td_def', recent: 'td_def', factor: 'td_def',
-        what: 'Of the takedowns opponents attempt on them, the share they stop. Against opponents who never shoot it rests on very few attempts.' },
+        what: 'How many takedown tries against them they stop.' },
       { key: 'ctrl15', label: 'Control time per 15 minutes', unit: ' min', dp: 1, max: 10,
         career: null, recent: 'ctrl15',
-        what: 'Minutes spent in a controlling position (on top, on the back, pressed against the fence) per 15 minutes of fighting. UFCStats publishes no career figure for this; both lines are CFL\u2019s, from the fight records.' },
+        what: 'Minutes spent holding the other fighter down or against the fence in every 15 minutes.' },
       { key: 'tdA15', label: 'Takedown attempts per 15 minutes', unit: '', dp: 2, max: 8,
         career: null, recent: 'tdA15',
-        what: 'How often a fighter shoots for a takedown, landed or not, per 15 minutes. It shows how much a fighter wants the fight on the mat, separately from how often they succeed.' },
+        what: 'How often they try a takedown in every 15 minutes, whether it works or not.' },
       { key: 'sub_avg', label: 'Submission attempts per 15 minutes', unit: '', dp: 1, max: 3,
         career: 'sub_avg', recent: 'sub_avg',
-        what: 'Submission attempts per 15 minutes. An attempt is not a near-finish; UFCStats counts any clear try.' },
+        what: 'How often they try a submission in every 15 minutes.' },
     ],
     physical: [
       { key: 'age', label: 'Age', unit: '', dp: 0, max: 45, career: 'age', recent: null, factor: 'age', single: true, more: ' years older',
-        what: 'Age in years, from the fighter profile in our data.' },
+        what: 'Age in years.' },
       { key: 'height', label: 'Height', unit: '″', dp: 0, max: 84, career: 'height_in', recent: null, factor: 'height', single: true, more: '″ taller', unitless: true,
-        what: 'Height in inches off the tale of the tape.' },
+        what: 'Height in inches.' },
       { key: 'reach', label: 'Reach', unit: '″', dp: 0, max: 84, career: 'reach_in', recent: null, factor: 'reach', single: true, more: '″ longer reach', unitless: true,
-        what: 'Arm span in inches off the tale of the tape.' },
+        what: 'Arm span in inches.' },
     ],
   };
 
@@ -658,7 +655,7 @@
   // ---- the research sheet -------------------------------------------------
   const SHEET_VERSION = 1;
   const IMPORTANCE = [
-    { key: 'key',   label: 'Key to my read' },
+    { key: 'key',   label: 'Very important' },
     { key: 'note',  label: 'Worth noting' },
     { key: 'minor', label: 'Minor' },
   ];
@@ -709,10 +706,8 @@
   }
 
   const SUMMARY_FOOTER =
-    'Prepared by you with Cannon Fight Lab. The selections, their importance and the ' +
-    'notes are yours. CFL publishes no pick on this fight and does not tell anyone what ' +
-    'to bet. Fight statistics are from UFCStats via CFL; market prices are as captured ' +
-    'when you added them, not live — check the sportsbook.';
+    'Your own notes, made with Cannon Fight Lab. This is not a pick. ' +
+    'Prices are from when you added them, so check the sportsbook.';
 
   // Plain text, so it pastes anywhere. Grouped by the visitor's own importance
   // and in their own order. There is deliberately no count, score or tally
@@ -720,7 +715,7 @@
   function summaryText(sheet, ctx) {
     ctx = ctx || {};
     const L = [];
-    L.push('RESEARCH SHEET — ' + (ctx.title || 'UFC fight'));
+    L.push('MY NOTES: ' + (ctx.title || 'UFC fight'));
     if (ctx.subtitle) L.push(ctx.subtitle);
     L.push('');
     IMPORTANCE.forEach(level => {
@@ -730,8 +725,8 @@
       items.forEach(i => {
         L.push('• ' + i.label + (i.scope ? ' (' + i.scope + ')' : ''));
         if (i.a != null || i.b != null) {
-          L.push('    ' + (ctx.nameA || 'Corner A') + ': ' + (i.a == null ? 'no data' : i.a) +
-                 '   ' + (ctx.nameB || 'Corner B') + ': ' + (i.b == null ? 'no data' : i.b));
+          L.push('    ' + (ctx.nameA || 'Fighter 1') + ': ' + (i.a == null ? 'no data' : i.a) +
+                 '   ' + (ctx.nameB || 'Fighter 2') + ': ' + (i.b == null ? 'no data' : i.b));
         }
         if (i.text) L.push('    ' + i.text);
         const src = [i.source, i.sample].filter(Boolean).join(' · ');
@@ -742,7 +737,7 @@
       L.push('');
     });
     if (sheet.notes && sheet.notes.trim()) {
-      L.push('MY NOTES');
+      L.push('OTHER NOTES');
       sheet.notes.trim().split('\n').forEach(s => L.push(s));
       L.push('');
     }

@@ -54,9 +54,7 @@
 <div class="wl-wrap" id="wlContent" style="display:none">
   <h1>My Watchlist</h1>
   <p class="wl-lede">
-    The fights you are following, what the market is doing to them, and the
-    alerts you asked for. We email you when the thing you asked about actually
-    happens &mdash; and stay quiet when the market is too thin to say.
+    Fights you starred and the alerts you set.
   </p>
 
   <div class="wl-section">
@@ -68,9 +66,7 @@
   <div class="wl-section">
     <h2>Your alerts</h2>
     <p class="sub">
-      Each one says what it is watching and what it is doing right now. If an
-      alert is quiet, the reason is written underneath it rather than left to
-      guess at.
+      If an alert is quiet, we say why under it.
     </p>
     <div id="alertList"></div>
   </div>
@@ -78,8 +74,7 @@
   <div class="wl-section" id="prefs">
     <h2>How often we email you</h2>
     <p class="sub">
-      We send one email per round of checks, however many of your alerts fired
-      in it &mdash; never one per alert.
+      If several alerts go off at once, you get one email.
     </p>
     <div class="prefs-grid">
       <div class="f">
@@ -110,26 +105,15 @@
     </div>
     <p class="prefs-note" id="prefsMsg"></p>
     <p class="prefs-note">
-      <strong>Quiet hours are not set up yet, deliberately.</strong> We do not know
-      what time zone you are in, and a guessed quiet window silences the alerts
-      you asked for at exactly the hours you most wanted them. Until we ask you
-      for a time zone, the cooldown and the daily cap above are what keep this
-      quiet.
+      We can’t pause emails overnight yet.
     </p>
   </div>
 
   <div class="honest">
-    <strong>What an alert will never do.</strong> It will not tell you who to back,
-    it will not suggest a stake, and it will not claim CFL knows something the
-    market does not. It reports what happened to a price. Every number we email
-    you carries how many sportsbooks were behind it and when we captured it, and
-    the prices are the last ones we captured &mdash; never live. Check the
-    sportsbook before you act on anything.
+    <strong>Alerts are not picks.</strong> They only tell you a price changed. Prices are not live, so check the
+    sportsbook before you bet.
     <br><br>
-    <strong>And it will stay quiet rather than guess.</strong> A movement alert needs
-    at least three sportsbooks quoting at both ends of the comparison. Below that
-    we have no honest figure, so you hear nothing &mdash; that is the alert working,
-    not failing.
+    <strong>Why an alert may be quiet.</strong> We need at least three sportsbooks with odds on the fight.
   </div>
 </div>
 
@@ -137,10 +121,10 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js?v=rl2"></script>
-<script src="alerts.js"></script>
-<script src="watchlist-ui.js"></script>
+<script src="alerts.js?v=2"></script>
+<script src="watchlist-ui.js?v=2"></script>
 <script>
 cfl.renderNav('watchlist');
 cfl.renderFooter();
@@ -176,17 +160,17 @@ function renderWatchlist(rows) {
   const el = document.getElementById('wlList');
   if (!rows.length) {
     el.innerHTML = '<div class="wl-empty">Nothing starred yet.<br>' +
-      'Open <a href="/index.html#next" style="color:var(--red)">Card Lab</a> and tap the star ' +
+      'Open <a href="/index.html#next" style="color:var(--red)">Fight Card</a> and tap the star ' +
       'beside any fight.</div>';
     return;
   }
   el.innerHTML = rows.map(r => {
     const hasMarket = r.book_count != null;
     const move = (r.move_refusal == null && r.movement_pts_a != null)
-      ? cell('Market move', (Number(r.movement_pts_a) >= 0 ? '+' : '') +
-             Number(r.movement_pts_a).toFixed(1) + ' pts',
-             'across ' + r.matched_book_count + ' books quoting at both ends')
-      : cell('Market move', '&mdash;', cflWatchlist.explainState(r.move_refusal || 'no_movement_figure').text);
+      ? cell('Odds moved', (Number(r.movement_pts_a) >= 0 ? '+' : '') +
+             Number(r.movement_pts_a).toFixed(1) + ' points',
+             'across ' + r.matched_book_count + ' sportsbooks')
+      : cell('Odds moved', '&mdash;', cflWatchlist.explainState(r.move_refusal || 'no_movement_figure').text);
 
     return '<div class="wl-row">' +
       '<div class="wl-head">' +
@@ -200,7 +184,7 @@ function renderWatchlist(rows) {
           '</div>' +
         '</div>' +
         '<a class="btn ghost" style="padding:6px 12px;font-size:12px" href="/fight.html?id=' +
-          Number(r.fight_id) + '">Open Fight Lab</a>' +
+          Number(r.fight_id) + '">See the full matchup</a>' +
       '</div>' +
       (hasMarket ? '<div class="wl-cells">' +
         cell('Best price ' + esc(r.fighter_a_name), fmtA(r.best_american_a),
@@ -208,9 +192,9 @@ function renderWatchlist(rows) {
         cell('Best price ' + esc(r.fighter_b_name), fmtA(r.best_american_b),
              r.best_book_b ? 'at ' + r.best_book_b : null) +
         move +
-        cell('Captured', ageText(r.market_age_minutes), r.book_count + ' sportsbooks') +
+        cell('Checked', ageText(r.market_age_minutes), r.book_count + ' sportsbooks') +
       '</div>'
-      : '<div class="wl-cells">' + cell('Market', '&mdash;', 'No sportsbook prices for this fight yet') + '</div>') +
+      : '<div class="wl-cells">' + cell('Odds', '&mdash;', 'No sportsbook prices for this fight yet') + '</div>') +
     '</div>';
   }).join('');
 }

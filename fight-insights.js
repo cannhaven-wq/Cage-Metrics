@@ -220,9 +220,7 @@
   // saying the opposite (stats.html has the measurements).
   // ---------------------------------------------------------------------
 
-  const MATCHUP_NOTE = 'Measured differences between these two fighters — ' +
-    'the things a researcher would check by hand. A measurable advantage is ' +
-    'not a forecast, and these are not added up into one.';
+  const MATCHUP_NOTE = 'These are differences between the two fighters, not a prediction.';
 
   function note(factor, holder, text) { return { factor, holder, text }; }
 
@@ -261,7 +259,7 @@
         const thin = (ra > rb ? ca : cb).confidence === 'limited' ||
                      (ra > rb ? cb : ca).confidence === 'limited';
         out.push(note('cardio', hi.id,
-          lastName(hi.name) + ' holds output deeper into fights; ' +
+          lastName(hi.name) + ' keeps the pace up later in fights; ' +
           lastName(lo.name) + ' ' + loWord + ' late' +
           (thin ? ' (read off a small number of fights)' : '')));
       }
@@ -311,8 +309,7 @@
       const hi = a.reach_in > b.reach_in ? a : b, lo = a.reach_in > b.reach_in ? b : a;
       out.push(note('reach', hi.id,
         lastName(hi.name) + ' is ' + (hi.reach_in - lo.reach_in) +
-        '" longer — a raw reach edge does not survive controlling for the ' +
-        'betting line, so read it as physical context'));
+        '" longer — but reach on its own doesn’t win more even-odds fights'));
     }
 
     return out;
@@ -325,16 +322,16 @@
   function buildMatchupCaveats(a, b, ctx) {
     ctx = ctx || {};
     const out = [];
-    if (!hasTape(a)) out.push(lastName(a.name) + ' has no UFC fights on record — every stat comparison above is thinner than it looks.');
-    if (!hasTape(b)) out.push(lastName(b.name) + ' has no UFC fights on record — every stat comparison above is thinner than it looks.');
+    if (!hasTape(a)) out.push(lastName(a.name) + ' has no UFC fights on record — so there is less to go on here than it looks.');
+    if (!hasTape(b)) out.push(lastName(b.name) + ' has no UFC fights on record — so there is less to go on here than it looks.');
     const ca = cardioFor(ctx.cardioMap, a.id, ctx.weightClass);
     const cb = cardioFor(ctx.cardioMap, b.id, ctx.weightClass);
     if ((ca && ca.confidence === 'limited') || (cb && cb.confidence === 'limited')) {
-      out.push('At least one cardio read here comes from a handful of fights that reached the third round. Treat it as a guess.');
+      out.push('At least one cardio score here comes from just a few fights. Treat it as a guess.');
     }
     if (ctx.bookCount != null && ctx.bookCount < 3) {
       out.push('Only ' + ctx.bookCount + ' sportsbook' + (ctx.bookCount === 1 ? ' is' : 's are') +
-               ' quoting this fight so far, so the consensus price will move as more arrive.');
+               ' with odds on this fight so far, so the odds may shift as more join.');
     }
     return out;
   }

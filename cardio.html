@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== Primary SEO ===== -->
-<title>UFC Fighter Cardio Scores — Who Fades in the Late Rounds | Cannon Fight Lab</title>
-<meta name="description" content="See which UFC fighters maintain output deep into fights and which ones fade. Cardio scores built from per-round strike and grappling data across 2,000+ fights — a guide to how a fight plays out, not a pick.">
+<title>UFC Cardio Scores: Who Slows Down Late? | Cannon Fight Lab</title>
+<meta name="description" content="See which UFC fighters keep their pace late in fights and which ones slow down.">
 <meta name="keywords" content="UFC cardio scores, UFC fighter conditioning, MMA late round fade, UFC stamina rankings, UFC tireless fighters, UFC cardio rankings">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,8 +15,8 @@
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="UFC Fighter Cardio Scores — Cannon Fight Lab">
-<meta property="og:description" content="Which UFC fighters fade late and which ones don't. Data-backed cardio scores for every fighter.">
+<meta property="og:title" content="UFC cardio scores: who slows down late?">
+<meta property="og:description" content="See which UFC fighters keep their pace late in fights and which ones slow down.">
 <meta property="og:url" content="https://cannonfightlab.com/cardio.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC Fighter Cardio Scores — Cannon Fight Lab">
-<meta name="twitter:description" content="Which UFC fighters fade late and which ones don't. Data-backed cardio scores.">
+<meta name="twitter:title" content="UFC cardio scores: who slows down late?">
+<meta name="twitter:description" content="See which UFC fighters keep their pace late in fights and which ones slow down.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -46,31 +46,15 @@
       "name": "What is a UFC cardio score?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A single number that captures how a fighter performs in the second half of fights, derived from per-round strike and takedown data. A score of 100 means a fighter's round-3+ output matches their round-1 baseline. Above 100 means they sustain or push pace late; below 100 means they fade."
+        "text": "It compares how busy a fighter is in round 3 and later with their own round 1. 100 means they kept the same pace. Below 100 means they slowed down."
       }
     },
     {
       "@type": "Question",
-      "name": "How are cardio tiers calculated?",
+      "name": "Do cardio scores tell you who will win?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cardio scores are bucketed into five tiers: Tireless (≥115), Steady (90–115), Tapers (70–90), Fades (50–70), and Collapses (<50). Each output dimension's R3+/R1 ratio is averaged together, weighted by R1 baseline volume."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which UFC fighters have the best cardio?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The leaderboard ranks fighters who have competed in the last two years by consistency score. Only fighters with at least 15 minutes of round-3+ data qualify for high confidence."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why does the same fighter sometimes have different cardio scores?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Cardio scores are computed per weight class as well as career-wide. A fighter who moves up or down divisions may have meaningfully different output sustain at each weight, so each weight class gets its own score plus a CAREER aggregate row."
+        "text": "No. We tested it on fights with close odds and it was a coin flip. Cardio says more about how long a fight lasts."
       }
     }
   ]
@@ -83,7 +67,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl3">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -503,24 +487,21 @@
 <nav class="cfl-nav"></nav>
 
 <div class="cardio-hero">
-  <div class="eyebrow">Methodology</div>
-  <h1>The Cardio Score</h1>
-  <p class="lede">A single number that captures how a fighter performs in the second half of fights — when output drops, accuracy fades, and decisions get made. Built from per-round strike data across every UFC fight.</p>
+  <div class="eyebrow">Cardio</div>
+  <h1>Who slows down late?</h1>
+  <p class="lede">This score compares round 3 and later with a fighter's own round 1. 100 means they kept the same pace.</p>
 </div>
 
 <div class="page">
 
-  <!-- ============== Live leaderboards (TOP — lead with the actual rankings) ============== -->
   <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>Right now in the UFC</div>
-    <h2>The leaderboards</h2>
-    <p>Top and bottom 20 among fighters who have been in the cage in the last two years, high confidence only. Updated automatically as new fights are added. Career-aggregate, not weight-class specific.</p>
-    <p style="font-size: 13px; color: var(--text-3); line-height: 1.6;"><strong>Read the faders list first.</strong> That's where the metric earns its keep. The elite list compresses at the score cap (most "tireless" fighters tie at 140), so it's a directional list of "these are good," not a ranking. We sort ties by deepest sample so the most-confident readings rise to the top.</p>
+    <h2>Best and worst right now</h2>
+    <p>Fighters who have fought in the last two years. Cardio does not pick winners.</p>
     <div class="leaderboards">
       <div class="leaderboard worst">
         <div class="leaderboard-header">
           <div class="leaderboard-title">▼ Worst cardio</div>
-          <div class="leaderboard-sub">Fades or collapses — output drops off badly in deep waters</div>
+          <div class="leaderboard-sub">Slow down the most late in fights</div>
         </div>
         <ul class="lb-list" id="lbWorst">
           <li class="lb-row"><div class="lb-rank">—</div><div class="lb-info"><div class="lb-name">Loading…</div></div><div class="lb-score"></div></li>
@@ -529,7 +510,7 @@
       <div class="leaderboard best">
         <div class="leaderboard-header">
           <div class="leaderboard-title">▲ Best cardio</div>
-          <div class="leaderboard-sub">Tireless or steady — output sustains late</div>
+          <div class="leaderboard-sub">Keep their pace late in fights</div>
         </div>
         <ul class="lb-list" id="lbBest">
           <li class="lb-row"><div class="lb-rank">—</div><div class="lb-info"><div class="lb-name">Loading…</div></div><div class="lb-score"></div></li>
@@ -540,151 +521,37 @@
 
   <!-- ============== Career cardio curve explorer ============== -->
   <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>Trace any fighter</div>
-    <h2>The career cardio curve</h2>
-    <p>Search any fighter to see how their output holds up round by round, across their <strong>entire</strong> UFC career. Each bar is that round's total output — strikes plus grappling — as a share of their round-one baseline. Above the line, they sustain or push the pace; below it, they fade.</p>
-    <p style="font-size: 13px; color: var(--text-3); line-height: 1.6;">This is career-wide, so it won't match the recent-five-fight score in the leaderboards above — it's the whole body of deep-water evidence, not current form. Fighters who finish too early to build a deep-round sample show a finish note instead of a curve.</p>
+    <h2>Look up a fighter</h2>
+    <p>See how busy they are in each round compared with round 1, over their whole UFC career.</p>
     <div class="curve-tool">
       <div class="curve-search">
         <input type="text" id="curveSearch" placeholder="Search fighter name…" autocomplete="off" />
         <div class="curve-results" id="curveResults"></div>
       </div>
       <div id="curveOut">
-        <div class="curve-loading">Search a fighter to trace their cardio curve.</div>
+        <div class="curve-loading">Search a fighter to see their rounds.</div>
       </div>
     </div>
   </div>
 
-  <!-- ============== What it measures ============== -->
+  <!-- ============== How to read it ============== -->
   <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>What it measures</div>
-    <h2>Output sustain in deep waters</h2>
-    <p>Every UFC fighter throws strikes at some pace in round one. The question that decides most fights past round two: <strong>do they keep throwing at that pace</strong>, or does their output collapse?</p>
-    <p>The cardio score measures consistency of fight output between round one and rounds three and beyond. It looks at three striking dimensions — strikes attempted per minute, strikes landed per minute, total strikes attempted per minute — plus, for grapplers only, a grappling dimension that combines takedowns landed and control time per round. A fighter who sustains or exceeds their R1 pace in their active dimensions scores high. A fighter whose output drops in the deep waters scores low.</p>
-    <p>The score is reported as a <strong>tier word</strong> (Tireless, Steady, Tapers, Fades, Collapses) backed by a 0–150 numeric value. The tier is what bettors read; the number is the supporting evidence.</p>
-  </div>
-
-  <!-- ============== The math ============== -->
-  <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>The formula</div>
-    <h2>How the number gets built</h2>
-    <div class="formula">
-      <div class="formula-title">Consistency score</div>
-      <div class="formula-eq">
-        Avg R3+ rate <span class="op">÷</span> Avg R1 rate <span class="op">×</span> 100
-      </div>
-      <div class="formula-note">Computed for each active output dimension, then averaged together with each dimension weighted by the fighter's R1 baseline volume. A score of 100 means R3+ output exactly matches R1. Above 100 = sustains or pushes pace late. Below 100 = fades.</div>
-    </div>
-    <div class="step-list">
-      <div class="step">
-        <div class="step-body">
-          <div class="step-title">Identify the fighter's active dimensions</div>
-          <p>Strikes-attempted, strikes-landed, and total-strikes are counted for any fighter throwing real volume in R1. The grappling dimension is counted <strong>only for real grapplers</strong> — fighters landing at least half a takedown per round or holding 45+ seconds of control per round in R1. This avoids inflating a striker's score when they shoot a desperation late takedown out of exhaustion.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-body">
-          <div class="step-title">Aggregate R1 and R3+ rates</div>
-          <p>Across the fighter's last five UFC fights with R3+ data, we sum every minute of R1 and every minute of R3+, separately. From these we compute average per-minute rates in each active dimension.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-body">
-          <div class="step-title">Compute the ratio per dimension and cap by sample size</div>
-          <p>For each active dimension, the R3+ rate is divided by the R1 rate. Sample-size-aware caps prevent small-sample inflation: 1.5× ceiling for fighters with 60+ minutes of R3+ data, 1.4× for 30–60 min, 1.3× for 15–30 min, 1.15× for under 15 min. Big samples earn the right to differentiate at the top.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-body">
-          <div class="step-title">Volume-weighted average → tier</div>
-          <p>Each dimension's ratio is averaged together, weighted by R1 baseline volume. So a fighter who throws 8 strikes/min and 0.4 takedowns/round has striking weighted ~20× the takedown dimension — striker fades can't be hidden by an inflated grappling ratio. The result × 100 is the score, then bucketed into tiers: <strong>Tireless ≥115</strong>, <strong>Steady 90–115</strong>, <strong>Tapers 70–90</strong>, <strong>Fades 50–70</strong>, <strong>Collapses &lt;50</strong>.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============== Confidence tiers ============== -->
-  <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>Confidence tiers</div>
-    <h2>How much data backs each fighter's score</h2>
-    <p>Not every fighter has the same depth of cardio data. A welterweight with eight five-round wars has a far more reliable score than a heavyweight whose last three fights ended inside two minutes. We surface that with two tiers:</p>
-    <div class="tiers">
-      <div class="tier high">
-        <div class="tier-label">High confidence</div>
-        <h3>15+ R3+ minutes</h3>
-        <p>At least 15 minutes of round-three-plus data across recent fights. The score reflects a real pattern, not noise. Treat the tier word as a real signal.</p>
-      </div>
-      <div class="tier low">
-        <div class="tier-label">Limited data</div>
-        <h3>Under 15 R3+ min</h3>
-        <p>Some R3+ history but a small sample. Score is directional only — flagged as <em>limited</em> on fight cards. Treat the tier word as suggestive, not conclusive.</p>
-      </div>
-      <div class="tier none">
-        <div class="tier-label">No reading</div>
-        <h3>No R3+ tape</h3>
-        <p>The fighter rarely makes it past round two. That itself is a signal — they tend to finish or get finished early. We don't show a cardio score in this case.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============== Weight class logic ============== -->
-  <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>Weight class matters</div>
-    <h2>Same fighter, different cardio</h2>
-    <p>A fighter cutting from welterweight to lightweight is depleted on fight night. The same fighter moving up to middleweight is rehydrated and fresher than usual. Their cardio looks different at each weight — and the data confirms it.</p>
-    <p>The cardio score is computed <strong>per weight class</strong>. When you see a fighter's cardio tier on an upcoming fight card, it's specifically their cardio at that fight's weight class. If they don't have enough deep-water history at that weight, we fall back to their career cardio across all weights and flag the row as <em>limited data</em>.</p>
-    <p>Fighters who have moved between divisions can have very different scores at each. The weight-class split surfaces a signal that career averages destroy — a fighter's cardio at lightweight tells you almost nothing about their cardio at welterweight.</p>
-  </div>
-
-  <!-- ============== How we use it in the verdict ============== -->
-  <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>What it predicts</div>
-    <h2>Cardio doesn't pick winners. Here's what it does.</h2>
-    <p>This page used to claim cardio predicted winners — up to 66.7% when the gap was widest. In August 2026 we tested that properly and it didn't hold up. We've pulled the claim and retired cardio as a pick factor. What follows is what survived.</p>
-    <div class="formula">
-      <div class="formula-title">Why the old number was wrong</div>
-      <div class="formula-eq" style="font-size: 15px; line-height: 1.8;">
-        Scored each fighter using their cardio <strong>as measured today</strong><br>
-        → so a 2019 fight was graded with 2026 information<br><br>
-        Counted every round as a full five minutes<br>
-        → so finishing someone at 0:45 of round three read as gassing<br><br>
-        Never checked against the betting line<br>
-        → so "better cardio wins" was partly just "the favourite wins"
-      </div>
-      <div class="formula-note">Rebuilt without hindsight, using real round lengths, and measured only on fights the market priced as even — the test that separates a real signal from re-reading the favourite — cardio picks the winner <strong>50.2%</strong> of the time. That is a coin flip. The 66.7% figure also rested on 39 fights, well below our own 100-fight noise floor.</div>
-    </div>
-    <p><strong>So cardio no longer moves a verdict.</strong> It is not used to forecast a winner anywhere on this site and it is not part of any pick. If you saw a cardio edge listed here before, that's why it's gone.</p>
-    <p>What the same testing did find is that cardio predicts <strong>how long a fight lasts</strong>. When both fighters hold their pace, about 64% of fights go the distance; when one of them gasses, that drops to about 52%. That's a real pattern, and it's a different question from who wins — so we report it as context on a matchup, not as a reason to back someone.</p>
-    <p style="font-size: 13px; color: var(--text-3); margin-top: 14px; line-height: 1.6;"><strong>What the metric is genuinely good at:</strong> identifying faders. The bottom of the leaderboard names known cardio collapses with real differentiation. The top compresses at the cap because the metric measures consistency, not absolute output — which is also its blind spot: a fighter who is equally inactive early and late scores well without being hard to fight. Read the score next to the pace it's holding.</p>
-  </div>
-
-  <!-- ============== Caveats ============== -->
-  <div class="section">
-    <div class="section-eyebrow"><span class="dot"></span>Honest limitations</div>
-    <h2>What the score can't tell you</h2>
-    <div class="caveat">
-      <div class="caveat-title">Damage vs. fatigue look the same in the data</div>
-      <p>A fighter who stopped throwing in R3 because they're being controlled or hurt looks identical to one who stopped because they're tired. The score can't distinguish those cases — it just measures output. Read the score alongside the fight context.</p>
-    </div>
-    <div class="caveat">
-      <div class="caveat-title">Slow starters can score artificially high</div>
-      <p>A fighter who paces themselves quietly in R1 and then opens up in R3 will look like an elite cardio machine to this metric — even if their R3 pace is just average. Charles Oliveira is a clear example. The metric measures consistency between R1 and R3+, not absolute output. Read the tier alongside the per-dimension breakdown when something looks off.</p>
-    </div>
-    <div class="caveat">
-      <div class="caveat-title">Round duration is approximate</div>
-      <p>UFCStats doesn't expose per-round duration on the data we scrape, so we treat every round as a full five minutes. The final round of a finished fight is shorter, which slightly inflates per-minute stats for finishers. Effect is small and applies evenly across fighters.</p>
-    </div>
-    <div class="caveat">
-      <div class="caveat-title">Recent five only</div>
-      <p>The score uses a fighter's last five UFC fights with R3+ data. A fighter whose cardio improved or declined recently won't have that change reflected until they've had several R3+ fights at the new level. This is intentional — recent form is more predictive than career averages.</p>
-    </div>
+    <h2>How to read the score</h2>
+    <div class="caveat"><div class="caveat-title">What the words mean</div>
+      <p><strong>Tireless</strong> 115 and up. <strong>Steady</strong> 90 to 115. <strong>Tapers</strong> 70 to 90. <strong>Fades</strong> 50 to 70. <strong>Collapses</strong> under 50.</p></div>
+    <div class="caveat"><div class="caveat-title">What we count</div>
+      <p>Strikes, plus takedowns and control time for wrestlers. We use a fighter's last five UFC fights that reached round 3.</p></div>
+    <div class="caveat"><div class="caveat-title">Small samples</div>
+      <p>Under 15 minutes of late-round fighting, we mark the score as a small sample. Treat it as a guess.</p></div>
+    <div class="caveat"><div class="caveat-title">What it can't tell you</div>
+      <p>Who wins. We tested it on fights with close odds and it was a coin flip. A fighter may also slow down because they are hurt, being held or already winning.</p></div>
   </div>
 
 </div>
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
 <script>
@@ -722,8 +589,8 @@ async function loadLeaderboards() {
     }
 
     if (!data || data.length === 0) {
-      document.getElementById('lbBest').innerHTML = errorRow('No high-confidence cardio data yet');
-      document.getElementById('lbWorst').innerHTML = errorRow('No high-confidence cardio data yet');
+      document.getElementById('lbBest').innerHTML = errorRow('No cardio scores yet');
+      document.getElementById('lbWorst').innerHTML = errorRow('No cardio scores yet');
       return;
     }
 
@@ -876,7 +743,7 @@ async function ccSelect(f) {
   const host = document.getElementById('curveOut');
   document.getElementById('curveSearch').value = f.name;
   document.getElementById('curveResults').classList.remove('open');
-  host.innerHTML = `<div class="curve-loading">Loading ${cfl.escapeHtml(f.name)}'s curve…</div>`;
+  host.innerHTML = `<div class="curve-loading">Loading ${cfl.escapeHtml(f.name)}…</div>`;
   try {
     const { data, error } = await sb
       .from('v_fighter_cardio_curve')
@@ -884,20 +751,20 @@ async function ccSelect(f) {
       .eq('fighter_id', f.id)
       .eq('weight_class', 'CAREER')
       .order('round_number');
-    if (error) { console.error(error); host.innerHTML = ccMsg(f, 'Could not load this fighter’s curve.'); return; }
+    if (error) { console.error(error); host.innerHTML = ccMsg(f, 'Could not load this fighter.'); return; }
     ccRenderCurve(f, data);
   } catch (e) {
     console.error('[cardio-curve] load failed:', e);
-    host.innerHTML = ccMsg(f, 'Could not load this fighter’s curve.');
+    host.innerHTML = ccMsg(f, 'Could not load this fighter.');
   }
 }
 
 function ccHead(f, conf) {
-  const label = conf === 'insufficient' ? 'No reading' : `${conf} confidence`;
+  const label = conf === 'insufficient' ? 'Not enough fights' : (conf === 'high' ? 'Good sample' : 'Small sample');
   return `<div class="curve-head">
     <span class="who">${cfl.escapeHtml(f.name)}</span>
     <span class="badge ${conf}">${label}</span>
-    <span class="curve-sub">${cfl.escapeHtml(f.division || '')} · career-wide</span>
+    <span class="curve-sub">${cfl.escapeHtml(f.division || '')} · whole UFC career</span>
   </div>`;
 }
 
@@ -908,7 +775,7 @@ function ccMsg(f, msg) {
 function ccRenderCurve(f, rows) {
   const host = document.getElementById('curveOut');
   if (!rows || rows.length === 0) {
-    host.innerHTML = ccMsg(f, 'No round-level data for this fighter yet.');
+    host.innerHTML = ccMsg(f, 'No round-by-round numbers for this fighter yet.');
     return;
   }
   const conf = rows[0].confidence;
@@ -922,10 +789,8 @@ function ccRenderCurve(f, rows) {
     const deepN = byRound[deepest] ? byRound[deepest].n_fights : 0;
     const last = f.name.split(' ').slice(-1)[0];
     host.innerHTML = ccHead(f, conf) + `<div class="curve-note finisher">
-      <strong>${cfl.escapeHtml(last)} finishes too early for a cardio curve.</strong>
-      Fewer than four fights have reached round three, so there isn’t enough deep-water tape to trace a reliable curve —
-      ${r1n} fight${r1n === 1 ? '' : 's'} have round-one data, dropping to ${deepN} by round ${deepest}.
-      That early-finish tendency is its own signal; it drives a finish-threat flag elsewhere, not a fabricated cardio score.
+      <strong>${cfl.escapeHtml(last)} rarely reaches the late rounds.</strong>
+      Fewer than four of their fights have reached round 3, so we don’t show a score.
     </div>`;
     return;
   }
@@ -942,18 +807,18 @@ function ccRenderCurve(f, rows) {
       const cls = p >= 0.97 ? 'up' : (p >= 0.7 ? 'down' : 'deep');
       bars += `<div class="bar-col"><div class="bar ${cls}" style="height:${h.toFixed(1)}%"><span class="bar-pct">${Math.round(p * 100)}%</span></div></div>`;
     }
-    labels += `<div class="rlabel"><div class="rn">R${n}</div><div class="rs">${r ? ('n=' + r.n_fights) : '—'}</div></div>`;
+    labels += `<div class="rlabel"><div class="rn">R${n}</div><div class="rs">${r ? (r.n_fights + (r.n_fights === 1 ? ' fight' : ' fights')) : '—'}</div></div>`;
   }
   const baseBottom = (1 / CC_DISPLAY_MAX * 100).toFixed(1);
   const limitedNote = conf === 'limited'
-    ? `<div class="curve-note limited"><strong>Limited sample.</strong> 4–6 fights reached round three — read this as directional, not conclusive. The <em>n=</em> under each round shows the sample it’s built on.</div>`
+    ? `<div class="curve-note limited"><strong>Small sample.</strong> Only 4 to 6 fights reached round 3, so treat this as a guess.</div>`
     : '';
 
   host.innerHTML = ccHead(f, conf) +
-    `<div class="chart"><div class="baseline" style="bottom:${baseBottom}%"><span class="baseline-lab">R1 = 100%</span></div>${bars}</div>` +
+    `<div class="chart"><div class="baseline" style="bottom:${baseBottom}%"><span class="baseline-lab">Round 1 = 100%</span></div>${bars}</div>` +
     `<div class="rlabels">${labels}</div>` +
     limitedNote +
-    `<div class="curve-legend">Each bar is that round’s total output (strikes + grappling) as a share of the fighter’s round-one output. <strong style="color:var(--green)">Green</strong> sustains or ramps, <strong style="color:#ffa726">amber</strong> dips, <strong style="color:var(--red)">red</strong> is a steep fade. The <em>n=</em> is how many career fights reached each round — lean on the deeper samples.</div>`;
+    `<div class="curve-legend">Each bar shows how busy they are compared with round 1. <strong style="color:var(--green)">Green</strong> keeps the pace, <strong style="color:#ffa726">amber</strong> slows down, <strong style="color:var(--red)">red</strong> slows down a lot.</div>`;
 }
 
 initCardioCurve();

@@ -319,11 +319,11 @@ t('the superseded SQL file defines nothing', () => {
 });
 
 t('every surface explains a dash instead of printing a bare one', () => {
-  ok(/not enough comparable books/i.test(read('fight.html')),
+  ok(/not enough sportsbooks yet/i.test(read('fight.html')),
      'fight.html prints a bare dash for a missing move');
-  ok(/under 3 books|not comparable/i.test(read('market.html')),
+  ok(/under 3 sportsbooks/i.test(read('market.html')),
      'market.html prints a bare dash for a missing move');
-  ok(/not enough comparable books|not yet priced by/i.test(read('index.html')),
+  ok(/not enough (of the same )?sportsbooks|3\+? sportsbooks/i.test(read('index.html')),
      'index.html prints a bare dash for a missing move');
 });
 
@@ -377,7 +377,7 @@ t('a 24h horizon below the floor renders a reason, not a dash', () => {
     ok(/movementStatus24h/.test(src),
        f + ' ignores the 24h refusal status, so a dash there has no reason');
   });
-  ok(/not enough sportsbooks are quoting both 24 hours ago and now/i.test(read('market.html')),
+  ok(/not enough sportsbooks had odds 24 hours ago to compare/i.test(read('market.html')),
      'market.html cannot distinguish "quiet market" from "cannot measure"');
 });
 

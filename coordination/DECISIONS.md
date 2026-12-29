@@ -2177,3 +2177,31 @@ packet's recommendations, the answers win.
 | F1 ESPN | **Declined** |
 | F2 running-order migration | **Declined.** The owner inspected the live site: fights already display in the correct order. Running order closes as **no action required; current behaviour accepted by the owner** |
 
+## D-034 — Plain words, a simpler menu, and the old-model pages hidden
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner: "agreed remove all of the jargon hide the proof center page until we unretire the models if we do then lets make this with better navigation" |
+| task | T-110 |
+| level | L2 |
+| reversible | yes, every page and its content is kept |
+
+**Plain version.** The site now talks like a person, has five menu items, and
+does not show visitors pages about a model we no longer offer.
+
+- **Hidden, not deleted:** `proof.html`. The other pages about the retired model
+  (`track-record.html`, `predictor.html`, `edges.html`, `props.html`,
+  `methodology.html`) are hidden the same way, because the Proof Center was how
+  people reached them and they are the most jargon-heavy pages on the site.
+  That extension was Claude's reading of the message.
+- **What this changes in older rules:** D-011 says the engine is "graded in the
+  open on the Proof Center". It is still graded and still locked before every
+  card, but the result is not on a public page while the pages are hidden.
+- **Names:** Card Lab is Fight Card, Market Lab is Compare Odds, Factor Lab is
+  Fight Stats, My Book is My Bets, and Fight Lab is "the full matchup". File
+  names and links did not change.
+- **D-033 D3 wording:** "Earliest CFL-observed price" now reads "first odds we
+  saw". The rule behind it stands: never value, profit or edge.
+- **Not touched:** the disclaimer and privacy pages (legal wording).
+- `tests/plain-words.test.js` keeps the words, the menu and the hidden pages.

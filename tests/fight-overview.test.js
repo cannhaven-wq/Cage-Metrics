@@ -114,7 +114,7 @@ t('measured lines describe what the fixture shows', () => {
 t('under the fight floor there are no rate tendencies, and the reason says so', () => {
   const r = O.tendencies(world([bout(), bout()]));
   ok(!r.lines.some(l => ['clinch', 'legs', 'shoots', 'control', 'outland'].includes(l.key)), 'rate tendency from two fights');
-  ok(/too little/.test(r.reason), 'reason missing: ' + r.reason);
+  ok(/too few/.test(r.reason), 'reason missing: ' + r.reason);
 });
 
 t('recorded finishing results are never presented as a tendency, on any sample', () => {
@@ -123,7 +123,7 @@ t('recorded finishing results are never presented as a tendency, on any sample',
   const thin = O.tendencies(world([quick(), quick(), quick()]));
   ok(thin.results.some(l => l.key === 'kowins'), 'KO result missing from a short-fight sample');
   ok(!thin.lines.some(l => RESULT_KEYS.includes(l.key)), 'a result was listed as a tendency');
-  ok(/statistical tendencies/.test(thin.reason), 'reason must name statistical tendencies: ' + thin.reason);
+  ok(/too few to spot habits/.test(thin.reason), 'reason must say the sample is too small: ' + thin.reason);
   const full = O.tendencies(world([bout({ method: 'KO/TKO' }), bout({ method: 'KO/TKO' }), bout({ method: 'KO/TKO' }), bout(), bout()]));
   ok(!full.lines.some(l => RESULT_KEYS.includes(l.key)), 'a result was listed as a tendency on a full sample');
 });

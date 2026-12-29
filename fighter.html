@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl3">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -276,12 +276,12 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
+<script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=3"></script>
-<script src="fight-insights.js?v=9"></script>
-<script src="fight-lab.js?v=2"></script>
+<script src="market.js?v=5"></script>
+<script src="fight-insights.js?v=10"></script>
+<script src="fight-lab.js?v=3"></script>
 <script>
 cfl.renderNav('fighters');
 cfl.renderFooter();
@@ -349,7 +349,7 @@ function updateFighterSEO(f) {
     '@type': 'BreadcrumbList',
     'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://cannonfightlab.com/' },
-      { '@type': 'ListItem', 'position': 2, 'name': 'Card Lab', 'item': 'https://cannonfightlab.com/' },
+      { '@type': 'ListItem', 'position': 2, 'name': 'Fight Card', 'item': 'https://cannonfightlab.com/' },
       { '@type': 'ListItem', 'position': 3, 'name': f.name, 'item': url }
     ]
   });
@@ -427,16 +427,16 @@ async function load() {
       </div>
 
       <div class="stat-section" id="cardioSection" hidden>
-        <h2>Deep water</h2>
+        <h2>Late rounds</h2>
         <div class="fin-wrap" id="cardioCard"></div>
       </div>
 
       <details class="stat-section all-numbers">
-        <summary><h2>All the numbers</h2><span class="an-hint">the raw stats behind the read</span></summary>
+        <summary><h2>All the numbers</h2><span class="an-hint">every stat we have</span></summary>
         <div class="an-body">
           <h3>Performance</h3>
           <div class="stats-grid-4">
-            <div class="stat-box"><div class="stat-val accent">${f.slpm != null ? Number(f.slpm).toFixed(1) : '—'}</div><div class="stat-lbl">Sig. strikes per min</div></div>
+            <div class="stat-box"><div class="stat-val accent">${f.slpm != null ? Number(f.slpm).toFixed(1) : '—'}</div><div class="stat-lbl">Strikes landed a minute</div></div>
             <div class="stat-box"><div class="stat-val">${f.sapm != null ? Number(f.sapm).toFixed(1) : '—'}</div><div class="stat-lbl">Absorbed per min</div></div>
             <div class="stat-box"><div class="stat-val accent">${f.td_avg != null ? Number(f.td_avg).toFixed(1) : '—'}</div><div class="stat-lbl">Takedowns per 15 min</div></div>
             <div class="stat-box"><div class="stat-val">${f.td_def != null ? f.td_def + '%' : '—'}</div><div class="stat-lbl">Takedown defense</div></div>
@@ -506,11 +506,11 @@ async function loadCardio(f) {
 
   const score = Number(row.consistency_score);
   const TIER = {
-    tireless:  { label: 'Tireless',  cls: 'granite', line: 'Holds their pace into the championship rounds.' },
-    steady:    { label: 'Steady',    cls: 'granite', line: 'Output holds up well as the fight wears on.' },
+    tireless:  { label: 'Tireless',  cls: 'granite', line: 'Keeps their pace all the way through.' },
+    steady:    { label: 'Steady',    cls: 'granite', line: 'Keeps a good pace as the fight goes on.' },
     tapers:    { label: 'Tapers',    cls: '',        line: 'Slows down noticeably in the later rounds.' },
-    fades:     { label: 'Fades',     cls: 'fragile', line: 'Output drops off badly once the fight gets deep.' },
-    collapses: { label: 'Collapses', cls: 'fragile', line: 'Falls apart in deep water — a real vulnerability.' },
+    fades:     { label: 'Fades',     cls: 'fragile', line: 'Slows down a lot late in fights.' },
+    collapses: { label: 'Collapses', cls: 'fragile', line: 'Falls apart late in fights.' },
   };
   const t = TIER[row.cardio_tier] || { label: row.cardio_tier, cls: '', line: '' };
   const pace = row.r1_sig_str_per_min != null ? Number(row.r1_sig_str_per_min) : null;
@@ -529,15 +529,15 @@ async function loadCardio(f) {
     <div class="fin-bar" style="background:var(--bg-4)">
       <div class="fin-seg ${score >= 90 ? 'sub' : 'ko'}" style="width:${barPct}%">${score.toFixed(0)}</div>
     </div>
-    <div class="fin-legend"><span>50 = output halves late</span><span>100 = pace held exactly</span></div>
+    <div class="fin-legend"><span>50 = half as busy late</span><span>100 = same pace</span></div>
     <div class="pa-grid">
       <div class="pa-box"><div class="pa-val">${score.toFixed(0)}</div><div class="pa-lbl">Pace held into rounds 3+</div></div>
-      <div class="pa-box"><div class="pa-val">${pace != null ? pace.toFixed(1) : '—'}</div><div class="pa-lbl">Strikes thrown per min (R1)</div></div>
-      <div class="pa-box"><div class="pa-val">${row.r3p_minutes}m</div><div class="pa-lbl">Late-round film measured</div></div>
+      <div class="pa-box"><div class="pa-val">${pace != null ? pace.toFixed(1) : '—'}</div><div class="pa-lbl">Strikes thrown a minute in round 1</div></div>
+      <div class="pa-box"><div class="pa-val">${row.r3p_minutes}m</div><div class="pa-lbl">Late-round minutes</div></div>
     </div>
     <div class="fin-note">${cfl.escapeHtml(t.line)}
       ${lowPace ? ' Worth noting they fight at a low volume to begin with, so holding that pace is easier than it looks.' : ''}
-      Measured only in fights that actually reached round three, comparing their late output to their own round-one pace in those same fights.
+      Based only on fights that reached round 3, compared with their own round 1.
       ${limited ? ' Based on limited deep-water film — treat it loosely.' : ''}</div>
   `;
   sec.hidden = false;
@@ -772,8 +772,8 @@ async function loadRead(f) {
 
   if (!d || !d.in_pool) {
     lead.textContent = ufcN === 0
-      ? `${f.name} has no UFC fights on record. There is no tape to read yet — treat every number on this page as a guess until there is.`
-      : `${f.name} has ${ufcN} UFC fight${ufcN === 1 ? '' : 's'} on record — too few to place against the division honestly. The numbers below are real but thin.`;
+      ? `${f.name} has no UFC fights on record. Treat every number here as a guess for now.`
+      : `${f.name} has ${ufcN} UFC fight${ufcN === 1 ? '' : 's'} on file, too few to compare with the rest of the division.`;
     list.innerHTML = '';
     return;
   }
@@ -795,39 +795,39 @@ async function loadRead(f) {
     n => 'a high-volume striker', n => `${L} lands more than ${n} of 10 ${div}.`,
     n => 'a low-volume striker', n => `${L} lands less than ${n} of 10 ${div} — a low-volume fighter by choice or by style.`,
     `${L} lands about what a typical ${one} lands.`,
-    `${num(f.slpm)} landed per minute · division median ${num(d.slpm_med)}`, true);
+    `${num(f.slpm)} landed per minute · division average ${num(d.slpm_med)}`, true);
   push(d.sapm_pct,
     n => 'gets hit a lot', n => `${L} gets hit more than ${n} of 10 ${div}.`,
     n => 'hard to hit', n => `${L} gets hit less than ${n} of 10 ${div}.`,
     `${L} absorbs about as much as a typical ${one}.`,
-    `${num(f.sapm)} absorbed per minute · division median ${num(d.sapm_med)}`, false);
+    `${num(f.sapm)} absorbed per minute · division average ${num(d.sapm_med)}`, false);
   push(d.str_def_pct,
     n => 'slippery on defense', n => `${L} slips more strikes than ${n} of 10 ${div}.`,
     n => 'easy to find with strikes', n => `${L} is easier to hit clean than ${n} of 10 ${div} — strike defense is a real weakness.`,
     `${L}'s strike defense is about average for the division.`,
-    `${f.str_def ?? '—'}% of strikes avoided · division median ${num(d.str_def_med, 0)}%`, true);
+    `${f.str_def ?? '—'}% of strikes avoided · division average ${num(d.str_def_med, 0)}%`, true);
   push(d.td_def_pct,
     n => 'hard to take down', n => `${L} stops more takedowns than ${n} of 10 ${div}.`,
     n => 'easy to take down', n => `${L} gets taken down more easily than ${n} of 10 ${div}.`,
     `${L}'s takedown defense is about average for the division.`,
-    `${f.td_def ?? '—'}% of takedowns stopped · division median ${num(d.td_def_med, 0)}%`, true);
+    `${f.td_def ?? '—'}% of takedowns stopped · division average ${num(d.td_def_med, 0)}%`, true);
   push(d.td_avg_pct,
     n => 'a wrestler first', n => `${L} takes opponents down more than ${n} of 10 ${div}.`,
     n => 'rarely shoots', n => `${L} shoots for takedowns less than ${n} of 10 ${div} — expect this to stay standing when ${L} decides.`,
     `${L} wrestles about as much as a typical ${one}.`,
-    `${num(f.td_avg)} takedowns per 15 min · division median ${num(d.td_avg_med)}`, null);
+    `${num(f.td_avg)} takedowns per 15 min · division average ${num(d.td_avg_med)}`, null);
   push(d.reach_pct,
     n => 'long for the division', n => `${L} has a longer reach than ${n} of 10 ${div}.`,
     n => 'gives up reach', n => `${L} gives up reach to ${n} of 10 ${div}.`,
     `${L}'s reach is about average for the division.`,
-    `${cfl.formatReach(f.reach_in)} reach · division median ${d.reach_med != null ? cfl.formatReach(d.reach_med) : '—'}`, true);
+    `${cfl.formatReach(f.reach_in)} reach · division average ${d.reach_med != null ? cfl.formatReach(d.reach_med) : '—'}`, true);
   push(d.age_pct,
-    n => 'older than most of the division', n => `${L} is older than ${n} of 10 ${div}. Across UFC history the younger fighter has won more often, even in fights the betting market priced as even — see the Factor Lab for the numbers.`,
-    n => 'young for the division', n => `${L} is younger than ${n} of 10 ${div}. Across UFC history the younger fighter has won more often, even in fights the betting market priced as even — see the Factor Lab for the numbers.`,
+    n => 'older than most of the division', n => `${L} is older than ${n} of 10 ${div}. Across UFC history the younger fighter has won more often, even when the odds were close.`,
+    n => 'young for the division', n => `${L} is younger than ${n} of 10 ${div}. Across UFC history the younger fighter has won more often, even when the odds were close.`,
     `${L} is about the division's typical age.`,
-    `${f.age ?? '—'} years old · division median ${num(d.age_med, 0)}`, false);
+    `${f.age ?? '—'} years old · division average ${num(d.age_med, 0)}`, false);
 
-  // Opponent quality: where this fighter's average opponent rating sits among
+  // Opponent quality: where this fighter's average opponent’s rating sits among
   // the division's rated fighters. Two small queries; no join needed.
   if (r && r.opp_elo_avg != null && d.division) {
     const { data: peers } = await sb.from('fighters').select('id').eq('division', d.division).limit(1000);
@@ -843,16 +843,16 @@ async function loadRead(f) {
           n => 'battle-tested', n => `${L} has faced tougher opponents than ${n} of 10 ${div}, going by who those opponents had beaten at the time.`,
           n => 'lightly tested', n => `${L} has faced softer opposition than ${n} of 10 ${div} — the record may flatter.`,
           `${L}'s opposition has been about average for the division.`,
-          `average opponent rating ${num(r.opp_elo_avg, 0)} · division median ${num(oppMed, 0)} · ${r.wins_vs_rated} wins over above-average opponents`, true);
+          `average opponent’s rating ${num(r.opp_elo_avg, 0)} · division average ${num(oppMed, 0)} · ${r.wins_vs_rated} wins over above-average opponents`, true);
         const pctElo = pool.filter(x => Number(x.elo) < Number(r.elo)).length / pool.length;
         rows.unshift({ strength: Math.abs(pctElo - 0.5) + 0.01, phrase: null, pct: pctElo, good: pctElo >= 0.5,
-          sentence: pctElo >= 0.7 ? `Once you account for who ${L} has beaten, the engine rates ${L} above ${tenths(pctElo)} of 10 ${div}.`
-                  : pctElo <= 0.3 ? `Once you account for who ${L} has beaten, the engine rates ${L} below ${10 - tenths(pctElo)} of 10 ${div}.`
-                  : `Once you account for who ${L} has beaten, the engine rates ${L} about mid-division.`,
-          stat: `opponent-adjusted rating ${num(r.elo, 0)} · peak ${num(r.elo_peak, 0)} · ${r.n_fights} fights rated` });
+          sentence: pctElo >= 0.7 ? `Once you account for who ${L} has beaten, ${L} rates above ${tenths(pctElo)} of 10 ${div}.`
+                  : pctElo <= 0.3 ? `Once you account for who ${L} has beaten, ${L} rates below ${10 - tenths(pctElo)} of 10 ${div}.`
+                  : `Once you account for who ${L} has beaten, ${L} rates about mid-division.`,
+          stat: `rating ${num(r.elo, 0)} · peak ${num(r.elo_peak, 0)} · ${r.n_fights} fights rated` });
         const rn = document.getElementById('ratingNumbers');
         if (rn) rn.innerHTML = `
-          <div class="pa-box"><div class="pa-val">${num(r.elo, 0)}</div><div class="pa-lbl">Opponent-adjusted rating</div></div>
+          <div class="pa-box"><div class="pa-val">${num(r.elo, 0)}</div><div class="pa-lbl">Rating</div></div>
           <div class="pa-box"><div class="pa-val">${num(r.elo_peak, 0)}</div><div class="pa-lbl">Peak rating</div></div>
           <div class="pa-box"><div class="pa-val">${num(r.opp_elo_avg, 0)}</div><div class="pa-lbl">Avg opponent rating</div></div>
           <div class="pa-box"><div class="pa-val">${num(r.opp_elo_last5, 0)}</div><div class="pa-lbl">Avg opponent, last 5</div></div>`;
@@ -917,18 +917,18 @@ async function loadNextFight(f, fights) {
   const meIsA = up.fighter_a_id === f.id;
   const meRead = (M && mktRow) ? M.readSide(mktRow, meIsA ? 'a' : 'b', { isFightDay: false }) : null;
   if (meRead) {
-    const bits = [`${meRead.bookCount} book${meRead.bookCount === 1 ? '' : 's'}, vig removed`];
+    const bits = [`${meRead.bookCount} sportsbook${meRead.bookCount === 1 ? '' : 's'}`];
     if (meRead.fresh) bits.push(meRead.fresh.stale ? 'stale — ' + meRead.fresh.when : meRead.fresh.when);
     const mv = meRead.moveSinceBaseline;
     const mvTxt = (mv == null || Math.abs(mv) < 0.5)
-      ? 'unchanged since our first broad capture'
-      : `${Math.abs(mv).toFixed(1)} pts ${mv > 0 ? 'toward' : 'away from'} ${cfl.escapeHtml(lastName(f.name))} since our first broad capture`;
+      ? 'unchanged since 3+ sportsbooks had odds'
+      : `${Math.abs(mv).toFixed(1)} points ${mv > 0 ? 'toward' : 'away from'} ${cfl.escapeHtml(lastName(f.name))} since 3+ sportsbooks had odds`;
     pickHtml = `<div class="nx-pick">Market: <strong>${Math.round(meRead.prob * 100)}%</strong> ` +
       `<span class="nx-pct">${cfl.escapeHtml(M.fmtAmerican(meRead.bestAmerican))}</span> ` +
       `<span class="nx-word">best at ${cfl.escapeHtml(meRead.bestBook || 'a tracked book')}</span></div>` +
       `<div class="fin-note">${cfl.escapeHtml(bits.join(' · '))} · ${mvTxt}</div>`;
   } else {
-    pickHtml = `<div class="nx-pick muted">No sportsbook price captured on this fight yet.</div>`;
+    pickHtml = `<div class="nx-pick muted">No odds on this fight yet.</div>`;
   }
 
   // --- what is measurably different between the two corners
@@ -941,7 +941,7 @@ async function loadNextFight(f, fights) {
       (notes.length ? `<div class="nx-hd">What stands out in this matchup</div><ul class="nx-list">${notes.map(n => li(n.text)).join('')}</ul>` : '')
       + (caveats.length ? `<div class="nx-hd against">Read these with care</div><ul class="nx-list against">${caveats.map(li).join('')}</ul>` : '')
       + (notes.length ? `<div class="insight-note">${cfl.escapeHtml(window.cflInsights.MATCHUP_NOTE)}</div>` : '')
-      + `<div class="fin-note"><a href="fight.html?id=${up.id}">Open this fight in Fight Lab →</a></div>`;
+      + `<div class="fin-note"><a href="fight.html?id=${up.id}">See the full matchup →</a></div>`;
   }
 
   box.innerHTML = `

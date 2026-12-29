@@ -11,6 +11,37 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 — Plain words, simpler menu, old-model pages hidden (D-034)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- Every public page, email template and shared text was rewritten in plain
+  words. Menu: Fight Card, Compare Odds, Fight Stats, Cardio, Parlay Calculator.
+  Phones show the same five as a strip under the logo. New page:
+  `how-it-works.html`.
+- `proof.html`, `track-record.html`, `predictor.html`, `edges.html`,
+  `props.html` and `methodology.html` redirect and are not indexed. Their
+  content is still in the files.
+- **Fixed on the way:** every event page failed to load ("cfl.h2hUrl is not a
+  function") because the Compare link used a helper that no longer exists. It
+  now links to the matchup page, and a test checks for missing helpers.
+
+**To bring a hidden page back:** delete its `HIDDEN-PAGE` block, add back
+`<meta name="robots" content="index, follow">`, add it to `staticPages` in
+`build/prerender.js`, link it from `_shared.js`, and update the lists in
+`tests/plain-words.test.js`, `tests/proof-copy.test.js` and
+`tests/no-model-on-public-surfaces.test.js`.
+
+## Next action
+
+1. **CFL Owner:** look at the live site and say what still reads badly.
+2. **CFL Owner:** the two open choices from 2026-12-13 still stand: moving
+   card-night odds checks off GitHub's scheduler, and the Weekly refresh switch.
+
+---
+
 ## 2026-12-13 — UFC 335: captures by hand, and a closing-price defect fixed
 
 **From:** Claude

@@ -117,29 +117,29 @@
   // "Bout 7 of 13" — only from an official order.
   function boutLabel(ro, fightId) {
     if (!ro || ro.status !== 'official' || ro.pos[fightId] == null) return null;
-    return 'Bout ' + ro.pos[fightId] + ' of ' + ro.total;
+    return 'Fight ' + ro.pos[fightId] + ' of ' + ro.total;
   }
 
   // What the order on screen is, in words. Takes runningOrder()'s result.
   function orderInfo(ro) {
     const official = !!(ro && ro.status === 'official');
     const seen = ro && ro.observedAt ? String(ro.observedAt).slice(0, 10) : null;
-    const pending = 'CFL does not hold the official running order for this card, so the main event comes first and the rest follow in the order the bouts were announced.';
+    const pending = 'We don’t have the official fight order yet. The main event is first, then fights in the order they were announced.';
     const notes = {
-      official: 'Official running order, read from the UFCStats card' + (seen ? ' on ' + seen : '') + '.',
-      partial: 'Running order not complete: ' + (ro ? ro.missing.length : 0) + ' bout(s) were booked after CFL last read the card' +
-        (seen ? ' (' + seen + ')' : '') + ', so the main event comes first and the rest follow in the order the bouts were announced.',
+      official: 'Official fight order' + (seen ? ', checked ' + seen : '') + '.',
+      partial: 'Some fights were added after we last checked the fight order' +
+        (seen ? ' (' + seen + ')' : '') + '. The main event is first, then fights in the order they were announced.',
       none: pending,
     };
     const status = ro ? ro.status : 'none';
     return {
       official,
       status,
-      note: notes[status] + ' Start times and the main card / prelims split are not in our data yet.',
+      note: notes[status] + ' We don’t have start times or the prelims list yet.',
       noteReversed: official
-        ? 'Official running order, first bout first.' + ' Start times and the main card / prelims split are not in our data yet.'
-        : 'Reversed: main event last. Below the main event this is announcement order, not the order they will be fought.',
-      labels: official ? ['Main event first', 'First bout first'] : ['Main event first', 'Main event last'],
+        ? 'Official fight order, first fight first.' + ' We don’t have start times or the prelims list yet.'
+        : 'Reversed: main event last. The official fight order may be different.',
+      labels: official ? ['Main event first', 'First fight first'] : ['Main event first', 'Main event last'],
     };
   }
 

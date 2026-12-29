@@ -108,35 +108,27 @@
       case 'no_broad_capture':
         return {
           head: 'No movement chart yet',
-          body: 'CFL has not seen this fight priced by ' + C.MIN_COHORT_BOOKS +
-                ' different sportsbooks at once, so there is no comparable ' +
-                'market to plot. The chart appears once three books are quoting.'
+          body: 'The chart starts once ' + C.MIN_COHORT_BOOKS + ' sportsbooks have odds on this fight.'
         };
       case 'insufficient_matched_books':
         return {
           head: 'No movement chart yet',
           body: 'Only ' + cohortBooks + ' sportsbook' + (cohortBooks === 1 ? '' : 's') +
-                ' quoted both at the start of the window and now. We need ' +
-                C.MIN_COHORT_BOOKS + ' to draw a line that means the same thing ' +
-                'at both ends, and we would rather show nothing than a line ' +
-                'built on a changing set of books.'
+                ' had odds both at the start and now. We need ' +
+                C.MIN_COHORT_BOOKS + ' for a fair chart.'
         };
       case 'not_enough_history':
         return {
           head: 'Not enough history yet',
-          body: 'We have only captured this market once since three books ' +
-                'started quoting. A second capture gives the line something to move between.'
+          body: 'We have only checked these odds once so far. The chart starts after the next check.'
         };
       case 'cohort_changed_mid_series':
         return {
-          head: 'Chart withheld — the data failed its own check',
-          body: 'The sportsbooks behind this line were not identical at every ' +
-                'point (' + esc(detail || '') + '), which would make the line show a ' +
-                'step the market never made. Rather than draw it, CFL is ' +
-                'refusing it. This is a bug on our side, not a quiet market.'
+          head: 'We can’t show this chart right now',
+          body: 'Something is wrong with our numbers for this fight. That is a bug on our side.'
         };
       default:
-        return { head: 'No movement chart', body: 'No comparable market history to plot.' };
+        return { head: 'No movement chart', body: 'Not enough odds history yet.' };
     }
   };
 
@@ -247,7 +239,7 @@
         // their real weight via vector-effect, and no SVG text survives here, so
         // nothing that would distort is left inside.
         '<svg class="mc-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" ' +
-          'aria-label="Vig-free consensus probability for ' + esc(nameA) +
+          'aria-label="Chance to win based on the odds for ' + esc(nameA) +
           ' over time, from ' + esc(C.MIN_COHORT_BOOKS) + ' or more sportsbooks">' +
           grid + bookPaths +
           '<path d="' + stepPath(ps, sc) + '" fill="none" stroke="' + INK.consensus +
@@ -268,7 +260,7 @@
       // Rule 4: the cohort size is on screen, not only in a tooltip.
       '<div class="mc-foot">' +
         '<span class="mc-key"><i style="background:' + INK.consensus + '"></i>' +
-          esc(nameA) + ' — middle of ' + v.cohortBooks + ' sportsbooks</span>' +
+          esc(nameA) + ' at ' + v.cohortBooks + ' sportsbooks</span>' +
         (showBooks ? '<span class="mc-key"><i style="background:' + INK.book + '"></i>each sportsbook</span>' : '') +
         '<span class="mc-span">' + esc(fmtRange(sc.t0, sc.t1)) + '</span>' +
       '</div>';
@@ -281,7 +273,7 @@
     const d = Math.round((t1 - t0) / 86400000);
     const hrs = Math.round((t1 - t0) / 3600000);
     const span = d >= 2 ? d + ' days' : (hrs >= 2 ? hrs + ' hours' : 'under an hour');
-    return span + ' of capture';
+    return span + ' of tracking';
   }
 
   // Crosshair + tooltip. An SVG chart is interactive by default.
@@ -307,7 +299,7 @@
       tip.innerHTML = '<b>' + Math.round(p.p * 100) + '% ' + esc(nameA) + '</b>' +
         '<span>' + (100 - Math.round(p.p * 100)) + '% ' + esc(nameB) + '</span>' +
         '<span>' + esc(window.cflMarket ? cflMarket.fmtStampUtc(new Date(p.t).toISOString()) : new Date(p.t).toUTCString()) + '</span>' +
-        '<span>' + cohortBooks + ' sportsbooks, vig removed</span>';
+        '<span>' + cohortBooks + ' sportsbooks</span>';
       tip.style.display = '';
       const r = svg.getBoundingClientRect();
       tip.style.left = Math.max(0, Math.min(r.width - 150, (sc.x(p.t) / W) * r.width - 75)) + 'px';
@@ -330,9 +322,9 @@
       '<td>' + (num(r.market_p_a) === null ? '—' : (num(r.market_p_a) * 100).toFixed(1) + '%') + '</td>' +
       '<td>' + esc(r.cohort_books) + '</td></tr>'
     ).join('');
-    return '<table class="mc-table"><caption>Every captured point behind the chart. ' +
-      esc(cohortBooks) + ' sportsbooks throughout.</caption><thead><tr>' +
-      '<th>Captured (UTC)</th><th>' + esc(nameA) + '</th><th>Books</th>' +
+    return '<table class="mc-table"><caption>Every price check behind the chart. ' +
+      esc(cohortBooks) + ' sportsbooks the whole way.</caption><thead><tr>' +
+      '<th>Checked (UTC)</th><th>' + esc(nameA) + '</th><th>Sportsbooks</th>' +
       '</tr></thead><tbody>' + body + '</tbody></table>';
   };
 
@@ -422,13 +414,13 @@
     const pctB = p => (100 - Math.round(p * 100)) + '%';
     if (!ps.length) {
       return '<div class="mc-empty"><div class="mc-empty-h">No Polymarket price</div>' +
-        '<div class="mc-empty-b">CFL has not captured an open Polymarket market on this fight.</div></div>';
+        '<div class="mc-empty-b">We don’t have Polymarket odds on this fight.</div></div>';
     }
     if (ps.length === 1) {
       const p = ps[0];
       return '<div class="mc-empty"><div class="mc-empty-h">Polymarket: ' + esc(nA) + ' ' + pct(p.p) +
         ', ' + esc(nB) + ' ' + pctB(p.p) + '</div>' +
-        '<div class="mc-empty-b">One capture so far (' + esc(stamp(p.t)) + '). A line appears once there is a second one to move to.</div>' +
+        '<div class="mc-empty-b">Checked once so far (' + esc(stamp(p.t)) + '). The chart starts after the next check.</div>' +
         note + '</div>';
     }
     const W = 320, H = 120, L = 34, R = 10, T = 8, B = 10;
@@ -457,10 +449,10 @@
       '</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="' +
         esc('Polymarket price: ' + nA + ' ' + pct(first.p) + ' to ' + pct(last.p) + ', ' + nB + ' ' +
-            pctB(first.p) + ' to ' + pctB(last.p) + ', ' + ps.length + ' captures') + '">' +
+            pctB(first.p) + ' to ' + pctB(last.p) + ', ' + ps.length + ' checks') + '">' +
         grid + line(p => p, C.PM_INK.a) + line(p => 1 - p, C.PM_INK.b) +
       '</svg>' +
-      '<p class="mc-empty-b" style="margin:6px 0 0;font-size:12px">' + ps.length + ' Polymarket captures, ' +
+      '<p class="mc-empty-b" style="margin:6px 0 0;font-size:12px">' + ps.length + ' Polymarket checks, ' +
         esc(stamp(first.t)) + ' to ' + esc(stamp(last.t)) + '.</p>' +
       note + '</div>';
   };

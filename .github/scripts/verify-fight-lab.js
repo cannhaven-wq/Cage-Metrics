@@ -66,7 +66,7 @@ async function shoot(browser, id, { name, viewport, mobile }) {
   try {
     await page.waitForFunction(() => document.querySelectorAll('#flWho .who-card').length === 2 &&
       !!document.querySelector('#flForm .form-grid') && !!document.querySelector('#flLate .late-grid') &&
-      !/Loading the market/.test(document.getElementById('flMarket').textContent), null, { timeout: 45000 });
+      !/Loading the odds/.test(document.getElementById('flMarket').textContent), null, { timeout: 45000 });
   } catch (e) { rendered = false; }
   // The chart loads on its own, after the rest of the page. On 2026-10-13 its
   // series query took ~3.3 s at the database for a single fight, so wait for
@@ -74,7 +74,7 @@ async function shoot(browser, id, { name, viewport, mobile }) {
   const chartStart = Date.now();
   let chartMs = null;
   try {
-    await page.waitForFunction(() => !/Loading the history/.test(document.getElementById('flChart').textContent),
+    await page.waitForFunction(() => !/Loading the chart/.test(document.getElementById('flChart').textContent),
       null, { timeout: 20000 });
     chartMs = Date.now() - chartStart;
   } catch (e) { /* reported as chartSectionRendered: false */ }
@@ -127,8 +127,8 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       lastFiveNewestFirst: formCols.every(c => c.dates.every((d, i) => i === 0 || !(d > c.dates[i - 1]))),
       lateScoreNeverAPercent: lateValues.every(v => !/%/.test(v)),
       lateShowsSample: late.every(t => /Sample: |Not enough/.test(t)),
-      lateCaveatPresent: /not a measurement of tiredness/i.test(body),
-      marketSectionRendered: !!document.querySelector('#flMarket .corners') || /No sportsbook price captured/.test(txt(document.getElementById('flMarket')) || ''),
+      lateCaveatPresent: /mean tired, but also/i.test(body),
+      marketSectionRendered: !!document.querySelector('#flMarket .corners') || /No odds on this fight yet/.test(txt(document.getElementById('flMarket')) || ''),
       chartSectionRendered: !!document.querySelector('#flChart #mcPlot') || !!document.querySelector('#flChart .mc-empty'),
       noPickOrEdge: !/Model pick|value bet|betting edge|best bet|CFL higher|market higher|our model/i.test(body),
       noOpeningLineClaim: !/opening line|since open\b/i.test(body),
@@ -140,7 +140,7 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       explorerShowsSample: /Verified fact|Calculated by CFL|All UFC fights|Last 5/.test(txt(document.getElementById('flExplore')) || ''),
       sheetRendered: !!document.querySelector('#flSheet .sh'),
       // T-095: fight context names what is not covered; Key points renders.
-      contextRendered: /Not covered yet/.test(txt(document.getElementById('flContext')) || ''),
+      contextRendered: /We don’t cover injuries/.test(txt(document.getElementById('flContext')) || ''),
       keyPointsTab: !!document.querySelector('#flExplore [data-tab="key"]'),
       explorerSevenTabs: document.querySelectorAll('#flExplore .ws-tabs [role="tab"]').length === 7,
     };

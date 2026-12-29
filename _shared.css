@@ -279,6 +279,9 @@ nav.cfl-nav.cfl-nav-open .cfl-nav-burger span:nth-child(3) {
   letter-spacing: 0.05em;
 }
 
+/* Phone tab strip: the five main pages, always one tap away. */
+.cfl-tabs { display: none; }
+
 /* Model live-status chip — pushed to the right, before the auth slot */
 .cfl-nav-status {
   margin-left: auto;
@@ -668,6 +671,17 @@ footer.cfl-footer {
     margin: 2px 0;
   }
   .cfl-nav-tag { display: none; }
+
+  .cfl-tabs {
+    display: flex; background: var(--bg-1); border-bottom: 1px solid var(--border);
+    position: relative; z-index: 2;
+  }
+  .cfl-tabs a {
+    flex: 1 1 0; min-width: 0; text-align: center; padding: 13px 2px 11px;
+    font-size: 13.5px; font-weight: 600; color: var(--text-2);
+    text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .cfl-tabs a.active { color: #fff; border-bottom-color: var(--red); }
 
   /* Tools dropdown flattens into the drawer: hide the button, show items inline */
   .cfl-nav-menu { display: block; position: static; }
