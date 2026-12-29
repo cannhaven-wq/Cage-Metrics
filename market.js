@@ -279,7 +279,7 @@
   // If both attempts fail the caller is TOLD, so a page says the prices did not
   // load instead of "no price captured" — a dash always carries its true reason.
   M.MOVEMENT_RETRY_MS = 1200;
-  async function readMovement(build) {
+  async function readWithRetry(build) {
     let last = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       if (attempt) await new Promise(r => setTimeout(r, M.MOVEMENT_RETRY_MS));
@@ -289,7 +289,7 @@
         last = error.message;
       } catch (e) { last = e.message; }
     }
-    console.warn('[market] movement view unavailable:', last);
+    console.warn('[market] prices unavailable:', last);
     return { data: [], failed: true };
   }
 
@@ -299,7 +299,7 @@
     const sb = window.cflSupabase;
     const out = {};
     if (!sb || eventId == null) return out;
-    const res = await readMovement(() => sb
+    const res = await readWithRetry(() => sb
       .from('v_fight_market_movement')
       .select('*')
       .eq('event_id', eventId));
@@ -313,7 +313,7 @@
   M.loadFightMovement = async function (fightId, opts) {
     const sb = window.cflSupabase;
     if (!sb || fightId == null) return null;
-    const res = await readMovement(() => sb
+    const res = await readWithRetry(() => sb
       .from('v_fight_market_movement')
       .select('*')
       .eq('fight_id', fightId)
@@ -322,21 +322,40 @@
     return res.data[0] || null;
   };
 
-  // Latest quote from each sportsbook. `by` is 'event_id' or 'fight_id'.
-  // Rows come back sorted best-price-first on side A; callers that want side B
-  // order re-sort. Only covers cards inside the view's two-week window, so an
-  // older fight legitimately returns [].
+  // Latest quote from each sportsbook. `by` is 'event_id' or 'fight_id'; a
+  // fight_id may be one id or a list. Rows come back sorted best-price-first on
+  // side A; callers that want side B order re-sort.
+  //
+  // The view is ALWAYS filtered by fight, never by event. Postgres can apply a
+  // fight filter before it picks each book's latest quote; an event filter only
+  // applies after it has read every quote for every fight ever stored (about
+  // 0.6 s alone, and past the browser's 8 s limit when several pages ask at
+  // once). By fight it takes milliseconds. So an event is turned into its
+  // fight ids first.
+  //
+  // Retried once like the movement read. The returned array carries a
+  // non-enumerable `loadFailed`, so a page can say "didn't load" rather than
+  // "no prices".
   M.loadByBook = async function (by, id) {
     const sb = window.cflSupabase;
-    if (!sb || id == null) return [];
-    try {
-      const { data, error } = await sb
-        .from('v_fight_odds_latest_by_book')
-        .select('*')
-        .eq(by, id);
-      if (error) { console.warn('[market] per-book view unavailable:', error.message); return []; }
-      return (data || []).slice().sort((x, y) => (+y.american_odds_a) - (+x.american_odds_a));
-    } catch (e) { console.warn('[market] per-book view unavailable:', e.message); return []; }
+    const done = (rows, failed) => {
+      const out = rows.slice().sort((x, y) => (+y.american_odds_a) - (+x.american_odds_a));
+      Object.defineProperty(out, 'loadFailed', { value: failed, enumerable: false });
+      return out;
+    };
+    if (!sb || id == null) return done([], false);
+    let ids = Array.isArray(id) ? id : [id];
+    if (by === 'event_id') {
+      const fights = await readWithRetry(() => sb.from('fights').select('id').in('event_id', ids));
+      if (fights.failed) return done([], true);
+      ids = fights.data.map(f => f.id);
+    }
+    if (!ids.length) return done([], false);
+    const res = await readWithRetry(() => sb
+      .from('v_fight_odds_latest_by_book')
+      .select('*')
+      .in('fight_id', ids));
+    return done(res.data, res.failed);
   };
 
   // Is the card today or tomorrow? Decides the staleness bar only.

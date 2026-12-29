@@ -848,7 +848,7 @@
      about showing a price (book count, age, movement measured only across the
      books quoting at both ends, and never an "opening line") live in one file
      and cannot drift between surfaces. -->
-<script src="market.js?v=5"></script>
+<script src="market.js?v=6"></script>
 <script src="market-chart.js?v=3"></script>
 <script src="data-view.js?v=1"></script>
 <script src="fight-insights.js?v=10"></script>
@@ -1734,6 +1734,9 @@ async function hydrateFight(fid) {
         CH ? CH.load(fid) : Promise.resolve(null),
       ]);
       st.books = (all || []).filter(r => Number(r.fight_id) === fid);
+      st.booksFailed = !!(all && all.loadFailed);
+      // A failed read is not kept: opening a fight again asks again.
+      if (st.booksFailed) { _cardBooks = null; st.loading = null; }
       st.first = first || [];
       st.chart = chart;
     })();
@@ -1750,7 +1753,7 @@ function paintLazy(fid) {
   if (!a || !b) return;
   // Loaded: drop the dashed "loading" frame.
   const bEl = document.getElementById('fxbooks-' + fid);
-  if (bEl) { bEl.innerHTML = booksTableHtml(st.books, a, b); bEl.className = 'fx-done'; }
+  if (bEl) { bEl.innerHTML = booksTableHtml(st.books, a, b, st.booksFailed); bEl.className = 'fx-done'; }
   const dEl = document.getElementById('fxdet-' + fid);
   if (dEl) { dEl.innerHTML = booksDetailHtml(st.books, st.first, a, b); dEl.className = 'fx-done'; }
   const cEl = document.getElementById('fxchart-' + fid);
@@ -1819,10 +1822,12 @@ function shortAgo(ts) {
 }
 
 // The betting panel's table: each sportsbook's latest price on both corners.
-function booksTableHtml(rows, a, b) {
+function booksTableHtml(rows, a, b, loadFailed) {
   const M = MKT(), esc = cfl.escapeHtml;
   if (!rows || !rows.length) {
-    return '<div class="fx-empty">No prices from individual sportsbooks right now.</div>';
+    return '<div class="fx-empty">' + (loadFailed
+      ? 'Prices didn’t load. That’s on us. Refresh in a moment.'
+      : 'No prices from individual sportsbooks right now.') + '</div>';
   }
   const bestA = Math.max.apply(null, rows.map(r => +r.american_odds_a));
   const bestB = Math.max.apply(null, rows.map(r => +r.american_odds_b));

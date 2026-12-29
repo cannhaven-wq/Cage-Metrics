@@ -12,11 +12,12 @@ const vm = require('vm');
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'market.js'), 'utf8');
 
 function load(responses) {
-  const calls = [];
+  const calls = [], filters = [];
   const sb = {
     from(view) {
       const q = {
-        select() { return q; }, eq() { return q; }, limit() { return q; },
+        select() { return q; }, eq(c, v) { filters.push([view, c, v]); return q; },
+        in(c, v) { filters.push([view, c, v]); return q; }, limit() { return q; },
         then(res, rej) {
           calls.push(view);
           const r = responses.shift();
@@ -30,7 +31,7 @@ function load(responses) {
   const ctx = { window, console: { warn() {}, log() {} }, setTimeout, Promise, Date, Math };
   vm.runInNewContext(SRC, ctx);
   window.cflMarket.MOVEMENT_RETRY_MS = 1;
-  return { M: window.cflMarket, calls };
+  return { M: window.cflMarket, calls, filters };
 }
 
 const ROW = { fight_id: 7, event_id: 1 };
@@ -73,6 +74,43 @@ const TIMEOUT = { data: null, error: { message: 'canceling statement due to stat
   {
     const { M } = load([{ data: [ROW], error: null }]);
     assert.deepStrictEqual(await M.loadFightMovement(7), ROW, 'no opts still works');
+  }
+  // Per-book prices. An event filter on this view reads every stored quote and
+  // timed out in production (2026-12-29); a fight filter does not.
+  const BOOKS = 'v_fight_odds_latest_by_book';
+  const LOW = { fight_id: 7, american_odds_a: -120 }, HIGH = { fight_id: 7, american_odds_a: 110 };
+  {
+    const { M, filters } = load([{ data: [{ id: 7 }, { id: 8 }], error: null }, { data: [LOW, HIGH], error: null }]);
+    const out = await M.loadByBook('event_id', 1);
+    assert.strictEqual(JSON.stringify(filters), JSON.stringify([['fights', 'event_id', [1]], [BOOKS, 'fight_id', [7, 8]]]),
+      'an event is turned into fight ids; the view is never filtered by event');
+    assert.strictEqual(out[0].american_odds_a, 110, 'best price first');
+    assert.strictEqual(out.loadFailed, false);
+  }
+  {
+    const { M, filters } = load([TIMEOUT, { data: [LOW], error: null }]);
+    const out = await M.loadByBook('fight_id', 7);
+    assert.strictEqual(JSON.stringify(filters[0]), JSON.stringify([BOOKS, 'fight_id', [7]]));
+    assert.strictEqual(out.length, 1, 'one failure is retried');
+    assert.strictEqual(out.loadFailed, false);
+  }
+  {
+    const { M } = load([TIMEOUT, TIMEOUT]);
+    const out = await M.loadByBook('fight_id', [7, 8]);
+    assert.strictEqual(out.length, 0);
+    assert.strictEqual(out.loadFailed, true, 'two failures are reported, not shown as "no prices"');
+  }
+  {
+    const { M, calls } = load([TIMEOUT, TIMEOUT]);
+    const out = await M.loadByBook('event_id', 1);
+    assert.strictEqual(out.loadFailed, true, 'a failed fight list is a failure too');
+    assert.ok(!calls.includes(BOOKS));
+  }
+  {
+    const { M, calls } = load([]);
+    const out = await M.loadByBook('fight_id', []);
+    assert.strictEqual(out.loadFailed, false);
+    assert.strictEqual(calls.length, 0, 'no fights, no read');
   }
   console.log('market-load-retry: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
