@@ -894,7 +894,7 @@
      about showing a price (book count, age, movement measured only across the
      books quoting at both ends, and never an "opening line") live in one file
      and cannot drift between surfaces. -->
-<script src="market.js?v=8"></script>
+<script src="market.js?v=9"></script>
 <script src="market-chart.js?v=4"></script>
 <script src="data-view.js?v=2"></script>
 <script src="fight-insights.js?v=11"></script>
@@ -1861,10 +1861,10 @@ function booksTableHtml(rows, a, b, loadFailed) {
       ? 'Prices didn’t load. That’s on us. Refresh in a moment.'
       : 'No prices from individual sportsbooks right now.') + '</div>';
   }
-  const bestA = Math.max.apply(null, rows.map(r => +r.american_odds_a));
-  const bestB = Math.max.apply(null, rows.map(r => +r.american_odds_b));
+  const bestA = M.bestCurrent(rows).a;
+  const bestB = M.bestCurrent(rows).b;
   const body = rows.map(r => {
-    const aBest = +r.american_odds_a === bestA, bBest = +r.american_odds_b === bestB;
+    const aBest = r.is_current !== false && +r.american_odds_a === bestA, bBest = r.is_current !== false && +r.american_odds_b === bestB;
     const ts = M.freshness(r.captured_at, _fightDay);
     return '<tr>' +
       '<td class="bk">' + M.bookHtml(r.book_name) + '</td>' +
@@ -1877,7 +1877,7 @@ function booksTableHtml(rows, a, b, loadFailed) {
   const chart = DV ? '<div class="dv-c fx-bchart">' +
     '<div class="dv-key"><span class="a">' + esc(lastName(a.name)) + '</span><span class="b">' + esc(lastName(b.name)) + '</span></div>' +
     rows.map(r => {
-      const aBest = +r.american_odds_a === bestA, bBest = +r.american_odds_b === bestB;
+      const aBest = r.is_current !== false && +r.american_odds_a === bestA, bBest = r.is_current !== false && +r.american_odds_b === bestB;
       const bar = r.fair_prob_a != null ? DV.split(+r.fair_prob_a, lastName(a.name), lastName(b.name), { aria: r.book_name || 'Book' }) : '<div class="fx-bc-na">No chance shown for this sportsbook</div>';
       return '<div class="fx-bc">' +
         '<div class="fx-bc-hd"><span class="bk">' + M.bookHtml(r.book_name) + '</span>' +

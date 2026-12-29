@@ -124,6 +124,7 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js?v=rl2"></script>
+<script src="market.js?v=9"></script>
 <script src="alerts.js?v=2"></script>
 <script src="watchlist-ui.js?v=2"></script>
 <script>
@@ -246,7 +247,8 @@ async function loadAll() {
   ]);
   if (e1) console.error(e1);
   if (e2) console.error(e2);
-  renderWatchlist(wl || []);
+  // Best price from current prices only, the same rule as every other page.
+  renderWatchlist(await cflMarket.useCurrentBest(wl || []));
   renderAlerts(al || []);
 }
 

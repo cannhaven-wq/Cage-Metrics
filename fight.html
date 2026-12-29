@@ -641,7 +641,7 @@
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=8"></script>
+<script src="market.js?v=9"></script>
 <script src="market-chart.js?v=4"></script>
 <script src="fight-insights.js?v=11"></script>
 <script src="fight-lab.js?v=3"></script>
@@ -1327,11 +1327,11 @@ function renderBooks(rows, a, b) {
     document.getElementById('secBooks').hidden = true;
     return;
   }
-  const bestA = Math.max.apply(null, rows.map(r => +r.american_odds_a));
-  const bestB = Math.max.apply(null, rows.map(r => +r.american_odds_b));
+  const bestA = M.bestCurrent(rows).a;
+  const bestB = M.bestCurrent(rows).b;
   const body = rows.map(r => {
-    const aBest = +r.american_odds_a === bestA;
-    const bBest = +r.american_odds_b === bestB;
+    const aBest = r.is_current !== false && +r.american_odds_a === bestA;
+    const bBest = r.is_current !== false && +r.american_odds_b === bestB;
     const ts = M.freshness(r.captured_at, false);
     return '<tr>' +
       '<td class="bk">' + M.bookHtml(r.book_name) + '</td>' +
@@ -1347,7 +1347,7 @@ function renderBooks(rows, a, b) {
     '<thead><tr><th>Sportsbook</th><th>' + esc(lastName(a.name)) + '</th><th>' + esc(lastName(b.name)) +
     '</th><th>' + esc(lastName(a.name)) + ' chance</th><th>Checked</th></tr></thead>' +
     '<tbody>' + body + '</tbody></table></div>' +
-    '<div class="foot-note">If a sportsbook is missing, we don’t have its price for this fight. Check the sportsbook before you bet.</div>';
+    '<div class="foot-note">If a sportsbook is missing, we don’t have its price for this fight. Prices we haven’t seen for a day are listed but never marked best. Check the sportsbook before you bet.</div>';
 }
 
 // ---- matchup notes ---------------------------------------------------------

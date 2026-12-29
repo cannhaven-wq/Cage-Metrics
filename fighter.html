@@ -291,7 +291,7 @@
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=8"></script>
+<script src="market.js?v=9"></script>
 <script src="fight-insights.js?v=11"></script>
 <script src="fight-lab.js?v=3"></script>
 <script>
@@ -785,7 +785,7 @@ async function loadRead(f) {
   if (!d || !d.in_pool) {
     lead.textContent = ufcN === 0
       ? `${f.name} has no UFC fights on record. Treat every number here as a guess for now.`
-      : `${f.name} has ${ufcN} UFC fight${ufcN === 1 ? '' : 's'} on file, too few to compare with the rest of the division.`;
+      : `${f.name} has ${ufcN} UFC fight${ufcN === 1 ? '' : 's'} on file. ${ufcN < 3 ? 'That is too few to compare with the rest of the division.' : 'There is no comparison with the rest of the division right now.'}`;
     list.innerHTML = '';
     return;
   }

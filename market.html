@@ -201,7 +201,7 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
-<script src="market.js?v=8"></script>
+<script src="market.js?v=9"></script>
 <script src="data-view.js?v=2"></script>
 <script src="fight-insights.js?v=11"></script>
 <script>
@@ -442,16 +442,16 @@ function toggleBooks(btn, rows) {
       ? 'Prices didn’t load. That’s on us. Refresh in a moment.'
       : 'No prices from individual sportsbooks right now.') + '</td>';
   } else {
-    const bestA = Math.max.apply(null, books.map(r => +r.american_odds_a));
-    const bestB = Math.max.apply(null, books.map(r => +r.american_odds_b));
+    const bestA = M.bestCurrent(books).a;
+    const bestB = M.bestCurrent(books).b;
     el.innerHTML = '<td colspan="8"><table><thead><tr>' +
       '<th>Sportsbook</th><th>' + esc(lastName(row.nameA)) + '</th><th>' + esc(lastName(row.nameB)) +
       '</th><th>' + esc(lastName(row.nameA)) + ' chance</th><th>Checked</th></tr></thead><tbody>' +
       books.map(r => {
         const fa = M.freshness(r.captured_at, _fightDay);
         return '<tr><td style="color:#fff;font-weight:600">' + M.bookHtml(r.book_name) + '</td>' +
-          '<td class="px' + (+r.american_odds_a === bestA ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</td>' +
-          '<td class="px' + (+r.american_odds_b === bestB ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</td>' +
+          '<td class="px' + (r.is_current !== false && +r.american_odds_a === bestA ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</td>' +
+          '<td class="px' + (r.is_current !== false && +r.american_odds_b === bestB ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</td>' +
           '<td>' + (r.fair_prob_a != null ? (r.fair_prob_a * 100).toFixed(1) + '%' +
             (window.cflDataView ? '<span class="dv-c">' + cflDataView.split(+r.fair_prob_a, lastName(row.nameA), lastName(row.nameB), { thin: true, aria: r.book_name || 'Book' }) + '</span>' : '') : '—') + '</td>' +
           '<td' + (fa && fa.stale ? ' class="age stale"' : '') + '>' + esc(fa ? fa.when : '—') + '</td></tr>';

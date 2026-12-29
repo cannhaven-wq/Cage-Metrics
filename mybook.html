@@ -283,7 +283,7 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js?v=mybook1"></script>
-<script src="market.js?v=8"></script>
+<script src="market.js?v=9"></script>
 <script>
 (async function () {
   cfl.renderNav('mybook');
@@ -453,7 +453,7 @@
     // would silently return nothing.
     const byBook = window.cflMarket ? await window.cflMarket.loadByBook('event_id', ev.id) : [];
     const bestBySide = new Map();
-    byBook.forEach(r => {
+    byBook.filter(r => r.is_current !== false).forEach(r => {
       const put = (fid, side, am, book) => {
         if (am == null) return;
         const k = fid + ':' + side;
