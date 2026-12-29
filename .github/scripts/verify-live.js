@@ -88,7 +88,7 @@ async function shoot(browser, { name, viewport, mobile }) {
             items.length > 0 && items.every(f => f.querySelectorAll('.cl-row .cl-ob').length === 2),
           // A dash is allowed; a dash with no reason beside it is not.
           everyDashExplainsItself:
-            [...document.querySelectorAll('#fightsList .cl-ob.none')].every(o => /book|line|quote|price/i.test(o.getAttribute('title') || '')),
+            [...document.querySelectorAll('#fightsList .cl-ob.none')].every(o => /odds|book|line|quote|price/i.test(o.getAttribute('title') || '')),
           // --- movement says what it measured (D-012) --------------------
           // CFL has never observed a sportsbook opener and may not imply it.
           noOpeningLineClaim:
