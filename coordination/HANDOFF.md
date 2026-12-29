@@ -11,6 +11,31 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 (b) — Sportsbook prices load reliably
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Cause:** the pages asked `v_fight_odds_latest_by_book` for a whole event.
+  Postgres could only apply that filter after reading every quote ever stored,
+  so under load the read hit the browser's 8 second limit (four HTTP 500s on
+  2026-12-29, all this view, all `event_id=eq.7031`).
+- **Fix:** `market.js::loadByBook` now looks up the event's fights and filters
+  by fight. About 600 ms before, 17 ms after, on production. No database change.
+- It retries once, and a page whose read still fails says the prices didn't
+  load instead of "no prices" (`tests/market-load-retry.test.js`).
+- **Not a fault:** 11 of 13 fights on the 2027-01-16 card have no stored price
+  yet. The capture on 2026-12-29 listed no unmatched fights for that date.
+
+## Next action
+
+1. **CFL Owner:** nothing needed. Never filter this view by `event_id`; a view
+   rewrite that makes that filter fast too was tested read-only (same 1,149
+   rows, about 1 ms) but is an L3 change and is not needed now.
+
+---
+
 ## 2026-12-29 — Plain words, simpler menu, old-model pages hidden (D-034)
 
 **From:** Claude

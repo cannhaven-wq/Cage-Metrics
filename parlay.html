@@ -521,7 +521,7 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
-<script src="market.js?v=5"></script>
+<script src="market.js?v=6"></script>
 <script>
 cfl.renderNav('parlay');
 cfl.renderFooter();
@@ -534,6 +534,7 @@ let fightersById = {};
 // (fight_id):(fighter_id) -> { american, book } best price across books right now
 // (or BFO consensus opener as fallback when no live capture exists yet).
 let bestPriceByPick = {};
+let pricesLoadFailed = false; // a read failed, as opposed to "no prices yet"
 // Each slip leg used to carry a model block: our take as a percentage, an
 // "edge" against the price, and a BET / no-bet pill, with a selector for whose
 // model to apply. That is a betting recommendation, it is exactly what CFL
@@ -625,9 +626,11 @@ async function load() {
   Object.values(fightsByEvent).forEach(list => (list || []).forEach(f => { fightLookup[f.id] = f; }));
 
   if (allFightIds.length > 0 && window.cflMarket) {
+    // One read per card, by fight id: the ids are already here.
     const rowsByEvent = await Promise.all(
-      upcomingEvents.map(ev => window.cflMarket.loadByBook('event_id', ev.id))
+      upcomingEvents.map(ev => window.cflMarket.loadByBook('fight_id', (fightsByEvent[ev.id] || []).map(f => f.id)))
     );
+    pricesLoadFailed = rowsByEvent.some(r => r.loadFailed);
     rowsByEvent.flat().forEach(r => {
       const f = fightLookup[r.fight_id];
       if (!f) return;
@@ -649,7 +652,9 @@ async function load() {
 
 function render() {
   const area = document.getElementById('upcomingArea');
-  area.innerHTML = upcomingEvents.map(ev => {
+  const notice = pricesLoadFailed
+    ? '<div class="no-results">Some prices didn’t load. That’s on us. Refresh in a moment, or type in your own odds.</div>' : '';
+  area.innerHTML = notice + upcomingEvents.map(ev => {
     const evFights = (fightsByEvent[ev.id] || []).slice().sort((a, b) => {
       if (a.is_main_event !== b.is_main_event) return b.is_main_event ? 1 : -1;
       if (a.is_title_fight !== b.is_title_fight) return b.is_title_fight ? 1 : -1;

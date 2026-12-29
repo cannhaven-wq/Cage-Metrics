@@ -5,6 +5,11 @@ entry point to the rest of `coordination/`.
 
 Last updated: 2026-12-29
 
+**Sportsbook prices load reliably, 2026-12-29.** The per-sportsbook read
+sometimes timed out because it scanned every stored quote. The pages now ask by
+fight (about 17 ms, was 600), retry once, and say so if a load fails. No
+database change. See HANDOFF 2026-12-29 (b).
+
 **Simpler site, 2026-12-29 (D-034).** Jargon removed from every public page,
 five-item menu, and the Proof Center plus the other old-model pages hidden
 until the models come back. The engine still runs and still locks its record.

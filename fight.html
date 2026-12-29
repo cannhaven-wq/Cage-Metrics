@@ -552,7 +552,7 @@
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=5"></script>
+<script src="market.js?v=6"></script>
 <script src="market-chart.js?v=3"></script>
 <script src="fight-insights.js?v=10"></script>
 <script src="fight-lab.js?v=3"></script>
@@ -1196,6 +1196,10 @@ function renderMarket(row, a, b, event, loadFailed) {
 // ---- the per-book table ----------------------------------------------------
 function renderBooks(rows, a, b) {
   const el = document.getElementById('flBooks');
+  if (rows && rows.loadFailed) {
+    el.innerHTML = '<div class="empty">Prices didn’t load. That’s on us. Refresh in a moment.</div>';
+    return;
+  }
   if (!rows || !rows.length) {
     document.getElementById('secBooks').hidden = true;
     return;
