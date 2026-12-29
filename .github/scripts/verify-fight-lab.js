@@ -78,6 +78,9 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       null, { timeout: 20000 });
     chartMs = Date.now() - chartStart;
   } catch (e) { /* reported as chartSectionRendered: false */ }
+  try {
+    await page.waitForFunction(() => !/Loading past fights/.test(document.getElementById('flSimilar').textContent), null, { timeout: 20000 });
+  } catch (e) { /* reported as similarRendered: false */ }
   await page.waitForTimeout(300);
   const report = await page.evaluate(() => {
     const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : null;
@@ -138,6 +141,8 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       explorerRendered: document.querySelectorAll('#flExplore .ws-tabs [role="tab"]').length >= 6 &&
         document.querySelectorAll('#flExplore .ws-m').length > 0,
       explorerShowsSample: /Facts|How they compare|All UFC fights|Last 5/.test(txt(document.getElementById('flExplore')) || ''),
+      // T-112: similar past fights. A failed read must not pass as "none".
+      similarRendered: !!window.cflSimilar && !/Loading past fights|didn’t load/.test(txt(document.getElementById('flSimilar')) || 'didn’t load'),
       sheetRendered: !!document.querySelector('#flSheet .sh'),
       // T-095: fight context names what is not covered; Key points renders.
       contextRendered: /We don’t cover injuries/.test(txt(document.getElementById('flContext')) || ''),
@@ -151,6 +156,8 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       tape: tapeRows, late,
       market: txt(document.getElementById('flMarket')),
       chart: txt(document.getElementById('flChart')),
+      similar: txt(document.getElementById('flSimilar')),
+      where: txt(document.querySelector('#flOverview .wb')),
       books: [...document.querySelectorAll('#flBooks tbody tr')].map(r => txt(r)),
       checks,
     };

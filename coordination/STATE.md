@@ -15,6 +15,11 @@ sometimes timed out because it scanned every stored quote. The pages now ask by
 fight (about 17 ms, was 600), retry once, and say so if a load fails. No
 database change. See HANDOFF 2026-12-29 (b).
 
+**Similar past fights, 2026-12-29 (D-036).** The matchup page now shows past
+fights between two fighters built like today's two, how those went, earlier
+meetings, shared opponents, and which sportsbook has the best price. No
+database change, no pick. See HANDOFF 2026-12-29 (b).
+
 **Simpler site, 2026-12-29 (D-034).** Jargon removed from every public page,
 five-item menu, and the Proof Center plus the other old-model pages hidden
 until the models come back. The engine still runs and still locks its record.
