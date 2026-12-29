@@ -11,6 +11,37 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 (g) — A home page that moves (T-117, D-039)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "i dont know how to explain what i am saying but the website
+  feels dead", then "Yes, put it on the site" on the preview.
+- **Why it felt dead:** the home page only knew the next card. That card was 18
+  days off with prices on 2 of 13 fights, while a favorite had flipped on the
+  card after it.
+- **Home page:** moving price strip, up to five stories, What's new, a button per
+  upcoming card, a countdown to fight day, facts that take turns on each fight,
+  last-five bars, upsets on the last card, this day in UFC history. "Explore the
+  site" and "What we track" are gone; the menu and How it works cover them.
+- **Fight page:** "Worth knowing" facts, flags behind the names, last-five bars.
+- **How it stays fresh:** `alive.js` reads live data. `home-extras.json` holds the
+  two parts that look back and is rebuilt by `prerender.yml` every six hours.
+- **Bug fixed on the way:** the odds chart read a view that took 39 seconds on a
+  fight checked 54 times. The browser stops at 8, so busy fights said "not
+  enough history". The page now works the same line out from the raw prices in
+  about a second.
+- No database change, no pick, no colour change.
+
+## Next action
+
+1. **CFL Owner:** open it on a phone over a few days and say if it still feels
+   dead, and which part to drop.
+
+---
+
 ## 2026-12-29 (f) — New navigation (T-116, D-038)
 
 **From:** Claude

@@ -61,6 +61,7 @@
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared.css?v=rl6">
+<link rel="stylesheet" href="alive.css?v=1">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -610,11 +611,70 @@
   #home .tool { display: block; padding: 11px 12px; }
   #home .tool-ic { display: none; }
 }
+/* ===== The card as fight cards (D-039) =====
+   Main event across the top like a poster, the rest as boxes: a name per
+   line, the last five fights as bars, a price when there is one. */
+#home .al-dates { display: flex; gap: 8px; overflow-x: auto; margin: 4px 0 12px; padding: 2px; scrollbar-width: none; }
+#home .al-dates[hidden] { display: none; }
+#home .al-dates button { flex: none; text-align: left; min-height: 52px; padding: 7px 14px; border-radius: 10px; background: var(--bg-1); border: 1px solid var(--line-2); color: var(--text-2); font: 500 13px/1.25 var(--font-body); cursor: pointer; }
+#home .al-dates b { display: block; font: 700 16px var(--font-display); color: #fff; white-space: nowrap; }
+#home .al-dates button:hover { border-color: var(--red); }
+#home .al-dates [aria-pressed="true"] { background: var(--red-btn); border-color: var(--red-btn); color: #fff; }
+#home .card-top .card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
+#home .card-head > * { grid-column: 1; }
+#home .card-head .al-clock { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+#home .cl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 8px; }
+#home .cl-item { display: flex; flex-direction: column; border-color: var(--line-2); border-radius: 12px; }
+#home .cl-item:hover { border-color: var(--red); }
+#home .cl-item .cl-row { position: relative; flex: 1; }
+#home .cl-row .cfl-star { position: absolute; top: 2px; right: 4px; margin: 0; z-index: 1; }
+#home .cl-no, #home .cl-chev, #home .cl-ob.none, #home .cl-item.is-main .cl-no, #home .cl-item.is-main .cl-chev { display: none; }
+#home .cl-item:not(.is-main) .cl-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lbl lbl" "a oa" "b ob" "note note"; gap: 6px 10px; align-content: start; padding: 9px 13px 11px; }
+#home .cl-item:not(.is-main) .vs { display: none; }
+#home .cl-item .cl-lbl { padding-right: 40px; }
+#home .cl-item:not(.is-main) .cl-flag { width: 26px; height: 18px; }
+#home .cl-item:not(.is-main) .cl-c { gap: 9px; }
+#home .cl-item:not(.is-main) .cl-nm { flex: 1; gap: 7px; }
+#home .cl-item:not(.is-main) .cl-nm .rc { display: inline; }
+#home .cl-item:not(.is-main) .cl-ob { height: 26px; min-width: 56px; padding: 0 6px; }
+#home .cl-item:not(.is-main) .cl-ob b { font-size: 16px; }
+#home .cl-note { border-top: 1px solid var(--line-2); padding-top: 7px; margin-top: 2px; font-size: 15px; color: var(--text); align-content: flex-start; }
+#home .cl-item:not(.is-main) .cl-note { min-height: 48px; }
+#home .cl-note .al-hk { flex: 1 1 100%; }
+#home .cl-item.is-main { grid-column: 1 / -1; border-color: rgba(255,77,61,.4); }
+#home .cl-item.is-main .cl-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr); grid-template-areas: "lbl lbl lbl lbl lbl" "a oa vs ob b" "note note note note note"; gap: 8px 16px; padding: 12px 18px 14px; }
+#home .cl-item.is-main .cl-c { gap: 14px; }
+#home .cl-item.is-main .cl-nm .ln { font-size: 34px; }
+#home .cl-item.is-main .cl-ob { min-width: 84px; }
+#home .cl-item.is-main .cl-note { justify-content: center; text-align: center; padding-top: 8px; }
+#home .cl-item.is-main .cl-wash { opacity: .2; }
+#home .cl-split { padding: 0 13px 10px; }
+@media (max-width: 900px) {
+  #home .al-dates { margin: 4px -16px 10px; padding: 2px 16px; }
+  #home .card-top .card-head { grid-template-columns: minmax(0, 1fr); }
+  #home .card-head .al-clock { grid-column: 1; grid-row: auto; margin-top: 8px; }
+  #home .cl-item.is-main .cl-toggle { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "lbl lbl lbl" "a vs b" "oa . ob" "note note note"; gap: 8px 8px; padding: 11px 14px 13px; }
+  #home .cl-item.is-main .cl-toggle .vs { display: block; font-size: 15px; }
+  #home .cl-item.is-main .cl-c { flex-direction: column; align-items: flex-start; gap: 6px; }
+  #home .cl-item.is-main .cl-c.b { flex-direction: column; align-items: flex-end; text-align: right; }
+  #home .cl-item.is-main .cl-c .cl-flag { width: 38px; height: 26px; }
+  #home .cl-item.is-main .cl-nm, #home .cl-item.is-main .cl-c.b .cl-nm { flex-direction: column; gap: 0; align-items: inherit; }
+  #home .cl-item.is-main .cl-nm .nm { flex-shrink: 1; }
+  #home .cl-item.is-main .cl-nm .ln { font-size: clamp(19px, 5.8vw, 32px); letter-spacing: 0; overflow-wrap: anywhere; }
+  #home .cl-item.is-main .cl-nm .rc { font-size: 14px; color: var(--text-2); }
+  #home .cl-item.is-main .cl-ob { height: 34px; min-width: 76px; justify-self: start; }
+  #home .cl-item.is-main .cl-ob.ob { justify-self: end; }
+  #home .cl-item.is-main .cl-ob b { font-size: 19px; }
+  #home .cl-item:not(.is-main) .cl-nm .nm { font-size: 17px; }
+  #home .cl-item:not(.is-main) .cl-nm .rc { font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
 
 <nav class="cfl-nav"></nav>
+<!-- Every fight with a price, sliding past (alive.js). -->
+<div class="al-tape" id="alTape" aria-label="Latest odds"></div>
 
 <!-- Beta premium banner — logged-out only, dismissible. -->
 <div class="beta-banner" id="betaBanner">
@@ -628,8 +688,16 @@
 
 <main id="home">
 
-  <!-- 1 · THE CARD — the next UFC card as a compact list, first thing on the page. -->
+  <!-- 0 · WHAT CHANGED — stories and dated news from every upcoming card
+       (alive.js, D-039). Each one is left out when there is nothing behind it. -->
+  <div class="al-top">
+    <section class="al-st" id="alStories" aria-label="Top stories"></section>
+    <section class="al-box" id="alNew"><h2>What’s new</h2></section>
+  </div>
+
+  <!-- 1 · THE CARD — the next UFC card as a compact list, for whichever date is picked. -->
   <section class="section" id="next">
+    <div class="al-dates" id="cardDates" role="group" aria-label="Pick a card" hidden></div>
     <div class="card-top">
       <div class="card-head" id="cardHead">
         <div class="eyebrow-live"><span class="dot"></span> Loading…</div>
@@ -687,46 +755,16 @@
     </aside>
   </section>
 
-  <!-- 3 · EXPLORE — one line per page, same names as the menu. -->
-  <section class="section">
-    <div class="sec-head"><div><h2>Explore the site</h2></div></div>
-    <div class="tools">
-      <a class="tool" href="market.html">
-        <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div>
-        <h3>Odds</h3><p>Every sportsbook’s price on every fight, side by side.</p><span class="go">Compare odds →</span>
-      </a>
-      <a class="tool" href="stats.html">
-        <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M6 20v-6"/><path d="M12 20V4"/><path d="M18 20v-9"/></svg></div>
-        <h3>Stats</h3><p>Does reach matter? Does age? See which stats really help and which don’t.</p><span class="go">See the stats →</span>
-      </a>
-      <a class="tool" href="cardio.html">
-        <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <h3>Who slows down late</h3><p>Who keeps their pace late in fights, and who slows down.</p><span class="go">See who →</span>
-      </a>
-      <a class="tool" href="parlay.html">
-        <div class="tool-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
-        <h3>Parlay</h3><p>See what your parlay pays and how likely it is to hit.</p><span class="go">Build a parlay →</span>
-      </a>
-    </div>
-  </section>
+  <!-- 3 · LOOKING BACK — from home-extras.json, rebuilt by prerender.yml. -->
+  <div class="al-pair" hidden>
+    <section class="al-box" id="alLast" hidden></section>
+    <section class="al-box" id="alDay" hidden></section>
+  </div>
 
   <!-- 4 · RECENT CARDS — filled in by loadPastEvents. -->
   <section class="section" id="track" hidden>
     <div class="sec-head"><div><h2>Recent cards</h2></div></div>
     <div class="past-events-grid" id="pastEventsGrid" hidden></div>
-  </section>
-
-  <!-- 5 · WHAT THE DATABASE HOLDS — counts, not claims. -->
-  <section class="section">
-    <div class="sec-head"><div><h2>What we track</h2></div></div>
-    <div class="trust">
-      <div class="trust-grid">
-        <div class="trust-item"><div class="n" id="tileBooks">—</div><div class="l">sportsbooks with odds on this card</div></div>
-        <div class="trust-item"><div class="n" id="tileCaptures">—</div><div class="l">price checks on this card so far</div></div>
-        <div class="trust-item"><div class="n" id="tileFights">8,992</div><div class="l">past UFC fights on file</div></div>
-      </div>
-      <div class="trust-foot">Odds come from The Odds API. Fight stats come from UFCStats. <a href="how-it-works.html">How this site works →</a></div>
-    </div>
   </section>
 
 </main>
@@ -745,11 +783,13 @@
      about showing a price (book count, age, movement measured only across the
      books quoting at both ends, and never an "opening line") live in one file
      and cannot drift between surfaces. -->
-<script src="market.js?v=9"></script>
+<script src="market.js?v=10"></script>
 <script src="data-view.js?v=2"></script>
+<script src="market-chart.js?v=5"></script>
 <script src="fight-insights.js?v=11"></script>
 <script src="alerts.js?v=2"></script>
 <script src="watchlist-ui.js?v=2"></script>
+<script src="alive.js?v=1"></script>
 <script>
 cfl.renderNav('home');
 cfl.renderFooter();
@@ -778,20 +818,9 @@ cfl.track('card_lab_view');
 // updates, and still lives on the Proof Center where it can be read with its
 // caveats attached. Here the rail reports the card in front of you — how many
 // books are quoting it, how much of it is priced, what has moved.
-async function loadHomepageStats() {
-  await Promise.all([loadDatabaseTiles(), loadPastEvents()]);
-}
-
-// Counts, not claims. The only fixed figure on the homepage is the size of the
-// fight database, and it is read live rather than typed into the markup.
-async function loadDatabaseTiles() {
-  try {
-    const sb = window.cflSupabase;
-    const { count } = await sb.from('fights').select('id', { count: 'exact', head: true });
-    const tf = document.getElementById('tileFights');
-    if (tf && count) tf.textContent = count.toLocaleString();
-  } catch (err) { console.warn('[home] database tiles failed', err); }
-}
+// The last main events, kept for the "What's new" list.
+let _lastMains = [];
+async function loadHomepageStats() { await loadPastEvents(); }
 
 // --------------------------------------------------------------------------
 // Market formatting is NOT defined here. Card Lab, Fight Lab and Market Lab
@@ -834,10 +863,15 @@ async function loadPastEvents() {
   try {
     const { data: mains } = await sb
       .from('fights')
-      .select('event_id, fighter_a_name, fighter_b_name, fighter_a_id, fighter_b_id, winner_id, method, end_round')
+      .select('id, end_time, event_id, fighter_a_name, fighter_b_name, fighter_a_id, fighter_b_id, winner_id, method, end_round')
       .in('event_id', eventIds)
       .eq('is_main_event', true);
     (mains || []).forEach(f => { mainByEvent[f.event_id] = f; });
+    _lastMains = events.map(e => ({ e, f: mainByEvent[e.id] })).filter(x => x.f && x.f.winner_id).map(({ e, f }) => {
+      const wa = f.winner_id === f.fighter_a_id, last = n => window.cflAlive ? cflAlive.last(n) : n;
+      return { id: f.id, date: e.event_date, winner: last(wa ? f.fighter_a_name : f.fighter_b_name), loser: last(wa ? f.fighter_b_name : f.fighter_a_name),
+        method: f.method, round: f.end_round, time: f.end_time, href: cfl.fightUrl(f.id) };
+    });
   } catch (err) {
     console.warn('[home] main-event fetch failed', err);
   }
@@ -871,7 +905,7 @@ async function loadPastEvents() {
   if (sec) sec.hidden = false;
 }
 
-loadHomepageStats().catch(err => {
+const _statsReady = loadHomepageStats().catch(err => {
   console.warn('[home] homepage stats load failed', err);
 });
 setTimeout(() => {
@@ -891,6 +925,7 @@ setTimeout(() => {
 // nothing else. The legacy pipeline still runs and still writes to
 // model_predictions — see track-record.html for the disclosed archive.
 const HP_VISIBLE_MODELS = [];   // retained: nothing model-shaped reaches the UI
+let _facts = {}, _hist = null;   // alive.js: facts per fight, past fights per fighter
 let _marketMap  = null;   // fight_id -> v_fight_market_movement row
 let _marketLoadFailed = false; // the read failed, as opposed to "no prices yet"
 let _cardState  = null;   // { fights, fighterMap, eventId, event }
@@ -951,8 +986,50 @@ async function load() {
   }
   if (!event) { showCardError('No events found in the database.'); return; }
 
+  // Back from a fight: the card they were on, not always the next one.
+  const kept = cameBack() && keptCard();
+  if (kept && kept.id !== event.id && kept.event_date >= todayStr) { event = kept; phase = 'upcoming'; }
+
+  _firstPhase = { id: event.id, phase };
   renderCardHead(event, phase);
   await loadFights(event);
+}
+
+// ---- pick a card: one button per upcoming date
+const CARD_KEY = 'cfl_card_event';
+let _firstPhase = null;
+function keptCard() { try { return JSON.parse(sessionStorage.getItem(CARD_KEY) || 'null'); } catch (e) { return null; } }
+function cameBack() {
+  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  return !!(nav && nav.type === 'back_forward') || /\/fight\.html/.test(document.referrer);
+}
+function renderDates(events) {
+  const el = document.getElementById('cardDates');
+  if (!el || events.length < 2) return;
+  const when = d => { const n = cfl.daysUntil(d); return n > 1 ? 'In ' + n + ' days' : n === 1 ? 'Tomorrow' : n === 0 ? 'Today' : 'Last night'; };
+  el.innerHTML = events.map(e => '<button type="button" data-ev="' + e.id + '"><b>' + cfl.escapeHtml(cfl.formatDateShort(e.event_date)) +
+    (e.location ? ', ' + cfl.escapeHtml(e.location.split(',')[0]) : '') + '</b><span>' + when(e.event_date) + '</span></button>').join('');
+  el.hidden = false;
+  paintDates();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const ev = events.find(x => String(x.id) === b.dataset.ev);
+    if (!ev || (__currentEvent && __currentEvent.id === ev.id)) return;
+    try { sessionStorage.setItem(CARD_KEY, JSON.stringify(ev)); } catch (err) {}
+    clearSearch();
+    renderCardHead(ev, _firstPhase && _firstPhase.id === ev.id ? _firstPhase.phase : 'upcoming');
+    loadFights(ev).catch(() => showCardError("Couldn't load that card. Try refreshing."));
+  });
+}
+function paintDates() {
+  document.querySelectorAll('#cardDates button').forEach(b => {
+    const on = !!__currentEvent && b.dataset.ev === String(__currentEvent.id);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+function clearSearch() {
+  _hpQuery = '';
+  const q = document.getElementById('cardSearch'); if (q) q.value = '';
 }
 
 // The hero is the card. Once we know which event is next, the headline, the
@@ -980,10 +1057,14 @@ function renderCardHead(event, phase) {
     <h1>${cfl.escapeHtml(event.name)}</h1>
     <div class="meta ch-when">${cfl.escapeHtml(cfl.formatDate(event.event_date))}<span class="sep">|</span>${cfl.escapeHtml(event.location || 'Location TBD')}</div>
     <div class="meta odds-status" id="oddsStatus"></div>
+    <div class="al-clock" id="cardClock" role="timer" aria-label="Time until fight day"></div>
   `;
+  if (window.cflAlive) cflAlive.countdown(document.getElementById('cardClock'), event.event_date);
 }
 
+let _loadSeq = 0;   // a newer tap on another date wins over a slower earlier one
 async function loadFights(event) {
+  const seq = ++_loadSeq, stale = () => seq !== _loadSeq;
   const list = document.getElementById('fightsList');
   // Skeleton loaders — never leave raw "Loading…" text as the main UI.
   list.innerHTML = Array.from({ length: 4 }).map(() =>
@@ -997,6 +1078,7 @@ async function loadFights(event) {
   const { data: fightsRaw, error } = await sb
     .from('fights').select('*')
     .eq('event_id', event.id);
+  if (stale()) return;
   if (error) { list.innerHTML = '<div class="load-err">Couldn\'t load the card. Try refreshing.</div>'; return; }
   // True card order + dead-booking cleanup (stale is_main_event flags,
   // superseded opponent changes) — see cfl.orderCard in _shared.js.
@@ -1013,6 +1095,7 @@ async function loadFights(event) {
     .from('fighters')
     .select('id, name, nickname, age, dob, height_in, reach_in, stance, wins, losses, draws, slpm, str_acc, sapm, str_def, td_avg, td_acc, td_def, sub_avg, country, country_code, updated_at')
     .in('id', Array.from(fighterIds));
+  if (stale()) return;
   if (fErr) { list.innerHTML = '<div class="load-err">Couldn\'t load fighter details. Try refreshing.</div>'; return; }
   // UFC record from v_fighter_ufc_record, never fighters.ufc_* (T-084).
   await cflUfcRecord.attach(sb, fighters);
@@ -1023,6 +1106,7 @@ async function loadFights(event) {
   fighters.forEach(f => { fighterMap[f.id] = f; });
 
   const market = MKT() ? await MKT().loadCardMovement(event.id) : {};
+  if (stale()) return;
   _marketMap = market || {};
   _marketLoadFailed = !!(market && market.loadFailed);
 
@@ -1030,6 +1114,7 @@ async function loadFights(event) {
   // card (card-research.js). null until then; the page says so.
   const roRows = window.cflCard ? await cflCard.loadRunningOrder(sb, event.id) : null;
   const ro = window.cflCard ? cflCard.runningOrder(fights, roRows) : null;
+  if (stale()) return;
   _cardState = { fights, fighterMap, eventId: event.id, event, allBookings: fightsRaw || [], ro };
 
   // Which fights this visitor has starred, before the first paint, so a starred
@@ -1037,6 +1122,7 @@ async function loadFights(event) {
   // hollow stars, which is correct: the control is offered to everybody and the
   // account wall is explained on tap rather than by hiding the button.
   if (window.cflWatchlist) { try { await cflWatchlist.loadStarred(); } catch (e) {} }
+  if (stale()) return;
 
   renderCards();
   renderOddsStatus();
@@ -1059,9 +1145,8 @@ function restorePlace() {
   _placed = true;
   let y = 0;
   try { y = Number(sessionStorage.getItem(PLACE_KEY)) || 0; } catch (e) {}
-  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  const back = nav && nav.type === 'back_forward';
-  if (y && (back || /\/fight\.html/.test(document.referrer))) window.scrollTo({ top: y, behavior: 'instant' });
+  // 'back_forward', or a link home from a fight page.
+  if (y && cameBack()) window.scrollTo({ top: y, behavior: 'instant' });
 }
 
 // One line under the card list naming where the data came from. Third-party
@@ -1204,7 +1289,11 @@ function buildFightCard(fight, idx, fmap, eventId, event) {
   // One plain line under the names: the clearest physical difference, then
   // anything unusual about the bout. A fact each time, never a lean.
   const fact = window.cflCard && cflCard.cardFact ? cflCard.cardFact(a, b, lastName) : '';
-  const note = (fact ? '<span class="cl-fact">' + esc(fact) + '</span>' : '') + badges.join('');
+  // Once their past fights are in, the richer facts take its place and rotate.
+  const facts = _facts[fight.id] || [];
+  const factHtml = facts.length ? '<span class="al-hk" data-id="' + fight.id + '" data-k="0">' + cflAlive.factHtml(facts[0]) + '</span>'
+    : (fact ? '<span class="cl-fact">' + esc(fact) + '</span>' : '');
+  const note = factHtml + badges.join('');
 
   // The star. Drawn for everybody — a signed-out visitor who taps it is told
   // that a watchlist needs an account. It sits outside the link: a button
@@ -1228,7 +1317,8 @@ function buildFightCard(fight, idx, fmap, eventId, event) {
     return '<span class="cl-ob none o' + side + '" title="' + esc(r ? 'No price for ' + f.name : 'No odds on this fight yet') + '"><b>—</b></span>';
   };
   const corner = (f, side) => '<span class="cl-c ' + side + '">' + miniFlag(f) +
-    '<span class="cl-nm">' + rowName(f) + '<span class="rc">' + esc(rowRecord(f)) + '</span></span></span>';
+    '<span class="cl-nm">' + rowName(f) + '<span class="rc">' + esc(rowRecord(f)) + '</span></span>' +
+    (_hist && window.cflAlive ? cflAlive.formBars(_hist[f.id]) : '') + '</span>';
   const wc = fight.weight_class || 'Bout';
   const label = (fight.is_main_event ? 'Main event · ' : (fight.is_title_fight ? 'Title fight · ' : '')) + wc + (bout ? ' · ' + bout : '');
   // The main event's row carries both flags as a faded wash, like the tape.
@@ -1340,25 +1430,18 @@ function renderHeroGlance(event) {
   }
 
   const priced = rows.filter(r => r.read);
-  let latest = null, booksMin = null, booksMax = null, captures = 0;
+  let latest = null, booksMin = null, booksMax = null;
   priced.forEach(r => {
     const t = r.read.lastUpdated ? new Date(r.read.lastUpdated).getTime() : NaN;
     if (!isNaN(t) && (latest == null || t > latest)) latest = t;
     const n = r.read.bookCount;
     if (n != null) { booksMin = booksMin == null ? n : Math.min(booksMin, n); booksMax = booksMax == null ? n : Math.max(booksMax, n); }
-    if (r.read.captureCount != null) captures = Math.max(captures, r.read.captureCount);
   });
   const fresh = latest != null ? M.freshness(new Date(latest).toISOString(), _fightDay) : null;
   const booksTxt = booksMin == null ? '' : (booksMin === booksMax ? `${booksMin} sportsbook${booksMin === 1 ? '' : 's'} each` : `${booksMin}–${booksMax} sportsbooks`);
 
   const moved = priced.filter(r => r.read.moveSinceBaseline != null && Math.abs(r.read.moveSinceBaseline) >= MOVE_BADGE_PTS);
   const split = priced.filter(r => r.read.spreadPts != null && r.read.spreadPts >= SPREAD_BADGE_PTS);
-
-  // Mirror the counts into the "What's behind it" tiles so the homepage never
-  // shows two numbers for one thing.
-  const setTile = (id, v) => { const n = document.getElementById(id); if (n) n.textContent = v; };
-  if (booksMax != null) setTile('tileBooks', String(booksMax));
-  if (captures) setTile('tileCaptures', captures.toLocaleString());
 
   const cells = [
     { t: 'Fights', n: String(rows.length), s: 'on the card' },
@@ -1455,7 +1538,7 @@ let __currentTier = null;
 
 (function patchLoadFights() {
   const _orig = loadFights;
-  loadFights = async function (event) { __currentEvent = event; return _orig(event); };
+  loadFights = async function (event) { __currentEvent = event; paintDates(); return _orig(event); };
 })();
 
 if (window.cflAuth) {
@@ -1488,6 +1571,18 @@ else updateBetaBanner();
 // One delegated listener for every star on the card, bound once. Re-rendering
 // the card does not need re-binding.
 if (window.cflWatchlist) cflWatchlist.bindStars(document);
+
+// The moving parts load on their own, after the card's own reads are on
+// their way, and each is allowed to fail on its own.
+if (window.cflAlive) {
+  cflAlive.mountTape();
+  cflAlive.mountHome({
+    results: _statsReady.then(() => _lastMains.slice(0, 2)),
+    onEvents: renderDates,
+    onFacts: (facts, people) => { _facts = facts; _hist = people.hist; renderCards(); },
+  }).catch(err => console.warn('[home] stories failed', err));
+  cflAlive.rotateFacts('#fightsList .al-hk', () => _facts);
+}
 
 load().catch(err => {
   console.warn('[home] next-event load failed', err);

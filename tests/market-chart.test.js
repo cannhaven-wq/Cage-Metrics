@@ -339,6 +339,20 @@ t('Polymarket: never feeds a sportsbook number', () => {
 });
 
 // ------------------------------------------------------------------ report
+// The browser works the line out itself since D-039, because the view that did
+// it took 39 seconds on this very fight. Both ways must give the same line.
+t('the line worked out in the browser is the one the database gives', () => {
+  const x = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'chart-74884.json'), 'utf8'));
+  const rows = x.books.map(b => ({ book_id: b[0], at: b[1], fair_a: b[2], in_cohort: b[3] }));
+  const got = CH.seriesFromBooks(rows, x.window_start);
+  ok(got.length === x.points, 'points: ' + got.length);
+  ok(got.every(g => g.cohort_books === x.cohort), 'the sportsbooks changed along the line');
+  const steps = got.filter((g, i) => !i || Math.abs(g.market_p_a - got[i - 1].market_p_a) > 1e-9);
+  ok(steps.length === x.line.length, 'steps: ' + steps.length);
+  steps.forEach((g, i) => ok(g.at === x.line[i][0] && Math.abs(g.market_p_a - x.line[i][1]) < 1e-9, 'step ' + i + ': ' + JSON.stringify(g)));
+  ok(!/\.eq\('in_cohort'/.test(fs.readFileSync(path.join(__dirname, '..', 'market-chart.js'), 'utf8')), 'filtering on in_cohort takes 30 seconds');
+});
+
 if (failures.length) {
   console.log(`\n  ${passed} passed, ${failures.length} FAILED\n`);
   failures.forEach(f => console.log(`  ✗ ${f}\n`));

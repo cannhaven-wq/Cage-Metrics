@@ -35,6 +35,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared.css?v=rl6">
+<link rel="stylesheet" href="alive.css?v=1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -77,6 +78,9 @@
 }
 
 #fl .fl-head { padding: 14px 0 22px; border-bottom: 1px solid var(--line); }
+#fl .fl-head { position: relative; isolation: isolate; overflow: hidden; }
+#fl .fl-bars { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 5px 0 1px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+#fl .fl-bars span { display: inline-flex; align-items: center; gap: 7px; }
 #fl .fl-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 #fl h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4vw, 46px); line-height: 1.05; color: #fff; margin: 8px 0 6px; }
 #fl .fl-sub { font-size: 13px; color: var(--text-3); }
@@ -528,6 +532,7 @@
 <body>
 
 <nav class="cfl-nav"></nav>
+<div class="al-tape" id="alTape" aria-label="Latest odds"></div>
 <div class="lab-bg" aria-hidden="true"><div class="grid"></div><div class="scan"></div></div>
 
 <main id="fl">
@@ -553,6 +558,13 @@
     <section class="sec" id="secBet">
       <h2>Where to bet</h2>
       <div id="flWhere"><div class="empty">Loading the odds…</div></div>
+    </section>
+
+    <!-- Facts from their past fights (alive.js). Moves to the top of Compare
+         when there are no odds, because that is the tab that opens then. -->
+    <section class="sec" id="secKnow" hidden>
+      <h2>Worth knowing</h2>
+      <div id="flKnow"></div>
     </section>
 
     <section class="sec" id="secBooks">
@@ -659,8 +671,8 @@
 <script src="_shared.js?v=rl9"></script>
 <script src="_auth.js?v=2"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=9"></script>
-<script src="market-chart.js?v=4"></script>
+<script src="market.js?v=10"></script>
+<script src="market-chart.js?v=5"></script>
 <script src="fight-insights.js?v=11"></script>
 <script src="fight-lab.js?v=3"></script>
 <script src="card-research.js?v=4"></script>
@@ -670,6 +682,7 @@
 <script src="similar-fights.js?v=1"></script>
 <script src="alerts.js?v=2"></script>
 <script src="watchlist-ui.js?v=2"></script>
+<script src="alive.js?v=1"></script>
 <script>
 cfl.renderNav('fight');
 cfl.renderFooter();
@@ -900,6 +913,8 @@ async function renderChart(fightId, a, b) {
 // Every one of these is allowed to fail on its own — a missing market panel
 // is a missing panel, not a broken page.
 // ---------------------------------------------------------------------------
+if (window.cflAlive) cflAlive.mountTape();
+
 async function load() {
   const sb = window.cflSupabase;
   const fightId = qparam('id');
@@ -966,6 +981,7 @@ async function load() {
   renderCardNav(fight, event).catch(err => console.warn('[fight-lab] card list failed', err));
 
   renderHead(fight, event, a, b);
+  renderKnow(fight, event, a, b, form, noOdds);
   renderWhere({ event, fight, a, b, mvt, mvtFailed, books });
   renderMarket(mvt, a, b, event, mvtFailed);
   renderBooks(books, a, b);
@@ -1320,6 +1336,27 @@ function renderHead(fight, event, a, b) {
   document.getElementById('flSub').innerHTML = event
     ? '<a href="' + cfl.eventUrl(event.id) + '">' + esc(event.name) + '</a> · ' + esc(cfl.formatDate(event.event_date))
     : '';
+}
+
+// Facts, the flags behind the names and the last-five bars. A finished fight
+// is described as it stood on the night, so its own result is never in it.
+function renderKnow(fight, event, a, b, form, noOdds) {
+  const AL = window.cflAlive, sec = document.getElementById('secKnow');
+  if (!AL) return;
+  document.querySelector('.fl-head').insertAdjacentHTML('afterbegin', AL.wash(a, b));
+  if (!form.ok || a.id == null || b.id == null) return;
+  const today = localToday(), asOf = event && event.event_date < today ? event.event_date : today;
+  const evs = {}; form.events.forEach(e => { evs[e.id] = e; });
+  const hist = AL.history(form.fights.map(f => Object.assign({}, f, { events: evs[f.event_id] })), [a.id, b.id], asOf);
+  document.getElementById('flTitle').insertAdjacentHTML('afterend', '<div class="fl-bars">' +
+    [a, b].map(f => AL.formBars(hist[f.id]) ? '<span>' + esc(lastName(f.name)) + ' ' + AL.formBars(hist[f.id]) + '</span>' : '').join('') + '</div>');
+  // The record on file is today's, so "unbeaten" is only said of a fight to come.
+  const past = asOf !== today, now = f => past ? Object.assign({}, f, { wins: null, losses: null }) : f;
+  const facts = AL.facts(now(a), now(b), hist[a.id], hist[b.id], asOf);
+  if (!facts.length) return;
+  document.getElementById('flKnow').innerHTML = facts.map(f => '<div class="al-know">' + AL.factHtml(f) + '</div>').join('');
+  if (noOdds) document.querySelector('[data-pane="compare"]').prepend(sec);
+  sec.hidden = false;
 }
 
 // ---- the market panel ------------------------------------------------------

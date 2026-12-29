@@ -15,7 +15,7 @@ const PAGES = ['index.html', 'market.html', 'fight.html', 'event.html', 'fighter
   'confirm.html', 'contact.html', 'login.html'];
 const SCRIPTS = ['_shared.js', 'market.js', 'market-chart.js', 'fight-insights.js', 'fight-lab.js',
   'card-research.js', 'fight-overview.js', 'similar-fights.js', 'fight-workspace.js', 'fight-workspace-ui.js',
-  'alerts.js', 'watchlist-ui.js', 'data-view.js'];
+  'alerts.js', 'watchlist-ui.js', 'data-view.js', 'alive.js'];
 const TEMPLATES = ['build/templates.js', 'build/preview-templates.js',
   'build/event-preview-templates.js', 'build/send-digest.js', 'build/send-alerts.js'];
 // Kept in the repo, not reachable by a visitor.

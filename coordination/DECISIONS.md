@@ -2270,3 +2270,25 @@ the problem. A fight used to be spread over three places. Now it has one page.
 - **A fight:** one tap from the card, four tabs, Next and Prev.
 - **Replaces:** fights opening in place on the homepage (T-098) and the
   five-link menu in D-034. The plain-words rule in D-034 still holds.
+
+## D-039 — The home page shows what changed, on every card
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner, tapping "Yes, put it on the site" after using the preview |
+| task | T-117 |
+| level | L2 |
+| reversible | yes, revert the pull request; no data change |
+
+**Plain version.** The owner said the site felt dead. The home page now opens
+with what changed lately on any upcoming card, and parts of it move.
+
+- **A story or news line needs real data behind it.** With none, it is left out.
+- **"Today" is only said of today.** The countdown runs to fight day, because we
+  do not hold start times.
+- **Facts describe a fighter's past. They never lean.** No pick, no CFL number.
+- **One pause button stops everything,** and phones set to reduce motion start
+  still.
+- **Replaces:** the "Explore the site" and "What we track" sections, and the
+  one-column fight list.

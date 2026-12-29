@@ -5,6 +5,12 @@ entry point to the rest of `coordination/`.
 
 Last updated: 2026-12-29
 
+**A home page that moves, 2026-12-29 (D-039).** A price strip, swipeable
+stories, a dated "What's new" list, all upcoming cards one tap away, facts and
+last-five bars on every fight, upsets on the last card, and this day in UFC
+history. The odds chart on fight pages also works again on busy fights. No
+database change, no pick, same colours. See HANDOFF 2026-12-29 (g).
+
 **Easier to get around, 2026-12-29 (D-038).** Four menu links, fixed to the
 bottom of a phone screen. One tap on a fight opens its own page with tabs for
 odds, compare, past fights and last five, plus Next and Prev. Picks can be
