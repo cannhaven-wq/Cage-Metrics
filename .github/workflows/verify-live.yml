@@ -52,6 +52,8 @@ permissions:
 jobs:
   served-bytes:
     name: Served bytes match this checkout
+    # Nothing is served remotely when a checkout is being tested on localhost.
+    if: ${{ !startsWith(github.event.inputs.base_url, 'http://localhost') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -202,6 +204,7 @@ jobs:
 
   stabilization:
     name: Stabilization checks
+    if: ${{ !startsWith(github.event.inputs.base_url, 'http://localhost') }}
     runs-on: ubuntu-24.04  # Playwright 1.56.1 does not install on 26.04
     steps:
       - name: Checkout
