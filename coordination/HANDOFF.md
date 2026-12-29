@@ -70,8 +70,7 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
   `fights` with both fighters embedded, one weight class, since 2005.
 - "Where the best price is" (`market.js::whereToBet`) does not send anyone to a
   price last seen more than 24 hours before the newest check; it names it as
-  possibly gone. The "best price" on the corner cards still comes from
-  `v_fight_market_movement`, which has no age limit, so the two can differ.
+  possibly gone. Since T-113 every page follows the same rule.
 - On a phone the overview's stat tables start folded.
 - `verify-live.yml` can open an unmerged branch against the live database:
   dispatch it on the branch with `base_url` `http://localhost:8080`.
@@ -79,8 +78,8 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 ## Next action
 
 1. **CFL Owner:** open a fight on a phone and say what is missing or too much.
-2. **Claude, if wanted:** give the "best price" everywhere the same 24-hour
-   limit. That changes a database view, so it needs a yes.
+2. **CFL Owner:** the weekly email and the price alerts still use the database
+   view's best price, which has no age limit. Changing that view needs a yes.
 
 ---
 

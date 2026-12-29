@@ -525,7 +525,7 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
-<script src="market.js?v=6"></script>
+<script src="market.js?v=8"></script>
 <script>
 cfl.renderNav('parlay');
 cfl.renderFooter();
@@ -635,7 +635,7 @@ async function load() {
       upcomingEvents.map(ev => window.cflMarket.loadByBook('fight_id', (fightsByEvent[ev.id] || []).map(f => f.id)))
     );
     pricesLoadFailed = rowsByEvent.some(r => r.loadFailed);
-    rowsByEvent.flat().forEach(r => {
+    rowsByEvent.flat().filter(r => r.is_current !== false).forEach(r => {
       const f = fightLookup[r.fight_id];
       if (!f) return;
       const put = (fighterId, american) => {

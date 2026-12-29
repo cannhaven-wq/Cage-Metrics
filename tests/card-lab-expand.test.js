@@ -110,8 +110,10 @@ t('no surface copy calls our first capture an opener', () => {
 });
 
 t('best price is ordered by the American number and nothing else', () => {
-  ok(/Math\.max\.apply\(null, rows\.map\(r => \+r\.american_odds_a\)\)/.test(books), 'best on side A is not the max price');
-  ok(/Math\.max\.apply\(null, rows\.map\(r => \+r\.american_odds_b\)\)/.test(books), 'best on side B is not the max price');
+  // The max itself is taken in market.js::bestCurrent (current prices only,
+  // T-113); tests/market-load-retry.test.js runs it.
+  ok(/M\.bestCurrent\(rows\)\.a/.test(books), 'best on side A is not the max current price');
+  ok(/M\.bestCurrent\(rows\)\.b/.test(books), 'best on side B is not the max current price');
 });
 
 t('no model number reaches the expanded panel', () => {

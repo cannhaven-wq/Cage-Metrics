@@ -303,6 +303,7 @@
       .from('v_fight_market_movement')
       .select('*')
       .eq('event_id', eventId));
+    await useCurrentBest(res.data);
     res.data.forEach(r => { out[r.fight_id] = r; });
     Object.defineProperty(out, 'loadFailed', { value: res.failed, enumerable: false });
     return out;
@@ -319,6 +320,7 @@
       .eq('fight_id', fightId)
       .limit(1));
     if (res.failed && opts && typeof opts.onFailed === 'function') opts.onFailed();
+    await useCurrentBest(res.data);
     return res.data[0] || null;
   };
 
@@ -339,7 +341,7 @@
   M.loadByBook = async function (by, id) {
     const sb = window.cflSupabase;
     const done = (rows, failed) => {
-      const out = rows.slice().sort((x, y) => (+y.american_odds_a) - (+x.american_odds_a));
+      const out = markCurrent(rows).slice().sort((x, y) => (+y.american_odds_a) - (+x.american_odds_a));
       Object.defineProperty(out, 'loadFailed', { value: failed, enumerable: false });
       return out;
     };
@@ -358,12 +360,51 @@
     return done(res.data, res.failed);
   };
 
-  // Where to get the best price on one corner. `rows` are loadByBook rows.
-  // Ordered by the American number and nothing else. A price last checked
-  // more than WHERE_MAX_AGE_H before the newest check on this fight is not
-  // offered as a place to go: it comes back as `older`, and only when it beats
-  // every current one, so the page can say why it is not on the list.
+  // The one rule for "too old to be the best price": last checked more than
+  // WHERE_MAX_AGE_H before the newest check on the same fight. Sets
+  // `is_current` on each per-book row. An old price is still listed with its
+  // age; it is never marked best and never sent to anyone as the place to bet.
   M.WHERE_MAX_AGE_H = 24;
+  function markCurrent(rows) {
+    const newest = {};
+    const at = r => new Date(r.captured_at).getTime() || 0;
+    rows.forEach(r => { newest[r.fight_id] = Math.max(newest[r.fight_id] || 0, at(r)); });
+    rows.forEach(r => { r.is_current = at(r) >= newest[r.fight_id] - M.WHERE_MAX_AGE_H * 3600000; });
+    return rows;
+  }
+
+  // The best American number on each side among current rows.
+  M.bestCurrent = function (rows) {
+    const top = k => {
+      const v = (rows || []).filter(r => r.is_current !== false && r[k] != null).map(r => +r[k]);
+      return v.length ? Math.max.apply(null, v) : null;
+    };
+    return { a: top('american_odds_a'), b: top('american_odds_b') };
+  };
+
+  // v_fight_market_movement (and the watchlist view on top of it) takes its
+  // best and worst price over every stored quote, however old. Re-take them
+  // from current prices only. If the per-book read fails the row is untouched.
+  async function useCurrentBest(rows) {
+    const ids = (rows || []).filter(r => r && r.fight_id != null).map(r => r.fight_id);
+    if (!ids.length) return rows;
+    const byFight = {};
+    (await M.loadByBook('fight_id', ids)).forEach(r => { (byFight[r.fight_id] = byFight[r.fight_id] || []).push(r); });
+    rows.forEach(row => ['a', 'b'].forEach(side => {
+      const w = M.whereToBet(byFight[row.fight_id], side);
+      if (!w) return;
+      const last = w.next.length ? w.next[w.next.length - 1] : w.best;
+      row['best_american_' + side] = w.best.american;
+      row['best_book_' + side] = w.best.book;
+      row['worst_american_' + side] = last.american;
+    }));
+    return rows;
+  }
+  M.useCurrentBest = useCurrentBest;
+
+  // Where to get the best price on one corner. `rows` are loadByBook rows.
+  // Ordered by the American number and nothing else. A price that is not
+  // current comes back as `older`, and only when it beats every current one, so the page can say why it is not on the list.
   M.whereToBet = function (rows, side) {
     const key = side === 'a' ? 'american_odds_a' : 'american_odds_b';
     const all = (rows || []).filter(r => r && r[key] != null && isFinite(+r[key]) && r.captured_at)
