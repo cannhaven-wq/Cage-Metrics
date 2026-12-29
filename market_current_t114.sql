@@ -1,8 +1,9 @@
 -- =============================================================================
 -- T-114 — an old price is not a current price, in the views too
 -- =============================================================================
--- NOT APPLIED. Changes a column other surfaces read, so L3 under
--- CRITICAL_GATES item 5: apply only on the owner's own words.
+-- APPLIED 2026-12-29 on the owner's own answer (D-037). Verified after: 205
+-- fights before and after, no fight changed unless it lost an old price, no
+-- price older than 24 h left in a current figure, grants unchanged.
 --
 -- WHY. "Current" meant each sportsbook's latest stored price, however old. A
 -- book that stopped quoting a fight stayed in the best price, the chance, the

@@ -7,7 +7,8 @@ Last updated: 2026-12-29
 
 **Site audit fixed, 2026-12-29.** Sign-in links can no longer send people to
 another site, old prices are never marked best, and the odds and matchup pages
-fit a phone. One database change (T-114) waits on the owner. See HANDOFF
+fit a phone. The database
+now ignores old prices too (T-114, D-037). See HANDOFF
 2026-12-29 (e).
 
 **Tighter layout, 2026-12-29.** Owner said the site had too much open space.

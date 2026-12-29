@@ -1,3 +1,7 @@
+-- SUPERSEDED IN PART, 2026-12-29: the live definition of "current" is in
+-- market_current_t114.sql (T-114, D-037). A sportsbook counts as current only
+-- within 24 h of the newest check on that fight. Re-running this file alone
+-- brings old prices back.
 -- =============================================================================
 -- market_movement_views.sql — a defensible baseline for "the market moved".
 -- Applied 2026-09-21. Safe to re-run. Additive: creates views only, changes no

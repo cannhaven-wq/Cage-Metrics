@@ -94,7 +94,11 @@ async function shoot(browser, { name, viewport, mobile }) {
           noOpeningLineClaim:
             !/since open\b/i.test(body) && !/opening line/i.test(body),
           mainEventOpensOnArrival: !!document.querySelector('#fightsList .cl-item.is-main.open'),
-          movementIsLabelledAsACapture: !!open && /When we started/i.test(open.textContent),
+          // Either the figure is labelled, or there is no figure and the page
+          // says why: under three matching sportsbooks is a correct answer.
+          movementIsLabelledAsACapture: !!open && (/When we started/i.test(open.textContent) ||
+            (/only compare the same sportsbooks|start tracking changes once/i.test(open.textContent) &&
+             !/held steady|moved toward/i.test(open.textContent))),
           // --- layout ---------------------------------------------------
           noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
         };
