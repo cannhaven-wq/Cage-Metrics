@@ -434,8 +434,8 @@
     });
 
     // calculations
-    const PCT_LABEL = { slpm: 'strikes landed a minute', str_def: 'striking defence',
-                        td_avg: 'takedowns landed per 15 minutes', td_def: 'takedown defence',
+    const PCT_LABEL = { slpm: 'strikes landed a minute', str_def: 'striking defense',
+                        td_avg: 'takedowns landed per 15 minutes', td_def: 'takedown defense',
                         sapm: 'strikes absorbed a minute' };
     [A, B].forEach(x => {
       // A rank describes the fighter's figure INSIDE the pool's window — the
@@ -477,7 +477,7 @@
       const tw = w.career && w.career.rates, td = d.career && d.career.rates;
       if (!tw || !td || tw.td_avg == null || td.td_def == null || w.career.fights < 3 || d.career.fights < 3) return;
       if (tw.td_avg >= 1.5) add('read', 'Can ' + w.last + '’s takedowns (' + tw.td_avg.toFixed(1) + ' landed per 15 minutes) get past ' +
-        d.last + '’s takedown defence (' + Math.round(td.td_def) + '% stopped)?', 'grappling');
+        d.last + '’s takedown defense (' + Math.round(td.td_def) + '% stopped)?', 'grappling');
     });
     if (A.late && B.late && A.late.tier && B.late.tier && A.late.tier !== B.late.tier &&
         ((A.late.score >= 100) !== (B.late.score >= 100))) {
@@ -595,7 +595,7 @@
       { key: 'sapm', label: 'Strikes absorbed a minute', unit: '', dp: 2, max: 8,
         career: 'sapm', recent: 'sapm',
         what: 'How many clean strikes they take each minute. Lower is better.' },
-      { key: 'str_def', label: 'Striking defence', unit: '%', dp: 0, max: 100,
+      { key: 'str_def', label: 'Striking defense', unit: '%', dp: 0, max: 100,
         career: 'str_def', recent: 'str_def',
         what: 'How many of the strikes thrown at them miss.' },
       { key: 'kd15', label: 'Knockdowns per 15 minutes', unit: '', dp: 2, max: 2,
@@ -609,7 +609,7 @@
       { key: 'td_acc', label: 'Takedown accuracy', unit: '%', dp: 0, max: 100,
         career: 'td_acc', recent: 'td_acc',
         what: 'How many of their takedown tries work. If they rarely try, this can look extreme.' },
-      { key: 'td_def', label: 'Takedown defence', unit: '%', dp: 0, max: 100,
+      { key: 'td_def', label: 'Takedown defense', unit: '%', dp: 0, max: 100,
         career: 'td_def', recent: 'td_def', factor: 'td_def',
         what: 'How many takedown tries against them they stop.' },
       { key: 'ctrl15', label: 'Control time per 15 minutes', unit: ' min', dp: 1, max: 10,

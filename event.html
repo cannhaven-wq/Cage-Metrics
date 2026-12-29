@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -79,7 +79,7 @@
     letter-spacing: 0.08em;
     font-weight: 600;
   }
-  .event-hero .pill.upcoming { background: var(--red); color: #fff; }
+  .event-hero .pill.upcoming { background: var(--red-btn); color: #fff; }
 
   .model-acc-strip {
     background: var(--bg-2);
@@ -91,7 +91,7 @@
     align-items: center;
   }
   .model-acc-strip .acc-label {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.10em;
@@ -209,10 +209,10 @@
     font-weight: 600;
   }
   .fight-card-header .badge {
-    font-size: 9px;
+    font-size: 11px;
     padding: 2px 8px;
     border-radius: 4px;
-    background: var(--red);
+    background: var(--red-btn);
     color: #fff;
   }
   .fight-card-header .badge.title { background: #d4af37; color: #1a1a1a; }
@@ -267,7 +267,7 @@
   .fight-vs .compare {
     display: block;
     margin-top: 6px;
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -312,7 +312,7 @@
   /* Only the physical-advantage rows (height, reach) mark a side. */
   .tot-val.lead { color: #fff; font-weight: 800; }
   .tot-lbl {
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -332,7 +332,7 @@
   .rf-set.right { justify-content: flex-start; }
   .rf-pill {
     font-family: var(--font-display);
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.03em;
     padding: 3px 5px;
@@ -365,7 +365,7 @@
     flex-wrap: wrap;
   }
   .fight-verdict .label {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -614,16 +614,16 @@
     .fight-fighter .cfl-avatar { display: none; }
     .fight-fighter .name { font-size: 13px; line-height: 1.15; }
     .fight-fighter .nick { display: none; }
-    .fight-fighter .record { font-size: 10px; margin-top: 2px; }
-    .fight-fighter .cfl-flag { font-size: 10px; gap: 5px; }
+    .fight-fighter .record { font-size: 11px; margin-top: 2px; }
+    .fight-fighter .cfl-flag { font-size: 11px; gap: 5px; }
     .fight-fighter .cfl-flag img { width: 16px; height: 11px; }
     .fight-vs { font-size: 14px; }
-    .fight-vs .compare { font-size: 8px; letter-spacing: 0.06em; margin-top: 4px; }
+    .fight-vs .compare { font-size: 11px; letter-spacing: 0.06em; margin-top: 4px; }
 
     .fight-stats { padding: 9px 10px 11px; }
     .tot-row { grid-template-columns: 1fr 66px 1fr; padding: 5px 0; }
     .tot-val { font-size: 12.5px; }
-    .tot-lbl { font-size: 9px; letter-spacing: 0.09em; }
+    .tot-lbl { font-size: 11px; letter-spacing: 0.09em; }
 
     /* Recent form stays side by side too, under its own corner. Ten pills plus
        a centred label will not cross 343px, so the label takes its own line
@@ -632,10 +632,10 @@
     .fs-form > .tot-lbl { grid-column: 1 / -1; order: -1; margin-bottom: 3px; }
     .rf-set { gap: 2px; justify-content: flex-start; }
     .rf-set.right { justify-content: flex-end; }
-    .rf-pill { font-size: 8.5px; padding: 2px 3px; letter-spacing: 0; }
+    .rf-pill { font-size: 11px; padding: 2px 3px; letter-spacing: 0; }
 
-    .wf-xf { font-size: 8px; }
-    .wf-xc { font-size: 9px; }
+    .wf-xf { font-size: 11px; }
+    .wf-xc { font-size: 11px; }
   }
   .fight-verdict .tier-word { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); margin-left: 8px; }
   .fight-why .why-hd { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); margin: 10px 0 4px; }
@@ -646,7 +646,7 @@
   .ev-seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
   .ev-seg button { font-family: var(--font-display); font-size: 12.5px; font-weight: 600; color: var(--text-2); background: transparent; border: 0; padding: 7px 14px; border-radius: 8px; cursor: pointer; }
   .ev-seg button:hover { color: #fff; }
-  .ev-seg button.active { background: var(--red); color: #fff; }
+  .ev-seg button.active { background: var(--red-btn); color: #fff; }
   .ev-order-note { font-size: 12px; color: var(--text-3); line-height: 1.5; margin: 0; flex: 1 1 280px; }
   .fight-card-header .badge.bout { background: var(--bg-3); color: var(--text-2); border: 1px solid var(--line-2); }
   .ev-search { display: flex; align-items: center; gap: 10px; flex: 1 1 300px; flex-wrap: wrap; }
@@ -685,7 +685,7 @@
     .event-hero { padding: 12px 16px; }
     .fight-body { padding: 9px 10px; }
     .fight-stats { padding: 5px 10px 7px; }
-    .rf-pill { padding: 2px; font-size: 8px; }
+    .rf-pill { padding: 2px; font-size: 11px; }
     .fight-verdict { padding: 7px 10px; }
   }
 </style>
@@ -707,8 +707,8 @@
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
 <script src="card-research.js?v=3"></script>
-<script src="market.js?v=6"></script>
-<script src="fight-insights.js?v=10"></script>
+<script src="market.js?v=9"></script>
+<script src="fight-insights.js?v=11"></script>
 <script>
 cfl.renderNav('home');
 cfl.renderFooter();

@@ -39,11 +39,11 @@ const TIMEOUT = { data: null, error: { message: 'canceling statement due to stat
 
 (async () => {
   {
-    const { M, calls } = load([TIMEOUT, { data: [ROW], error: null }]);
+    const { M, calls } = load([TIMEOUT, { data: [ROW], error: null }, { data: [], error: null }]);
     const out = await M.loadCardMovement(1);
     assert.deepStrictEqual(Object.keys(out), ['7'], 'a retry that succeeds returns the rows');
     assert.strictEqual(out.loadFailed, false);
-    assert.strictEqual(calls.length, 2, 'exactly one retry');
+    assert.strictEqual(calls.filter(c => c === 'v_fight_market_movement').length, 2, 'exactly one retry');
   }
   {
     const { M, calls } = load([TIMEOUT, TIMEOUT]);
@@ -72,7 +72,7 @@ const TIMEOUT = { data: null, error: { message: 'canceling statement due to stat
     assert.strictEqual(failed, false, 'a fight with no price is not a failure');
   }
   {
-    const { M } = load([{ data: [ROW], error: null }]);
+    const { M } = load([{ data: [ROW], error: null }, { data: [], error: null }]);
     assert.deepStrictEqual(await M.loadFightMovement(7), ROW, 'no opts still works');
   }
   // Per-book prices. An event filter on this view reads every stored quote and
@@ -112,5 +112,31 @@ const TIMEOUT = { data: null, error: { message: 'canceling statement due to stat
     assert.strictEqual(out.loadFailed, false);
     assert.strictEqual(calls.length, 0, 'no fights, no read');
   }
+  // The best price is a current one. The view's own figure has no age limit.
+  const NOW = '2026-12-29T12:00:00Z', OLD = '2026-12-21T12:00:00Z';
+  const Q = (book_name, a, b, captured_at) => ({ fight_id: 7, book_name, american_odds_a: a, american_odds_b: b, captured_at });
+  const VIEW = () => ({ fight_id: 7, best_american_a: 124, best_book_a: 'X', best_american_b: -109, best_book_b: 'Old', worst_american_a: -109, worst_american_b: -145 });
+  const BOOKROWS = () => [Q('X', 124, -145, NOW), Q('Y', 114, -135, NOW), Q('Old', -109, -109, OLD)];
+  {
+    const { M } = load([{ data: [VIEW()], error: null }, { data: BOOKROWS(), error: null }]);
+    const r = (await M.loadCardMovement(1))[7];
+    assert.deepStrictEqual([r.best_american_b, r.best_book_b, r.worst_american_b, r.best_american_a, r.worst_american_a], [-135, 'Y', -145, 124, 114]);
+  }
+  {
+    const { M } = load([{ data: [VIEW()], error: null }, TIMEOUT, TIMEOUT]);
+    assert.strictEqual((await M.loadFightMovement(7)).best_american_b, -109, 'per-book read failed: the row is left alone');
+  }
+  {
+    const { M } = load([{ data: BOOKROWS(), error: null }]);
+    const rows = await M.loadByBook('fight_id', 7);
+    assert.strictEqual(rows.length, 3, 'an old price is still listed');
+    assert.strictEqual(rows.find(r => r.book_name === 'Old').is_current, false);
+    assert.strictEqual(JSON.stringify(M.bestCurrent(rows)), JSON.stringify({ a: 124, b: -135 }));
+  }
+  for (const f of ['index.html', 'market.html', 'fight.html', 'parlay.html', 'mybook.html']) {
+    const src = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+    assert.ok(/is_current/.test(src) && !/Math\.max\.apply\(null, \w+\.map\(r => \+r\.american_odds/.test(src), f + ' marks an old price as best');
+  }
+  assert.ok(/useCurrentBest/.test(fs.readFileSync(path.join(__dirname, '..', 'watchlist.html'), 'utf8')), 'the watchlist shows an old best price');
   console.log('market-load-retry: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -124,6 +124,7 @@
 
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js?v=rl2"></script>
+<script src="market.js?v=9"></script>
 <script src="alerts.js?v=2"></script>
 <script src="watchlist-ui.js?v=2"></script>
 <script>
@@ -246,7 +247,8 @@ async function loadAll() {
   ]);
   if (e1) console.error(e1);
   if (e2) console.error(e2);
-  renderWatchlist(wl || []);
+  // Best price from current prices only, the same rule as every other page.
+  renderWatchlist(await cflMarket.useCurrentBest(wl || []));
   renderAlerts(al || []);
 }
 

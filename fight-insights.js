@@ -183,7 +183,7 @@
   //
   // What buildEdgeBullets and buildRedFlags do is compare the two fighters on
   // the handful of matchup facts a bettor would check by hand -- cardio tier,
-  // age, reach, record, takedown defence. They are supporting context, chosen
+  // age, reach, record, takedown defense. They are supporting context, chosen
   // to be readable, and they are true statements about the fighters. They are
   // not a readout of the engine's reasoning, and presenting them as one would
   // be a misrepresentation: a reader would reasonably conclude the model
@@ -277,11 +277,11 @@
         ' takedowns a fight into a corner that stops ' + a.td_def + '% of them'));
     }
 
-    // --- Takedown defence gap.
+    // --- Takedown defense gap.
     if (tape && a.td_def != null && b.td_def != null && Math.abs(a.td_def - b.td_def) >= 8) {
       const hi = a.td_def > b.td_def ? a : b, lo = a.td_def > b.td_def ? b : a;
       out.push(note('td_def', hi.id,
-        'Takedown defence: ' + lastName(hi.name) + ' ' + hi.td_def + '%, ' +
+        'Takedown defense: ' + lastName(hi.name) + ' ' + hi.td_def + '%, ' +
         lastName(lo.name) + ' ' + lo.td_def + '%'));
     }
 

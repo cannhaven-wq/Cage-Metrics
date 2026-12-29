@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -49,7 +49,7 @@
       <a href="/reset.html">Forgot password?</a>
     </div>
     <div class="auth-footer">
-      Don't have an account? <a href="/signup.html">Create one</a>
+      Don't have an account? <a href="/signup.html" id="signupLink">Create one</a>
     </div>
   </div>
 </div>
@@ -75,19 +75,34 @@ if (params.has('reset')) {
   msgArea.innerHTML = '<div class="auth-success">Password updated. Sign in with your new password.</div>';
 }
 
-// Only allow same-origin paths to prevent open-redirect phishing.
-// Rejects absolute URLs (http://evil.com), protocol-relative (//evil.com),
-// and anything that doesn't start with a single "/".
-function safeNext() {
-  const raw = params.get('next') || '/';
-  if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
-  return raw;
+// Only ever go to a page on this site. The browser reads "\\" as "/" and drops
+// tabs, so checking the first characters is not enough: resolve the address
+// the way the browser will, then compare the site it lands on.
+function safeNext(raw) {
+  if (!raw || raw[0] !== '/') return '/';
+  try {
+    const u = new URL(raw, window.location.origin);
+    if (u.origin !== window.location.origin) return '/';
+    const path = u.pathname + u.search + u.hash;
+    return path.startsWith('//') ? '/' : path;
+  } catch (e) { return '/'; }
 }
+// After a new account is confirmed by email, signup.html left the page to go back to.
+function nextPage() {
+  let raw = params.get('next');
+  try {
+    if (!raw && params.has('confirmed')) raw = localStorage.getItem('cfl-next');
+    localStorage.removeItem('cfl-next');
+  } catch (e) { /* storage blocked: go home */ }
+  return safeNext(raw);
+}
+const goTo = nextPage();
+if (goTo !== '/') document.getElementById('signupLink').href = '/signup.html?next=' + encodeURIComponent(goTo);
 
 // If already signed in, bounce to where they were going (or home)
 cflAuth.ready().then(() => {
   if (cflAuth.isSignedIn()) {
-    window.location.href = safeNext();
+    window.location.href = goTo;
   }
 });
 
@@ -109,7 +124,7 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  window.location.href = safeNext();
+  window.location.href = goTo;
 });
 </script>
 </body>

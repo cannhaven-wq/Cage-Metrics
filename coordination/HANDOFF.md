@@ -11,6 +11,33 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-29 (e) — Site audit: security and design fixes
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "security and user interface audit", then "Fix everything I can".
+- **Sign-in:** `login.html` and `signup.html` only ever send people to a page on
+  this site (`safeNext`). Before, a crafted link could send them elsewhere.
+- **Old prices:** T-113 (PR 157) is merged in here. The site never marks a price
+  as best when it is over a day older than the newest check on that fight.
+- **Phone:** Compare Odds is one card per fight instead of a wide table; the
+  matchup page folds its long sections.
+- **Reading:** lighter grey text, darker red behind white words
+  (`--red-btn`), nothing public under 11px, larger tap areas.
+- **Sportsbook links:** `market.js::bookHtml` links DraftKings, FanDuel, BetMGM
+  and BetRivers. They pay nothing. Offshore books get no link.
+- `lab.html` now sends visitors home. The site has its own 404 page.
+
+## Next action
+
+1. **CFL Owner:** answer the card about the database change (T-114). If yes,
+   Claude applies `market_current_t114.sql` and records the owner's words.
+2. **CFL Owner:** in Supabase, Authentication, turn on the leaked password check.
+
+---
+
 ## 2026-12-29 (c) — Tighter layout
 
 **From:** Claude
@@ -70,8 +97,7 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
   `fights` with both fighters embedded, one weight class, since 2005.
 - "Where the best price is" (`market.js::whereToBet`) does not send anyone to a
   price last seen more than 24 hours before the newest check; it names it as
-  possibly gone. The "best price" on the corner cards still comes from
-  `v_fight_market_movement`, which has no age limit, so the two can differ.
+  possibly gone. Since T-113 every page follows the same rule.
 - On a phone the overview's stat tables start folded.
 - `verify-live.yml` can open an unmerged branch against the live database:
   dispatch it on the branch with `base_url` `http://localhost:8080`.
@@ -79,8 +105,8 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 ## Next action
 
 1. **CFL Owner:** open a fight on a phone and say what is missing or too much.
-2. **Claude, if wanted:** give the "best price" everywhere the same 24-hour
-   limit. That changes a database view, so it needs a yes.
+2. **CFL Owner:** the weekly email and the price alerts still use the database
+   view's best price, which has no age limit. Changing that view needs a yes.
 
 ---
 

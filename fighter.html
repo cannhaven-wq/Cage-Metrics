@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl4">
+<link rel="stylesheet" href="_shared.css?v=rl5">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -77,7 +77,7 @@
   }
   .fh-division {
     display: inline-block;
-    background: var(--red);
+    background: var(--red-btn);
     color: #fff;
     font-size: 11px;
     font-weight: 700;
@@ -122,7 +122,7 @@
   }
   .record-block.career .big-record { color: var(--text-2); font-size: 26px; }
   .record-block .record-label {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     margin-top: 6px;
     letter-spacing: 0.08em;
@@ -140,7 +140,7 @@
   }
   .history-table th {
     text-align: left;
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -291,8 +291,8 @@
 <script src="_shared.js?v=rl8"></script>
 <script src="_auth.js"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=6"></script>
-<script src="fight-insights.js?v=10"></script>
+<script src="market.js?v=9"></script>
+<script src="fight-insights.js?v=11"></script>
 <script src="fight-lab.js?v=3"></script>
 <script>
 cfl.renderNav('fighters');
@@ -369,7 +369,7 @@ function updateFighterSEO(f) {
 
 async function load() {
   if (!fighterId) {
-    document.getElementById('content').innerHTML = cfl.errorHtml('No fighter id provided. <a href="index.html" style="color:var(--red)">Back to the card</a>');
+    document.getElementById('content').innerHTML = cfl.errorHtml('We couldn’t find that fighter.') + '<p style="text-align:center"><a href="/">Back to Fight Card</a></p>';
     return;
   }
 
@@ -382,7 +382,7 @@ async function load() {
     .single();
 
   if (error || !f) {
-    document.getElementById('content').innerHTML = cfl.errorHtml('Fighter not found. <a href="index.html" style="color:var(--red)">Back to the card</a>');
+    document.getElementById('content').innerHTML = cfl.errorHtml('We couldn’t find that fighter.') + '<p style="text-align:center"><a href="/">Back to Fight Card</a></p>';
     return;
   }
   // The UFC record shown anywhere on this page comes from v_fighter_ufc_record,
@@ -785,7 +785,7 @@ async function loadRead(f) {
   if (!d || !d.in_pool) {
     lead.textContent = ufcN === 0
       ? `${f.name} has no UFC fights on record. Treat every number here as a guess for now.`
-      : `${f.name} has ${ufcN} UFC fight${ufcN === 1 ? '' : 's'} on file, too few to compare with the rest of the division.`;
+      : `${f.name} has ${ufcN} UFC fight${ufcN === 1 ? '' : 's'} on file. ${ufcN < 3 ? 'That is too few to compare with the rest of the division.' : 'There is no comparison with the rest of the division right now.'}`;
     list.innerHTML = '';
     return;
   }
