@@ -381,6 +381,12 @@
     'Lightweight': 155, 'Welterweight': 170, 'Middleweight': 185, 'Light Heavyweight': 205,
     'Heavyweight': 265,
   };
+  // Upcoming main events are stored as 3 rounds until the result comes in.
+  // UFC main events are five, so the page says five.
+  function roundsFor(f) {
+    return f.is_main_event && !f.method ? 5 : f.scheduled_rounds;
+  }
+
   function weightLimit(wc) {
     if (!wc) return null;
     const k = String(wc).replace(/\s+Bout$/i, '').replace(/^UFC\s+/i, '').replace(/\s+Title$/i, '').trim();
@@ -410,7 +416,7 @@
 
     // facts
     if (fight.is_title_fight) add('fact', 'Title fight, scheduled for five rounds.', 'context');
-    else if (+fight.scheduled_rounds === 5) add('fact', 'Scheduled for five rounds.', 'context');
+    else if (+roundsFor(fight) === 5) add('fact', 'Scheduled for five rounds.', 'context');
     [A, B].forEach(x => { if (x.debut) add('fact', x.last + ' makes a UFC debut: we have no UFC stats for them.', 'context'); });
     (ctx.changes || []).forEach(c => add('fact', 'New opponent: ' + c.fighterName + ' was first booked against ' +
       c.formerOpponent + '.', 'context'));
@@ -755,7 +761,7 @@
     RECENT_N, n, clockMinutes, fightMinutes, sideTotals, rates, recentWindow,
     ageOn, careerWindow, strikeMix, roundByRound, methodKind, methods, recordBefore, opposition,
     MIN_DIV_MINUTES, DIV_YEARS, DIV_KEYS, inCriteria, divisionBaseline, divisionRank, divisionWindow, percentile, percentileWords,
-    opponentChanges, WEIGHT_LIMIT, weightLimit, keyPoints, KIND_LABEL,
+    opponentChanges, WEIGHT_LIMIT, weightLimit, roundsFor, keyPoints, KIND_LABEL,
     isFinish, formFacts, daysBetween,
     evidence, VERDICT_WORDS, NOT_TESTED, ONE_FIGHT,
     METRICS, fmt, line,
