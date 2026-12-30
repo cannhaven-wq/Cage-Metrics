@@ -11,6 +11,28 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
+## 2026-12-30 — Paid sportsbook links, ready and off (T-118)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-30
+
+- **Ask (owner):** tapped "Yes, get it ready" on getting the site ready to earn
+  from sportsbook sign-ups. Nothing goes live and nothing is sent without a yes.
+- **Built:** `paid-links.js`, one switch per sportsbook, all off. Visitors see no
+  change. It is separate from `market.js`, so price order cannot know who pays.
+- **Guard:** `tests/paid-links.test.js` fails if a link is on while the site
+  still says no sportsbook pays us, or if the label is missing.
+- **Programs:** DraftKings, FanDuel and BetMGM take applications. BetRivers only
+  covers PA, NJ, MI and WV. BetMGM needs a license in each state that asks.
+
+## Next action
+
+1. **CFL Owner:** send the applications. When a sportsbook approves, paste its
+   link in `paid-links.js`, turn that one on, and apply the wording file.
+
+---
+
 ## 2026-12-29 (g) — A home page that moves (T-117, D-039)
 
 **From:** Claude

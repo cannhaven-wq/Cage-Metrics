@@ -19,6 +19,7 @@ it died is usually worth more than the task was.
 
 | id | task | level | owner | status |
 |---|---|---|---|---|
+| T-118 | **Paid sportsbook links, built and switched off.** `paid-links.js` holds one switch per sportsbook, a "Paid link" label and nothing about price order. Turning one on needs the CFL Owner's yes for that sportsbook, its approved link, and the wording in `legal-review/PAID_LINKS_WORDING.md` in the same pull request | L3 | Owner | blocked |
 | T-115 | **Site audit fixes** (security and design): safe sign-in redirects, Compare Odds on a phone, folded matchup page, readable greys and buttons, sportsbook links, own 404 page. Tests: `tests/audit-fixes.test.js`. | L2 | Claude | done |
 | T-117 | **A home page that moves.** Price strip, stories, What's new, every upcoming card, facts and last-five bars on each fight, upsets and this day in UFC history ([D-039](DECISIONS.md)) | L2 | Claude | done |
 | T-116 | **New navigation.** Four menu links fixed to the bottom on phones, one page per fight with four tabs and Next / Prev, Find a fighter everywhere, Add to parlay beside the odds ([D-038](DECISIONS.md)) | L2 | Claude | done |
