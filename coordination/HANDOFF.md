@@ -11,11 +11,11 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 ---
 
-## 2026-12-16 — Three checks red over the holiday gap: fighting style, dead man, pipeline health
+## 2026-12-30 — Three checks red over the holiday gap: fighting style, dead man, pipeline health
 
 **From:** Claude
 **To:** CFL Owner
-**Date:** 2026-12-16
+**Date:** 2026-12-30 (fix written 2026-12-16)
 
 - **Fighting style (failing since 2026-12-10).** Run logs end "56 first-time
   pages read and not one fighting style found". The backfill had worked back
@@ -37,7 +37,193 @@ Whoever writes an entry updates [`STATE.md`](STATE.md) in the same commit.
 
 1. **Owner:** review and merge the pull request. After merge, the next
    scheduled runs of all three should go green without a manual run.
-2. Then the two open owner decisions from 2026-12-13 below still stand.
+2. The open owner items in the entries below still stand.
+
+---
+
+## 2026-12-29 (g) — A home page that moves (T-117, D-039)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "i dont know how to explain what i am saying but the website
+  feels dead", then "Yes, put it on the site" on the preview.
+- **Why it felt dead:** the home page only knew the next card. That card was 18
+  days off with prices on 2 of 13 fights, while a favorite had flipped on the
+  card after it.
+- **Home page:** moving price strip, up to five stories, What's new, a button per
+  upcoming card, a countdown to fight day, facts that take turns on each fight,
+  last-five bars, upsets on the last card, this day in UFC history. "Explore the
+  site" and "What we track" are gone; the menu and How it works cover them.
+- **Fight page:** "Worth knowing" facts, flags behind the names, last-five bars.
+- **How it stays fresh:** `alive.js` reads live data. `home-extras.json` holds the
+  two parts that look back and is rebuilt by `prerender.yml` every six hours.
+- **Bug fixed on the way:** the odds chart read a view that took 39 seconds on a
+  fight checked 54 times. The browser stops at 8, so busy fights said "not
+  enough history". The page now works the same line out from the raw prices in
+  about a second.
+- No database change, no pick, no colour change.
+
+## Next action
+
+1. **CFL Owner:** open it on a phone over a few days and say if it still feels
+   dead, and which part to drop.
+
+---
+
+## 2026-12-29 (f) — New navigation (T-116, D-038)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "The color scheme is realy not the problem is that
+  navigation", then "Yes, put it on the site" on the working preview.
+- **Menu:** Fights, Odds, Stats, Parlay. Fixed to the bottom on phones. Cardio is
+  a tab inside Stats. Find a fighter is on every page.
+- **Fight page:** the only place for a fight. Four tabs, Prev and Next, the card
+  list down the left on a computer. The tab you are on is kept between fights.
+- **Fight Card:** a row is one link; nothing opens in place. Back returns to the
+  same spot.
+- **Parlay:** Add to parlay beside each best price. The list is kept in the
+  browser. It shows what the parlay pays at each single sportsbook.
+- **Stats and Cardio:** each starts from the next card and links to its fights.
+- No database change, no pick, no colour change.
+
+## Next action
+
+1. **CFL Owner:** use it on a phone and say what is still hard to find.
+
+---
+
+## 2026-12-29 (e) — Site audit: security and design fixes
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "security and user interface audit", then "Fix everything I can".
+- **Sign-in:** `login.html` and `signup.html` only ever send people to a page on
+  this site (`safeNext`). Before, a crafted link could send them elsewhere.
+- **Old prices:** T-113 (PR 157) is merged in here. The site never marks a price
+  as best when it is over a day older than the newest check on that fight.
+- **Phone:** Compare Odds is one card per fight instead of a wide table; the
+  matchup page folds its long sections.
+- **Reading:** lighter grey text, darker red behind white words
+  (`--red-btn`), nothing public under 11px, larger tap areas.
+- **Sportsbook links:** `market.js::bookHtml` links DraftKings, FanDuel, BetMGM
+  and BetRivers. They pay nothing. Offshore books get no link.
+- **Database (T-114, D-037):** applied after the owner's yes. Win chance, price
+  gap, movement, alerts, email and posts ignore old prices too.
+- `lab.html` now sends visitors home. The site has its own 404 page.
+
+## Next action
+
+1. **CFL Owner:** in Supabase, Authentication, turn on the leaked password check.
+
+---
+
+## 2026-12-29 (c) — Tighter layout
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Ask (owner):** "it feels like there is so much open space it feels clunky".
+- **One width:** `--wrap` in `_shared.css` sets the content width everywhere.
+  Do not give a page its own `max-width`; the menu, heading and footer line up
+  with it.
+- **Per page:** each page's overrides sit in a "Tight layout" block at the end
+  of its own `<style>`. The homepage lost the second copy of the event title;
+  event pages put the size and form rows between the two fighters; the full
+  matchup shows striking beside grappling; Fight Stats is two columns.
+- No data, wording rule or number changed.
+
+## Next action
+
+1. **CFL Owner:** look at the site on a phone and a computer and say what still
+   feels loose.
+
+---
+
+## 2026-12-29 (b) — Sportsbook prices load reliably
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- **Cause:** the pages asked `v_fight_odds_latest_by_book` for a whole event.
+  Postgres could only apply that filter after reading every quote ever stored,
+  so under load the read hit the browser's 8 second limit (four HTTP 500s on
+  2026-12-29, all this view, all `event_id=eq.7031`).
+- **Fix:** `market.js::loadByBook` now looks up the event's fights and filters
+  by fight. About 600 ms before, 17 ms after, on production. No database change.
+- It retries once, and a page whose read still fails says the prices didn't
+  load instead of "no prices" (`tests/market-load-retry.test.js`).
+- **Not a fault:** 11 of 13 fights on the 2027-01-16 card have no stored price
+  yet. The capture on 2026-12-29 listed no unmatched fights for that date.
+
+## Next action
+
+1. **CFL Owner:** nothing needed. Never filter this view by `event_id`; a view
+   rewrite that makes that filter fast too was tested read-only (same 1,149
+   rows, about 1 ms) but is an L3 change and is not needed now.
+
+---
+
+## 2026-12-29 (b) — Similar past fights and where the best price is (D-036)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- `fight.html` has a "Similar past fights" section. Rules and words are in
+  `similar-fights.js` (pure, tested); the page only reads and places. It reads
+  `fights` with both fighters embedded, one weight class, since 2005.
+- "Where the best price is" (`market.js::whereToBet`) does not send anyone to a
+  price last seen more than 24 hours before the newest check; it names it as
+  possibly gone. Since T-113 every page follows the same rule.
+- On a phone the overview's stat tables start folded.
+- `verify-live.yml` can open an unmerged branch against the live database:
+  dispatch it on the branch with `base_url` `http://localhost:8080`.
+
+## Next action
+
+1. **CFL Owner:** open a fight on a phone and say what is missing or too much.
+2. **CFL Owner:** the weekly email and the price alerts still use the database
+   view's best price, which has no age limit. Changing that view needs a yes.
+
+---
+
+## 2026-12-29 — Plain words, simpler menu, old-model pages hidden (D-034)
+
+**From:** Claude
+**To:** CFL Owner
+**Date:** 2026-12-29
+
+- Every public page, email template and shared text was rewritten in plain
+  words. Menu: Fight Card, Compare Odds, Fight Stats, Cardio, Parlay Calculator.
+  Phones show the same five as a strip under the logo. New page:
+  `how-it-works.html`.
+- `proof.html`, `track-record.html`, `predictor.html`, `edges.html`,
+  `props.html` and `methodology.html` redirect and are not indexed. Their
+  content is still in the files.
+- **Fixed on the way:** every event page failed to load ("cfl.h2hUrl is not a
+  function") because the Compare link used a helper that no longer exists. It
+  now links to the matchup page, and a test checks for missing helpers.
+
+**To bring a hidden page back:** delete its `HIDDEN-PAGE` block, add back
+`<meta name="robots" content="index, follow">`, add it to `staticPages` in
+`build/prerender.js`, link it from `_shared.js`, and update the lists in
+`tests/plain-words.test.js`, `tests/proof-copy.test.js` and
+`tests/no-model-on-public-surfaces.test.js`.
+
+## Next action
+
+1. **CFL Owner:** look at the live site and say what still reads badly.
+2. **CFL Owner:** the two open choices from 2026-12-13 still stand: moving
+   card-night odds checks off GitHub's scheduler, and the Weekly refresh switch.
 
 ---
 

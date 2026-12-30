@@ -3,7 +3,7 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-16
+Last updated: 2026-12-30
 
 **Three checks went red with nothing broken, 2026-12-16.** Fighting style
 failed daily from 2026-12-10: its backfill had reached fighters who last fought
@@ -12,8 +12,45 @@ tripped the "not one style found" stop, so nothing was written for anyone. The
 backfill now reaches back six years only. Dead man and pipeline health failed
 daily from 2026-12-13 because no card falls in the next 10 or 14 days (UFC 335
 was 2026-12-12; the next card is 2027-01-16). Both now pass a real gap when a
-later card proves the read works; no card ahead at all still fails. See
-HANDOFF 2026-12-16.
+later card proves the read works; no card ahead at all still fails. Not
+merged yet: waiting on the owner. See HANDOFF 2026-12-30.
+
+**A home page that moves, 2026-12-29 (D-039).** A price strip, swipeable
+stories, a dated "What's new" list, all upcoming cards one tap away, facts and
+last-five bars on every fight, upsets on the last card, and this day in UFC
+history. The odds chart on fight pages also works again on busy fights. No
+database change, no pick, same colours. See HANDOFF 2026-12-29 (g).
+
+**Easier to get around, 2026-12-29 (D-038).** Four menu links, fixed to the
+bottom of a phone screen. One tap on a fight opens its own page with tabs for
+odds, compare, past fights and last five, plus Next and Prev. Picks can be
+added to a parlay from the odds. Colours unchanged. See HANDOFF 2026-12-29 (f).
+
+**Site audit fixed, 2026-12-29.** Sign-in links can no longer send people to
+another site, old prices are never marked best, and the odds and matchup pages
+fit a phone. The database
+now ignores old prices too (T-114, D-037). See HANDOFF
+2026-12-29 (e).
+
+**Tighter layout, 2026-12-29.** Owner said the site had too much open space.
+Every page now shares one content width (`--wrap` in `_shared.css`), section
+gaps are roughly halved, and wide pages use side-by-side columns. Layout only.
+See HANDOFF 2026-12-29 (c).
+
+**Sportsbook prices load reliably, 2026-12-29.** The per-sportsbook read
+sometimes timed out because it scanned every stored quote. The pages now ask by
+fight (about 17 ms, was 600), retry once, and say so if a load fails. No
+database change. See HANDOFF 2026-12-29 (b).
+
+**Similar past fights, 2026-12-29 (D-036).** The matchup page now shows past
+fights between two fighters built like today's two, how those went, earlier
+meetings, shared opponents, and which sportsbook has the best price. No
+database change, no pick. See HANDOFF 2026-12-29 (b).
+
+**Simpler site, 2026-12-29 (D-034).** Jargon removed from every public page,
+five-item menu, and the Proof Center plus the other old-model pages hidden
+until the models come back. The engine still runs and still locks its record.
+Event pages, which had stopped loading, work again. See HANDOFF 2026-12-29.
 
 **Odds capture during UFC 335, 2026-12-13.** GitHub woke the odds job twice in
 the 20 hours around the card, so captures were started by hand every 30 to 60

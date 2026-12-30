@@ -19,6 +19,11 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      home_only:
+        description: 'Only rebuild home-extras.json'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -49,8 +54,16 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Prerender stubs
+        if: ${{ !inputs.home_only }}
         working-directory: build
         run: npm run prerender
+
+      # The home page's "upsets" and "on this day" parts (D-039). Allowed to
+      # fail on its own: the committed file stays and the stubs still ship.
+      - name: Home page extras
+        continue-on-error: true
+        working-directory: build
+        run: npm run home-extras
 
       # The Factor Lab is NOT regenerated here any more. See T-027.
       #
@@ -81,7 +94,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # factor-rates.json is deliberately NOT staged here — see above.
-          git add f/ e/ preview/ card/ sitemap.xml feed.xml
+          git add f/ e/ preview/ card/ sitemap.xml feed.xml home-extras.json
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

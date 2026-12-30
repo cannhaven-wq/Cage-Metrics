@@ -127,8 +127,8 @@
 
     if (s.source !== 'fights' || (s.fights || 0) < MIN_FIGHTS || (s.minutes || 0) < MIN_MINUTES) {
       const why = s.source === 'fights'
-        ? 'Only ' + plural(s.fights || 0, 'UFC fight') + ' (' + Math.round(s.minutes || 0) + ' minutes) with fight totals on record — too little to describe statistical tendencies.'
-        : 'No UFC fight totals on record — statistical tendencies are not described from a profile summary alone.';
+        ? 'Only ' + plural(s.fights || 0, 'UFC fight') + ' (' + Math.round(s.minutes || 0) + ' minutes) on file, too few to spot habits.'
+        : 'We don’t have fight-by-fight numbers for them.';
       // Finishing methods are recorded results, not rates: they are listed
       // separately and never presented as a tendency.
       methodLines(x, record);
@@ -181,7 +181,7 @@
     if (f && f.last5Count >= 4 && f.last5Distance >= 3) {
       record('judges', f.last5Distance + ' of their last ' + f.last5Count + ' fights went to the judges.', 'Last ' + f.last5Count + ' UFC fights');
     }
-    return { lines, results, reason: lines.length ? null : 'Nothing in their UFC numbers stands out past the cut-offs CFL uses here.' };
+    return { lines, results, reason: lines.length ? null : 'Nothing in their UFC numbers stands out.' };
   }
 
   // How they win and lose — recorded results, so they need no rate sample.
@@ -205,11 +205,8 @@
   function hasBackgroundClaim(text) { return BACKGROUND_WORDS.test(String(text || '')); }
 
   const OVERVIEW_NOTE =
-    'Tendencies are measured from UFC fight records, not from reputation or where someone trained — CFL does ' +
-    'not hold training backgrounds. Each line shows the number behind it and appears only past a fixed cut-off on ' +
-    'the fighter’s own numbers, with at least ' + MIN_FIGHTS + ' UFC fights and ' + MIN_MINUTES + ' minutes on record. ' +
-    'Recorded results (how their UFC fights ended) are listed separately: they are a count of what happened, not a tendency. ' +
-    'Nothing here is a pick: two fighters are described, not compared into a winner.';
+    'Habits come from UFC fights only, and we need at least ' + MIN_FIGHTS + ' fights and ' + MIN_MINUTES +
+    ' minutes to list one. This is not a pick.';
 
   const api = { MIN_FIGHTS, MIN_MINUTES, BACKGROUND_WORDS, statLine, distance, tendencies, hasBackgroundClaim, clock, OVERVIEW_NOTE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

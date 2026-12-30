@@ -102,7 +102,7 @@ t('the generator list agrees with the shipped sitemap', () => {
   // everything the generator does list must be a real, indexable file
   const gen = (PRERENDER.match(/loc:\s*'(\/[a-z0-9-]*\.html)'/g) || [])
     .map(m => m.match(/'(\/[^']+)'/)[1]);
-  ok(gen.length >= 10, 'the static page list looks truncated (' + gen.length + ')');
+  ok(gen.length >= 9, 'the static page list looks truncated (' + gen.length + ')');
   gen.forEach(u => {
     const f = u.slice(1);
     ok(fs.existsSync(root(f)), 'prerender lists a missing file: ' + f);

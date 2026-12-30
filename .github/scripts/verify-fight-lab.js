@@ -66,7 +66,7 @@ async function shoot(browser, id, { name, viewport, mobile }) {
   try {
     await page.waitForFunction(() => document.querySelectorAll('#flWho .who-card').length === 2 &&
       !!document.querySelector('#flForm .form-grid') && !!document.querySelector('#flLate .late-grid') &&
-      !/Loading the market/.test(document.getElementById('flMarket').textContent), null, { timeout: 45000 });
+      !/Loading the odds/.test(document.getElementById('flMarket').textContent), null, { timeout: 45000 });
   } catch (e) { rendered = false; }
   // The chart loads on its own, after the rest of the page. On 2026-10-13 its
   // series query took ~3.3 s at the database for a single fight, so wait for
@@ -74,10 +74,13 @@ async function shoot(browser, id, { name, viewport, mobile }) {
   const chartStart = Date.now();
   let chartMs = null;
   try {
-    await page.waitForFunction(() => !/Loading the history/.test(document.getElementById('flChart').textContent),
+    await page.waitForFunction(() => !/Loading the chart/.test(document.getElementById('flChart').textContent),
       null, { timeout: 20000 });
     chartMs = Date.now() - chartStart;
   } catch (e) { /* reported as chartSectionRendered: false */ }
+  try {
+    await page.waitForFunction(() => !/Loading past fights/.test(document.getElementById('flSimilar').textContent), null, { timeout: 20000 });
+  } catch (e) { /* reported as similarRendered: false */ }
   await page.waitForTimeout(300);
   const report = await page.evaluate(() => {
     const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : null;
@@ -127,8 +130,8 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       lastFiveNewestFirst: formCols.every(c => c.dates.every((d, i) => i === 0 || !(d > c.dates[i - 1]))),
       lateScoreNeverAPercent: lateValues.every(v => !/%/.test(v)),
       lateShowsSample: late.every(t => /Sample: |Not enough/.test(t)),
-      lateCaveatPresent: /not a measurement of tiredness/i.test(body),
-      marketSectionRendered: !!document.querySelector('#flMarket .corners') || /No sportsbook price captured/.test(txt(document.getElementById('flMarket')) || ''),
+      lateCaveatPresent: /mean tired, but also/i.test(body),
+      marketSectionRendered: !!document.querySelector('#flMarket .corners') || /No odds on this fight yet/.test(txt(document.getElementById('flMarket')) || ''),
       chartSectionRendered: !!document.querySelector('#flChart #mcPlot') || !!document.querySelector('#flChart .mc-empty'),
       noPickOrEdge: !/Model pick|value bet|betting edge|best bet|CFL higher|market higher|our model/i.test(body),
       noOpeningLineClaim: !/opening line|since open\b/i.test(body),
@@ -137,10 +140,12 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       workspaceScriptsLoaded: !!window.cflWorkspace && !!window.cflWorkspaceUI,
       explorerRendered: document.querySelectorAll('#flExplore .ws-tabs [role="tab"]').length >= 6 &&
         document.querySelectorAll('#flExplore .ws-m').length > 0,
-      explorerShowsSample: /Verified fact|Calculated by CFL|All UFC fights|Last 5/.test(txt(document.getElementById('flExplore')) || ''),
+      explorerShowsSample: /Facts|How they compare|All UFC fights|Last 5/.test(txt(document.getElementById('flExplore')) || ''),
+      // T-112: similar past fights. A failed read must not pass as "none".
+      similarRendered: !!window.cflSimilar && !/Loading past fights|didn’t load/.test(txt(document.getElementById('flSimilar')) || 'didn’t load'),
       sheetRendered: !!document.querySelector('#flSheet .sh'),
       // T-095: fight context names what is not covered; Key points renders.
-      contextRendered: /Not covered yet/.test(txt(document.getElementById('flContext')) || ''),
+      contextRendered: /We don’t cover injuries/.test(txt(document.getElementById('flContext')) || ''),
       keyPointsTab: !!document.querySelector('#flExplore [data-tab="key"]'),
       explorerSevenTabs: document.querySelectorAll('#flExplore .ws-tabs [role="tab"]').length === 7,
     };
@@ -151,9 +156,28 @@ async function shoot(browser, id, { name, viewport, mobile }) {
       tape: tapeRows, late,
       market: txt(document.getElementById('flMarket')),
       chart: txt(document.getElementById('flChart')),
+      similar: txt(document.getElementById('flSimilar')),
+      where: txt(document.querySelector('#flWhere .wb')),
       books: [...document.querySelectorAll('#flBooks tbody tr')].map(r => txt(r)),
       checks,
     };
+  });
+  // T-116: every tab opens, fits the screen and shows something; Next works.
+  report.tabs = {};
+  for (const k of ['odds', 'compare', 'past', 'last5']) {
+    await page.click('#flTabs [data-tab="' + k + '"]').catch(() => {});
+    await page.waitForTimeout(150);
+    report.tabs[k] = await page.evaluate(t => {
+      const p = document.querySelector('.pane[data-pane="' + t + '"]');
+      return !!p && p.offsetHeight > 100 && document.querySelectorAll('.pane:not([hidden])').length === 1 &&
+        document.documentElement.scrollWidth <= window.innerWidth;
+    }, k);
+    report.checks['tab_' + k] = report.tabs[k];
+    await page.screenshot({ path: path.join(OUT, 'fight-' + id + '-' + name + '-' + k + '.png') });
+  }
+  report.checks.wayToOtherFights = await page.evaluate(() => {
+    const seen = s => { const n = document.querySelector(s); return !!n && n.offsetHeight > 0; };
+    return seen('#flNext') && (seen('#flSide a') || seen('#flStep a'));
   });
   report.rendered = rendered;
   report.chartMsAfterPage = chartMs;

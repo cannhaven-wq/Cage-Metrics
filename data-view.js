@@ -141,16 +141,16 @@ html:not([data-dv="numbers"]) .dv-n { display: none !important; }
 .dv-mirror .dv-half i { display: block; height: 100%; border-radius: 3px; }
 .dv-mirror .dv-half.a i { background: #ff4d57; } .dv-mirror .dv-half.b i { background: #4f8dff; }
 .dv-rec { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 1px; margin-top: 4px; min-width: 60px; }
-.dv-rec i.w { background: var(--text-2, #9aa4b0); } .dv-rec i.l { background: var(--text-3, #6b7480); opacity: .55; } .dv-rec i.d { background: #c9a54a; }
+.dv-rec i.w { background: var(--text-2, #9aa4b0); } .dv-rec i.l { background: var(--text-3, #8590a0); opacity: .55; } .dv-rec i.d { background: #c9a54a; }
 .dv-rec.a i.w { background: #ff4d57; } .dv-rec.b i.w { background: #4f8dff; }
 .dv-move { position: relative; display: block; width: 72px; height: 6px; background: var(--bg-3, #161b22); border-radius: 3px; margin-top: 5px; }
 .dv-move i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 .dv-move i.a { right: 50%; background: #ff4d57; } .dv-move i.b { left: 50%; background: #4f8dff; }
-.dv-move .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--text-3, #6b7480); }
+.dv-move .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--text-3, #8590a0); }
 .dv-meter { display: block; width: 56px; height: 6px; background: var(--bg-3, #161b22); border-radius: 3px; overflow: hidden; margin-top: 5px; }
 .dv-meter i { display: block; height: 100%; background: var(--text-2, #9aa4b0); border-radius: 3px; }
 .dv-meter.wide i { background: var(--amber, #f2b544); }
-.dv-key { display: flex; gap: 12px; font-size: 11.5px; color: var(--text-3, #6b7480); margin: 0 0 8px; flex-wrap: wrap; }
+.dv-key { display: flex; gap: 12px; font-size: 11.5px; color: var(--text-3, #8590a0); margin: 0 0 8px; flex-wrap: wrap; }
 .dv-key span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .dv-key .a::before { background: #ff4d57; } .dv-key .b::before { background: #4f8dff; }
 `;

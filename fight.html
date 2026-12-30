@@ -9,19 +9,19 @@
      so a shared link reads "Rosas Jr. vs Barcelos — Odds, Line Movement and
      Matchup Data". The static copy below is what a crawler that does not run
      JavaScript sees, and the /f/ and /e/ prerendered stubs cover the rest. -->
-<title>UFC Fight Research — Odds, Line Movement and Matchup Data | Cannon Fight Lab</title>
-<meta name="description" content="One UFC matchup, fully researched: tale of the tape, fighting styles, each fighter's last five fights, late-round output, vig-free sportsbook consensus, every book's current price and how far the line has moved.">
+<title>UFC Fight Odds and Stats | Cannon Fight Lab</title>
+<meta name="description" content="One UFC fight in full: both fighters side by side, their last five fights, odds from every sportsbook and how those odds have moved.">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="UFC Fight Research — Odds, Line Movement and Matchup Data">
-<meta property="og:description" content="Vig-free consensus, sportsbook-by-sportsbook prices, best available number, line movement and matchup data for one UFC fight.">
+<meta property="og:title" content="UFC Fight Odds and Stats">
+<meta property="og:description" content="One UFC fight in full: both fighters side by side, their last five fights, odds from every sportsbook and how those odds have moved.">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC Fight Research — Odds, Line Movement and Matchup Data">
-<meta name="twitter:description" content="Vig-free consensus, sportsbook-by-sportsbook prices, best available number, line movement and matchup data for one UFC fight.">
+<meta name="twitter:title" content="UFC Fight Odds and Stats">
+<meta name="twitter:description" content="One UFC fight in full: both fighters side by side, their last five fights, odds from every sportsbook and how those odds have moved.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <meta name="theme-color" content="#060708">
@@ -34,7 +34,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl6">
+<link rel="stylesheet" href="alive.css?v=1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -43,21 +44,49 @@
    FIGHT LAB — one matchup, two questions: what does the market say, and
    what does the matchup data say. Scoped under #fl.
    ===================================================================== */
-#fl { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px) 40px; }
+#fl { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px 12px; }
 
-#fl .crumb { font-size: 12px; color: var(--text-3); padding: 18px 0 0; }
-#fl .crumb a { color: var(--text-2); }
-#fl .crumb a:hover { color: #fff; }
+/* The fight, with the rest of the card beside it on a computer. */
+#fl .fl-main { min-width: 0; }
+#fl .fl-side { display: none; }
+#fl .fl-bar { position: sticky; top: 56px; z-index: 30; background: var(--bg); margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+@media (min-width: 761px) and (max-width: 999px) { #fl .fl-bar { margin: 0 -32px; padding: 0 32px; } }
+#fl .fl-step { display: flex; align-items: center; gap: 8px; min-height: 52px; font-weight: 600; font-size: 15px; }
+#fl .fl-step > * { min-height: 44px; display: flex; align-items: center; color: var(--text); }
+#fl .fl-step .all { text-decoration: underline; text-underline-offset: 4px; margin-right: auto; }
+#fl .fl-step .pos { color: var(--text-2); font-weight: 500; margin-right: auto; font-variant-numeric: tabular-nums; }
+#fl .fl-step .nx { padding: 0 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line-2); }
+#fl .fl-step .nx:hover { background: var(--bg-3); } #fl .fl-step .nx.off { opacity: .35; }
+#fl .fl-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#fl .fl-tabs a { min-height: 46px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; font-size: 15px; color: var(--text-2);
+  border-bottom: 3px solid transparent; text-decoration: none; }
+#fl .fl-tabs a[aria-current] { color: #fff; border-color: var(--red); }
+#fl .fl-tabs a:focus-visible, #fl .fl-step a:focus-visible, #fl .row:focus-visible, #fl .fl-next:focus-visible { outline: 2px solid var(--probe); outline-offset: -2px; }
+#fl .fl-next { display: block; text-align: center; line-height: 1.3; padding: 15px 12px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line-2); color: #fff; font-weight: 700; margin-top: 18px; }
+#fl .fl-next:hover { background: var(--bg-3); }
+@media (min-width: 1000px) {
+  #fl .fl-split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+  #fl .fl-side { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 68px; max-height: calc(100vh - 80px); overflow: auto; padding: 0 4px 0 0; scrollbar-width: thin; min-height: 200px; }
+  #fl .fl-side-h { padding: 2px 2px 4px; } #fl .fl-side-h a { display: block; font: 700 17px var(--font-display); color: #fff; } #fl .fl-side-h span { font-size: 12.5px; color: var(--text-2); }
+  #fl .fl-side .row { display: block; background: var(--bg-1); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; }
+  #fl .fl-side .row:hover { background: var(--bg-2); } #fl .fl-side .row[aria-current] { border-color: var(--red); background: var(--bg-2); }
+  #fl .fl-side .l { display: flex; justify-content: space-between; gap: 8px; font: 600 15px/1.4 var(--font-display); color: var(--text); }
+  #fl .fl-side .l span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #fl .fl-side .l b { color: var(--probe); font-weight: 700; }
+  #fl .fl-step { display: none; }
+  #fl .fl-bar { margin: 0; padding: 0; }
+  #fl .fl-tabs { display: flex; gap: 28px; } #fl .fl-tabs a { font-size: 16px; }
+}
 
 #fl .fl-head { padding: 14px 0 22px; border-bottom: 1px solid var(--line); }
+#fl .fl-head { position: relative; isolation: isolate; overflow: hidden; }
+#fl .fl-bars { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 5px 0 1px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+#fl .fl-bars span { display: inline-flex; align-items: center; gap: 7px; }
 #fl .fl-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 #fl h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4vw, 46px); line-height: 1.05; color: #fff; margin: 8px 0 6px; }
 #fl .fl-sub { font-size: 13px; color: var(--text-3); }
 
-#fl .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-#fl .jump a { font: 600 12.5px var(--font-display); color: var(--text-2); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; }
-#fl .jump a:hover { color: #fff; background: var(--bg-3); }
-#fl .sec, #fl .sub { scroll-margin-top: 72px; }
+#fl .sec { scroll-margin-top: 164px; }
+@media (min-width: 1000px) { #fl .sec { scroll-margin-top: 112px; } }
 #fl h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: #fff; }
 #fl .sec { padding: 30px 0 0; }
 #fl .sec-sub { font-size: 13px; color: var(--text-3); margin-top: 4px; max-width: 720px; line-height: 1.5; }
@@ -69,17 +98,17 @@
 #fl .corner .nm a { color: inherit; } #fl .corner .nm a:hover { color: var(--red); }
 #fl .corner .rec { font-size: 12px; color: var(--text-3); }
 #fl .corner .big { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--text); line-height: 1; font-variant-numeric: tabular-nums; }
-#fl .corner .biglbl { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#fl .corner .biglbl { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #fl .corner .pxrow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
 #fl .corner .pxbox { background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; min-width: 92px; }
 #fl .corner .pxbox .v { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
-#fl .corner .pxbox .k { font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#fl .corner .pxbox .k { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #fl .vsmid { align-self: center; font-family: var(--font-display); font-weight: 800; color: var(--text-3); font-size: 15px; letter-spacing: .1em; }
 
 /* Metric strip */
 #fl .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
 #fl .mcell { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-#fl .mcell .k { font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#fl .mcell .k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #fl .mcell .v { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
 #fl .mcell .v.up { color: var(--probe); } #fl .mcell .v.down { color: var(--amber); } #fl .mcell .v.flat { color: var(--text-3); }
 #fl .mcell .s { font-size: 11px; color: var(--text-3); line-height: 1.35; margin-top: 3px; }
@@ -87,14 +116,14 @@
 
 /* Book table */
 #fl .btable { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; }
-#fl .btable th { text-align: right; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+#fl .btable th { text-align: right; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
 #fl .btable th:first-child, #fl .btable td:first-child { text-align: left; }
 #fl .btable td { text-align: right; font-size: 13px; color: var(--text-2); padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 #fl .btable td.px { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
 #fl .btable td.px.best { color: var(--probe); }
 #fl .btable td.bk { color: #fff; font-weight: 600; }
 #fl .btable tr:last-child td { border-bottom: none; }
-#fl .bestflag { font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--probe); font-weight: 700; margin-left: 6px; }
+#fl .bestflag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--probe); font-weight: 700; margin-left: 6px; }
 
 /* Notes */
 #fl .notes { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
@@ -102,7 +131,7 @@
   background: var(--bg-1); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
 #fl .notes li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--probe); flex-shrink: 0; margin-top: 7px; }
 #fl .caveats { list-style: none; margin: 12px 0 0; padding: 11px 13px; background: rgba(255,181,71,.06); border: 1px solid rgba(255,181,71,.18); border-radius: 10px; display: flex; flex-direction: column; gap: 7px; }
-#fl .caveats .hd { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
+#fl .caveats .hd { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
 #fl .caveats li { font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
 #fl .foot-note { font-size: 11.5px; color: var(--text-3); line-height: 1.5; margin-top: 12px; max-width: 760px; }
 
@@ -120,7 +149,7 @@
 #fl .who-card .nick { font-size: 12px; color: var(--text-3); margin-top: 2px; }
 #fl .who-facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--text-2); }
 #fl .who-facts b { color: #fff; font-weight: 600; }
-#fl .who-k { font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; margin-bottom: 5px; }
+#fl .who-k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; margin-bottom: 5px; }
 #fl .pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); }
 #fl .pill.striker  { color: #ff8a92; border-color: rgba(230,57,70,.4); }
 #fl .pill.grappler { color: #74b6f0; border-color: rgba(55,138,221,.4); }
@@ -157,7 +186,7 @@
 #fl .late-bar { position: relative; height: 6px; background: var(--bg-4, #222); border-radius: 3px; margin-top: 10px; }
 #fl .late-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--text-3); }
 #fl .late-bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text-2); }
-#fl .late-scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-3); margin-top: 4px; }
+#fl .late-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-top: 4px; }
 #fl .late-card .line { font-size: 12.5px; color: var(--text-2); line-height: 1.45; margin-top: 10px; }
 #fl .late-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 #fl .late-meta span { font-size: 11.5px; color: var(--text-2); background: var(--bg-3); border: 1px solid var(--line-2); border-radius: 6px; padding: 3px 8px; }
@@ -168,10 +197,10 @@
 /* overflow: clip, not hidden — hidden would make this a scroll container and
    stop the name row sticking under the nav on a long phone scroll. */
 #fl .tape { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: clip; background: var(--bg-1); }
-#fl .tape-head { display: grid; grid-template-columns: 1fr 150px 1fr; gap: 10px; padding: 12px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line-2); position: sticky; top: 60px; z-index: 2; }
+#fl .tape-head { display: grid; grid-template-columns: 1fr 150px 1fr; gap: 10px; padding: 12px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line-2); position: sticky; top: 156px; z-index: 2; }
 #fl .tape-head .l { text-align: right; } #fl .tape-head .r { text-align: left; }
 #fl .tape-head .n { font: 700 15px var(--font-display); color: #fff; line-height: 1.2; }
-#fl .tape-grp { padding: 8px 14px 6px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); font-weight: 700; background: var(--bg-1); border-top: 1px solid var(--line); }
+#fl .tape-grp { padding: 8px 14px 6px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); font-weight: 700; background: var(--bg-1); border-top: 1px solid var(--line); }
 #fl .tape-grp:first-of-type { border-top: none; }
 #fl .tape-row { display: grid; grid-template-columns: 1fr 150px 1fr; gap: 10px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line); }
 #fl .tape-row .l { text-align: right; } #fl .tape-row .r { text-align: left; }
@@ -180,7 +209,7 @@
 #fl .tape-row .val.lead::after { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--probe); margin: 0 0 3px 6px; vertical-align: middle; }
 #fl .tape-row .l .val.lead::after { display: none; }
 #fl .tape-row .l .val.lead::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--probe); margin: 0 6px 3px 0; vertical-align: middle; }
-#fl .tape-row .lbl { text-align: center; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); font-weight: 700; line-height: 1.3; }
+#fl .tape-row .lbl { text-align: center; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); font-weight: 700; line-height: 1.3; }
 #fl .tape-row .val.na { color: var(--text-3); font-weight: 600; font-size: 14px; }
 
 #fl .empty { background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; padding: 22px; color: var(--text-3); font-size: 13.5px; line-height: 1.55; margin-top: 14px; }
@@ -212,7 +241,7 @@
 #fl .ws-m { background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 #fl .ws-mh { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 #fl .ws-mh h4 { font: 700 15px var(--font-display); color: #fff; line-height: 1.25; margin: 0; }
-#fl .ws-tag { flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 8px;
+#fl .ws-tag { flex-shrink: 0; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 8px;
   border: 1px solid var(--line-2); color: var(--text-3); white-space: nowrap; }
 #fl .ws-tag.v-real { color: var(--green); border-color: rgba(63,208,122,.35); }
 #fl .ws-tag.v-proxy, #fl .ws-tag.v-unproven, #fl .ws-tag.v-insufficient { color: var(--text-2); }
@@ -220,7 +249,7 @@
 #fl .ws-tag.v-inverted { color: var(--amber); border-color: rgba(255,181,71,.35); }
 #fl .ws-tag.mkt { color: var(--probe); border-color: rgba(47,220,203,.3); }
 #fl .ws-line { display: flex; flex-direction: column; gap: 3px; }
-#fl .ws-scope { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; text-align: center; }
+#fl .ws-scope { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; text-align: center; }
 #fl .ws-bfly { display: grid; grid-template-columns: minmax(64px, auto) 1fr 2px 1fr minmax(64px, auto); align-items: center; gap: 8px; }
 #fl .ws-v { font: 700 16px var(--font-display); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #fl .ws-bfly .ws-v:first-child { text-align: right; }
@@ -242,13 +271,13 @@
 #fl .ws-ev { background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
 #fl .ws-ev a, #fl .ws-fine a { color: var(--red); }
 #fl .ws-fine { font-size: 11.5px; color: var(--text-3); line-height: 1.5; }
-#fl .ws-k { font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; margin-bottom: 5px; }
+#fl .ws-k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; margin-bottom: 5px; }
 #fl .ws-hgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #fl .ws-hcol { min-width: 0; }
 #fl .ws-hhd { font: 700 12.5px var(--font-display); color: #fff; margin-bottom: 3px; }
 #fl .ws-hnone { font-size: 12px; color: var(--text-3); }
 #fl .ws-htab { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
-#fl .ws-htab th { text-align: left; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 3px 4px; border-bottom: 1px solid var(--line-2); }
+#fl .ws-htab th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 3px 4px; border-bottom: 1px solid var(--line-2); }
 #fl .ws-htab td { padding: 4px; border-bottom: 1px solid var(--line); color: var(--text-2); vertical-align: top; }
 #fl .ws-htab .n { text-align: right; white-space: nowrap; }
 #fl .ws-htab tr.skip td { color: var(--text-3); font-style: italic; }
@@ -284,7 +313,7 @@
 #fl .sh-text { font-size: 13.5px; color: var(--text); line-height: 1.5; }
 #fl .sh-src { font-size: 11.5px; color: var(--text-3); line-height: 1.45; }
 #fl .sh textarea, #fl .sh input[type=text] { width: 100%; padding: 8px 10px; resize: vertical; box-sizing: border-box; }
-#fl .sh-add label { display: block; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; margin-bottom: 5px; }
+#fl .sh-add label { display: block; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; margin-bottom: 5px; }
 #fl .sh-addrow { display: flex; gap: 8px; }
 #fl .sh-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 #fl .sh-status { font-size: 12.5px; color: var(--probe); }
@@ -314,12 +343,12 @@
 #fl .ws-stack .s1, #fl .ws-slegend .s1 { background: #8fb3d9; }
 #fl .ws-stack .s2, #fl .ws-slegend .s2 { background: #b49ad8; }
 #fl .ws-stack .m-ko { background: #ff8a80; } #fl .ws-stack .m-sub { background: #8fb3d9; }
-#fl .ws-stack .m-dec { background: #c9ced6; } #fl .ws-stack .m-other { background: #6b7480; }
+#fl .ws-stack .m-dec { background: #c9ced6; } #fl .ws-stack .m-other { background: #8590a0; }
 #fl .ws-slegend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--text-3); }
 #fl .ws-slegend b { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 #fl .ws-mrow { margin-top: 6px; }
 #fl .ws-rtab { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-#fl .ws-rtab th { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 4px 6px; text-align: left; }
+#fl .ws-rtab th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 4px 6px; text-align: left; }
 #fl .ws-rtab thead tr:first-child th { color: #fff; font: 700 12px var(--font-display); text-transform: none; letter-spacing: 0; }
 #fl .ws-rtab td { padding: 5px 6px; border-top: 1px solid var(--line); color: var(--text); }
 #fl .ws-rtab tbody th { color: var(--text-2); }
@@ -333,7 +362,7 @@
 
 .ws-fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: inline-flex; gap: 8px; align-items: center; font: 700 13px var(--font-display);
   color: #fff; background: var(--bg-4); border: 1px solid var(--line-2); border-radius: 999px; padding: 10px 16px; box-shadow: var(--shadow); }
-.ws-fab b { background: var(--red); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; padding: 0 6px; }
+.ws-fab b { background: var(--red-btn); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; padding: 0 6px; }
 .ws-fab[hidden], body.ws-sheet-visible .ws-fab { display: none; }
 
 /* =====================================================================
@@ -341,23 +370,6 @@
    Reuses the tape rows below; adds the corner header, the market split,
    strike-distribution bars and one research column per fighter.
    ===================================================================== */
-#fl .ov-top { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-#fl .ov-corner { background: var(--bg-1); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-#fl .ov-corner.a { border-top: 3px solid var(--ws-a); } #fl .ov-corner.b { border-top: 3px solid var(--ws-b); }
-#fl .ov-corner .nm { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: #fff; line-height: 1.12; }
-#fl .ov-corner .nm a { color: inherit; } #fl .ov-corner .nm a:hover { color: var(--red); }
-#fl .ov-corner .nick { font-size: 12px; color: var(--text-3); }
-#fl .ov-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-#fl .ov-fact { background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; min-width: 0; }
-#fl .ov-fact .k { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
-#fl .ov-fact .v { font: 700 15px var(--font-display); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#fl .ov-recs { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--text-2); }
-#fl .ov-recs b { color: #fff; font-weight: 600; }
-#fl .ov-px { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-top: 10px; border-top: 1px solid var(--line); }
-#fl .ov-px .pr { font: 800 28px var(--font-display); color: #fff; font-variant-numeric: tabular-nums; line-height: 1; }
-#fl .ov-px .pk { font-size: 11.5px; color: var(--text-3); line-height: 1.35; }
-#fl .ov-px .bp { font: 600 16px var(--font-mono); color: var(--probe); }
-#fl .ov-px .none { font-size: 12.5px; color: var(--text-3); }
 #fl .ov-split { margin-top: 12px; }
 #fl .ov-split .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--bg-3); }
 #fl .ov-split .bar i { display: block; height: 100%; }
@@ -369,7 +381,7 @@
 #fl .ov-dist-c { background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
 #fl .ov-dist-c .hd { font: 700 14px var(--font-display); color: #fff; }
 #fl .ov-dist-row { margin-top: 10px; }
-#fl .ov-dist-row .k { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#fl .ov-dist-row .k { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #fl .ov-stack { display: flex; height: 18px; border-radius: 5px; overflow: hidden; margin-top: 4px; background: var(--bg-3); }
 #fl .ov-stack i { display: block; height: 100%; }
 #fl .ov-stack i.s1 { background: #e8edf2; } #fl .ov-stack i.s2 { background: #8b96a3; } #fl .ov-stack i.s3 { background: #4a5462; }
@@ -388,18 +400,47 @@
 #fl .ov-res li::before { background: var(--text-3); }
 #fl .ov-tend li .b { display: block; font-size: 11px; color: var(--text-3); }
 #fl .ov-muted { font-size: 12.5px; color: var(--text-3); line-height: 1.5; margin-top: 6px; }
-#fl .ov-l5 { margin-top: 6px; }
-#fl .ov-l5 .form-row { padding: 8px 0; }
-#fl .ov-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-#fl .ov-more a { font: 600 12.5px var(--font-display); color: var(--text); background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 13px; }
-#fl .ov-more a:hover { background: var(--bg-3); }
 @media (max-width: 760px) {
-  #fl .ov-top, #fl .ov-dist, #fl .ov-cols { grid-template-columns: 1fr; }
-  #fl .ov-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fl .ov-dist, #fl .ov-cols { grid-template-columns: 1fr; }
 }
 
+#fl .wb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+#fl .wb-c { background: var(--bg-1); border: 1px solid var(--line); border-left: 3px solid var(--ws-a); border-radius: 10px; padding: 11px 13px; min-width: 0; } #fl .wb-c.b { border-left-color: var(--ws-b); }
+#fl .wb-n { font: 700 14px var(--font-display); color: #fff; }
+#fl .wb-p { font-size: 13.5px; color: var(--text); margin-top: 4px; } #fl .wb-p b { font: 600 18px var(--font-mono); color: var(--probe); }
+#fl .wb-s { font-size: 12px; color: var(--text-3); line-height: 1.45; margin-top: 3px; } #fl .wb-s.old { color: var(--amber); }
+/* Similar past fights */
+#fl .sf-first { font-size: 13px; color: var(--text-2); margin-top: 12px; }
+#fl .sf-box, #fl .sf-card { background: var(--bg-1); border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; }
+#fl .sf-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+#fl .sf-card { margin: 0; padding: 11px 13px; min-width: 0; }
+#fl .sf-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-2); }
+#fl .sf-tag { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--probe); white-space: nowrap; }
+#fl .sf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+#fl .sf-pair > div { min-width: 0; }
+#fl .sf-f { border-left: 3px solid var(--ws-a); padding-left: 9px; } #fl .sf-f.b { border-color: var(--ws-b); }
+#fl .sf-like { font-size: 11px; color: var(--text-3); }
+#fl .sf-n, #fl .sf-t { font: 700 14.5px/1.3 var(--font-display); color: #fff; }
+#fl .sf-n a, #fl .sf-t a, #fl .sf-line a { color: inherit; } #fl .sf-n a:hover, #fl .sf-t a:hover, #fl .sf-line a:hover { color: var(--red); }
+#fl .sf-w { font-size: 11px; color: #6fd39c; }
+#fl .sf-s { font-size: 12px; color: var(--text-3); line-height: 1.45; margin-top: 2px; }
+#fl .sf-row { padding: 11px 14px; border-top: 1px solid var(--line); } #fl .sf-row:first-child { border-top: none; }
+#fl .sf-line { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 13px; color: var(--text); line-height: 1.35; }
+#fl .sf-line .chip { width: 24px; height: 24px; font-size: 11px; flex-shrink: 0; } #fl .sf-line i { font-style: normal; font-size: 12px; color: var(--text-3); }
+#fl .sf-more summary { cursor: pointer; font-size: 13px; color: var(--text-2); padding: 10px 0 0; }
+#fl .sf-tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#fl .sf-tab th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--text-2); padding: 9px 6px 9px 14px; }
+#fl .sf-tab td, #fl .sf-tab thead th + th { text-align: right; padding: 9px 14px 9px 4px; vertical-align: top; }
+#fl .sf-tab td, #fl .sf-tab thead th { white-space: nowrap; }
+#fl .sf-tab tbody tr > * { border-top: 1px solid var(--line); }
+#fl .sf-tab td b { font: 700 15px var(--font-display); color: #fff; } #fl .sf-tab td.na { color: var(--text-3); }
+#fl .sf-tab span { display: block; font-size: 11px; font-weight: 500; color: var(--text-3); }
+@media (max-width: 760px) { #fl .sf-list { grid-template-columns: 1fr; } }
+
 @media print {
-  body.ws-printing > *:not(#fl), body.ws-printing #fl > *:not(#secSheet), body.ws-printing .ws-fab { display: none !important; }
+  body.ws-printing > *:not(#fl), body.ws-printing .fl-side, body.ws-printing .fl-main > *:not([data-pane="compare"]),
+  body.ws-printing .pane > *:not(#secSheet), body.ws-printing .ws-fab { display: none !important; }
+  body.ws-printing .fl-split, body.ws-printing [data-pane="compare"], body.ws-printing #secSheet > * { display: block !important; }
   body.ws-printing #secSheet .sh > *:not(.sh-print) { display: none !important; }
   body.ws-printing #secSheet .sh-print { display: block !important; color: #000; background: #fff; border: none; }
   body.ws-printing, body.ws-printing #fl, body.ws-printing h2 { background: #fff !important; color: #000 !important; }
@@ -413,7 +454,7 @@
   #fl .who, #fl .form-grid, #fl .late-grid { grid-template-columns: 1fr; }
   /* On a phone the label moves above the two numbers, so each number gets
      half the screen instead of a third and the pair reads at a glance. */
-  #fl .tape-head { grid-template-columns: 1fr 1fr; padding: 10px 12px; top: 56px; }
+  #fl .tape-head { grid-template-columns: 1fr 1fr; padding: 10px 12px; }
   #fl .tape-head .mid { display: none; }
   #fl .tape-head .l, #fl .tape-row .l { text-align: left; }
   #fl .tape-head .r, #fl .tape-row .r { text-align: right; }
@@ -430,7 +471,7 @@
   #fl .ws-bfly { grid-template-columns: minmax(52px, auto) 1fr 2px 1fr minmax(52px, auto); gap: 6px; }
   #fl .ws-v { font-size: 14.5px; }
   #fl .notes li { flex-wrap: wrap; }
-  .ws-fab { right: 12px; bottom: 12px; padding: 9px 14px; font-size: 12.5px; }
+  .ws-fab { right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); padding: 9px 14px; font-size: 12.5px; }
   #fl .ws-dl { grid-template-columns: 1fr 1fr; }
   #fl .ws-dl dt { grid-column: 1 / -1; margin-top: 4px; }
   #fl .ws-dl dd { text-align: left; }
@@ -439,116 +480,186 @@
   #fl .ctx-dl dd { margin-bottom: 6px; }
   #fl { padding-bottom: 72px; }
 }
+/* ===== Tight layout — less empty space, stats side by side on a computer ===== */
+#fl .fl-head { padding: 6px 0 12px; }
+#fl h1 { font-size: clamp(26px, 3vw, 36px); margin: 4px 0 2px; }
+#fl .sec { padding-top: 18px; }
+#fl .sub { padding-top: 14px; }
+#fl .sec-sub, #fl .sub-sub { margin-top: 1px; }
+#fl .ov-cols, #fl .ov-dist, #fl .who, #fl .form-grid, #fl .late-grid { gap: 10px; margin-top: 10px; }
+#fl .ov-split { margin-top: 10px; }
+#fl .ov-col .hd { padding: 8px 14px; }
+#fl .ov-col .blk { padding: 9px 14px; }
+#fl .ov-tend { margin-top: 4px; gap: 5px; }
+#fl .form-row .how, #fl .form-row .when { display: inline; margin: 0; }
+#fl .form-row .how + .when::before { content: ' · '; }
+#fl .ov-grps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+#fl .ov-grp-h { margin-top: 16px; font-size: 17px; }
+#fl .ov-grps .tape { margin-top: 8px; }
+#fl .tape-head { padding: 8px 14px; }
+#fl .tape-row { padding: 6px 14px; }
+#fl .mcell { padding: 9px 12px; }
+#fl .strip, #fl .ws, #fl .btable, #fl .notes, #fl .ctx, #fl .sh { margin-top: 10px; }
+#fl .ws-m { padding: 11px 14px; }
+@media (max-width: 960px) { #fl .ov-grps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  #fl { padding: 0 16px 60px; }
+  #fl .ov-split .cap > :nth-child(2) { order: 3; flex-basis: 100%; }
+}
+/* The longer sections start folded, so each tab opens on what matters most. */
+#fl .fold > h2 { margin: 0; }
+#fl .fold > h2 button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); cursor: pointer; }
+#fl .fold > h2 button::after { content: '−'; color: var(--text-2); }
+#fl .fold.shut > h2 button::after { content: '+'; }
+#fl .fold > h2 button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+#fl .fold.shut > *:not(h2) { display: none; }
+@media (min-width: 1000px) { #fl .tape-head { top: 105px; } }
+#fl .fold { padding-top: 10px; }
+#fl .fl-head { position: relative; border: 0; padding: 12px 44px 0 0; }
+#fl #flStar { position: absolute; right: 0; top: 10px; }
+#fl #flStar span { display: none; }
+#fl .fl-sub { margin-right: -44px; } #fl .fl-sub a { color: var(--text-2); }
+#fl .wb-c { display: flex; flex-direction: column; } #fl .wb .cfl-add { margin-top: auto; } #fl .wb-c > :nth-last-child(2) { margin-bottom: 10px; }
+@media (min-width: 761px) { #fl .wb .cfl-add { max-width: 220px; } }
+/* The main table keeps one line per stat on a phone. */
+@media (max-width: 760px) {
+  #fl #flStats .tape-row { grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); grid-template-areas: "l lbl r"; padding: 7px 12px; gap: 8px; }
+  #fl #flStats .tape-row .val { font-size: 17px; } #fl #flStats .tape-row .val.na { font-size: 13px; }
+  #fl #flStats .tape-row .lbl { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+}
 </style>
 </head>
 <body>
 
 <nav class="cfl-nav"></nav>
+<div class="al-tape" id="alTape" aria-label="Latest odds"></div>
 <div class="lab-bg" aria-hidden="true"><div class="grid"></div><div class="scan"></div></div>
 
 <main id="fl">
-  <div class="crumb" id="flCrumb"><a href="index.html#next">Card Lab</a></div>
-  <header class="fl-head">
-    <div class="fl-eyebrow" id="flEyebrow">Fight Lab</div>
-    <h1 id="flTitle">Loading matchup…</h1>
-    <div class="fl-sub" id="flSub"></div>
-    <div id="flStar" style="margin-top:10px"></div>
-    <nav class="jump" aria-label="On this page">
-      <a href="#secOverview">Overview</a><a href="#secWho">The fighters</a><a href="#secContext">Context</a><a href="#secExplore">Explore the matchup</a><a href="#secCompare">Compare</a><a href="#secForm">Last five</a><a href="#secMarket">The market</a><a href="#secChart">Line movement</a><a href="#secSheet" id="jumpSheet">My sheet</a>
+  <div class="fl-split">
+  <!-- Computer: the whole card stays beside the fight. Phones use the bar. -->
+  <aside class="fl-side" id="flSide" aria-label="All fights on this card"></aside>
+  <div class="fl-main">
+  <div class="fl-bar">
+    <div class="fl-step" id="flStep"><a class="all" href="index.html">All fights</a></div>
+    <nav class="fl-tabs" id="flTabs" aria-label="This fight">
+      <a href="#odds" data-tab="odds" aria-current="page">Odds</a><a href="#compare" data-tab="compare">Compare</a><a href="#past" data-tab="past">Past fights</a><a href="#last5" data-tab="last5">Last 5</a>
     </nav>
+  </div>
+  <header class="fl-head">
+    <div class="fl-eyebrow" id="flEyebrow">Fight</div>
+    <h1 id="flTitle">Loading fight…</h1>
+    <div class="fl-sub" id="flSub"></div>
+    <div id="flStar"></div>
   </header>
 
-  <!-- The overview answers "what do I need to know about this fight" on one
-       screen. Everything under it is the detail behind it. -->
-  <section class="sec" id="secOverview">
-    <h2>Matchup overview</h2>
-    <div class="sec-sub">Both fighters at a glance: physical profile, records, measured tendencies, the last five fights, striking and grappling numbers, late-round output and the best prices we captured. The detailed analytics follow underneath.</div>
-    <div id="flOverview"><div class="empty">Loading the overview…</div></div>
-  </section>
-
-  <!-- The page answers three questions, in this order: who are these two,
-       how do they compare, and what does the betting market say. -->
-  <section class="sec" id="secWho">
-    <h2>Who are these fighters?</h2>
-    <div class="sec-sub">Record, fighting style and the last five results for each corner. The fighting style is the discipline the UFC lists for each fighter; CFL does not work it out.</div>
-    <div id="flWho"><div class="empty">Loading the fighters…</div></div>
-  </section>
-
-  <section class="sec" id="secContext">
-    <h2>Fight context</h2>
-    <div class="sec-sub">What we know about this booking, and what we do not cover.</div>
-    <div id="flContext"><div class="empty">Loading…</div></div>
-  </section>
-
-  <section class="sec" id="secCompare">
-    <h2>How do they compare?</h2>
-    <div class="sec-sub">Side by side, from UFCStats. Nothing here is a pick — CFL does not publish one on this fight.</div>
-
-    <section class="sub" id="secExplore">
-      <h3>Matchup explorer</h3>
-      <div class="sub-sub">Pick a category. Every bar shows its source and sample; open "What this means" for what a number measures, whether it has been tested against winning, and the fight-by-fight history behind it. Add anything that matters to you to your research sheet.</div>
-      <div id="flExplore"><div class="empty">Loading the explorer…</div></div>
+  <!-- ODDS: where to bet first, then every price, then the detail. -->
+  <div class="pane" data-pane="odds">
+    <section class="sec" id="secBet">
+      <h2>Where to bet</h2>
+      <div id="flWhere"><div class="empty">Loading the odds…</div></div>
     </section>
 
-    <section class="sub" id="secStats">
-      <h3>Tale of the tape</h3>
-      <div id="flStats"></div>
+    <!-- Facts from their past fights (alive.js). Moves to the top of Compare
+         when there are no odds, because that is the tab that opens then. -->
+    <section class="sec" id="secKnow" hidden>
+      <h2>Worth knowing</h2>
+      <div id="flKnow"></div>
     </section>
 
-    <section class="sub" id="secLate">
-      <h3>Late-round performance</h3>
-      <div class="sub-sub">A score comparing each fighter's output in round three and later with their own round one, in fights that got that far. 100 means they kept their round-one pace.</div>
+    <section class="sec" id="secBooks">
+      <h2>Every sportsbook</h2>
+      <div class="sec-sub">Sorted by the best price on the first fighter. No sportsbook pays to rank higher.</div>
+      <div id="flBooks"></div>
+    </section>
+
+    <section class="sec" id="secChart">
+      <h2>How the odds moved</h2>
+      <div class="sec-sub">Each fighter’s chance to win over time, based on the same sportsbooks the whole way.</div>
+      <div id="flChart"><div class="empty">Loading the chart…</div></div>
+    </section>
+
+    <section class="sec fold" id="secMarket">
+      <h2>More on the odds</h2>
+      <div class="sec-sub">Each fighter’s chance to win based on the odds, and how far the price has moved. These prices are not live.</div>
+      <div id="flMarket"><div class="empty">Loading the odds…</div></div>
+    </section>
+
+    <section class="sec fold" id="secAlerts">
+      <h2>Alert me when&hellip;</h2>
+      <div class="sec-sub">We email you once when it happens.</div>
+      <div id="flAlerts"></div>
+    </section>
+  </div>
+
+  <!-- COMPARE: the side-by-side table first. The rest opens on a tap. -->
+  <div class="pane" data-pane="compare" hidden>
+    <section class="sec" id="secStats">
+      <h2>Side by side</h2>
+      <div id="flStats"><div class="empty">Loading the stats…</div></div>
+    </section>
+
+    <section class="sec" id="secMatchup">
+      <h2>What stands out</h2>
+      <div id="flNotes"></div>
+    </section>
+
+    <section class="sec" id="secLate">
+      <h2>Late rounds</h2>
+      <div class="sec-sub">Round 3 and later compared with their own round 1. 100 means they kept the same pace.</div>
       <div id="flLate"></div>
     </section>
 
-    <section class="sub" id="secForm">
-      <h3>Last five fights</h3>
-      <div class="sub-sub">Completed UFC fights, newest first.</div>
-      <div id="flForm"></div>
+    <section class="sec fold" id="secWho">
+      <h2>Who are these fighters?</h2>
+      <div class="sec-sub">Record, fighting style and last five results.</div>
+      <div id="flWho"><div class="empty">Loading the fighters…</div></div>
     </section>
 
-    <section class="sub" id="secMatchup">
-      <h3>What stands out</h3>
-      <div class="sub-sub">Measured differences between these two fighters. Observations, not a forecast.</div>
-      <div id="flNotes"></div>
+    <section class="sec fold" id="secOverview">
+      <h2>What they tend to do</h2>
+      <div class="sec-sub">Habits, how their fights ended, and more striking and grappling numbers.</div>
+      <div id="flOverview"><div class="empty">Loading…</div></div>
     </section>
-  </section>
 
-  <section class="sec" id="secMarket">
-    <h2>What does the betting market say?</h2>
-    <div class="sec-sub">The median sportsbook price with each book's cut removed, what it was when three or more books first had the fight priced, and the best number on offer right now. Prices are last captured, not live.</div>
-    <div id="flMarket"><div class="empty">Loading the market…</div></div>
-  </section>
+    <section class="sec fold" id="secContext">
+      <h2>About this fight</h2>
+      <div id="flContext"><div class="empty">Loading…</div></div>
+    </section>
 
-  <section class="sec" id="secChart">
-    <h2>How the market moved</h2>
-    <div class="sec-sub">The middle sportsbook price over time, with the book's cut removed. Every point on the line comes from the same sportsbooks — the ones quoting both at the start of the window and now — so a book arriving later cannot look like the market moving.</div>
-    <div id="flChart"><div class="empty">Loading the history…</div></div>
-  </section>
+    <section class="sec fold" id="secExplore">
+      <h2>Pick a stat to compare</h2>
+      <div class="sec-sub">Tap a category. Tap “What this means” for a plain explanation. Add anything you like to your notes.</div>
+      <div id="flExplore"><div class="empty">Loading the stats…</div></div>
+    </section>
 
-  <section class="sec" id="secBooks">
-    <h2>Sportsbook by sportsbook</h2>
-    <div class="sec-sub">The latest quote we hold from every sportsbook we track on this fight. Sorted by the best price on the first corner. Ordering is by the American number and nothing else — no book pays to sit at the top of this table.</div>
-    <div id="flBooks"></div>
-  </section>
+    <section class="sec fold" id="secSheet">
+      <h2>My notes</h2>
+      <div class="sec-sub">The stats you added, in your order. Copy, download or print them.</div>
+      <div id="flSheet"><div class="empty">Loading your notes…</div></div>
+    </section>
+  </div>
 
-  <section class="sec" id="secSheet">
-    <h2>My research sheet</h2>
-    <div class="sec-sub">The statistics and observations you chose, in the order and with the importance you gave them. Copy it, download it or print it. CFL adds nothing of its own — no ranking, no score, no pick.</div>
-    <div id="flSheet"><div class="empty">Loading your sheet…</div></div>
-  </section>
+  <div class="pane" data-pane="past" hidden>
+    <section class="sec" id="secSimilar">
+      <h2>Similar past fights</h2>
+      <div class="sec-sub">What happened when two fighters built like these two met at this weight.</div>
+      <div id="flSimilar"><div class="empty">Loading past fights…</div></div>
+    </section>
+  </div>
 
-  <section class="sec" id="secAlerts">
-    <h2>Alert me when&hellip;</h2>
-    <div class="sec-sub">
-      We will email you once when this happens, and stay quiet when the market is
-      too thin to say anything honest about. Nothing here is a pick or a
-      suggestion to bet &mdash; it reports what a price did.
-    </div>
-    <div id="flAlerts"></div>
-  </section>
+  <div class="pane" data-pane="last5" hidden>
+    <section class="sec" id="secForm">
+      <h2>Last five fights</h2>
+      <div class="sec-sub">UFC fights only, newest first.</div>
+      <div id="flForm"><div class="empty">Loading their last fights…</div></div>
+    </section>
+  </div>
 
+  <div id="flNext"></div>
   <div class="cta-row" id="flCtas"></div>
+  </div>
+  </div>
 </main>
 
 <a class="ws-fab" id="wsFab" href="#secSheet" hidden></a>
@@ -557,19 +668,21 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
-<script src="_auth.js"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
 <script src="ufc-record.js?v=1"></script>
-<script src="market.js?v=3"></script>
-<script src="market-chart.js?v=2"></script>
-<script src="fight-insights.js?v=9"></script>
-<script src="fight-lab.js?v=2"></script>
-<script src="card-research.js?v=2"></script>
-<script src="fight-workspace.js?v=3"></script>
-<script src="fight-workspace-ui.js?v=3"></script>
-<script src="fight-overview.js?v=1"></script>
-<script src="alerts.js"></script>
-<script src="watchlist-ui.js"></script>
+<script src="market.js?v=10"></script>
+<script src="market-chart.js?v=5"></script>
+<script src="fight-insights.js?v=11"></script>
+<script src="fight-lab.js?v=3"></script>
+<script src="card-research.js?v=4"></script>
+<script src="fight-workspace.js?v=5"></script>
+<script src="fight-workspace-ui.js?v=5"></script>
+<script src="fight-overview.js?v=2"></script>
+<script src="similar-fights.js?v=1"></script>
+<script src="alerts.js?v=2"></script>
+<script src="watchlist-ui.js?v=2"></script>
+<script src="alive.js?v=1"></script>
 <script>
 cfl.renderNav('fight');
 cfl.renderFooter();
@@ -591,6 +704,110 @@ cfl.track('fight_opened', {
     } catch (e) { return 'direct'; }
   })()
 });
+
+// The four tabs. The tab a reader is on is in the address (#odds, #compare,
+// #past, #last5), so a link, a refresh and the Next button all keep it. It
+// replaces the address rather than adding to it: Back leaves the fight.
+// Older links to one section (#secSimilar, #secBooks) open the tab it is in.
+let _tab = 'odds';        // the tab the reader wants
+let _tapped = false;      // they chose it here, so the page never changes it
+const TAB_NAMES = ['odds', 'compare', 'past', 'last5'];
+function showTab(t) {
+  document.querySelectorAll('#fl .pane').forEach(p => { p.hidden = p.dataset.pane !== t; });
+  document.querySelectorAll('#flTabs a').forEach(a => {
+    if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+function setFold(sec, open) {
+  sec.classList.toggle('shut', !open);
+  sec.querySelector(':scope > h2 button').setAttribute('aria-expanded', String(open));
+}
+// Opens whatever a # link names. Returns true when it named something here.
+function openHash(hash) {
+  const id = String(hash || '').slice(1);
+  if (TAB_NAMES.indexOf(id) >= 0) { _tab = id; showTab(id); return true; }
+  const el = /^[\w-]+$/.test(id) ? document.getElementById(id) : null;
+  const pane = el && el.closest('#fl .pane');
+  if (!pane) return false;
+  _tab = pane.dataset.pane; _tapped = true;
+  showTab(_tab);
+  const sec = el.closest('.fold');
+  if (sec) setFold(sec, true);
+  return true;
+}
+document.querySelectorAll('#fl .fold').forEach(sec => {
+  const h = sec.querySelector(':scope > h2');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = h.textContent;
+  h.textContent = '';
+  h.appendChild(btn);
+  btn.addEventListener('click', () => setFold(sec, sec.classList.contains('shut')));
+  setFold(sec, false);
+});
+document.addEventListener('click', ev => {
+  const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+  if (!a) return;
+  if (!a.dataset.tab) { openHash(a.getAttribute('href')); return; }
+  ev.preventDefault();
+  _tapped = true;
+  openHash(a.getAttribute('href'));
+  history.replaceState(null, '', a.getAttribute('href'));
+  paintStep();
+  // Down the page already: start the new tab from its top, under the bar.
+  const top = document.querySelector('.fl-head').getBoundingClientRect().top + scrollY - 160;
+  if (scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+}, true);
+window.addEventListener('hashchange', () => { openHash(location.hash); paintStep(); });
+openHash(location.hash);
+
+// ---------------------------------------------------------------------------
+// Getting from fight to fight: Prev, Next and "3 of 13" on a phone, the whole
+// card down the left on a computer, and the next fight named at the bottom.
+// All of it follows the order the Fight Card shows.
+// ---------------------------------------------------------------------------
+let _card = null;   // { fights, i, home }
+async function renderCardNav(fight, event) {
+  if (!event) return;
+  const next = await cfl.loadNextCard();
+  const onNext = !!(next && String(next.event.id) === String(event.id));
+  const fights = onNext ? next.fights : cfl.orderCard((await loadCard(event.id) || []).map(f => Object.assign({}, f)), event.name);
+  // The Fight Card page only holds the next card. Any other card has its own page.
+  _card = { fights, i: fights.findIndex(f => String(f.id) === String(fight.id)), home: onNext ? 'index.html' : cfl.eventUrl(event.id) };
+  paintStep();
+  if (!fights.length || !window.matchMedia('(min-width: 1000px)').matches) return;
+  const side = document.getElementById('flSide');
+  const draw = odds => {
+    side.innerHTML = '<div class="fl-side-h"><a href="' + _card.home + '">' + esc(event.name) + '</a><span>' + esc(cfl.formatDate(event.event_date)) + '</span></div>' +
+      fights.map(f => {
+        const row = odds[f.id], on = String(f.id) === String(fight.id);
+        const line = (name, k) => {
+          const rd = row ? M.readSide(row, k, {}) : null;
+          return '<span class="l"><span>' + esc(name) + '</span>' + (rd && rd.bestAmerican != null ? '<b>' + esc(M.fmtAmerican(rd.bestAmerican)) + '</b>' : '') + '</span>';
+        };
+        return '<a class="row" data-fight="' + f.id + '" href="' + cfl.fightUrl(f.id, _tab) + '"' + (on ? ' aria-current="true"' : '') + '>' +
+          line(f.fighter_a_name, 'a') + line(f.fighter_b_name, 'b') + '</a>';
+      }).join('');
+    const cur = side.querySelector('[aria-current]');
+    if (cur) side.scrollTop = Math.max(0, cur.offsetTop - side.clientHeight / 2);
+  };
+  draw({});
+  draw(await M.loadCardMovement(event.id));
+}
+function paintStep() {
+  if (!_card) return;
+  const { fights, i, home } = _card;
+  const p = i > 0 ? fights[i - 1] : null, n = i >= 0 ? fights[i + 1] : null;
+  const pair = f => lastName(f.fighter_a_name) + ' vs ' + lastName(f.fighter_b_name);
+  const step = (f, word) => f ? '<a class="nx" href="' + cfl.fightUrl(f.id, _tab) + '" aria-label="' + esc(word + ' fight: ' + pair(f)) + '">' + word + '</a>'
+    : '<span class="nx off" aria-hidden="true">' + word + '</span>';
+  document.getElementById('flStep').innerHTML = '<a class="all" href="' + home + '">All fights</a>' +
+    (i < 0 ? '' : '<span class="pos">' + (i + 1) + ' of ' + fights.length + '</span>' + step(p, 'Prev') + step(n, 'Next'));
+  document.getElementById('flNext').innerHTML = n
+    ? '<a class="fl-next" href="' + cfl.fightUrl(n.id, _tab) + '">Next fight: ' + esc(pair(n)) + '</a>'
+    : '<a class="fl-next" href="' + home + '">Back to all fights</a>';
+  document.querySelectorAll('#flSide .row').forEach(a => { a.href = cfl.fightUrl(a.dataset.fight, _tab); });
+}
 
 const M = window.cflMarket;
 const esc = cfl.escapeHtml;
@@ -617,11 +834,11 @@ async function renderChart(fightId, a, b) {
   el.innerHTML =
     '<div class="mc-controls">' +
       '<button type="button" id="mcBooks" aria-pressed="false">Show each sportsbook</button>' +
-      '<button type="button" id="mcTable" aria-pressed="false">Show the numbers</button>' +
+      '<button type="button" id="mcTable" aria-pressed="false">Show as a table</button>' +
     '</div>' +
     '<div id="mcPlot"></div>' +
     '<div id="mcTableWrap" class="mc-scroll" hidden></div>' +
-    '<details class="mc-method"><summary>How this line is calculated</summary>' +
+    '<details class="mc-method"><summary>How this chart works</summary>' +
       '<div class="mc-method-body" id="mcMethod"></div></details>' +
     // Polymarket: its own chart, off by default, never part of the line above.
     (CH.polymarketToggleHtml ? CH.polymarketToggleHtml(fightId, nameA, nameB) : '');
@@ -643,36 +860,18 @@ async function renderChart(fightId, a, b) {
   const cohort = (meta && +meta.cohort_books) || 0;
   const everBooks = (meta && +meta.books_ever) || 0;
   m.innerHTML =
-    '<p><strong>The line is the middle sportsbook price</strong> with each book\'s ' +
-    'margin removed, so it reads as a probability rather than a payout.</p>' +
-    '<p><strong>The same sportsbooks at every point.</strong> ' +
+    '<p>We take the sportsbook\'s cut out of each price and use the middle one, so the line shows a chance to win.</p>' +
+    '<p>' +
     (first.ok
-      ? 'This chart uses the ' + cohort + ' sportsbook' + (cohort === 1 ? '' : 's') +
-        ' that were quoting both when CFL first saw this fight priced by three or ' +
-        'more books and now' +
+      ? 'It uses the same ' + cohort + ' sportsbook' + (cohort === 1 ? '' : 's') + ' at every point' +
         (everBooks > cohort
-          ? '. ' + (everBooks - cohort) + ' other book' + ((everBooks - cohort) === 1 ? '' : 's') +
-            ' have quoted at some point and are left out of the line, because a book ' +
-            'joining halfway through would show a step the market never made.'
+          ? '. ' + (everBooks - cohort) + ' other' + ((everBooks - cohort) === 1 ? '' : 's') +
+            ' joined later or dropped off, so we leave them out.'
           : '.')
-      : 'A line is only drawn when at least ' + CH.MIN_COHORT_BOOKS + ' sportsbooks ' +
-        'quoted at both ends of the window. Fewer than that and CFL shows nothing ' +
-        'rather than a line built on a changing set of books.') +
+      : 'We need at least ' + CH.MIN_COHORT_BOOKS + ' sportsbooks at the start and now to draw it.') +
     '</p>' +
-    '<p><strong>The line steps, it does not slope.</strong> Between its own quotes a ' +
-    'sportsbook\'s price does not move — the number it posted stands until it posts ' +
-    'another — so the line holds flat and then jumps. A diagonal would claim the ' +
-    'price passed through values it never held. Nothing is smoothed and nothing is ' +
-    'filled in.</p>' +
-    '<p><strong>Every point is a real capture.</strong> There is no fixed grid: the x ' +
-    'positions are the moments CFL actually recorded a price. <strong>CFL does not ' +
-    'see sportsbook openers</strong> — the window starts when we started watching ' +
-    'properly, not when the market opened.</p>' +
-    (showBooks || true
-      ? '<p><strong>Individual sportsbook lines</strong> use that book\'s own quotes ' +
-        'with no cohort and no median — they are observations of one book, so the ' +
-        'reasons the consensus needs a fixed cohort do not apply.</p>'
-      : '');
+    '<p>The line is flat between price checks and jumps when a price changes. It starts when we started tracking, ' +
+    'not at the first price ever posted.</p>';
 
   document.getElementById('mcBooks').addEventListener('click', async (ev) => {
     const btn = ev.currentTarget;
@@ -697,7 +896,7 @@ async function renderChart(fightId, a, b) {
       tw.removeAttribute('hidden');
     } else { tw.setAttribute('hidden', ''); }
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.textContent = on ? 'Hide the numbers' : 'Show the numbers';
+    btn.textContent = on ? 'Hide the table' : 'Show as a table';
   });
 
   const det = el.querySelector('.mc-method');
@@ -714,20 +913,22 @@ async function renderChart(fightId, a, b) {
 // Every one of these is allowed to fail on its own — a missing market panel
 // is a missing panel, not a broken page.
 // ---------------------------------------------------------------------------
+if (window.cflAlive) cflAlive.mountTape();
+
 async function load() {
   const sb = window.cflSupabase;
   const fightId = qparam('id');
-  if (!fightId) { fail('No fight specified.', 'Open a fight from <a href="index.html#next">Card Lab</a>.'); return; }
+  if (!fightId) { fail('No fight specified.', 'Open a fight from <a href="index.html#next">Fight Card</a>.'); return; }
 
   const { data: fights, error } = await sb.from('fights').select('*').eq('id', fightId).limit(1);
-  if (error || !fights || !fights[0]) { fail('Fight not found.', 'It may have been rebooked. <a href="index.html#next">Back to Card Lab</a>.'); return; }
+  if (error || !fights || !fights[0]) { fail('Fight not found.', 'It may have been rebooked. <a href="index.html#next">Back to Fight Card</a>.'); return; }
   const fight = fights[0];
 
   let mvtFailed = false;
   const [evR, ftR, mvt, books] = await Promise.all([
     sb.from('events').select('id, name, event_date, location').eq('id', fight.event_id).limit(1),
     sb.from('fighters')
-      .select('id, name, nickname, age, dob, height_in, reach_in, stance, wins, losses, draws, slpm, str_acc, sapm, str_def, td_avg, td_acc, td_def, sub_avg, country, country_code, updated_at, fighting_style, fighting_style_src')
+      .select('id, name, nickname, sex, age, dob, height_in, reach_in, stance, wins, losses, draws, slpm, str_acc, sapm, str_def, td_avg, td_acc, td_def, sub_avg, country, country_code, updated_at, fighting_style, fighting_style_src')
       .in('id', [fight.fighter_a_id, fight.fighter_b_id].filter(x => x != null))
       // ufc_* comes from v_fighter_ufc_record (T-084); it feeds hasTape.
       .then(async r => r.error ? r : { data: await cflUfcRecord.attach(sb, r.data || []) }),
@@ -770,21 +971,31 @@ async function load() {
     console.warn('[fight-lab] chart failed', err);
     const el = document.getElementById('flChart');
     if (el) el.innerHTML = '<div class="mc-empty"><div class="mc-empty-h">Chart unavailable</div>' +
-      '<div class="mc-empty-b">The market history could not be loaded. The numbers above are unaffected.</div></div>';
+      '<div class="mc-empty-b">We couldn’t load the odds history. Try refreshing.</div></div>';
   });
 
+  // No price yet: the Odds tab has nothing to say, so open Compare. The tab
+  // they asked for still carries on to the next fight.
+  const noOdds = !mvt && !mvtFailed && !(books && (books.length || books.loadFailed));
+  if (noOdds && _tab === 'odds' && !_tapped) showTab('compare');
+  renderCardNav(fight, event).catch(err => console.warn('[fight-lab] card list failed', err));
+
   renderHead(fight, event, a, b);
+  renderKnow(fight, event, a, b, form, noOdds);
+  renderWhere({ event, fight, a, b, mvt, mvtFailed, books });
   renderMarket(mvt, a, b, event, mvtFailed);
   renderBooks(books, a, b);
   renderWho(a, b, fight, styleRows, formA, formB, form.ok);
   renderStats(a, b);
   renderLate(a, b, fight, consRows);
   renderForm(a, b, formA, formB, form.ok);
-  try { renderOverview({ fight, event, a, b, mvt, mvtFailed, form, formA, formB, styleRows, consRows, today, opts }); }
+  try { renderOverview({ fight, event, a, b, mvt, mvtFailed, books, form, formA, formB, styleRows, consRows, today, opts }); }
   catch (err) {
     console.warn('[fight-lab] overview failed', err);
-    document.getElementById('flOverview').innerHTML = '<div class="empty">The overview could not load. Everything below is unaffected.</div>';
+    document.getElementById('flOverview').innerHTML = '<div class="empty">The overview didn’t load. Try refreshing.</div>';
   }
+  // On its own: the past-fight pool is the page's biggest read, so nothing waits for it.
+  renderSimilar({ fight, event, a, b, form, today, opts });
   // The research workspace. Its round data is one more read, made only after
   // the fight list says which five fights each corner's "last 5" is.
   await mountWorkspace({ fight, event, a, b, form, today, opts, formA, formB, consRows, styleRows, mvt, factorRates });
@@ -817,8 +1028,7 @@ async function renderWatch(fight, a, b) {
   if (!signedIn) {
     starEl.innerHTML = '';
     el.innerHTML = '<div class="empty"><strong>Alerts need a free account.</strong><br>' +
-      'Not a paywall — an alert has to be stored against somebody, and we have to ' +
-      'have somewhere to email it. Everything on this page stays free either way. ' +
+      'We need an email to send it to. ' +
       '<a href="/signup.html?next=' + encodeURIComponent(location.pathname + location.search) +
       '" style="color:var(--red)">Create a free account →</a></div>';
     return;
@@ -848,7 +1058,7 @@ async function renderWatch(fight, a, b) {
         '<label for="alKind">Tell me when</label>' +
         '<select id="alKind">' +
           '<option value="price_target">a price reaches my number</option>' +
-          '<option value="market_move">the market moves</option>' +
+          '<option value="market_move">the odds move</option>' +
         '</select>' +
       '</div>' +
 
@@ -880,7 +1090,7 @@ async function renderWatch(fight, a, b) {
 
       (priceBlocked ? '<div class="wl-state wait">Price alerts are off for this fight right now: ' +
         esc(why(am ? am.price_refusal : 'no_market_yet')) + '</div>' : '') +
-      (moveBlocked ? '<div class="wl-state wait">Movement alerts are off for this fight right now: ' +
+      (moveBlocked ? '<div class="wl-state wait">Alerts for odds moving are off for this fight right now: ' +
         esc(why(am ? am.move_refusal : 'no_market_yet')) + '</div>' : '') +
       (existing.length ? '<div class="wl-state ok">You already have ' + existing.length +
         ' alert' + (existing.length === 1 ? '' : 's') + ' on this fight. ' +
@@ -926,9 +1136,7 @@ async function renderWatch(fight, a, b) {
 function fail(title, sub) {
   document.getElementById('flTitle').textContent = title;
   document.getElementById('flSub').innerHTML = sub;
-  ['secOverview', 'secWho', 'secContext', 'secCompare', 'secMarket', 'secChart', 'secBooks', 'secSheet'].forEach(id => {
-    const n = document.getElementById(id); if (n) n.hidden = true;
-  });
+  document.querySelectorAll('#fl .pane, #flTabs').forEach(n => { n.hidden = true; n.style.display = 'none'; });
 }
 
 // Late-round output rows, every weight class plus CAREER. The page reads them
@@ -1033,7 +1241,7 @@ async function loadCard(eventId) {
   if (eventId == null) return null;
   try {
     const { data, error } = await window.cflSupabase.from('fights')
-      .select('id, fighter_a_id, fighter_b_id, fighter_a_name, fighter_b_name, is_active').eq('event_id', eventId);
+      .select('id, fighter_a_id, fighter_b_id, fighter_a_name, fighter_b_name, is_active, is_main_event, is_title_fight, weight_class, bout_order').eq('event_id', eventId);
     return error ? null : data;
   } catch (e) { return null; }
 }
@@ -1041,7 +1249,7 @@ async function loadCard(eventId) {
 async function mountWorkspace(x) {
   const UI = window.cflWorkspaceUI, W = window.cflWorkspace, FL = window.cflFightLab;
   const ex = document.getElementById('flExplore');
-  if (!UI || !W) { if (ex) ex.innerHTML = '<div class="empty">The explorer could not load. Everything below is unaffected.</div>'; return; }
+  if (!UI || !W) { if (ex) ex.innerHTML = '<div class="empty">These stats didn’t load. Try refreshing.</div>'; return; }
   try {
     const compA = x.form.ok ? FL.completedFights(x.form.fights, x.form.events, x.a.id, x.today, x.opts) : [];
     const compB = x.form.ok ? FL.completedFights(x.form.fights, x.form.events, x.b.id, x.today, x.opts) : [];
@@ -1068,14 +1276,12 @@ async function mountWorkspace(x) {
     const rankB = base ? W.divisionRank(base, x.b.id) : null;
     const wc = x.fight.weight_class || '';
     const since = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-    const divLabel = wc ? wc.toLowerCase() + 's in CFL\u2019s pool' : 'the division';
-    const windowLabel = wc ? wc.toLowerCase() + ' bouts since ' + (divCrit ? since(divCrit.from) : 'three years ago') : 'this weight class';
+    const divLabel = wc ? wc.toLowerCase() + 's we have on file' : 'the division';
+    const windowLabel = wc ? wc.toLowerCase() + ' fights since ' + (divCrit ? since(divCrit.from) : 'three years ago') : 'this weight class';
     const divNote = base && base.fighters >= 10
-      ? 'Division rank is like for like: each fighter\u2019s own ' + wc + ' bouts since ' + since(divCrit.from) +
-        ' are set against ' + base.fighters + ' fighters measured the same way — the same weight class, the same window, at least ' +
-        W.MIN_DIV_MINUTES + ' minutes of fighting — and counted only among fighters linked to these two by actual bouts (so men\u2019s ' +
-        'and women\u2019s divisions with the same name are kept apart). The figure ranked is shown beside each rank; it can differ from the all-UFC figure above it.'
-      : 'No division rank: too few fighters in this weight class over the last three years to compare against.';
+      ? 'Division rank compares each fighter\u2019s last three years at ' + wc + ' with ' + base.fighters +
+        ' other fighters at that weight. They need at least ' + W.MIN_DIV_MINUTES + ' minutes of fighting to count.'
+      : 'No division rank: not enough fighters at this weight to compare.';
     const ctx = {
       fight: x.fight, event: x.event, a: x.a, b: x.b,
       formOk: x.form.ok, formA: x.formA, formB: x.formB,
@@ -1107,7 +1313,7 @@ async function mountWorkspace(x) {
     UI.mount(ctx);
   } catch (err) {
     console.warn('[fight-lab] workspace failed', err);
-    if (ex) ex.innerHTML = '<div class="empty">The explorer could not load. Everything below is unaffected.</div>';
+    if (ex) ex.innerHTML = '<div class="empty">These stats didn’t load. Try refreshing.</div>';
   }
 }
 
@@ -1122,17 +1328,35 @@ async function loadBaseRates() {
 }
 
 function renderHead(fight, event, a, b) {
-  const crumb = document.getElementById('flCrumb');
-  crumb.innerHTML = '<a href="index.html#next">Card Lab</a>' +
-    (event ? ' · <a href="' + cfl.eventUrl(event.id) + '">' + esc(event.name) + '</a>' : '');
   let pos = fight.weight_class || 'Bout';
   if (fight.is_main_event) pos = 'Main event · ' + pos;
   else if (fight.is_title_fight) pos = 'Title fight · ' + pos;
   document.getElementById('flEyebrow').textContent = pos;
   document.getElementById('flTitle').textContent = a.name + ' vs ' + b.name;
-  document.getElementById('flSub').textContent = event
-    ? cfl.formatDate(event.event_date) + ' · ' + (event.location || 'Location TBD')
+  document.getElementById('flSub').innerHTML = event
+    ? '<a href="' + cfl.eventUrl(event.id) + '">' + esc(event.name) + '</a> · ' + esc(cfl.formatDate(event.event_date))
     : '';
+}
+
+// Facts, the flags behind the names and the last-five bars. A finished fight
+// is described as it stood on the night, so its own result is never in it.
+function renderKnow(fight, event, a, b, form, noOdds) {
+  const AL = window.cflAlive, sec = document.getElementById('secKnow');
+  if (!AL) return;
+  document.querySelector('.fl-head').insertAdjacentHTML('afterbegin', AL.wash(a, b));
+  if (!form.ok || a.id == null || b.id == null) return;
+  const today = localToday(), asOf = event && event.event_date < today ? event.event_date : today;
+  const evs = {}; form.events.forEach(e => { evs[e.id] = e; });
+  const hist = AL.history(form.fights.map(f => Object.assign({}, f, { events: evs[f.event_id] })), [a.id, b.id], asOf);
+  document.getElementById('flTitle').insertAdjacentHTML('afterend', '<div class="fl-bars">' +
+    [a, b].map(f => AL.formBars(hist[f.id]) ? '<span>' + esc(lastName(f.name)) + ' ' + AL.formBars(hist[f.id]) + '</span>' : '').join('') + '</div>');
+  // The record on file is today's, so "unbeaten" is only said of a fight to come.
+  const past = asOf !== today, now = f => past ? Object.assign({}, f, { wins: null, losses: null }) : f;
+  const facts = AL.facts(now(a), now(b), hist[a.id], hist[b.id], asOf);
+  if (!facts.length) return;
+  document.getElementById('flKnow').innerHTML = facts.map(f => '<div class="al-know">' + AL.factHtml(f) + '</div>').join('');
+  if (noOdds) document.querySelector('[data-pane="compare"]').prepend(sec);
+  sec.hidden = false;
 }
 
 // ---- the market panel ------------------------------------------------------
@@ -1144,15 +1368,14 @@ function renderMarket(row, a, b, event, loadFailed) {
 
   if (!row && loadFailed) {
     el.innerHTML = '<div class="empty"><strong>Prices didn\'t load.</strong><br>' +
-      'This is on our side, not the market\'s. Refresh the page in a moment.</div>';
-    document.getElementById('secBooks').hidden = true;
+      'That\'s on us. Refresh in a moment.</div>';
+    ['secMarket', 'secBooks'].forEach(id => { document.getElementById(id).hidden = true; });
     return;
   }
   if (!rA || !rB) {
-    el.innerHTML = '<div class="empty"><strong>No sportsbook price captured for this fight yet.</strong><br>' +
-      'We capture moneyline prices on a schedule that tightens as a card approaches, so a newly booked fight ' +
-      'usually appears within a few days. Nothing is estimated in the meantime.</div>';
-    document.getElementById('secBooks').hidden = true;
+    el.innerHTML = '<div class="empty"><strong>No odds on this fight yet.</strong><br>' +
+      'They usually show up closer to the card.</div>';
+    ['secMarket', 'secBooks', 'secChart'].forEach(id => { document.getElementById(id).hidden = true; });
     return;
   }
 
@@ -1160,13 +1383,13 @@ function renderMarket(row, a, b, event, loadFailed) {
     <div class="corner">
       <div class="nm"><a href="${cfl.fighterUrl(f.id)}">${esc(f.name)}</a></div>
       <div class="rec">${esc(recOf(f))}</div>
-      <div class="biglbl">Market consensus</div>
+      <div class="biglbl">Chance to win</div>
       <div class="big">${Math.round(r.prob * 100)}%</div>
       <div class="pxrow">
         <div class="pxbox"><div class="v">${esc(M.fmtAmerican(r.bestAmerican))}</div><div class="k">Best price</div></div>
-        <div class="pxbox"><div class="v">${esc(M.fmtAmerican(r.fairAmerican))}</div><div class="k">Fair (no vig)</div></div>
+        <div class="pxbox"><div class="v">${esc(M.fmtAmerican(r.fairAmerican))}</div><div class="k">Price without the cut</div></div>
       </div>
-      <div class="rec">${r.bestBook ? 'Best at ' + esc(r.bestBook) : 'no per-book quote'}</div>
+      <div class="rec">${r.bestBook ? 'Best at ' + esc(r.bestBook) : 'no best price yet'}</div>
     </div>`;
 
   const fresh = rA.fresh;
@@ -1176,7 +1399,7 @@ function renderMarket(row, a, b, event, loadFailed) {
   const moveCell = (label, pts, sub) => {
     // A dash always carries its reason. "—" on its own is the empty state we
     // are trying not to ship.
-    if (pts == null) return cell(label, '—', sub || 'not enough comparable books', 'flat');
+    if (pts == null) return cell(label, '—', sub || 'not enough sportsbooks yet', 'flat');
     const flat = Math.abs(pts) < 0.5;
     const toward = pts > 0 ? a : b;
     return cell(label, flat ? '0.0' : Math.abs(pts).toFixed(1),
@@ -1191,19 +1414,19 @@ function renderMarket(row, a, b, event, loadFailed) {
 
   const strip =
     '<div class="strip">' +
-    moveCell('Market move', mv,
+    moveCell('Odds moved', mv,
       rA.movementStatus === 'no_broad_capture'
-        ? 'under ' + M.MIN_MATCHED_BOOKS + ' books so far'
-        : rA.movementStatus === 'ok' ? '' : 'books do not line up yet') +
+        ? 'under ' + M.MIN_MATCHED_BOOKS + ' sportsbooks so far'
+        : rA.movementStatus === 'ok' ? '' : 'not enough sportsbooks yet') +
     moveCell('Last 24 hours', mv24,
       rA.movementStatus24h === 'insufficient_matched_books'
-        ? 'books do not line up 24 h back'
-        : 'under 24 hours of history') +
-    cell('Books apart', rA.spreadPts == null ? '—' : rA.spreadPts.toFixed(1) + ' pts',
-         rA.bookCount ? rA.bookCount + (rA.bookCount === 1 ? ' book quoting' : ' books quoting') : 'no books',
+        ? 'not enough sportsbooks yet'
+        : 'tracked under 24 hours') +
+    cell('Price gap', rA.spreadPts == null ? '—' : rA.spreadPts.toFixed(1) + ' points',
+         rA.bookCount ? rA.bookCount + (rA.bookCount === 1 ? ' sportsbook' : ' sportsbooks') : 'no sportsbooks',
          rA.spreadPts != null && rA.spreadPts >= M.SPREAD_WIDE_PTS ? 'up' : '') +
-    cell('Last capture', fresh ? fresh.when : '—',
-         fresh && fresh.stale ? 'stale — check the book' : M.fmtStampUtc(rA.lastUpdated),
+    cell('Last checked', fresh ? fresh.when : '—',
+         fresh && fresh.stale ? 'may be out of date' : M.fmtStampUtc(rA.lastUpdated),
          '', !!(fresh && fresh.stale)) +
     '</div>';
 
@@ -1211,34 +1434,37 @@ function renderMarket(row, a, b, event, loadFailed) {
   // show, because "why is that a dash" is the first thing a sceptic asks.
   const baselineNote = rA.baselineProb != null
     ? `<div class="foot-note">${esc(M.baselineCaveat(rA))} ` +
-      `At that broad capture the consensus across those books was ${Math.round(rA.baselineProb * 100)}% ${esc(lastName(a.name))} / ` +
+      `Back then it was ${Math.round(rA.baselineProb * 100)}% ${esc(lastName(a.name))} / ` +
       `${Math.round((1 - rA.baselineProb) * 100)}% ${esc(lastName(b.name))}. ` +
-      `${rA.captureCount || 0} capture${rA.captureCount === 1 ? '' : 's'} recorded in total.</div>`
+      `We have checked ${rA.captureCount || 0} time${rA.captureCount === 1 ? '' : 's'}.</div>`
     : `<div class="foot-note">${esc(M.baselineCaveat(rA))}</div>`;
 
   el.innerHTML =
     '<div class="corners">' + corner(a, rA) + '<div class="vsmid">VS</div>' + corner(b, rB) + '</div>' +
     strip + baselineNote +
-    '<div class="foot-note">"Fair (no vig)" is the consensus probability expressed as an American price with the ' +
-    'sportsbook\'s margin removed. It is a reference number for comparing prices, and no book will take that bet. ' +
-    '"Best price" is a real posted number from the book named.</div>';
+    '<div class="foot-note">"Price without the cut" is what the odds would be if sportsbooks took nothing for themselves. ' +
+    'You can’t bet it, but it helps you judge the best price.</div>';
 }
 
 // ---- the per-book table ----------------------------------------------------
 function renderBooks(rows, a, b) {
   const el = document.getElementById('flBooks');
+  if (rows && rows.loadFailed) {
+    el.innerHTML = '<div class="empty">Prices didn’t load. That’s on us. Refresh in a moment.</div>';
+    return;
+  }
   if (!rows || !rows.length) {
     document.getElementById('secBooks').hidden = true;
     return;
   }
-  const bestA = Math.max.apply(null, rows.map(r => +r.american_odds_a));
-  const bestB = Math.max.apply(null, rows.map(r => +r.american_odds_b));
+  const bestA = M.bestCurrent(rows).a;
+  const bestB = M.bestCurrent(rows).b;
   const body = rows.map(r => {
-    const aBest = +r.american_odds_a === bestA;
-    const bBest = +r.american_odds_b === bestB;
+    const aBest = r.is_current !== false && +r.american_odds_a === bestA;
+    const bBest = r.is_current !== false && +r.american_odds_b === bestB;
     const ts = M.freshness(r.captured_at, false);
     return '<tr>' +
-      '<td class="bk">' + esc(r.book_name || 'Book') + '</td>' +
+      '<td class="bk">' + M.bookHtml(r.book_name) + '</td>' +
       '<td class="px' + (aBest ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + (aBest ? '<span class="bestflag">best</span>' : '') + '</td>' +
       '<td class="px' + (bBest ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + (bBest ? '<span class="bestflag">best</span>' : '') + '</td>' +
       '<td>' + (r.fair_prob_a != null ? (r.fair_prob_a * 100).toFixed(1) + '%' : '—') + '</td>' +
@@ -1249,11 +1475,9 @@ function renderBooks(rows, a, b) {
   el.innerHTML =
     '<div class="tablewrap"><table class="btable">' +
     '<thead><tr><th>Sportsbook</th><th>' + esc(lastName(a.name)) + '</th><th>' + esc(lastName(b.name)) +
-    '</th><th>' + esc(lastName(a.name)) + ' no-vig</th><th>Captured</th></tr></thead>' +
+    '</th><th>' + esc(lastName(a.name)) + ' chance</th><th>Checked</th></tr></thead>' +
     '<tbody>' + body + '</tbody></table></div>' +
-    '<div class="foot-note">Each book is de-vigged against its own two-sided quote, so the no-vig column compares ' +
-    'books on the same basis. A book missing from this table has not been captured on this fight, which is not the ' +
-    'same as having no line. Prices move; check the book before acting on any of them.</div>';
+    '<div class="foot-note">If a sportsbook is missing, we don’t have its price for this fight. Prices we haven’t seen for a day are listed but never marked best. Check the sportsbook before you bet.</div>';
 }
 
 // ---- matchup notes ---------------------------------------------------------
@@ -1271,11 +1495,10 @@ function renderMatchup(a, b, fight, cardioMap, baseRates, mvt) {
   const notesHtml = notes.length
     ? '<ul class="notes">' + notes.map((n, i) => '<li><span class="note-t">' + esc(n.text) + '</span>' +
         (window.cflWorkspaceUI ? window.cflWorkspaceUI.pinButton({
-          id: 'obs-cfl:' + (n.factor || i), cat: 'notes', label: 'Matchup note',
-          text: n.text, source: 'CFL measured difference — an observation, not a forecast' }) : '') +
+          id: 'obs-cfl:' + (n.factor || i), cat: 'notes', label: 'What stands out',
+          text: n.text, source: 'Cannon Fight Lab. Not a prediction.' }) : '') +
         '</li>').join('') + '</ul>'
-    : '<div class="empty">Nothing separates these two by a meaningful margin on the statistics we track. ' +
-      'On a research surface that is a finding, not a gap — it means the measurable case for either corner is thin.</div>';
+    : '<div class="empty">These two look about even on the stats we track.</div>';
 
   const caveatsHtml = caveats.length
     ? '<ul class="caveats"><li class="hd">Read these with care</li>' +
@@ -1284,8 +1507,7 @@ function renderMatchup(a, b, fight, cardioMap, baseRates, mvt) {
 
   el.innerHTML = notesHtml + caveatsHtml +
     '<div class="foot-note">' + esc(I.MATCHUP_NOTE) +
-    ' The <a href="stats.html">Factor Lab</a> tests which of these differences still predict winners once the ' +
-    'betting line is controlled for. Most of them do not.</div>';
+    ' See <a href="stats.html">which stats really help</a>.</div>';
 }
 
 // ---- who are these fighters ----------------------------------------------
@@ -1308,9 +1530,9 @@ function renderWho(a, b, fight, styleRows, formA, formB, formOk) {
     const styleHtml = st
       ? '<div><div class="who-k">Fighting style</div>' +
           '<span class="pill discipline">' + esc(st.label) + '</span>' +
-          '<div class="who-line muted">' + (st.source === 'manual' ? 'Set by CFL.' : 'As listed on their UFC.com athlete page.') + '</div></div>'
+          '<div class="who-line muted">' + (st.source === 'manual' ? 'Set by us.' : 'From their UFC.com page.') + '</div></div>'
       : '<div><div class="who-k">Fighting style</div><div class="who-line muted">' +
-          'Not listed on their UFC.com athlete page.</div></div>';
+          'Not listed on UFC.com.</div></div>';
 
     const formHtml = form.length
       ? '<div><div class="who-k">Last ' + form.length + ' · newest first</div><div class="chips">' +
@@ -1329,10 +1551,7 @@ function renderWho(a, b, fight, styleRows, formA, formB, formOk) {
   };
 
   el.innerHTML = '<div class="who">' + card(a, formA) + card(b, formB) + '</div>' +
-    '<div class="foot-note">Fighting style is the discipline listed on each fighter\'s UFC.com athlete page, or a correction ' +
-    'marked "Set by CFL" — never worked out from their numbers. ' +
-    'A general entry such as "MMA" or a missing one shows nothing. What a fighter actually does in the cage is in ' +
-    'the measured tendencies in the overview above, each with the number behind it.</div>';
+    '<div class="foot-note">Fighting style comes from each fighter\'s UFC.com page.</div>';
 }
 
 // ---- tale of the tape ------------------------------------------------------
@@ -1359,12 +1578,12 @@ function renderStats(a, b) {
       ['Strikes landed per min',   a.slpm,    b.slpm,    num(2), 'high', true],
       ['Striking accuracy',        a.str_acc, b.str_acc, pct,    'high', true],
       ['Strikes absorbed per min', a.sapm,    b.sapm,    num(2), 'low',  true],
-      ['Striking defence',         a.str_def, b.str_def, pct,    'high', true],
+      ['Striking defense',         a.str_def, b.str_def, pct,    'high', true],
     ]],
     ['Grappling', [
       ['Takedowns per 15 min',     a.td_avg,  b.td_avg,  num(2), 'high', true],
       ['Takedown accuracy',        a.td_acc,  b.td_acc,  pct,    'high', true],
-      ['Takedown defence',         a.td_def,  b.td_def,  pct,    'high', true],
+      ['Takedown defense',         a.td_def,  b.td_def,  pct,    'high', true],
       ['Submission tries per 15 min', a.sub_avg, b.sub_avg, num(1), 'high', true],
     ]],
   ];
@@ -1400,11 +1619,8 @@ function renderStats(a, b) {
     '<div class="tape-head"><div class="l"><span class="n">' + esc(a.name) + '</span></div>' +
     '<div class="mid"></div><div class="r"><span class="n">' + esc(b.name) + '</span></div></div>' +
     rowsHtml + '</div>' +
-    '<div class="foot-note">The dot marks the higher number — or the lower one for age and strikes absorbed. ' +
-    'It marks a measurement, not an advantage: the <a href="stats.html">Factor Lab</a> has tested most of these ' +
-    'against the betting market and only some survive. Career rates are from UFCStats; the UFC record is ' +
-    'counted from every completed UFC fight in our data — the same history "Last five fights" is drawn from — ' +
-    'so the two always agree.</div>';
+    '<div class="foot-note">The dot marks the higher number, or the lower one for age and strikes absorbed. ' +
+    'Not all of these help pick winners: <a href="stats.html">see which ones do</a>.</div>';
 }
 
 // ---- late-round performance -----------------------------------------------
@@ -1429,15 +1645,15 @@ function renderLate(a, b, fight, rows) {
       '<div class="who-n">' + esc(f.name) + '</div>' +
       '<div class="lbl">' + esc(r.label) + '</div>' +
       '<div class="num"><span class="v">' + r.score + '</span>' +
-        '<span class="k">late-round pace score<br>100 = kept round-one pace</span></div>' +
+        '<span class="k">late-round score<br>100 = same pace as round 1</span></div>' +
       '<div class="late-bar" aria-hidden="true"><i style="width:' + w.toFixed(1) + '%"></i>' +
         '<b style="left:' + (100 / 1.5).toFixed(1) + '%"></b></div>' +
       '<div class="late-scale"><span>0</span><span>100 = same pace</span><span>150</span></div>' +
       '<div class="line">' + esc(r.line) +
         (r.lowPace ? ' Their round-one pace is low to begin with (' + r.r1Pace.toFixed(1) +
-          ' significant strikes thrown a minute), so holding it is easier than it looks.' : '') + '</div>' +
+          ' strikes thrown a minute), so it is easier to keep up.' : '') + '</div>' +
       '<div class="late-meta">' +
-        '<span class="' + (r.thin ? 'thin' : '') + '">Sample: ' + (r.thin ? 'thin — treat as a rough guide' : 'solid') + '</span>' +
+        '<span class="' + (r.thin ? 'thin' : '') + '">Sample: ' + (r.thin ? 'small, treat as a rough guide' : 'good') + '</span>' +
         (r.fights != null ? '<span>' + r.fights + ' recent fight' + (r.fights === 1 ? '' : 's') + ' reached round 3</span>' : '') +
         (r.lateMinutes != null ? '<span>' + r.lateMinutes.toFixed(0) + ' late-round minutes</span>' : '') +
         (r.r1Minutes != null ? '<span>' + r.r1Minutes.toFixed(0) + ' round-one minutes</span>' : '') +
@@ -1447,9 +1663,9 @@ function renderLate(a, b, fight, rows) {
   };
 
   el.innerHTML = '<div class="late-grid">' + card(a) + card(b) + '</div>' +
-    '<div class="foot-note">' + esc(FL.LATE_ROUND_NOTE) + ' Read from each fighter\'s five most recent UFC fights that reached round three. ' +
+    '<div class="foot-note">' + esc(FL.LATE_ROUND_NOTE) + ' Based on their last five UFC fights that reached round 3. ' +
     esc(FL.SOLID_SAMPLE_NOTE) + ' The ' +
-    '<a href="cardio.html">full late-round table</a> covers every fighter.</div>';
+    '<a href="cardio.html">cardio page</a> covers every fighter.</div>';
 }
 
 // ---- last five fights ------------------------------------------------------
@@ -1479,8 +1695,48 @@ function renderForm(a, b, formA, formB, formOk) {
     return '<div class="form-col"><div class="hd">' + esc(f.name) + '</div>' + body + '</div>';
   };
   el.innerHTML = '<div class="form-grid">' + col(a, formA) + col(b, formB) + '</div>' +
-    '<div class="foot-note">UFC fights only — results from other promotions are not in our data. ' +
-    'Who they beat matters as much as whether they won; follow an opponent\'s name to see their record.</div>';
+    '<div class="foot-note">UFC fights only — tap an opponent\'s name to see their record.' +
+    '</div>';
+}
+
+// ---- similar past fights ---------------------------------------------------
+// Every rule is in similar-fights.js; this only reads and places.
+const SIM_BODY = '(id, name, sex, height_in, reach_in, stance, dob, fighting_style)';
+function similarRows(shape) {
+  return cfl.fetchAll(() => shape(window.cflSupabase.from('fights')
+    .select('id, winner_id, method, end_round, end_time, is_active, events!inner(event_date), ' +
+            'fa:fighters!fights_fighter_a_id_fkey!inner' + SIM_BODY + ', fb:fighters!fights_fighter_b_id_fkey!inner' + SIM_BODY)
+    .not('winner_id', 'is', null).gte('events.event_date', window.cflSimilar.SINCE)).order('id'));
+}
+
+async function renderSimilar(x) {
+  const el = document.getElementById('flSimilar');
+  const S = window.cflSimilar, FL = window.cflFightLab;
+  try {
+    const { a, b, fight, form, today } = x;
+    const wc = fight.weight_class || '';
+    const o = { today, fightId: fight.id, weightClass: wc, fightDate: (x.event && x.event.event_date) || today };
+    const listed = S.STRIKING.concat(S.GRAPPLING);
+    const wantStyles = S.styleGroup(a.fighting_style) && S.styleGroup(b.fighting_style);
+    const [rows, styleRows] = await Promise.all([
+      wc && !/catch/i.test(wc) ? similarRows(q => q.eq('weight_class', wc)).catch(() => null) : Promise.resolve([]),
+      wantStyles ? similarRows(q => q.in('fa.fighting_style', listed).in('fb.fighting_style', listed)).catch(() => null) : Promise.resolve(null),
+    ]);
+    const comp = f => form.ok ? FL.completedFights(form.fights, form.events, f.id, today, x.opts) : [];
+    const compA = comp(a), compB = comp(b);
+    const match = rows && rows.length ? S.match(rows, a, b, o) : null;
+    el.innerHTML = S.html({
+      a, b, weightClass: wc, formOk: form.ok, poolOk: rows !== null, match,
+      vsA: match ? S.versusType(match.all, a, b, o.fightDate) : null,
+      vsB: match ? S.versusType(match.all, b, a, o.fightDate) : null,
+      styles: styleRows ? S.styles(styleRows, a, b, o) : null,
+      meetings: S.meetings(compA, a.id, b.id), shared: S.shared(compA, compB, a.id, b.id),
+    }, { esc, last: lastName, date: d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }), height: cfl.formatHeight, reach: cfl.formatReach,
+         fighterUrl: cfl.fighterUrl, resultFor: FL.resultFor, shortMethod: FL.shortMethod });
+  } catch (err) {
+    console.warn('[fight-lab] similar fights failed', err);
+    el.innerHTML = '<div class="empty">Past fights didn’t load. Try refreshing.</div>';
+  }
 }
 
 // ---- matchup overview -------------------------------------------------------
@@ -1488,17 +1744,87 @@ function renderForm(a, b, formA, formB, formOk) {
 // are the same ones the sections below use — rebuilt career rates
 // (fight-workspace.js), the measured style and late-round reads (fight-lab.js),
 // the market read (market.js) — so the overview and the detail cannot disagree.
-function renderOverview(x) {
-  const el = document.getElementById('flOverview');
-  const O = window.cflOverview, W = window.cflWorkspace, FL = window.cflFightLab;
-  if (!el) return;
-  if (!O || !W || !FL) { el.innerHTML = '<div class="empty">The overview could not load. Everything below is unaffected.</div>'; return; }
-  const { fight, event, a, b, mvt } = x;
-  const wc = fight.weight_class || null;
+// Where to bet: the best price on each fighter, where it is, what it pays, and
+// the split of the odds. market.js orders and ages every price.
+function renderWhere(x) {
+  const el = document.getElementById('flWhere');
+  const { event, fight, a, b, mvt, mvtFailed, books } = x;
   const fightDay = event ? M.isFightDay(event.event_date) : false;
   const rA = mvt ? M.readSide(mvt, 'a', { isFightDay: fightDay }) : null;
   const rB = mvt ? M.readSide(mvt, 'b', { isFightDay: fightDay }) : null;
   const priced = !!(rA && rB);
+  // Only a fight still to come can go in a parlay.
+  const canAdd = !!event && event.event_date >= cfl.eventWindow().todayStr && !fight.method && fight.is_active !== false;
+
+  // The market split, with the book count and capture age every price carries.
+  let split = '';
+  if (priced) {
+    const pa = Math.round(rA.prob * 100), pb = 100 - pa;
+    const fresh = rA.fresh;
+    split = '<div class="ov-split"><div class="bar" role="img" aria-label="Chance to win: ' + pa + '% ' + esc(lastName(a.name)) + ', ' + pb + '% ' + esc(lastName(b.name)) + '">' +
+      '<i class="a" style="width:' + pa + '%"></i><i class="b" style="width:' + pb + '%"></i></div>' +
+      '<div class="cap"><span>' + esc(lastName(a.name)) + ' ' + pa + '%</span>' +
+      '<span>' + (rA.bookCount ? rA.bookCount + (rA.bookCount === 1 ? ' sportsbook' : ' sportsbooks') : 'based on the odds') +
+        (fresh ? ' · ' + (fresh.stale ? 'may be out of date · ' : '') + 'checked ' + esc(fresh.when) : '') +
+        (rA.moveSinceBaseline != null && Math.abs(rA.moveSinceBaseline) >= 0.5
+          ? ' · moved ' + Math.abs(rA.moveSinceBaseline).toFixed(1) + ' points toward ' + esc(lastName(rA.moveSinceBaseline > 0 ? a.name : b.name)) : '') +
+      '</span><span>' + esc(lastName(b.name)) + ' ' + pb + '%</span></div></div>';
+  }
+
+  // Where each best price is, and what it pays. market.js orders and ages it.
+  const where = (f, key) => {
+    const w = books ? M.whereToBet(books, key) : null;
+    if (!w) return '';
+    const age = q => (M.freshness(new Date(q.at).toISOString(), fightDay) || {}).when || '';
+    return '<div class="wb-c ' + key + '"><div class="wb-n">' + esc(f.name) + '</div>' +
+      '<div class="wb-p"><b>' + esc(M.fmtAmerican(w.best.american)) + '</b> at ' + w.tied.map(q => M.bookHtml(q.book)).join(' and ') + '</div>' +
+      '<div class="wb-s">$100 wins $' + Math.round(M.profitOn100(w.best.american)) + ' · checked ' + esc(age(w.best)) + '</div>' +
+      (w.next.length ? '<div class="wb-s">Next best: ' + w.next.slice(0, 2).map(q => M.bookHtml(q.book) + ' ' + esc(M.fmtAmerican(q.american))).join(', ') + '</div>' : '') +
+      (w.older ? '<div class="wb-s old">' + esc(w.older.book) + ' had ' + esc(M.fmtAmerican(w.older.american)) + ' ' + esc(age(w.older)) + '. It may be gone.</div>' : '') +
+      (canAdd ? addButton(fight, f, f === a ? b : a) : '') +
+    '</div>';
+  };
+  const whereHtml = where(a, 'a') + where(b, 'b');
+  if (whereHtml || priced) {
+    el.innerHTML = (whereHtml ? '<div class="wb">' + whereHtml + '</div>' : '') + split +
+      '<div class="foot-note">Prices are not live. Check the sportsbook before you bet.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="empty">' + (mvtFailed || (books && books.loadFailed)
+    ? '<strong>Prices didn’t load.</strong><br>That’s on us. Refresh in a moment.'
+    : '<strong>No odds on this fight yet.</strong><br>They usually show up closer to the card. The other tabs are ready now.') + '</div>';
+}
+
+// "Add to parlay", beside the price. The pick is kept on this device
+// (cfl.parlay) and the Parlay page reads the price again when it opens.
+function addButton(fight, f, opp) {
+  if (f.id == null) return '';
+  const on = cfl.parlay.has(fight.id, f.id);
+  return '<button type="button" class="cfl-add" data-add="' + f.id + '" data-fight="' + fight.id + '" data-name="' + esc(f.name) + '" data-opp="' + esc(opp.name) +
+    '" aria-pressed="' + on + '">' + (on ? 'In your parlay' : 'Add to parlay') + '</button>';
+}
+function paintAdds() {
+  document.querySelectorAll('[data-add]').forEach(b => {
+    const on = cfl.parlay.has(b.dataset.fight, b.dataset.add);
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? 'In your parlay' : 'Add to parlay';
+  });
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('[data-add]');
+  if (!b) return;
+  cfl.parlay.toggle({ fightId: +b.dataset.fight, fighterId: +b.dataset.add, fighterName: b.dataset.name, opponentName: b.dataset.opp });
+  paintAdds();
+});
+document.addEventListener('cfl:parlay', paintAdds);
+
+function renderOverview(x) {
+  const el = document.getElementById('flOverview');
+  const O = window.cflOverview, W = window.cflWorkspace, FL = window.cflFightLab;
+  if (!el) return;
+  if (!O || !W || !FL) { el.innerHTML = '<div class="empty">The overview didn’t load. Try refreshing.</div>'; return; }
+  const { fight, a, b } = x;
+  const wc = fight.weight_class || null;
 
   const side = (f, form, key) => {
     const comp = x.form.ok ? FL.completedFights(x.form.fights, x.form.events, f.id, x.today, x.opts) : [];
@@ -1512,57 +1838,10 @@ function renderOverview(x) {
       dist: x.form.ok ? O.distance(comp, f.id) : null,
       style: FL.disciplineRead(f),
       late: FL.lateRoundRead(x.consRows, f.id, wc),
-      read: key === 'a' ? rA : rB,
     };
   };
   const A = side(a, x.formA, 'a'), B = side(b, x.formB, 'b');
   A.tend = O.tendencies(A); B.tend = O.tendencies(B);
-
-  // -- corner headers: profile, records, market
-  const fact = (k, v) => '<div class="ov-fact"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v == null || v === '' ? '—' : String(v)) + '</div></div>';
-  const head = S => {
-    const f = S.f, r = S.read;
-    const px = r
-      ? '<div class="ov-px"><span class="pr">' + Math.round(r.prob * 100) + '%</span>' +
-          '<span class="pk">market consensus<br>vig removed</span>' +
-          (r.bestAmerican != null
-            ? '<span class="bp">' + esc(M.fmtAmerican(r.bestAmerican)) + '</span><span class="pk">best price<br>' + esc(r.bestBook || 'a tracked book') + '</span>'
-            : '<span class="none">no per-book quote captured</span>') +
-          (r.fairAmerican != null ? '<span class="pk">fair ' + esc(M.fmtAmerican(r.fairAmerican)) + '<br>not bettable</span>' : '') +
-        '</div>'
-      : '<div class="ov-px"><span class="none">' + (x.mvtFailed ? 'Prices did not load — refresh in a moment.' : 'No sportsbook price captured for this fight yet.') + '</span></div>';
-    return '<div class="ov-corner ' + S.key + '">' +
-      '<div><div class="nm"><a href="' + cfl.fighterUrl(f.id) + '">' + esc(f.name) + '</a></div>' +
-        (f.nickname ? '<div class="nick">“' + esc(f.nickname) + '”</div>' : '') + '</div>' +
-      '<div class="ov-facts">' +
-        fact('Age', f.age) +
-        fact('Height', f.height_in ? cfl.formatHeight(f.height_in) : null) +
-        fact('Reach', f.reach_in ? cfl.formatReach(f.reach_in) : null) +
-        fact('Stance', f.stance) +
-      '</div>' +
-      '<div class="ov-recs"><span>Pro record <b>' + esc(recOf(f)) + '</b></span>' +
-        '<span>UFC <b>' + esc(f.ufcRec && !f.ufcRec.total ? 'debut' : ufcRec(f)) + '</b></span>' +
-        (S.facts && S.facts.streak && S.facts.streak.count >= 2
-          ? '<span>' + (S.facts.streak.kind === 'W' ? 'Won' : 'Lost') + ' last <b>' + S.facts.streak.count + '</b></span>' : '') +
-        (S.facts && S.facts.daysSinceLast != null ? '<span>Last fought <b>' + esc(monthsAgo(S.facts.daysSinceLast)) + '</b></span>' : '') +
-      '</div>' + px +
-    '</div>';
-  };
-
-  // The market split, with the book count and capture age every price carries.
-  let split = '';
-  if (priced) {
-    const pa = Math.round(rA.prob * 100), pb = 100 - pa;
-    const fresh = rA.fresh;
-    split = '<div class="ov-split"><div class="bar" role="img" aria-label="Market consensus ' + pa + '% ' + esc(lastName(a.name)) + ', ' + pb + '% ' + esc(lastName(b.name)) + '">' +
-      '<i class="a" style="width:' + pa + '%"></i><i class="b" style="width:' + pb + '%"></i></div>' +
-      '<div class="cap"><span>' + esc(lastName(a.name)) + ' ' + pa + '%</span>' +
-      '<span>' + (rA.bookCount ? rA.bookCount + (rA.bookCount === 1 ? ' book' : ' books') : 'consensus') + ', vig removed' +
-        (fresh ? ' · ' + (fresh.stale ? 'stale · ' : '') + 'captured ' + esc(fresh.when) : '') +
-        (rA.moveSinceBaseline != null && Math.abs(rA.moveSinceBaseline) >= 0.5
-          ? ' · moved ' + Math.abs(rA.moveSinceBaseline).toFixed(1) + ' pts toward ' + esc(lastName(rA.moveSinceBaseline > 0 ? a.name : b.name)) : '') +
-      '</span><span>' + esc(lastName(b.name)) + ' ' + pb + '%</span></div></div>';
-  }
 
   // -- comparison rows (the tape's layout, so phones get the same treatment)
   const tapeA = A.stats.source !== 'none', tapeB = B.stats.source !== 'none';
@@ -1588,21 +1867,21 @@ function renderOverview(x) {
   const sa = A.stats, sb = B.stats;
   const srcWords = S => S.stats.source === 'fights'
     ? lastName(S.f.name) + ': ' + S.stats.fights + ' UFC fight' + (S.stats.fights === 1 ? '' : 's') + ', ' + Math.round(S.stats.minutes) + ' min'
-    : S.stats.source === 'profile' ? lastName(S.f.name) + ': UFCStats profile summary (no fight totals on record)'
+    : S.stats.source === 'profile' ? lastName(S.f.name) + ': career averages from UFCStats'
     : lastName(S.f.name) + ': no UFC fight data';
-  const srcLine = 'Rebuilt from every completed UFC fight in our data — ' + esc(srcWords(A)) + '; ' + esc(srcWords(B)) + '.';
+  const srcLine = 'From every UFC fight we have on file: ' + esc(srcWords(A)) + '; ' + esc(srcWords(B)) + '.';
 
   const striking = tape([
-    rowHtml('Sig. strikes landed / min', sa.slpm, sb.slpm, num(2), 'high', true),
+    rowHtml('Strikes landed a minute', sa.slpm, sb.slpm, num(2), 'high', true),
     rowHtml('Striking accuracy', sa.str_acc, sb.str_acc, pc, 'high', true),
-    rowHtml('Sig. strikes absorbed / min', sa.sapm, sb.sapm, num(2), 'low', true),
-    rowHtml('Striking defence', sa.str_def, sb.str_def, pc, 'high', true),
+    rowHtml('Strikes absorbed a minute', sa.sapm, sb.sapm, num(2), 'low', true),
+    rowHtml('Striking defense', sa.str_def, sb.str_def, pc, 'high', true),
     rowHtml('Knockdowns scored (UFC)', sa.kd, sb.kd, v => v == null ? null : String(v), null, true),
   ]);
   const grappling = tape([
     rowHtml('Takedowns landed / 15 min', sa.td_avg, sb.td_avg, num(2), 'high', true),
     rowHtml('Takedown accuracy', sa.td_acc, sb.td_acc, pc, 'high', true),
-    rowHtml('Takedown defence', sa.td_def, sb.td_def, pc, 'high', true),
+    rowHtml('Takedown defense', sa.td_def, sb.td_def, pc, 'high', true),
     rowHtml('Control time / 15 min', sa.ctrl15, sb.ctrl15, mmss, 'high', true),
     rowHtml('Submission attempts / 15 min', sa.sub_avg, sb.sub_avg, num(1), 'high', true),
     rowHtml('Wins by submission (UFC)', A.methods ? A.methods.win.sub : null, B.methods ? B.methods.win.sub : null, v => v == null ? null : String(v), null, false),
@@ -1621,17 +1900,17 @@ function renderOverview(x) {
     const body = m && m.target
       ? stack('Target', [['Head', m.target.head], ['Body', m.target.body], ['Legs', m.target.leg]]) +
         (m.position ? stack('Position', [['Distance', m.position.distance], ['Clinch', m.position.clinch], ['Ground', m.position.ground]]) : '') +
-        '<div class="ov-muted">' + m.landed + ' landed significant strikes in UFC fights.</div>'
-      : '<div class="ov-muted">No UFC strike breakdown on record.</div>';
+        '<div class="ov-muted">' + m.landed + ' strikes landed in UFC fights.</div>'
+      : '<div class="ov-muted">No strike breakdown on file.</div>';
     return '<div class="ov-dist-c"><div class="hd">' + esc(S.f.name) + '</div>' + body + '</div>';
   };
 
-  // Late rounds and cardio indicators: what the records show, never "gas tank".
-  const lateCell = S => S.late ? S.late.score + ' · ' + S.late.label + (S.late.thin ? ' (thin sample)' : '') : null;
+  // Late rounds: what the records show, never "gas tank".
+  const lateCell = S => S.late ? S.late.score + ' · ' + S.late.label + (S.late.thin ? ' (small sample)' : '') : null;
   const frac = (k, n) => n ? k + ' of ' + n : null;
   const decRec = S => S.dist && S.dist.decisions.total ? S.dist.decisions.w + '-' + S.dist.decisions.l + (S.dist.decisions.other ? '-' + S.dist.decisions.other : '') : (S.dist ? 'none' : null);
   const late = tape([
-    rowHtml('Late-round pace score', lateCell(A), lateCell(B), v => v, null, false),
+    rowHtml('Late-round score', lateCell(A), lateCell(B), v => v, null, false),
     rowHtml('UFC fights reaching round 3', A.dist ? frac(A.dist.reachedR3, A.dist.fights) : null, B.dist ? frac(B.dist.reachedR3, B.dist.fights) : null, v => v, null, false),
     rowHtml('UFC fights into round 4 or 5', A.dist ? A.dist.intoR4 : null, B.dist ? B.dist.intoR4 : null, v => v == null ? null : String(v), null, false),
     rowHtml('Record in decisions (W-L)', decRec(A), decRec(B), v => v, null, false),
@@ -1643,49 +1922,36 @@ function renderOverview(x) {
     const st = S.style;
     const styleHtml = st
       ? '<span class="pill discipline">' + esc(st.label) + '</span>' +
-        '<div class="ov-muted">' + (st.source === 'manual' ? 'Fighting style set by CFL.' : 'Fighting style as listed on their UFC.com athlete page.') + '</div>'
-      : '<div class="ov-muted">No fighting style listed on their UFC.com athlete page.</div>';
+        '<div class="ov-muted">' + (st.source === 'manual' ? 'Fighting style set by us.' : 'From their UFC.com page.') + '</div>'
+      : '<div class="ov-muted">No fighting style listed on UFC.com.</div>';
     const t = S.tend;
     const tendHtml = t.lines.length
       ? '<ul class="ov-tend">' + t.lines.map(l => '<li>' + esc(l.text) + '<span class="b">' + esc(l.basis) + '</span></li>').join('') + '</ul>' +
         (t.reason ? '<div class="ov-muted">' + esc(t.reason) + '</div>' : '')
-      : '<div class="ov-muted">' + esc(t.reason || 'No tendencies to report.') + '</div>';
+      : '<div class="ov-muted">' + esc(t.reason || 'Nothing stands out.') + '</div>';
     const resHtml = t.results && t.results.length
-      ? '<div class="blk"><div class="who-k">Recorded results · how their UFC fights ended</div>' +
+      ? '<div class="blk"><div class="who-k">How their UFC fights ended</div>' +
         '<ul class="ov-tend ov-res">' + t.results.map(l => '<li>' + esc(l.text) + '<span class="b">' + esc(l.basis) + '</span></li>').join('') + '</ul>' +
-        '<div class="ov-muted">A count of what happened, not a statistical tendency' +
-        (t.lines.length ? '' : ' — the sample is too small to call it a pattern') + '.</div></div>'
+        '</div>'
       : '';
-    const l5 = S.form.length
-      ? S.form.map(r => {
-          const opp = r.opponentId ? '<a href="' + cfl.fighterUrl(r.opponentId) + '">' + esc(r.opponentName) + '</a>' : esc(r.opponentName);
-          const how = [r.method, r.round ? 'R' + r.round + (r.time ? ' ' + r.time : '') : ''].filter(Boolean).join(' · ');
-          const word = { W: 'Won', L: 'Lost', D: 'Draw', NC: 'No contest' }[r.result] || r.result;
-          return '<div class="form-row"><span class="chip ' + esc(r.result) + '" aria-label="' + esc(word) + '">' + esc(r.result) + '</span>' +
-            '<div><div class="opp">' + esc(word) + ' vs ' + opp + '</div>' +
-            (how ? '<div class="how">' + esc(how) + '</div>' : '') +
-            '<div class="when">' + esc(cfl.formatDate(r.date)) + '</div></div></div>';
-        }).join('')
-      : '<div class="ov-muted">' + (x.form.ok ? 'No completed UFC fights on record — this may be their UFC debut.' : 'Fight history could not be loaded.') + '</div>';
+    const now = [
+      S.facts && S.facts.streak && S.facts.streak.count >= 2 ? (S.facts.streak.kind === 'W' ? 'Won' : 'Lost') + ' their last ' + S.facts.streak.count : '',
+      S.facts && S.facts.daysSinceLast != null ? 'last fought ' + monthsAgo(S.facts.daysSinceLast) : '',
+    ].filter(Boolean).join(', ');
     return '<div class="ov-col ' + S.key + '"><div class="hd">' + esc(S.f.name) + '</div>' +
-      '<div class="blk"><div class="who-k">Fighting style (measured)</div>' + styleHtml + '</div>' +
-      '<div class="blk"><div class="who-k">Statistical tendencies from the fight records</div>' + tendHtml + '</div>' + resHtml +
-      '<div class="blk"><div class="who-k">' + (S.form.length === 1 ? 'Last UFC fight' : 'Last ' + (S.form.length || 5) + ' UFC fights · newest first') + '</div><div class="ov-l5">' + l5 + '</div></div>' +
+      '<div class="blk"><div class="who-k">Fighting style</div>' + styleHtml + '</div>' +
+      (now ? '<div class="blk"><div class="who-k">Lately</div><div class="who-line">' + esc(now.charAt(0).toUpperCase() + now.slice(1)) + '.</div></div>' : '') +
+      '<div class="blk"><div class="who-k">Habits</div>' + tendHtml + '</div>' + resHtml +
     '</div>';
   };
 
   el.innerHTML =
-    '<div class="ov-top">' + head(A) + head(B) + '</div>' + split +
     '<div class="ov-cols">' + col(A) + col(B) + '</div>' +
-    '<div class="ov-grp-h">Striking</div><div class="ov-grp-s">' + srcLine + '</div>' + striking +
-    '<div class="ov-dist">' + distCard(A) + distCard(B) + '</div>' +
-    '<div class="ov-grp-h">Grappling</div><div class="ov-grp-s">Same fights. Control time is minutes:seconds in a dominant position per 15 minutes fought.</div>' + grappling +
-    '<div class="ov-grp-h">Late rounds and cardio indicators</div><div class="ov-grp-s">' + esc(FL.LATE_ROUND_NOTE.split('. ')[0]) +
-      '. 100 means they kept their round-one pace. How far fights go is counted from completed UFC fights.</div>' + late +
-    '<div class="foot-note">' + esc(O.OVERVIEW_NOTE) + ' The dot marks the higher number (lower for strikes absorbed) — a measurement, not an advantage. ' +
-      'Prices are the last capture, not live; check the book before acting on any of them.</div>' +
-    '<div class="ov-more"><a href="#secExplore">Explore the matchup in depth ↓</a><a href="#secMarket">Market detail ↓</a>' +
-      '<a href="#secChart">Line movement ↓</a><a href="#secSheet">My research sheet ↓</a></div>';
+    '<div class="ov-grps"><div><div class="ov-grp-h">Striking</div><div class="ov-grp-s">' + srcLine + '</div>' + striking +
+    '<div class="ov-dist">' + distCard(A) + distCard(B) + '</div></div>' +
+    '<div><div class="ov-grp-h">Grappling</div><div class="ov-grp-s">Control time is how long they hold a dominant position in every 15 minutes.</div>' + grappling +
+    '<div class="ov-grp-h">Late rounds</div><div class="ov-grp-s">A late-round score of 100 means they kept the same pace as round 1.</div>' + late + '</div></div>' +
+    '<div class="foot-note">' + esc(O.OVERVIEW_NOTE) + '</div>';
 }
 
 // "3 months ago", from a day count. Coarse on purpose: a layoff, not a date.
@@ -1714,9 +1980,7 @@ function lastName(n) { return window.cflInsights ? window.cflInsights.lastName(n
 function renderCtas(fight, event, a, b) {
   const el = document.getElementById('flCtas');
   el.innerHTML =
-    '<a href="index.html#fight-' + fight.id + '">← Back to Card Lab</a>' +
-    (event ? '<a href="' + cfl.eventUrl(event.id) + '">Full card</a>' : '') +
-    '<a href="market.html' + (event ? '?event=' + event.id : '') + '">Market Lab — every book on this card</a>' +
+    '<a href="market.html' + (event ? '?event=' + event.id : '') + '">Odds on every fight</a>' +
     '<a href="' + cfl.fighterUrl(a.id) + '">' + esc(a.name) + '</a>' +
     '<a href="' + cfl.fighterUrl(b.id) + '">' + esc(b.name) + '</a>';
 }
@@ -1726,15 +1990,14 @@ function renderCtas(fight, event, a, b) {
 // than from the site, so the head has to name the fighters.
 function setMeta(a, b, event, mvt) {
   const pair = a.name + ' vs ' + b.name;
-  document.title = pair + ' — Odds, Line Movement and Matchup Data | Cannon Fight Lab';
+  document.title = pair + ' — Odds and Stats | Cannon Fight Lab';
   const desc = pair + (event ? ' at ' + event.name : '') +
-    ': tale of the tape, fighting styles, the last five fights for each corner, late-round output, ' +
-    'vig-free sportsbook consensus, every book’s price and how the market has moved.';
+    ': both fighters side by side, their last five fights, odds from every sportsbook and how the odds have moved.';
   const set = (sel, attr, val) => { const n = document.querySelector(sel); if (n) n.setAttribute(attr, val); };
   set('meta[name="description"]', 'content', desc);
-  set('meta[property="og:title"]', 'content', pair + ' — UFC Odds, Line Movement and Matchup Data');
+  set('meta[property="og:title"]', 'content', pair + ' — UFC Odds and Stats');
   set('meta[property="og:description"]', 'content', desc);
-  set('meta[name="twitter:title"]', 'content', pair + ' — UFC Odds, Line Movement and Matchup Data');
+  set('meta[name="twitter:title"]', 'content', pair + ' — UFC Odds and Stats');
   set('meta[name="twitter:description"]', 'content', desc);
   let link = document.querySelector('link[rel="canonical"]');
   if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
@@ -1743,7 +2006,7 @@ function setMeta(a, b, event, mvt) {
 
 load().catch(err => {
   console.warn('[fight-lab] load failed', err);
-  fail('Couldn’t load this fight.', 'Try refreshing, or go back to <a href="index.html#next">Card Lab</a>.');
+  fail('Couldn’t load this fight.', 'Try refreshing, or go back to <a href="index.html#next">Fight Card</a>.');
 });
 
 // One delegated listener for every star on the page, bound once.

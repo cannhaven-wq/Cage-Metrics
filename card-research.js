@@ -58,6 +58,33 @@
       });
   }
 
+  // The one physical difference worth a line on the card: the biggest of age,
+  // reach and height, measured against the gap where each starts to be
+  // noticeable. A fact about two people, never a lean toward one of them.
+  // '' when nothing we hold says anything.
+  function cardFact(a, b, last) {
+    if (!a || !b) return '';
+    const L = last || (n => n);
+    const num = v => { const x = +v; return v == null || !isFinite(x) || x <= 0 ? null : x; };
+    const gap = (k, from, say) => {
+      const x = num(a[k]), y = num(b[k]);
+      if (x == null || y == null) return null;
+      const d = Math.abs(x - y);
+      return { size: d / from, text: d ? say(L((x > y ? a : b).name), Math.round(d * 10) / 10) : '' };
+    };
+    const inches = d => d + (d === 1 ? ' inch' : ' inches');
+    const all = [
+      gap('age', 5, (n, d) => n + ' is ' + d + (d === 1 ? ' year' : ' years') + ' older'),
+      gap('reach_in', 3, (n, d) => n + ' has ' + inches(d) + ' more reach'),
+      gap('height_in', 3, (n, d) => n + ' is ' + inches(d) + ' taller'),
+    ];
+    const top = all.filter(Boolean).sort((x, y) => y.size - x.size)[0];
+    if (top && top.size >= 1) return top.text;
+    const st = [a.stance, b.stance].sort().join();
+    if (st === 'Orthodox,Southpaw') return 'Lefty against righty';
+    return all.every(Boolean) ? 'Close in age, height and reach' : '';
+  }
+
   // A UFC debut, from the counted UFC record (ufc-record.js). Unknown when the
   // record could not be loaded — never guessed.
   function isDebut(f) {
@@ -117,29 +144,29 @@
   // "Bout 7 of 13" — only from an official order.
   function boutLabel(ro, fightId) {
     if (!ro || ro.status !== 'official' || ro.pos[fightId] == null) return null;
-    return 'Bout ' + ro.pos[fightId] + ' of ' + ro.total;
+    return 'Fight ' + ro.pos[fightId] + ' of ' + ro.total;
   }
 
   // What the order on screen is, in words. Takes runningOrder()'s result.
   function orderInfo(ro) {
     const official = !!(ro && ro.status === 'official');
     const seen = ro && ro.observedAt ? String(ro.observedAt).slice(0, 10) : null;
-    const pending = 'CFL does not hold the official running order for this card, so the main event comes first and the rest follow in the order the bouts were announced.';
+    const pending = 'We don’t have the official fight order yet. The main event is first, then fights in the order they were announced.';
     const notes = {
-      official: 'Official running order, read from the UFCStats card' + (seen ? ' on ' + seen : '') + '.',
-      partial: 'Running order not complete: ' + (ro ? ro.missing.length : 0) + ' bout(s) were booked after CFL last read the card' +
-        (seen ? ' (' + seen + ')' : '') + ', so the main event comes first and the rest follow in the order the bouts were announced.',
+      official: 'Official fight order' + (seen ? ', checked ' + seen : '') + '.',
+      partial: 'Some fights were added after we last checked the fight order' +
+        (seen ? ' (' + seen + ')' : '') + '. The main event is first, then fights in the order they were announced.',
       none: pending,
     };
     const status = ro ? ro.status : 'none';
     return {
       official,
       status,
-      note: notes[status] + ' Start times and the main card / prelims split are not in our data yet.',
+      note: notes[status] + ' We don’t have start times or the prelims list yet.',
       noteReversed: official
-        ? 'Official running order, first bout first.' + ' Start times and the main card / prelims split are not in our data yet.'
-        : 'Reversed: main event last. Below the main event this is announcement order, not the order they will be fought.',
-      labels: official ? ['Main event first', 'First bout first'] : ['Main event first', 'Main event last'],
+        ? 'Official fight order, first fight first.' + ' We don’t have start times or the prelims list yet.'
+        : 'Reversed: main event last. The official fight order may be different.',
+      labels: official ? ['Main event first', 'First fight first'] : ['Main event first', 'Main event last'],
     };
   }
 
@@ -169,7 +196,7 @@
     return words.every(w => hay.indexOf(w) >= 0);
   }
 
-  const api = { ageOn, applyAges, opponentChanges, isDebut, RUNNING_ORDER_LIVE, runningOrder, sortCard, boutLabel, orderInfo,
+  const api = { ageOn, applyAges, opponentChanges, isDebut, cardFact, RUNNING_ORDER_LIVE, runningOrder, sortCard, boutLabel, orderInfo,
                 loadRunningOrder, norm, fightMatches };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.cflCard = api;

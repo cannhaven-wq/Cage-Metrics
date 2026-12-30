@@ -97,7 +97,7 @@ t('the refusal for a shifting cohort names it as OUR bug, not a quiet market', (
   CH.render(el, { meta: META_OK, series: s, nameA: 'A', nameB: 'B' });
   const txt = el.innerHTML.replace(/<[^>]+>/g, ' ');
   ok(/bug on our side/i.test(txt), 'the copy blames the market instead of the code');
-  ok(/refusing it|withheld/i.test(txt), 'it does not say the chart was withheld');
+  ok(/can.t show this chart/i.test(txt), 'it does not say the chart was withheld');
 });
 
 t('a constant cohort is accepted and reported', () => {
@@ -202,7 +202,7 @@ t('the cohort size is rendered outside the tooltip', () => {
   const el = fakeEl();
   CH.render(el, { meta: META_OK, series: series(10, 4, 50, 57), nameA: 'Vieira', nameB: 'Bryczek' });
   const foot = (el.innerHTML.match(/<div class="mc-foot">[\s\S]*?$/) || [''])[0].replace(/<[^>]+>/g, ' ');
-  ok(/middle of 4 sportsbooks/.test(foot),
+  ok(/at 4 sportsbooks/.test(foot),
      'the cohort size is not in the chart footer: ' + foot.slice(0, 120));
   // and not ONLY in the tooltip
   const tip = (el.innerHTML.match(/class="mc-tip"[\s\S]*?<\/div>/) || [''])[0];
@@ -218,15 +218,15 @@ t('the chart is labelled for a screen reader and offers a table', () => {
   ok(/aria-label="[^"]{20,}"/.test(el.innerHTML), 'no descriptive aria-label');
   const tbl = CH.tableHtml(series(4, 3, 50, 57), 'Vieira', 3);
   ok(/<table/.test(tbl) && /<caption/.test(tbl), 'no table view of the same numbers');
-  ok(/Books<\/th>/.test(tbl), 'the table omits the cohort size column');
+  ok(/Sportsbooks<\/th>/.test(tbl), 'the table omits the cohort size column');
 });
 
 t('Fight Lab renders the chart and its methodology disclosure', () => {
   ok(/id="flChart"/.test(FIGHT), 'no chart container on Fight Lab');
   ok(/market-chart\.js\?v=/.test(FIGHT), 'Fight Lab does not load market-chart.js');
-  ok(/How this line is calculated/.test(FIGHT), 'no methodology disclosure in the UI');
+  ok(/How this chart works/.test(FIGHT), 'no methodology disclosure in the UI');
   ok(/mcTable/.test(FIGHT), 'no table toggle');
-  ok(/CFL does not/.test(FIGHT) && /see sportsbook openers/.test(FIGHT),
+  ok(/starts when we started tracking/.test(FIGHT) && /not at the first price ever posted/.test(FIGHT),
      'the disclosure does not state that CFL never sees openers');
 });
 
@@ -298,8 +298,7 @@ t('Polymarket: the switch starts OFF and fetches nothing until pressed', () => {
   ok(/data-pm-body hidden/.test(h), 'Polymarket body is visible before the switch is pressed');
 });
 
-t('Polymarket: both pages carry the switch', () => {
-  ok(/polymarketToggleHtml\(/.test(INDEX), 'Card Lab has no Polymarket switch');
+t('Polymarket: the fight page carries the switch', () => {
   ok(/polymarketToggleHtml\(/.test(FIGHT), 'Fight Lab has no Polymarket switch');
 });
 
@@ -309,12 +308,12 @@ t('Polymarket: the line is stepped, dashed and always labelled as not a sportsbo
   ok(d && !/[LlCcSsQqTtAa]/.test(d.replace(/^M/, '')), 'Polymarket path is not a pure step');
   ok(/stroke-dasharray/.test(h), 'Polymarket line is not dashed');
   ok(/prediction market, not a sportsbook/.test(h), 'note missing');
-  ok(/3 Polymarket captures/.test(h), 'capture count missing');
+  ok(/3 Polymarket checks/.test(h), 'capture count missing');
 });
 
 t('Polymarket: one capture is a number, not a line; none is a named refusal', () => {
   const one = CH.polymarketHtml(pmRows([0.465]), 'Oki', 'Santos');
-  ok(!/<svg/.test(one) && /47%/.test(one) && /One capture so far/.test(one), 'single capture mishandled');
+  ok(!/<svg/.test(one) && /47%/.test(one) && /Checked once so far/.test(one), 'single capture mishandled');
   const none = CH.polymarketHtml([], 'Oki', 'Santos');
   ok(/No Polymarket price/.test(none), 'empty state does not explain itself');
   const failed = CH.polymarketHtml(null, 'Oki', 'Santos');
@@ -340,6 +339,20 @@ t('Polymarket: never feeds a sportsbook number', () => {
 });
 
 // ------------------------------------------------------------------ report
+// The browser works the line out itself since D-039, because the view that did
+// it took 39 seconds on this very fight. Both ways must give the same line.
+t('the line worked out in the browser is the one the database gives', () => {
+  const x = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'chart-74884.json'), 'utf8'));
+  const rows = x.books.map(b => ({ book_id: b[0], at: b[1], fair_a: b[2], in_cohort: b[3] }));
+  const got = CH.seriesFromBooks(rows, x.window_start);
+  ok(got.length === x.points, 'points: ' + got.length);
+  ok(got.every(g => g.cohort_books === x.cohort), 'the sportsbooks changed along the line');
+  const steps = got.filter((g, i) => !i || Math.abs(g.market_p_a - got[i - 1].market_p_a) > 1e-9);
+  ok(steps.length === x.line.length, 'steps: ' + steps.length);
+  steps.forEach((g, i) => ok(g.at === x.line[i][0] && Math.abs(g.market_p_a - x.line[i][1]) < 1e-9, 'step ' + i + ': ' + JSON.stringify(g)));
+  ok(!/\.eq\('in_cohort'/.test(fs.readFileSync(path.join(__dirname, '..', 'market-chart.js'), 'utf8')), 'filtering on in_cohort takes 30 seconds');
+});
+
 if (failures.length) {
   console.log(`\n  ${passed} passed, ${failures.length} FAILED\n`);
   failures.forEach(f => console.log(`  ✗ ${f}\n`));

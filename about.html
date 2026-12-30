@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== Primary SEO ===== -->
-<title>About Cannon Fight Lab — A UFC Research and Market-Intelligence Tool</title>
-<meta name="description" content="Cannon Fight Lab is a UFC research and market-intelligence tool: sportsbook prices captured on a schedule with their provenance, line movement, matchup analytics, and public testing of which fight stats actually hold up once the betting line is controlled for.">
-<meta name="keywords" content="Cannon Fight Lab, UFC odds research, UFC line movement, MMA analytics methodology, UFC matchup data">
+<title>About Cannon Fight Lab</title>
+<meta name="description" content="UFC odds and fight stats in one place. Compare sportsbooks, see how the odds moved, and check how fighters match up. No picks.">
+<meta name="keywords" content="Cannon Fight Lab, UFC odds, best UFC odds, UFC fight stats">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://cannonfightlab.com/about.html">
@@ -15,19 +15,19 @@
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="About — Cannon Fight Lab">
-<meta property="og:description" content="What Cannon Fight Lab is, what it measures, and what it refuses to claim — including the model test it did not pass.">
+<meta property="og:title" content="About Cannon Fight Lab">
+<meta property="og:description" content="UFC odds and fight stats in one place. Compare sportsbooks, see how the odds moved, and check how fighters match up. No picks.">
 <meta property="og:url" content="https://cannonfightlab.com/about.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cannon Fight Lab — a UFC research and market-intelligence tool">
+<meta property="og:image:alt" content="Cannon Fight Lab: UFC odds and fight stats">
 <meta property="og:locale" content="en_US">
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About — Cannon Fight Lab">
-<meta name="twitter:description" content="What Cannon Fight Lab is, what it measures, and what it refuses to claim.">
+<meta name="twitter:title" content="About Cannon Fight Lab">
+<meta name="twitter:description" content="UFC odds and fight stats in one place. Compare sportsbooks, see how the odds moved, and check how fighters match up. No picks.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -42,7 +42,7 @@
   "@type": "AboutPage",
   "name": "About Cannon Fight Lab",
   "url": "https://cannonfightlab.com/about.html",
-  "description": "What Cannon Fight Lab is, what it measures, and what it refuses to claim — including the model test it did not pass.",
+  "description": "What Cannon Fight Lab is and who runs it, in plain words.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Cannon Fight Lab",
@@ -57,7 +57,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl6">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -115,6 +115,17 @@
     color: #fff;
     font-weight: 800;
   }
+  /* Tight layout: two columns on a computer, so the page is not one thin strip. */
+  .prose { max-width: none; }
+  .prose h2 { font-size: 19px; margin: 0 0 6px; padding-top: 12px; break-after: avoid; }
+  .prose p, .prose li { font-size: 14px; line-height: 1.6; }
+  .prose p, .prose ul { margin-bottom: 8px; }
+  .prose li { margin-bottom: 4px; }
+  .prose .lead { font-size: 16px; margin-bottom: 4px; }
+  .stat-callout { padding: 10px 16px; margin: 6px 0 10px; break-inside: avoid; }
+  .stat-callout + p { break-before: avoid; }
+  .stat-callout strong { font-size: 18px; }
+  @media (min-width: 900px) { .prose { columns: 2; column-gap: 44px; } .prose .lead { column-span: all; } }
 </style>
 </head>
 <body>
@@ -122,94 +133,49 @@
 <nav class="cfl-nav"></nav>
 
 <div class="page-hero">
-  <div class="eyebrow">About</div>
-  <h1>Built for researchers, not touts</h1>
-  <p>What Cannon Fight Lab is, what it measures, and what it refuses to claim.</p>
+  <h1>About Cannon Fight Lab</h1>
+  <p>UFC odds and fight stats in one place. No picks.</p>
 </div>
 
 <div class="page">
   <div class="prose">
     <p class="lead">
-      Cannon Fight Lab is a UFC research and market-intelligence tool. It exists to let you work a fight card faster and more honestly than you could with a dozen browser tabs open — and to say plainly which of the things people believe about fights are actually supported.
+      Cannon Fight Lab helps you look into a UFC card without a dozen tabs open. See the best odds, how they’ve moved, and how the fighters match up. Then make your own call.
     </p>
 
-    <p>
-      Every other corner of MMA betting is dominated by hot takes, picks pages, and Discord touts charging $50/month to tell you what to bet. The actual data — strike accuracy by division, age advantage, reach gap win rates, post-loss form, finish patterns — is either locked behind premium subscriptions, scattered across a dozen forums, or never surfaced at all.
-    </p>
-
-    <p>
-      This site consolidates that data layer into one fast, searchable place, and adds two things on top. The first is the <strong>market</strong>: sportsbook prices captured on a schedule and written to an append-only record, so we can show you what a line was, what it is, and what moved in between — with the book count, the source and the timestamp attached to every number. The second is <strong>derived analysis</strong>: matchup comparisons, cardio and style ratings, and public testing of which factors survive once you control for what the betting market already knew.
-    </p>
-
-    <h2>What's in the database</h2>
-
-    <div class="stat-callout">
-      <strong>4,500+ fighters</strong> · the substantially complete UFC historical roster<br>
-      <strong>790+ events</strong> · every UFC card from UFC 1 through next week<br>
-      <strong>8,900+ fights</strong> · with results, methods, and round-by-round detail in progress
-    </div>
-
-    <p>
-      Fight statistics are updated nightly from UFCStats; sportsbook prices come from The Odds API on a capture schedule that tightens as a card approaches. Both are <em>inputs</em> to CFL's research, not the product — we are not in the business of charging anyone for access to somebody else's feed. The platform doesn't sell picks. It doesn't run a Discord. It doesn't tell you who to bet on.
-    </p>
-
-    <h2>The four labs</h2>
-
-    <p>
-      <strong>Card Lab</strong> is the fight-week screen: every bout on the next card with the vig-free sportsbook consensus, the best price and which book is posting it, and how far the line has travelled since we started watching.
-      <strong>Market Lab</strong> is the same card broken out book by book, with movement over the last 24 hours and since the first time we saw the fight priced by three or more books, and where the sportsbooks currently disagree.
-      <strong>Fight Lab</strong> is one matchup in full: the market, the per-book table, and the measurable differences between the two corners.
-      <strong>The Factor Lab</strong> is the research floor — it tests the stats everyone cites twice, once raw and once on only the fights the market priced as a coin flip, and reports which ones survive. Most do not, and it says so.
-    </p>
-
-    <h2>The model we took down</h2>
-
-    <p>
-      Until September 2026 the front of this site was a forecast: a calibrated win probability for every fight, a confidence tier, and a flag when our number disagreed with the market price by enough. We tested whether that disagreement was worth acting on. We could not show that it was — our own benchmark has the engine landing within a few points of the closing line without ever seeing one, which is a respectable model and is not an advantage anyone can bet.
-    </p>
-
-    <p>
-      So the forecast came off the public product. Nothing was deleted and nothing was quietly re-labelled: the engine still runs, still writes an immutable record of what it would have said before every bell, and is still graded in the open on the <a href="proof.html" style="color:var(--red); text-decoration: underline;">Proof Center</a> with losses at the same size as wins. If prospective evidence ever shows it beats the price, the evidence goes up before the number comes back. We changed the product rather than change the test, and we would rather be known for that than for the version of this page that quoted a win rate.
-    </p>
-
-    <h2>The core tools</h2>
-
+    <h2>What you can do here</h2>
     <ul>
-      <li><strong>Card Lab</strong> — the upcoming UFC card with the market and the key matchup facts on every bout at a glance.</li>
-      <li><strong>Market Lab</strong> — every sportsbook we track, side by side, with line movement and book disagreement.</li>
-      <li><strong>Fight Lab</strong> — one matchup in full, market and matchup data together.</li>
-      <li><strong>Fighter database</strong> — search any UFC fighter, see their full UFC record, career averages, and complete fight history.</li>
-      <li><strong>Head-to-head compare</strong> — pick any two fighters and see every stat lined up.</li>
-      <li><strong>Factor Lab</strong> — derived analytics across the full database, each factor measured against the betting market as well as raw.</li>
-      <li><strong>Parlay calculator</strong> — pull fighters from upcoming cards, see the best number we track on each leg, and the combined chance beside the payout.</li>
+      <li><a href="index.html#next" style="color:var(--red)">Fight Card</a>: every fight on the next card, with the best price on each fighter.</li>
+      <li><a href="market.html" style="color:var(--red)">Compare Odds</a>: every sportsbook we track, side by side.</li>
+      <li><a href="stats.html" style="color:var(--red)">Fight Stats</a>: which stats really help pick winners, and which don’t.</li>
+      <li><a href="cardio.html" style="color:var(--red)">Cardio</a>: who keeps their pace late, and who slows down.</li>
+      <li><a href="parlay.html" style="color:var(--red)">Parlay Calculator</a>: what your parlay pays and how likely it is to hit.</li>
     </ul>
 
-    <h2>Who built this</h2>
+    <h2>What we have on file</h2>
+    <div class="stat-callout">
+      <strong>4,500+ fighters</strong><br>
+      <strong>790+ events</strong>, back to UFC 1<br>
+      <strong>8,900+ fights</strong>
+    </div>
+    <p>Fight stats come from UFCStats. Odds come from The Odds API. <a href="how-it-works.html" style="color:var(--red); text-decoration: underline;">See how it all works</a>.</p>
 
-    <p>
-      Cannon Fight Lab is operated by Cannon Fight Lab LLC, a Tennessee limited liability company. It's an independent project — no investors, no parent company, no editorial agenda beyond "show the data clearly and let people decide." We take no sportsbook money, and no book pays to sit higher in a price comparison here; "best price" means the best price in the data, always.
-    </p>
+    <h2>Why no picks?</h2>
+    <p>We used to publish them. We tested them and couldn’t show they beat the sportsbooks’ odds. So in September 2026 we took them down.</p>
 
-    <p>
-      The site is in active development. Some features are still rolling out. Some data points (per-fight striking accuracy, control time, head-strike ratios, round-by-round cardio drop-off) are coming as additional scraping completes. If you find a bug, a fighter that's missing, or a stat that looks wrong, <a href="contact.html" style="color:var(--red); text-decoration: underline;">reach out</a>.
-    </p>
+    <h2>Who runs this</h2>
+    <p>Cannon Fight Lab LLC, a small independent company in Tennessee. We take no money from sportsbooks, so no sportsbook gets a better spot here.</p>
+    <p>Found a bug or a wrong stat? <a href="contact.html" style="color:var(--red); text-decoration: underline;">Tell us</a>.</p>
 
-    <h2>What this site is not</h2>
-
-    <p>
-      This is not a sportsbook. We don't take bets. We don't issue picks, and we no longer publish a forecast of who wins. The statistics and projections shown here describe historical patterns — they don't predict any individual fight. A pattern that holds 56% of the time fails 44% of the time. Prices on this site are the last ones we captured, not live quotes; check the sportsbook before you act on any of them.
-    </p>
-
-    <p>
-      Always gamble responsibly. If you or someone you know has a gambling problem, call <strong style="color:var(--red);">1-800-GAMBLER</strong> or visit <a href="https://www.1800gambler.net" target="_blank" rel="noopener" style="color:var(--text); text-decoration: underline;">1800gambler.net</a>.
-    </p>
+    <h2>Please bet responsibly</h2>
+    <p>We are not a sportsbook and we don’t take bets. Prices here are not live, so check the sportsbook first. If you or someone you know has a gambling problem, call <strong style="color:var(--red);">1-800-GAMBLER</strong> or visit <a href="https://www.1800gambler.net" target="_blank" rel="noopener" style="color:var(--text); text-decoration: underline;">1800gambler.net</a>.</p>
   </div>
 </div>
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
-<script src="_auth.js"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
 <script>
 cfl.renderNav('');
 cfl.renderFooter();

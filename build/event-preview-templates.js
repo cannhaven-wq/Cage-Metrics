@@ -85,11 +85,11 @@ function eventPreview({ event, rows, previewSlugFor }) {
   const mainPick = main ? main.pick : null;
 
   // ---- meta ----
-  const title = `${event.name} Odds, Line Movement & Full-Card Research | Cannon Fight Lab`;
+  const title = `${event.name} Odds and Full Card | Cannon Fight Lab`;
   const description = (
     `${event.name}${dateLabel ? ' — ' + dateLabel : ''}` +
-    `${event.location ? ', ' + event.location : ''}. Sportsbook odds, line movement and ` +
-    `matchup data for all ${bouts} fights on the card. No picks.`
+    `${event.location ? ', ' + event.location : ''}. Odds and stats for ` +
+    `all ${bouts} fights on the card. No picks.`
   ).trim();
 
   // ---- JSON-LD ----
@@ -128,14 +128,14 @@ function eventPreview({ event, rows, previewSlugFor }) {
     'name': `How many fights are on the ${event.name} card?`,
     'acceptedAnswer': {
       '@type': 'Answer',
-      'text': `${bouts} fights are currently scheduled. The full card is above, each fight linking to its odds and matchup research.`
+      'text': `${bouts} fights are currently scheduled. The full card is above, and each fight links to its odds and stats.`
     }
   }, {
     '@type': 'Question',
     'name': `Does Cannon Fight Lab publish picks for ${event.name}?`,
     'acceptedAnswer': {
       '@type': 'Answer',
-      'text': `No. CFL is a research tool: it shows the vig-free sportsbook consensus, the best price on offer and which book is posting it, how far each line has moved since we started capturing it, and the measurable differences between the two fighters. It does not tell you who will win.`
+      'text': `No. For each fight we show each fighter’s chance to win based on the odds, the best price and who has it, how the odds have moved, and how the two fighters compare. It does not tell you who will win.`
     }
   }];
   const faqJsonLd = {
@@ -165,8 +165,8 @@ function eventPreview({ event, rows, previewSlugFor }) {
     const weight = r.fight.weight_class || '';
     const previewUrl = `${SITE}/preview/${previewSlugFor(r)}.html`;
     const verdictCell = r.pick
-      ? `<a class="cfl-card-research" href="${SITE}/fight.html?id=${r.fight.id}">Odds &amp; research →</a>`
-      : `<a class="cfl-card-research" href="${SITE}/fight.html?id=${r.fight.id}">Odds &amp; research →</a>`;
+      ? `<a class="cfl-card-research" href="${SITE}/fight.html?id=${r.fight.id}">Odds and stats →</a>`
+      : `<a class="cfl-card-research" href="${SITE}/fight.html?id=${r.fight.id}">Odds and stats →</a>`;
     return `
       <tr>
         <td class="cfl-card-bout">
@@ -191,17 +191,17 @@ function eventPreview({ event, rows, previewSlugFor }) {
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="${escapeHtml(`${event.name} — Odds, Line Movement & Full Card`)}">
+<meta property="og:title" content="${escapeHtml(`${event.name} — Odds and Full Card`)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cannon Fight Lab — UFC card odds and matchup research">
+<meta property="og:image:alt" content="Cannon Fight Lab — UFC card odds and stats">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(`${event.name} — Odds, Line Movement & Full Card`)}">
+<meta name="twitter:title" content="${escapeHtml(`${event.name} — Odds and Full Card`)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
 
@@ -253,9 +253,9 @@ ${jsonLdBlobs.map(j => `<script type="application/ld+json">${JSON.stringify(j)}<
 
 <div class="cfl-card-wrap">
 
-  <div class="cfl-card-eyebrow">UFC Card Research</div>
+  <div class="cfl-card-eyebrow">UFC Fight Card</div>
 
-  <h1>${escapeHtml(event.name)} — Odds &amp; Full-Card Research</h1>
+  <h1>${escapeHtml(event.name)} — Odds and Full Card</h1>
 
   <div class="cfl-card-meta">
     ${dateLabel ? escapeHtml(dateLabel) : ''}${event.location ? ' &middot; ' + escapeHtml(event.location) : ''}${bouts ? ' &middot; ' + bouts + ' fights' : ''}
@@ -263,16 +263,15 @@ ${jsonLdBlobs.map(j => `<script type="application/ld+json">${JSON.stringify(j)}<
 
   <div class="cfl-card-summary">
     <span class="cfl-card-summary-label">What this page is</span>
-    The ${bouts}-fight card, each bout linking to its live sportsbook odds, line movement
-    and matchup data. Cannon Fight Lab does not publish a pick on any of them.
+    All ${bouts} fights on the card. Tap one for its odds and stats. No picks.
   </div>
 
   <div class="cfl-card-cta">
     <div class="cfl-card-cta-text">
-      <strong>The whole market on this card, one screen</strong>
-      <span>Vig-free consensus, the best price and who is posting it, and what has moved since we started watching. Free, no account needed.</span>
+      <strong>Every sportsbook, side by side</strong>
+      <span>Find the best price on every fight. Free, no account needed.</span>
     </div>
-    <a class="btn" href="${SITE}/market.html?event=${event.id}">Open Market Lab →</a>
+    <a class="btn" href="${SITE}/market.html?event=${event.id}">Compare odds →</a>
   </div>
 
   <h2 class="cfl-card-h2">Full card</h2>
@@ -282,15 +281,15 @@ ${jsonLdBlobs.map(j => `<script type="application/ld+json">${JSON.stringify(j)}<
   </table>
 
   <div class="cfl-card-deeper">
-    <h3>Go deeper</h3>
-    <a href="${eventUrl}">Live card &amp; odds: ${escapeHtml(event.name)} →</a>
-    <a href="${SITE}/market.html?event=${event.id}">Market Lab — every sportsbook, side by side →</a>
-    <a href="${SITE}/index.html#next">Card Lab — the next card, one screen →</a>
-    <a href="${SITE}/stats.html">Factor Lab — which fight stats actually hold up →</a>
+    <h3>More</h3>
+    <a href="${eventUrl}">Card and odds: ${escapeHtml(event.name)} →</a>
+    <a href="${SITE}/market.html?event=${event.id}">Compare odds at every sportsbook →</a>
+    <a href="${SITE}/index.html#next">The next fight card →</a>
+    <a href="${SITE}/stats.html">Which stats help pick winners →</a>
   </div>
 
   <p class="cfl-card-foot">
-    Cannon Fight Lab is an analytics publication, not a sportsbook. 21+ only.
+    Cannon Fight Lab is not a sportsbook. 21+ only.
     <a href="${SITE}/disclaimer.html">Disclaimer</a>
   </p>
 

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== Primary SEO ===== -->
-<title>The Factor Lab — Which UFC Stats Actually Predict Fights | Cannon Fight Lab</title>
-<meta name="description" content="Which UFC fight stats actually go with winning, and which only repeat the betting line. Every factor is measured twice — across all fights, and again on fights the market priced as even — with the sample size and a plain verdict.">
+<title>Which UFC Stats Help Pick Winners? | Cannon Fight Lab</title>
+<meta name="description" content="Which UFC fight stats really go with winning, and which ones only tell you who the favorite is. Plain yes or no answers.">
 <meta name="keywords" content="UFC stats, UFC fight statistics, MMA research, UFC age stats, UFC reach stats, UFC finish rate">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,8 +15,8 @@
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="UFC Stat Finder — Cannon Fight Lab">
-<meta property="og:description" content="Data-backed UFC betting insights, searchable. Real numbers across thousands of fights.">
+<meta property="og:title" content="Which UFC stats help pick winners?">
+<meta property="og:description" content="Which UFC fight stats really go with winning, and which ones only tell you who the favorite is. Plain yes or no answers.">
 <meta property="og:url" content="https://cannonfightlab.com/stats.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC Stat Finder — Cannon Fight Lab">
-<meta name="twitter:description" content="Data-backed UFC betting insights, searchable. Real numbers across thousands of fights.">
+<meta name="twitter:title" content="Which UFC stats help pick winners?">
+<meta name="twitter:description" content="Which UFC fight stats really go with winning, and which ones only tell you who the favorite is. Plain yes or no answers.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -43,34 +43,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Do southpaws really have an advantage in MMA?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The southpaw vs orthodox win rate is computed live from the full UFC fight history on this page, with the sample size shown. Historically the edge has been small, and it does not survive a control for the betting line."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "How much does reach matter in UFC fights?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When one fighter has a 2-inch or greater reach advantage, the longer fighter wins at a rate computed across thousands of historical fights. Smaller reach gaps show much weaker edges."
+        "text": "Less than people think. When the odds are close, extra reach on its own barely helps."
       }
     },
     {
       "@type": "Question",
-      "name": "Which UFC weight class has the highest finish rate?",
+      "name": "Do these stats tell you who will win a fight?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Finish rates vary significantly by division — heavier weight classes generally finish more often, while lighter divisions trend toward decisions. Live finish rate by division is shown across every standard UFC weight class with at least 50 historical fights."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are these UFC stats predictive of individual fights?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "These edges describe aggregate patterns across the full UFC history — they describe tendencies, not predictions for any single fight. A 56% pattern still means 44% of fights go the other way. Stats are for entertainment purposes only."
+        "text": "No. They are patterns over many past fights, not a prediction for any one fight."
       }
     }
   ]
@@ -83,7 +67,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl6">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -179,7 +163,7 @@
   }
   .div-table th {
     text-align: left;
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -317,7 +301,7 @@
     position: absolute; top: 1px; height: 16px; width: 2px;
     background: var(--text-2); border-radius: 1px; transform: translateX(-50%);
   }
-  .fl-bar-cap { position: absolute; top: 18px; font-size: 9.5px; color: var(--text-3); transform: translateX(-50%); white-space: nowrap; }
+  .fl-bar-cap { position: absolute; top: 18px; font-size: 11px; color: var(--text-3); transform: translateX(-50%); white-space: nowrap; }
   .fl-bar-none { position: absolute; top: 4px; left: 0; font-size: 12px; color: var(--text-3); }
 
   .fl-toggle {
@@ -348,7 +332,7 @@
   .fl-dv { display: flex; justify-content: flex-end; margin: 0 0 12px; }
   .fl-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .fl-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
-  .fl-table th { text-align: left; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
+  .fl-table th { text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
   .fl-table td { padding: 10px; border-bottom: 1px solid var(--line); color: var(--text-2); font-variant-numeric: tabular-nums; vertical-align: top; }
   .fl-table td:first-child { color: var(--text); font-weight: 600; }
   .fl-table td.n { text-align: right; } .fl-table th.n { text-align: right; }
@@ -361,6 +345,40 @@
     .fl-proof-row { grid-template-columns: 1fr 60px; }
     .fl-proof-row span:nth-child(2) { display: none; }
   }
+  /* Tight layout */
+  .lab-intro { max-width: none; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+  .lab-caveat { margin-top: 0; font-size: 13px; }
+  .fl-finding { margin-bottom: 10px; padding: 10px 16px; font-size: clamp(17px, 2vw, 20px); }
+  .fl-dv { margin-bottom: 8px; }
+  .fl-card { padding: 10px 14px; }
+  .fl-line { margin-top: 5px; }
+  .fl-bar { margin-top: 6px; }
+  .fl-toggle { padding-top: 4px; }
+  .lab-foot { max-width: none; margin-top: 8px; }
+  .section-h { font-size: 20px; margin: 16px 0 8px; }
+  .insights-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .insight-card { padding: 12px 14px; display: flex; flex-direction: column; }
+  .insight-eyebrow { margin-bottom: 4px; }
+  .insight-headline { font-size: 14px; margin-bottom: 8px; }
+  .insight-stat { font-size: 32px; margin: auto 0 4px; }
+  .insight-sample { letter-spacing: .03em; }
+  .insight-bar { margin-top: 8px; }
+  .div-table th { padding: 7px 14px; }
+  .div-table td { padding: 6px 14px; }
+  .disclaimer { margin-top: 14px; padding: 10px 14px; }
+  @media (min-width: 900px) { .fl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  @media (max-width: 1100px) { .insights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fl-top { flex-wrap: nowrap; }
+    .fl-ask { flex-basis: 0; }
+    .fl-answer { margin-left: 0; }
+  }
+  /* The next card's biggest gaps, each one a way into that fight. */
+  .gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+  .gap-box { background: var(--bg-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 6px; min-width: 0; }
+  .gap-box h3 { font: 700 18px var(--font-display); color: #fff; margin: 0; }
+  .gap-box p { font-size: 13.5px; color: var(--text-2); margin: 2px 0 8px; }
 </style>
 </head>
 <body>
@@ -368,38 +386,40 @@
 <nav class="cfl-nav"></nav>
 
 <div class="page-hero">
-  <div class="eyebrow">Historical analysis</div>
-  <h1>The Factor Lab</h1>
-  <p>Which stats actually predict fights — and which just repeat the betting line. Every number is measured across the full UFC history, with the sample size attached. The factor table below is refreshed when we review and publish a new measurement, not on a timer.</p>
+  <div class="eyebrow">Fight Stats</div>
+  <h1>Which stats help pick winners?</h1>
+  <p>Some stats matter. Others only tell you who the favorite is.</p>
+  <nav class="cfl-sub" aria-label="Stats pages">
+    <a href="stats.html" aria-current="page">Which stats help</a>
+    <a href="cardio.html">Who slows down late</a>
+  </nav>
 </div>
 
 <div class="page">
-  <h2 class="section-h">Which stats actually help?</h2>
   <p class="lab-intro">
-    Some stats look like they predict fights when really they just point at the betting favourite.
-    So we scored each one across <strong id="lab-n">—</strong> fights, then scored it again on
-    just the <strong id="lab-even">—</strong> where both men were priced close to even.
-    If it still wins there, it knows something the odds don't.
+    We checked each stat on <strong id="lab-n">—</strong> past fights, then again on just the
+    <strong id="lab-even">—</strong> where the odds were close to even. If a stat still helps
+    there, the answer is yes.
   </p>
-
   <p class="lab-intro lab-caveat">
-    <strong>&ldquo;UFC record&rdquo; here is not the record our pick engine uses.</strong>
-    This page tests the plain UFC win&ndash;loss gap you can read off a fight card, counted only
-    from fights that had already happened. The engine&rsquo;s own record factor uses each
-    fighter&rsquo;s whole professional career, adjusted so a 2&ndash;0 fighter isn&rsquo;t treated as
-    a flawless 100%. Those are different measurements, and they do not agree: tested the same way,
-    the engine&rsquo;s version lands on a coin flip. So a green light here is not a green light for
-    the pick engine&rsquo;s record factor, which we have not shown to work on its own.
+    "UFC record" means UFC fights only. We also tested whole-career pro records, and they were a coin flip.
   </p>
 
   <div class="fl-finding" id="fl-finding" hidden></div>
 
+  <section id="cardGaps" hidden>
+    <h2 class="section-h">On the next card</h2>
+    <p class="lab-intro" id="cardGapsSub"></p>
+    <div class="gap-grid" id="cardGapsBody"></div>
+  </section>
+
+  <h2 class="section-h">Every stat we checked</h2>
   <div class="fl-dv"><div class="dv-toggle" role="group" aria-label="Show data as charts or numbers"><button type="button" data-dv="charts" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20v-5M22 20H2"/></svg>Charts</button><button type="button" data-dv="numbers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Numbers</button></div></div>
   <div class="fl-list dv-c" id="labBody"><div class="lab-loading">Loading…</div></div>
   <div class="fl-table dv-n" id="labTable"><div class="lab-loading">Loading…</div></div>
   <p class="lab-foot" id="lab-foot"></p>
 
-  <h2 class="section-h">Headline edges</h2>
+  <h2 class="section-h">Quick facts</h2>
   <div class="insights-grid">
 
     <div class="insight-card" id="i-younger">
@@ -411,8 +431,8 @@
     </div>
 
     <div class="insight-card" id="i-southpaw">
-      <div class="insight-eyebrow">Stance matchups</div>
-      <div class="insight-headline">In southpaw vs orthodox bouts, <strong style="color:var(--red)">southpaws</strong> win this often.</div>
+      <div class="insight-eyebrow">Southpaw vs orthodox</div>
+      <div class="insight-headline">When a southpaw fights an orthodox fighter, <strong style="color:var(--red)">southpaws</strong> win this often.</div>
       <div class="insight-stat" id="i-southpaw-stat">—</div>
       <div class="insight-sample" id="i-southpaw-sample">Loading…</div>
       <div class="insight-bar"><div class="insight-bar-fill" id="i-southpaw-bar" style="width:0;"></div></div>
@@ -420,7 +440,7 @@
 
     <div class="insight-card" id="i-reach">
       <div class="insight-eyebrow">Reach advantage</div>
-      <div class="insight-headline">When one fighter has a 2"+ reach edge, the longer fighter wins this often.</div>
+      <div class="insight-headline">When one fighter has 2 or more inches of extra reach, that fighter wins this often.</div>
       <div class="insight-stat" id="i-reach-stat">—</div>
       <div class="insight-sample" id="i-reach-sample">Loading…</div>
       <div class="insight-bar"><div class="insight-bar-fill" id="i-reach-bar" style="width:0;"></div></div>
@@ -428,7 +448,7 @@
 
     <div class="insight-card" id="i-title">
       <div class="insight-eyebrow">Title fight finishes</div>
-      <div class="insight-headline">Title fights end inside the distance at this rate.</div>
+      <div class="insight-headline">How often title fights end before the judges.</div>
       <div class="insight-stat" id="i-title-stat">—</div>
       <div class="insight-sample" id="i-title-sample">Loading…</div>
       <div class="insight-bar"><div class="insight-bar-fill" id="i-title-bar" style="width:0;"></div></div>
@@ -436,18 +456,12 @@
 
     <div class="insight-card" id="i-main">
       <div class="insight-eyebrow">Main events</div>
-      <div class="insight-headline">5-round main events finish at this rate vs 3-round prelims.</div>
+      <div class="insight-headline">How often main events end before the judges.</div>
       <div class="insight-stat" id="i-main-stat">—</div>
       <div class="insight-sample" id="i-main-sample">Loading…</div>
       <div class="insight-bar"><div class="insight-bar-fill" id="i-main-bar" style="width:0;"></div></div>
     </div>
 
-    <div class="insight-card">
-      <div class="insight-eyebrow">More coming</div>
-      <div class="insight-headline">Cardio drop-off, post-loss form, short-notice penalty, finish patterns by round.</div>
-      <div class="insight-stat" style="font-size:18px; color: var(--text-3); line-height:1.4; margin-top: 24px;">Awaiting per-fight stats backfill</div>
-      <div class="insight-sample">Returns once the next scrape completes</div>
-    </div>
   </div>
 
   <h2 class="section-h">Finish rate by division</h2>
@@ -467,19 +481,21 @@
   </table></div>
 
   <div class="disclaimer">
-    <strong style="color:var(--text)">A note on these numbers:</strong> Edges shown are aggregate patterns across the full UFC history. They describe tendencies — they don't predict any individual fight. A 56% pattern still means 44% of fights go the other way. Always weigh stats alongside form, matchup style, and circumstance. Stats for entertainment purposes only. 1-800-GAMBLER.
+    These are patterns over many fights. They don't tell you who wins any one fight. Need help with gambling? Call 1-800-GAMBLER.
   </div>
 </div>
 
 <div class="cfl-email-capture" data-source="stats-bottom"
-     data-headline="Get these stats applied to every upcoming card."
-     data-sub="One email before each UFC card: the biggest line moves, where the sportsbooks disagree, and what changed during fight week. No picks."></div>
+     data-headline="Get one email before every UFC card."
+     data-sub="The biggest odds changes and best prices for the week. No picks."></div>
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
-<script src="_auth.js"></script>
-<script src="data-view.js?v=1"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
+<script src="data-view.js?v=2"></script>
+<script src="card-research.js?v=4"></script>
+<script src="fight-insights.js?v=11"></script>
 <script>
 cfl.renderNav('stats');
 cfl.renderFooter();
@@ -536,9 +552,9 @@ const ANSWER = {
 
 // One short line under it, and none of them repeat the sentence above.
 const BECAUSE = {
-  real: 'That is a real edge.',
-  lean: 'Close, but not enough fights yet to be sure.',
-  proxy: 'Take the odds away and it stops working.',
+  real: 'It still helps.',
+  lean: 'Close, but we need more fights to be sure.',
+  proxy: 'It mostly just points to the favorite.',
   inverted: 'It points the wrong way.',
   unproven: 'Too few even-odds fights to say yet.',
   insufficient: 'Too few fights to say yet.',
@@ -613,12 +629,13 @@ async function loadFactorLab() {
     if (!res.ok) throw new Error(res.status);
     d = await res.json();
   } catch (e) {
-    body.innerHTML = '<div class="lab-loading">Factor rates unavailable right now.</div>';
+    body.innerHTML = '<div class="lab-loading">These stats didn’t load. Try refreshing.</div>';
     document.getElementById('labTable').innerHTML = body.innerHTML;
     return;
   }
 
   const floor = d.rules.min_sample;
+  loadCardGaps(d.factors).catch(err => console.warn('[stats] next card failed', err));
 
   // Two different numbers, and the page used to print the first one into a
   // sentence that described the second — it said we tested each factor on
@@ -647,9 +664,9 @@ async function loadFactorLab() {
   const winners = factors.filter((f, i) => heads[i].verdict === 'real').map(displayLabel);
   const word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][winners.length] || String(winners.length);
   document.getElementById('fl-finding').innerHTML = winners.length
-    ? `Out of ${factors.length} stats people bet on, <b>${word.toLowerCase()}</b> actually helps: `
+    ? `Out of ${factors.length} stats people bet on, <b>${word.toLowerCase()}</b> really ${winners.length === 1 ? 'helps' : 'help'}: `
       + `${cfl.escapeHtml(winners.join(', '))}.`
-    : `Out of ${factors.length} stats people bet on, <b>none</b> actually helps.`;
+    : `Out of ${factors.length} stats people bet on, <b>none</b> really help.`;
   document.getElementById('fl-finding').hidden = false;
 
   body.innerHTML = factors.map((f, i) => {
@@ -671,11 +688,11 @@ async function loadFactorLab() {
     const proof = `
       <div class="fl-proof" data-proof="${i}" hidden>
         <p>Across every fight, this picks the winner <b>${outOf100(head.all.pct)} out of 100</b> times
-        (${head.all.n.toLocaleString()} fights). But most of those were fights the market already
-        called${shown ? `, so we look only at the ${head.even.n.toLocaleString()} fights the odds priced
-        even — there it wins <b>${outOf100(head.even.pct)} out of 100</b>, and the true figure sits
-        somewhere between <b>${head.even.ci_lo.toFixed(0)}</b> and <b>${head.even.ci_hi.toFixed(0)}</b>.`
-          : `. We only found ${head.even ? head.even.n : 0} even-priced fights, which is too few to trust.`}</p>
+        (${head.all.n.toLocaleString()} fights). In many of those the favorite was already
+        clear${shown ? `, so we look only at the ${head.even.n.toLocaleString()} fights with close
+        odds. There it wins <b>${outOf100(head.even.pct)} out of 100</b>, and the real number is
+        likely between <b>${head.even.ci_lo.toFixed(0)}</b> and <b>${head.even.ci_hi.toFixed(0)}</b>.`
+          : `. We only found ${head.even ? head.even.n : 0} fights with close odds, too few to trust.`}</p>
         ${bands.length ? `<p>The bigger the gap, the better it does:</p><div class="fl-proof-grid">${bandRows}</div>` : ''}
       </div>`;
 
@@ -688,7 +705,7 @@ async function loadFactorLab() {
         </div>
         <p class="fl-line">${line}</p>
         ${flBar(head.even, floor)}
-        <button class="fl-toggle" data-toggle="${i}" aria-expanded="false">Show the proof ▾</button>
+        <button class="fl-toggle" data-toggle="${i}" aria-expanded="false">Show the numbers ▾</button>
         ${proof}
       </article>`;
   }).join('');
@@ -716,22 +733,59 @@ async function loadFactorLab() {
       const opening = box.hidden;
       box.hidden = !opening;
       btn.setAttribute('aria-expanded', String(opening));
-      btn.textContent = opening ? 'Hide the proof ▴' : 'Show the proof ▾';
+      btn.textContent = opening ? 'Hide the numbers ▴' : 'Show the numbers ▾';
     });
   });
 
   const when = new Date(d.generated_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
   document.getElementById('lab-foot').textContent =
-    `${d.dataset.fights_scored.toLocaleString()} decided UFC fights, ${d.dataset.first_event} to ${d.dataset.last_event}. `
-    + `"Odds even" means both fighters priced inside ±${d.rules.even_band_american} at close — `
-    + `${d.dataset.market_even_cohort.toLocaleString()} fights. Anything under ${floor} fights we don't put a number on. `
-    + `Measured from the database on ${when}, and published after review.`;
+    `${d.dataset.fights_scored.toLocaleString()} UFC fights, ${d.dataset.first_event} to ${d.dataset.last_event}. `
+    + `"Even odds" means both fighters were between -${d.rules.even_band_american} and +${d.rules.even_band_american}. `
+    + `We don't show a number for fewer than ${floor} fights. Last updated ${when}.`;
+}
+
+// The next card, put through the same stats: where the gaps are widest, and
+// what our own test said about that stat. The answer comes from the verdict in
+// factor-rates.json, never from this page.
+async function loadCardGaps(factors) {
+  const card = await cfl.loadNextCard();
+  if (!card || !card.fights.length) return;
+  const ids = card.fights.flatMap(f => [f.fighter_a_id, f.fighter_b_id]).filter(Boolean);
+  const { data } = await sb.from('fighters').select('id, name, dob, age, reach_in, td_def, td_avg, slpm').in('id', ids);
+  if (!data || !data.length) return;
+  cflCard.applyAges(data, cfl.eventWindow().todayStr);
+  const by = {}; data.forEach(f => { by[f.id] = f; });
+  const last = cflInsights.lastName;
+  const box = (id, title, val, say) => {
+    const f = factors.find(x => x.id === id);
+    if (!f) return '';
+    const v = (f.buckets.find(b => b.headline) || f.buckets[0]).verdict;
+    const rows = card.fights.map(x => {
+      const a = by[x.fighter_a_id], b = by[x.fighter_b_id];
+      const va = a && val(a), vb = b && val(b);
+      return va == null || vb == null || va === vb ? null : { x, a, b, va, vb, d: Math.abs(va - vb) };
+    }).filter(Boolean).sort((p, q) => q.d - p.d).slice(0, 3);
+    if (!rows.length) return '';
+    return '<div class="gap-box"><h3>' + title + '</h3><p>' + ANSWER[v] + '. ' + BECAUSE[v] + '</p><div class="cfl-golist">' +
+      rows.map(r => '<a href="' + cfl.fightUrl(r.x.id, 'compare') + '"><b>' + cfl.escapeHtml(last(r.a.name) + ' vs ' + last(r.b.name)) + '</b><span>' +
+        cfl.escapeHtml(say(r)) + '</span></a>').join('') + '</div></div>';
+  };
+  const n = v => v == null || !(+v > 0) ? null : +v;
+  const html =
+    box('age', 'Does age matter?', f => n(f.age), r => r.va + ' and ' + r.vb + ' years old') +
+    box('reach', 'Does reach matter?', f => n(f.reach_in), r => last((r.va > r.vb ? r.a : r.b).name) + ' has ' + (Math.round(r.d * 10) / 10) + '" more') +
+    // A 0% or missing figure is nearly always "nobody has tried", not a measurement.
+    box('td_def', 'Does stopping takedowns matter?', f => n(f.td_def), r => 'They stop ' + r.va + '% and ' + r.vb + '%');
+  if (!html) return;
+  document.getElementById('cardGapsSub').textContent = card.event.name + '. The widest gaps, and whether that stat really helps. Tap a fight to open it.';
+  document.getElementById('cardGapsBody').innerHTML = html;
+  document.getElementById('cardGaps').hidden = false;
 }
 
 async function loadYounger() {
   const { data, error } = await sb.from('v_younger_fighter_winrate').select('*').single();
-  if (error) return setInsight('younger', '—', 'Could not compute', 0);
-  if (!data || data.sample_size === 0) return setInsight('younger', '—', 'No sample', 0);
+  if (error) return setInsight('younger', '—', 'Didn’t load', 0);
+  if (!data || data.sample_size === 0) return setInsight('younger', '—', 'No fights yet', 0);
   const pct = (data.younger_winrate * 100);
   setInsight('younger', pct.toFixed(1) + '%', `${data.sample_size.toLocaleString()} fights with age difference`, pct);
   document.getElementById('younger-pct-inline').textContent = pct.toFixed(1) + '%';
@@ -739,38 +793,38 @@ async function loadYounger() {
 
 async function loadSouthpaw() {
   const { data, error } = await sb.from('v_southpaw_vs_orthodox').select('*').single();
-  if (error) return setInsight('southpaw', '—', 'Could not compute', 0);
-  if (!data || data.sample_size === 0) return setInsight('southpaw', '—', 'No sample', 0);
+  if (error) return setInsight('southpaw', '—', 'Didn’t load', 0);
+  if (!data || data.sample_size === 0) return setInsight('southpaw', '—', 'No fights yet', 0);
   const pct = data.southpaw_winrate * 100;
-  setInsight('southpaw', pct.toFixed(1) + '%', `${data.sample_size.toLocaleString()} stance-asymmetric fights`, pct);
+  setInsight('southpaw', pct.toFixed(1) + '%', `${data.sample_size.toLocaleString()} fights`, pct);
 }
 
 async function loadReach() {
   const { data, error } = await sb.from('v_reach_advantage_winrate').select('*').single();
-  if (error) return setInsight('reach', '—', 'Could not compute', 0);
-  if (!data || data.sample_size === 0) return setInsight('reach', '—', 'No sample', 0);
+  if (error) return setInsight('reach', '—', 'Didn’t load', 0);
+  if (!data || data.sample_size === 0) return setInsight('reach', '—', 'No fights yet', 0);
   const pct = data.longer_reach_winrate * 100;
   setInsight('reach', pct.toFixed(1) + '%', `${data.sample_size.toLocaleString()} fights, avg ${Number(data.avg_reach_gap_in).toFixed(1)}" gap`, pct);
 }
 
 async function loadTitle() {
   const { data, error } = await sb.from('v_title_finish_rate').select('*').single();
-  if (error) return setInsight('title', '—', 'Could not compute', 0);
-  if (!data || data.title_fights === 0) return setInsight('title', '—', 'No sample', 0);
+  if (error) return setInsight('title', '—', 'Didn’t load', 0);
+  if (!data || data.title_fights === 0) return setInsight('title', '—', 'No fights yet', 0);
   const pct = data.title_finish_rate * 100;
   const cmp = ((data.title_finish_rate - data.non_title_finish_rate) * 100).toFixed(1);
   const cmpDir = parseFloat(cmp) >= 0 ? 'higher' : 'lower';
-  setInsight('title', pct.toFixed(1) + '%', `${data.title_fights} title fights · ${Math.abs(cmp)}pp ${cmpDir} than prelims`, pct);
+  setInsight('title', pct.toFixed(1) + '%', `${data.title_fights} title fights · ${Math.abs(cmp)} points ${cmpDir} than other fights`, pct);
 }
 
 async function loadMainEvent() {
   const { data, error } = await sb.from('v_main_event_finish_rate').select('*').single();
-  if (error) return setInsight('main', '—', 'Could not compute', 0);
-  if (!data || data.main_events === 0) return setInsight('main', '—', 'No sample', 0);
+  if (error) return setInsight('main', '—', 'Didn’t load', 0);
+  if (!data || data.main_events === 0) return setInsight('main', '—', 'No fights yet', 0);
   const pct = data.main_event_finish_rate_pct;
   const cmp = (pct - data.non_main_finish_rate_pct).toFixed(1);
   const cmpDir = parseFloat(cmp) >= 0 ? 'higher' : 'lower';
-  setInsight('main', pct + '%', `${data.main_events.toLocaleString()} main events · ${Math.abs(cmp)}pp ${cmpDir} than non-main`, pct);
+  setInsight('main', pct + '%', `${data.main_events.toLocaleString()} main events · ${Math.abs(cmp)} points ${cmpDir} than other fights`, pct);
 }
 
 function setInsight(key, big, sample, barPct) {

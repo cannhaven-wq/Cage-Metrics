@@ -2177,3 +2177,118 @@ packet's recommendations, the answers win.
 | F1 ESPN | **Declined** |
 | F2 running-order migration | **Declined.** The owner inspected the live site: fights already display in the correct order. Running order closes as **no action required; current behaviour accepted by the owner** |
 
+## D-034 — Plain words, a simpler menu, and the old-model pages hidden
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner: "agreed remove all of the jargon hide the proof center page until we unretire the models if we do then lets make this with better navigation" |
+| task | T-110 |
+| level | L2 |
+| reversible | yes, every page and its content is kept |
+
+**Plain version.** The site now talks like a person, has five menu items, and
+does not show visitors pages about a model we no longer offer.
+
+- **Hidden, not deleted:** `proof.html`. The other pages about the retired model
+  (`track-record.html`, `predictor.html`, `edges.html`, `props.html`,
+  `methodology.html`) are hidden the same way, because the Proof Center was how
+  people reached them and they are the most jargon-heavy pages on the site.
+  That extension was Claude's reading of the message.
+- **What this changes in older rules:** D-011 says the engine is "graded in the
+  open on the Proof Center". It is still graded and still locked before every
+  card, but the result is not on a public page while the pages are hidden.
+- **Names:** Card Lab is Fight Card, Market Lab is Compare Odds, Factor Lab is
+  Fight Stats, My Book is My Bets, and Fight Lab is "the full matchup". File
+  names and links did not change.
+- **D-033 D3 wording:** "Earliest CFL-observed price" now reads "first odds we
+  saw". The rule behind it stands: never value, profit or edge.
+- **Not touched:** the disclaimer and privacy pages (legal wording).
+- `tests/plain-words.test.js` keeps the words, the menu and the hidden pages.
+
+## D-036 — Similar past fights, counted and never turned into a pick
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner: "i want pople to be able to see historical matchups similar to the one they see ... get enough information pre fight to make a bet and know where without us giving a pick" |
+| task | T-112 |
+| level | L2 |
+| reversible | yes, one script, one page section, no database change |
+
+**Plain version.** On a fight, you can see past fights between two people built
+like these two, who won them and how they ended.
+
+- **Two groups, as the owner chose on 2026-08-28:** a dead-on match however few
+  fights that is, and a wider one that loosens until it holds 50 fights. The
+  page prints how loose it got.
+- **What was fixed before looking at any result:** the ladder of match rules,
+  the 50-fight target, and leaving out of the "won" rows any fight that fits
+  both ways round.
+- **What it is not:** a chance to win, a comparison with the odds, or a claim
+  that body type predicts winners. Every number carries its count, and the
+  section ends "This is history, not a pick."
+- **Style** uses only what UFC.com lists (D-030). MMA and Freestyle are not
+  treated as a style.
+
+## D-037 — An old price is not a current price, in the database too
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner, tapping "Yes, change it" on the card "OK to change the database so old prices stop counting everywhere?" |
+| task | T-114 |
+| level | L3 |
+| reversible | yes, `market_current_t114.rollback.sql`; views only, no stored price touched |
+
+**Plain version.** If a sportsbook stopped listing a fight, its last price kept
+counting for ever. Now a price counts only if it was checked within a day of the
+newest check on that fight.
+
+- **Where:** win chance, price gap, odds movement, alerts, the email, posts and
+  the movement chart. It is the rule the site already used for the best price.
+- **What changed:** 15 of 205 fights. Rodriguez vs. Garcia no longer says "held
+  steady" since the start: only one sportsbook is left to compare, so it shows
+  a dash.
+- **What did not change:** the three-sportsbook minimum, and every fight that
+  had no old price.
+
+## D-038 — One page per fight, four menu links
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner, tapping "Yes, put it on the site" after using the working preview |
+| task | T-116 |
+| level | L2 |
+| reversible | yes, revert the pull request; no data change |
+
+**Plain version.** The owner said the colours were fine and getting around was
+the problem. A fight used to be spread over three places. Now it has one page.
+
+- **Menu:** Fights, Odds, Stats, Parlay, always on screen on a phone.
+- **A fight:** one tap from the card, four tabs, Next and Prev.
+- **Replaces:** fights opening in place on the homepage (T-098) and the
+  five-link menu in D-034. The plain-words rule in D-034 still holds.
+
+## D-039 — The home page shows what changed, on every card
+
+| field | value |
+|---|---|
+| date | 2026-12-29 |
+| decided by | CFL Owner, tapping "Yes, put it on the site" after using the preview |
+| task | T-117 |
+| level | L2 |
+| reversible | yes, revert the pull request; no data change |
+
+**Plain version.** The owner said the site felt dead. The home page now opens
+with what changed lately on any upcoming card, and parts of it move.
+
+- **A story or news line needs real data behind it.** With none, it is left out.
+- **"Today" is only said of today.** The countdown runs to fight day, because we
+  do not hold start times.
+- **Facts describe a fighter's past. They never lean.** No pick, no CFL number.
+- **One pause button stops everything,** and phones set to reduce motion start
+  still.
+- **Replaces:** the "Explore the site" and "What we track" sections, and the
+  one-column fight list.

@@ -72,9 +72,9 @@
   // because being held down dragged his striking numbers to nothing.
   const STYLE = {
     striker:  { label: 'Striker',
-                line: 'Most of their early output is stand-up striking rather than takedowns and control.' },
+                line: 'They mostly strike early, not wrestle.' },
     grappler: { label: 'Grappler',
-                line: 'Most of their early output is takedowns and control time rather than strikes.' },
+                line: 'They mostly wrestle early, not strike.' },
     hybrid:   { label: 'Mixes both',
                 line: 'Busy on the feet and on the mat — neither side dominates the other.' },
   };
@@ -193,11 +193,11 @@
   // Keyed on the view's own tier so the bucket edges live in one place (the
   // SQL). Only the words change: none of them says "cardio", "gas" or "tired".
   const LATE = {
-    tireless:  { label: 'Busier late',         line: 'On this score their output in round three and later came out above their round-one level.' },
-    steady:    { label: 'Kept their pace',     line: 'On this score their output late in fights stayed close to their round-one level.' },
-    tapers:    { label: 'Some drop-off late',  line: 'On this score their output late in fights came out noticeably below their round-one level.' },
-    fades:     { label: 'Clear drop-off late', line: 'On this score their output late in fights came out well below their round-one level.' },
-    collapses: { label: 'Big drop-off late',   line: 'On this score their output late in fights came out at less than half their round-one level.' },
+    tireless:  { label: 'Busier late',         line: 'They do more in round 3 and later than in round 1.' },
+    steady:    { label: 'Kept their pace',     line: 'They keep about the same pace late in fights.' },
+    tapers:    { label: 'Some drop-off late',  line: 'They slow down some late in fights.' },
+    fades:     { label: 'Clear drop-off late', line: 'They slow down a lot late in fights.' },
+    collapses: { label: 'Big drop-off late',   line: 'They do less than half as much late as in round 1.' },
   };
 
   // The view's own thresholds (v_fighter_consistency.sql). tests/fight-lab.test.js
@@ -231,21 +231,13 @@
   }
 
   const LATE_ROUND_NOTE =
-    'This is a score, not a measurement of tiredness. For each fighter it compares output in ' +
-    'round three and later with their own round one, in the same fights: significant strikes ' +
-    'thrown, significant strikes landed and total strikes thrown, plus takedowns and control time ' +
-    'for fighters who wrestle early. Each comparison is weighted by how much of that the fighter ' +
-    'does in round one, and capped — at ' + SCORE_CAP_MIN + ' with little late-round fighting, ' +
-    'rising to ' + SCORE_CAP_MAX + ' with a lot — so a short sample cannot produce an extreme ' +
-    'score. 100 means they kept their round-one pace. Throwing less late can mean tired, but ' +
-    'also ahead, holding top position, hurt or sticking to a plan. In our testing it says ' +
-    'something about how long fights go, and nothing useful about who wins them.';
+    'This compares what a fighter does in round 3 and later with their own round 1: strikes, ' +
+    'plus takedowns and control for wrestlers. 100 means they kept the same pace. Slowing down can ' +
+    'mean tired, but also winning, hurt or sticking to a plan. It does not tell you who wins.';
 
   const SOLID_SAMPLE_NOTE =
-    '"Solid" means at least ' + SOLID_LATE_MINUTES + ' minutes of fighting in round three or ' +
-    'later and at least ' + SOLID_R1_MINUTES + ' round-one minutes from the same fights; ' +
-    'anything less is "thin". With under ' + MIN_LATE_MINUTES + ' late-round minutes there is ' +
-    'no score at all.';
+    'It is a small sample with under ' + SOLID_LATE_MINUTES + ' late-round minutes or ' + SOLID_R1_MINUTES +
+    ' round-one minutes. Under ' + MIN_LATE_MINUTES + ' late-round minutes, we show no score.';
 
   const api = { pickScope, styleRead, STYLE, disciplineRead, GENERIC_STYLE, resultFor, shortMethod,
                 isCompleted, completedFights, recentForm, ufcRecord, formatUfcRecord,

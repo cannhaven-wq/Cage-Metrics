@@ -1,7 +1,7 @@
 -- Cannon Fight Lab — admin role migration
 --
 -- Adds an is_admin flag to profiles and grants it to the founder account
--- (cannhaven@gmail.com). Admin access is intentionally minimal: it's the only
+-- (<owner sign-in email>). Admin access is intentionally minimal: it's the only
 -- way to see the prediction_indicators table on predictor.html. Non-admin
 -- signed-in users see exactly what they saw before.
 --
@@ -15,7 +15,7 @@ ALTER TABLE profiles
 -- update is a no-op — re-run after the row appears.
 UPDATE profiles
    SET is_admin = TRUE
- WHERE email = 'cannhaven@gmail.com';
+ WHERE email = '<owner sign-in email>';
 
 -- Lock down the is_admin column at the SQL grant level. Even if the existing
 -- row-level UPDATE policy on profiles allows users to update their own row,
@@ -23,8 +23,8 @@ UPDATE profiles
 -- elevation can only happen via service_role (Supabase dashboard SQL editor).
 REVOKE UPDATE (is_admin) ON profiles FROM authenticated, anon;
 
--- Verify by signing in as cannhaven@gmail.com and running in the dashboard:
---   SELECT id, email, is_admin FROM profiles WHERE email = 'cannhaven@gmail.com';
+-- Verify by signing in as <owner sign-in email> and running in the dashboard:
+--   SELECT id, email, is_admin FROM profiles WHERE email = '<owner sign-in email>';
 --
 -- To grant admin to another user later:
 --   UPDATE profiles SET is_admin = TRUE WHERE email = '<their email>';

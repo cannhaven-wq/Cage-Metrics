@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl6">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 <script defer data-domain="cannonfightlab.com" src="https://plausible.io/js/script.js"></script>
@@ -100,11 +100,11 @@
   <div class="account-section">
     <h2>Subscription</h2>
     <div class="account-row">
-      <div class="label">Current tier</div>
+      <div class="label">Your plan</div>
       <div class="value" id="userTier">—</div>
     </div>
     <div class="account-row" id="statusRow" style="display:none">
-      <div class="label">Billing state</div>
+      <div class="label">Payment status</div>
       <div class="value" id="billingStatus">—</div>
     </div>
     <div class="account-row" id="expiryRow" style="display:none">
@@ -113,8 +113,7 @@
     </div>
     <p id="billingBody" style="color: var(--text-2); font-size: 13px; margin-top: 14px; line-height: 1.6">—</p>
     <p id="billingNoCharge" style="color: var(--text-3); font-size: 12px; margin-top: 10px; line-height: 1.6">
-      No card is on file and nothing has been charged. CFL cannot take a payment
-      today — <a href="/pricing.html" style="color: var(--text-2)">what a paid tier would be for</a>.
+      It’s free right now. You have not been charged. <a href="/pricing.html" style="color: var(--text-2)">See pricing</a>.
     </p>
   </div>
 
@@ -142,8 +141,8 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
-<script src="_auth.js"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
 <script src="billing-lifecycle.js"></script>
 <script>
 cfl.renderNav('account');
@@ -158,7 +157,7 @@ function showMessage(html, type) {
 }
 
 // ---------------------------------------------------------------------------
-// Billing state. Read from v_my_billing, described by billing-lifecycle.js.
+// Payment status. Read from v_my_billing, described by billing-lifecycle.js.
 //
 // Two things this deliberately does NOT do. It does not derive the tier from
 // profiles.tier alone: during beta every account holder is premium via
@@ -194,7 +193,7 @@ async function paintBilling() {
     : '<span class="cfl-tier-badge free">Free</span>';
 
   if (!state) {
-    bodyEl.textContent = 'We could not read your billing state just now. '
+    bodyEl.textContent = 'We couldn’t load your payment status just now. '
       + 'Your access is unchanged and nothing has been charged.';
     return;
   }
@@ -243,6 +242,17 @@ async function paint() {
 
   document.getElementById('loadingState').style.display = 'none';
   document.getElementById('accountContent').style.display = 'block';
+}
+
+// Arriving from a password reset email: say what to do and go to the box.
+if (new URLSearchParams(window.location.search).has('reset')) {
+  cflAuth.ready().then(paint).then(() => {
+    if (!cflAuth.isSignedIn()) return;
+    showMessage('Choose a new password in the Security box below.', 'success');
+    const box = document.getElementById('newPasswordInput');
+    box.scrollIntoView({ block: 'center' });
+    box.focus({ preventScroll: true });
+  });
 }
 
 cflAuth.ready().then(paint);

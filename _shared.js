@@ -517,9 +517,25 @@
 
   // --------- Nav renderer ---------
   // Marks active link based on current page
+  // `keys` are the names pages pass to renderNav.
+  // Four places, in the same order everywhere: across the top on a computer,
+  // fixed to the bottom of the screen on a phone. Cardio lives inside Stats.
+  const NAV_PAGES = [
+    { href: 'index.html#next', label: 'Fights', keys: ['home', 'cardlab', 'fight'],
+      icon: 'M4 5h16v14H4zM12 5v14' },
+    { href: 'market.html', label: 'Odds', keys: ['market'], icon: 'M4 17l5-6 4 4 7-8' },
+    { href: 'stats.html', label: 'Stats', keys: ['stats', 'cardio'], icon: 'M6 20v-6M12 20V5M18 20v-9' },
+    { href: 'parlay.html', label: 'Parlay', keys: ['parlay'], icon: 'M12 5v14M5 12h14' },
+  ];
+  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+
   cfl.renderNav = function (active) {
+    const isOn = p => p.keys.indexOf(active) !== -1;
+    const items = NAV_PAGES.map(p =>
+      `<a href="${p.href}" class="cfl-main${isOn(p) ? ' active' : ''}"${isOn(p) ? ' aria-current="page"' : ''}>${svg(p.icon)}<span>${p.label}</span>` +
+      (p.label === 'Parlay' ? '<b class="cfl-pn" hidden></b>' : '') + '</a>').join('');
     // DOM order matters on mobile: slot comes before burger so the flex layout
-    // ends up [logo] ......... [slot][burger] with burger as the far-right tap
+    // ends up [logo] ... [find][slot][burger] with burger as the far-right tap
     // target (standard mobile pattern). The drawer is position:fixed so its
     // DOM position doesn't affect the bar layout.
     const navHtml = `
@@ -528,28 +544,13 @@
         <span class="short">C<span class="accent">F</span>L</span>
       </a>
       <div class="cfl-nav-links" id="cflNavLinks">
-        <a class="cfl-nav-cta-link ${active === 'home' || active === 'cardlab' ? 'active' : ''}" href="index.html#next">Card Lab</a>
-        <a href="market.html" ${active === 'market' ? 'class="active"' : ''}>
-          <span class="full">Market Lab</span><span class="short">Market</span>
-        </a>
-        <a href="stats.html" ${active === 'stats' ? 'class="active"' : ''}>
-          <span class="full">Factor Lab</span><span class="short">Factors</span>
-        </a>
-        <a href="proof.html" ${active === 'proof' ? 'class="active"' : ''}>
-          <span class="full">Proof Center</span><span class="short">Proof</span>
-        </a>
-        <div class="cfl-nav-menu">
-          <button type="button" class="cfl-nav-menu-btn ${['parlay','cardio','props','track','fight','watchlist'].indexOf(active) !== -1 ? 'active' : ''}" aria-haspopup="true">More</button>
-          <div class="cfl-nav-menu-panel">
-            <a href="cardio.html" ${active === 'cardio' ? 'class="active"' : ''}>Cardio Scores</a>
-            <a href="parlay.html" ${active === 'parlay' ? 'class="active"' : ''}>Parlay Builder</a>
-            <a href="watchlist.html" ${active === 'watchlist' ? 'class="active"' : ''}>My Watchlist</a>
-            <a href="track-record.html" ${active === 'track' ? 'class="active"' : ''}>Model Archive</a>
-          </div>
-        </div>
-        <a href="pricing.html" ${active === 'pricing' ? 'class="active"' : ''}>Pricing</a>
+        ${items}
+        <a href="watchlist.html" data-auth-only="true" style="display:none"${active === 'watchlist' ? ' class="active" aria-current="page"' : ''}>My Watchlist</a>
+        <a href="mybook.html" data-auth-only="true" style="display:none"${active === 'mybook' ? ' class="active" aria-current="page"' : ''}>My Bets</a>
+        <a class="cfl-drawer-only" href="how-it-works.html">How it works</a>
+        <a class="cfl-drawer-only" href="login.html" data-guest-only="true">Sign in</a>
       </div>
-      <span class="cfl-nav-status" title="Sportsbook prices captured on a schedule"><span class="live-dot"></span>MARKET&nbsp;·&nbsp;LIVE</span>
+      <button type="button" class="cfl-find" id="cflFind" aria-haspopup="dialog">${svg('M20 20l-4-4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0')}<span>Find a fighter</span></button>
       <div class="cfl-nav-slot" id="cflNavSlot"></div>
       <button class="cfl-nav-burger" id="cflNavBurger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -558,6 +559,19 @@
     const navEl = document.querySelector('nav.cfl-nav');
     if (navEl) {
       navEl.innerHTML = navHtml;
+      // Phones: the same four pages, always on screen. CSS shows this bar only
+      // at drawer widths.
+      if (!document.querySelector('.cfl-tabs')) {
+        const tabs = document.createElement('div');
+        tabs.className = 'cfl-tabs';
+        tabs.setAttribute('role', 'navigation');
+        tabs.setAttribute('aria-label', 'Main pages');
+        tabs.innerHTML = items;
+        navEl.insertAdjacentElement('afterend', tabs);
+        document.body.classList.add('has-tabs');
+      }
+      paintParlayCount();
+      document.getElementById('cflFind').addEventListener('click', openFind);
       // Wire the auth slot once cflAuth is available. cflAuth handles its own
       // re-rendering on auth state change so we don't need to call this again.
       if (window.cflAuth) {
@@ -583,16 +597,152 @@
     }
   };
 
+  // --------- The next card ---------
+  // One read shared by the fighter search and the Stats and Cardio pages:
+  // { event, fights } in card order, or null when it could not be read. The
+  // card is the one the Fight Card page shows: tonight's, else the next one.
+  let _nextCard = null;
+  cfl.loadNextCard = function () {
+    if (!_nextCard) {
+      _nextCard = (async () => {
+        const sb = window.cflSupabase;
+        const { data: ev, error } = await sb.from('events').select('id, name, event_date')
+          .gte('event_date', cfl.eventWindow().fromStr).order('event_date', { ascending: true }).limit(1);
+        if (error) throw error;
+        if (!ev || !ev[0]) return null;
+        const { data: fights, error: e2 } = await sb.from('fights').select('*').eq('event_id', ev[0].id);
+        if (e2) throw e2;
+        return { event: ev[0], fights: cfl.orderCard(fights || [], ev[0].name) };
+      })().catch(err => { console.warn('[cfl] next card failed', err); _nextCard = null; return null; });
+    }
+    return _nextCard;
+  };
+  // A fight's own page. `tab` is odds, compare, past or last5.
+  cfl.fightUrl = function (id, tab) { return 'fight.html?id=' + id + (tab ? '#' + tab : ''); };
+
+  // --------- Find a fighter ---------
+  // A name on an upcoming card goes to that fight. Anyone else goes to their
+  // own page.
+  async function upcomingFights() {
+    const sb = window.cflSupabase;
+    const { data: evs, error } = await sb.from('events').select('id, event_date')
+      .gte('event_date', cfl.eventWindow().fromStr).order('event_date', { ascending: true }).limit(12);
+    if (error) throw error;
+    if (!evs || !evs.length) return [];
+    const date = {}; evs.forEach(e => { date[e.id] = e.event_date; });
+    const { data, error: e2 } = await sb.from('fights')
+      .select('id, event_id, fighter_a_id, fighter_b_id, fighter_a_name, fighter_b_name, is_active').in('event_id', evs.map(e => e.id));
+    if (e2) throw e2;
+    return (data || []).filter(f => f.is_active !== false)
+      .flatMap(f => [{ f, id: f.fighter_a_id, name: f.fighter_a_name, opp: f.fighter_b_name },
+                     { f, id: f.fighter_b_id, name: f.fighter_b_name, opp: f.fighter_a_name }])
+      .map(x => Object.assign(x, { date: date[x.f.event_id] }))
+      .sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
+  }
+  const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function openFind() {
+    let ov = document.getElementById('cflFindBox');
+    if (!ov) {
+      ov = document.createElement('dialog');
+      ov.id = 'cflFindBox';
+      ov.setAttribute('aria-label', 'Find a fighter');
+      ov.innerHTML = '<form method="dialog" class="cfl-find-top"><input id="cflFindQ" type="search" aria-label="Fighter name" ' +
+        'placeholder="Type a name" autocomplete="off" spellcheck="false"><button type="submit">Close</button></form>' +
+        '<div id="cflFindHits" class="cfl-find-hits" aria-live="polite"></div>';
+      document.body.appendChild(ov);
+      const q = ov.querySelector('#cflFindQ'), hits = ov.querySelector('#cflFindHits');
+      const row = (href, name, sub) => `<a href="${href}"><b>${cfl.escapeHtml(name || '')}</b><span>${cfl.escapeHtml(sub)}</span></a>`;
+      let up = null, turn = 0, timer = null;
+      const run = async () => {
+        const mine = ++turn, term = q.value.trim(), words = plain(term).split(/\s+/).filter(Boolean);
+        try { up = up || await upcomingFights(); } catch (e) { up = null; }
+        if (mine !== turn) return;
+        const inFight = (up || []).filter(x => words.every(w => plain(x.name).includes(w)));
+        const top = inFight.slice(0, words.length ? 10 : 8)
+          .map(x => row(cfl.fightUrl(x.f.id), x.name, 'vs ' + (x.opp || 'TBD') + ', ' + cfl.formatDateShort(x.date))).join('');
+        if (term.length < 2) {
+          hits.innerHTML = top ? '<p>Coming up</p>' + top : '<p>Type at least two letters.</p>';
+          return;
+        }
+        hits.innerHTML = top || '<p>Looking…</p>';
+        // % and _ are wildcards in the lookup, so they never go in as typed.
+        let query = window.cflSupabase.from('fighters').select('id, name, wins, losses, draws');
+        term.split(/\s+/).forEach(w => { query = query.ilike('name', '%' + w.replace(/[%_\\,()*]/g, '') + '%'); });
+        const { data, error } = await query.order('last_fight_date', { ascending: false, nullsFirst: false }).limit(12);
+        if (mine !== turn) return;
+        const seen = new Set(inFight.map(x => x.id));
+        const rest = (data || []).filter(f => !seen.has(f.id))
+          .map(f => row(cfl.fighterUrl(f.id), f.name, cfl.formatRecord(f.wins, f.losses, f.draws))).join('');
+        hits.innerHTML = top + rest || (error ? '<p>Search didn’t load. Try again in a moment.</p>' : '<p>No fighter by that name.</p>');
+      };
+      q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 180); });
+      // Enter opens the first result instead of closing the box.
+      q.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const first = hits.querySelector('a'); if (first && q.value.trim()) first.click();
+      });
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('a')) ov.close(); });
+      ov._run = run;
+    }
+    ov.querySelector('#cflFindQ').value = '';
+    ov.showModal();
+    ov.querySelector('#cflFindQ').focus();
+    ov._run();
+  }
+
+  // --------- Parlay picks ---------
+  // Kept on this device only, so a fighter added on a fight page is waiting on
+  // the Parlay page. One fighter per fight. Prices are never stored: the
+  // Parlay page reads today's.
+  const PARLAY_KEY = 'cfl_parlay_v1';
+  let _picks = null;
+  cfl.parlay = {
+    list() {
+      if (_picks) return _picks;
+      try {
+        const v = JSON.parse(localStorage.getItem(PARLAY_KEY) || '[]');
+        _picks = Array.isArray(v) ? v.filter(x => x && Number(x.fightId) > 0 && Number(x.fighterId) > 0) : [];
+      } catch (e) { _picks = []; }
+      return _picks;
+    },
+    has(fightId, fighterId) { return cfl.parlay.list().some(x => +x.fightId === +fightId && +x.fighterId === +fighterId); },
+    // Adds the fighter, swaps them in for their opponent, or takes them out.
+    // Returns true when they are in the parlay afterwards.
+    toggle(pick) {
+      const was = cfl.parlay.has(pick.fightId, pick.fighterId);
+      const rest = cfl.parlay.list().filter(x => +x.fightId !== +pick.fightId);
+      cfl.parlay.save(was ? rest : rest.concat([pick]));
+      return !was;
+    },
+    save(list) {
+      _picks = list.map(x => ({ fightId: +x.fightId, fighterId: +x.fighterId, fighterName: x.fighterName, opponentName: x.opponentName }));
+      try { localStorage.setItem(PARLAY_KEY, JSON.stringify(_picks)); } catch (e) {}
+      paintParlayCount();
+    },
+  };
+  function paintParlayCount() {
+    const n = cfl.parlay.list().length;
+    document.querySelectorAll('.cfl-pn').forEach(el => {
+      el.hidden = !n; el.textContent = n || '';
+      el.setAttribute('aria-label', n + (n === 1 ? ' fighter' : ' fighters') + ' in your parlay');
+    });
+  }
+  // Another tab, or this page coming back from the back button, may be behind.
+  const rereadPicks = () => { _picks = null; paintParlayCount(); document.dispatchEvent(new Event('cfl:parlay')); };
+  window.addEventListener('storage', e => { if (e.key === PARLAY_KEY) rereadPicks(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) rereadPicks(); });
+
   // --------- Footer renderer ---------
   cfl.renderFooter = function () {
     const footerHtml = `
       <div class="footer-logo">Cannon Fight <span class="accent">Lab</span></div>
-      <div class="cfl-footer-text">Cannon Fight Lab is an analytics publication, not a sportsbook. Statistics describe historical patterns and do not predict individual fight outcomes. 21+ only. Problem gambling? Call 1-800-GAMBLER or the Tennessee REDLINE at 1-800-889-9789.</div>
+      <div class="cfl-footer-text">Cannon Fight Lab is not a sportsbook. Past stats don’t tell you who will win. 21+ only. Problem gambling? Call 1-800-GAMBLER or the Tennessee REDLINE at 1-800-889-9789.</div>
       <div class="cfl-footer-links">
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="proof.html">Proof Center</a>
-        <a href="methodology.html">Methodology</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pricing.html">Pricing</a>
         <a href="disclaimer.html">Disclaimer</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -662,8 +812,8 @@
       // T-036 / the September 2026 repositioning: this used to promise "every
       // edge factor unlocked" and "every model verdict", both of which describe
       // a product CFL no longer ships. The offer is the research surface.
-      const headline = el.getAttribute('data-headline') || 'Free during beta — every market panel unlocked.';
-      const sub = el.getAttribute('data-sub') || 'Create a free account for full sportsbook comparison, line movement and matchup detail on every card — and the Cannon Card Brief before fight night.';
+      const headline = el.getAttribute('data-headline') || 'Free during beta. Every feature is open.';
+      const sub = el.getAttribute('data-sub') || 'Make a free account to follow fights, get odds alerts and track your bets.';
       el.innerHTML = `
         <div class="cfl-funnel-cta-inner">
           <div class="cfl-funnel-cta-copy">
@@ -705,7 +855,7 @@
       // "get our picks" — there are none, and the list is worth more to a
       // researcher than to someone waiting to be told what to back.
       const headline = el.getAttribute('data-headline') || 'The Cannon Card Brief.';
-      const sub = el.getAttribute('data-sub') || 'One email before each UFC card: the biggest line moves, where the sportsbooks disagree, and what changed during fight week. No picks.';
+      const sub = el.getAttribute('data-sub') || 'One email before each UFC card with the biggest odds moves and best prices. No picks.';
       el.innerHTML = `
         <div class="cfl-email-capture-inner">
           <div class="cfl-email-capture-copy">

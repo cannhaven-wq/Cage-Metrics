@@ -116,14 +116,14 @@
     fight_settled:   { tone: 'done', text: 'This fight is over, so this alert has stopped.' },
     fight_inactive:  { tone: 'done', text: 'This bout came off the card, so this alert has stopped.' },
     event_past:      { tone: 'done', text: 'This card has been and gone.' },
-    no_market:       { tone: 'wait', text: 'We hold no prices for this fight right now.' },
-    thin_book_count: { tone: 'wait', text: 'Fewer than three sportsbooks are pricing this fight. One or two books is not a market, so we will not alert off it.' },
-    stale_for_price: { tone: 'wait', text: 'Our newest price here is more than two hours old. We will not send you to a sportsbook for a number we cannot vouch for.' },
-    no_best_price:   { tone: 'wait', text: 'We do not have a two-sided price for this fight yet.' },
-    no_broad_capture:{ tone: 'wait', text: 'We have never held three sportsbooks on this fight at once, so there is no honest starting point to measure movement from.' },
+    no_market:       { tone: 'wait', text: 'We have no prices for this fight right now.' },
+    thin_book_count: { tone: 'wait', text: 'Fewer than three sportsbooks have odds on this fight. We wait for three before we send alerts.' },
+    stale_for_price: { tone: 'wait', text: 'Our newest price is more than two hours old, so we are waiting for a fresh one.' },
+    no_best_price:   { tone: 'wait', text: 'We don’t have a price on both fighters yet.' },
+    no_broad_capture:{ tone: 'wait', text: 'We start tracking changes once three sportsbooks have odds on a fight.' },
     insufficient_matched_books:
-                     { tone: 'wait', text: 'Fewer than three sportsbooks have quoted this fight at both ends, so any movement figure would be comparing different books. We would rather say nothing.' },
-    no_movement_figure: { tone: 'wait', text: 'No movement figure we can stand behind yet.' },
+                     { tone: 'wait', text: 'We need the same three sportsbooks then and now to say if the odds moved. We don’t have that yet.' },
+    no_movement_figure: { tone: 'wait', text: 'We can’t say how much the odds moved yet.' },
     stale_for_move:  { tone: 'wait', text: 'The last prices here are more than a day old.' }
   };
 
@@ -161,7 +161,7 @@
   };
 
   W.CREATE_ERRORS = {
-    signed_out: 'Create a free account first — an alert has to be stored against one.',
+    signed_out: 'Create a free account first — we need an email to send alerts to.',
     duplicate:  'You already have that alert on this fight.',
     quota:      'You have reached the maximum number of active alerts. Delete one to add another.',
     side_required: 'Pick which fighter.',
@@ -170,8 +170,8 @@
     target_impossible: 'American odds do not run between -100 and +100. Try +120 or -150.',
     target_range: 'That price is out of range.',
     threshold_required: 'Enter how many points of movement.',
-    threshold_too_small: 'Under half a point is ordinary capture noise — it would email you constantly.',
-    threshold_too_large: 'That is more than any market moves. Try something under 10 points.',
+    threshold_too_small: 'Under half a point happens all the time. You’d get too many emails.',
+    threshold_too_large: 'Odds almost never move that much. Try something under 10 points.',
     direction_required: 'Pick which way.',
     unknown_kind: 'Pick a type of alert.',
     failed: 'Could not save that just now.'

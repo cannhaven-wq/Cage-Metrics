@@ -304,7 +304,7 @@ t('the dedupe key is UNIQUE in the database and claimed before sending', () => {
 t('one email per member per run, not one per alert', () => {
   const js = stripJs(SENDER);
   ok(/fired\.set\(|fired\.get\(/.test(js), 'firings are not grouped by member');
-  ok(/claimed\.length === 1[\s\S]{0,200}alerts fired/.test(js) || /of your CFL alerts fired/.test(js),
+  ok(/claimed\.length === 1[\s\S]{0,200}alerts fired/.test(js) || /of your fight alerts went off/.test(js),
      'no batched subject line — fifteen alerts would be fifteen emails');
 });
 
@@ -533,14 +533,14 @@ t('an alert email reports the market and sells nothing', () => {
     .forEach(re => ok(!re.test(all), 'alert copy touts: ' + re));
   ok(/check the sportsbook/.test(all), 'a price email does not tell them to check the book');
   ok(/6 sportsbooks/.test(said.body), 'a price is quoted without its book count');
-  ok(/captured/.test(said.body), 'a price is quoted without its age');
+  ok(/checked/.test(said.body), 'a price is quoted without its age');
 });
 
 t('a movement email names the matched cohort and claims nothing about the winner', () => {
   const said = A.describeFiring(moveAlert(), goodMarket(), 5);
-  ok(/5 sportsbooks quoting at both ends/.test(said.body),
+  ok(/At the same 5 sportsbooks/.test(said.body),
      'the movement email does not say the figure is over the matched cohort');
-  ok(/not a view on who wins/i.test(said.body),
+  ok(/not a pick/i.test(said.body),
      'the movement email does not disclaim a view on the winner');
   ok(!/open(ed|ing)? line|since open/i.test(said.head + said.body),
      'the movement email calls the baseline an opening line');
@@ -570,7 +570,7 @@ t('the watchlist page promises no pick and no stake', () => {
   const txt = visible(PAGE).toLowerCase();
   ['who to back', 'suggested stake', 'our pick', 'best bet'].forEach(p =>
     ok(txt.indexOf(p) === -1 || /will not|never/.test(txt), 'the page promises: ' + p));
-  ok(/will not tell you who to back/.test(txt), 'the page does not say what an alert will not do');
+  ok(/alerts are not picks/.test(txt), 'the page does not say what an alert will not do');
 });
 
 t('the star is offered to signed-out visitors, not hidden from them', () => {

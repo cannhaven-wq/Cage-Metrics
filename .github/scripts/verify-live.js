@@ -32,19 +32,16 @@ async function shoot(browser, { name, viewport, mobile }) {
   const headers = res ? res.headers() : {};
   // Card Lab is a compact list since T-100/T-101 (2026-10-16): one
   // `.cl-item` per fight in #fightsList, both corners' best price as `.cl-ob`
-  // in the row, and the main event opens on arrival with its Line Movement
-  // panel (`.fx-p-move`). This script waited for the pre-redesign `.fight` /
+  // in the row. Since T-116 (2026-12-29) a row is one link to the fight's page
+  // and nothing opens in place. This script waited for the pre-redesign `.fight` /
   // `.probs` markup until 2026-10-21 and so reported a healthy page as "card
   // did not render" — the selectors below are the current markup.
   let rendered = true;
   try {
     await page.waitForFunction(() => document.querySelectorAll('#fightsList .cl-item').length >= 1 && !!document.querySelector('#heroGlance .glance'), null, { timeout: 45000 });
+    // Stories wait for the price history, so give them their own time.
+    await page.waitForFunction(() => document.querySelectorAll('#alStories .al-s').length > 0, null, { timeout: 20000 }).catch(() => {});
   } catch (e) { rendered = false; }
-  // The opened fight's panels load after the row; give the movement panel time.
-  await page.waitForFunction(() => {
-    const m = document.querySelector('#fightsList .cl-item.open .fx-p-move');
-    return !!m && !/Loading/.test(m.textContent.replace(/Loading the line…/, ''));
-  }, null, { timeout: 20000 }).catch(() => {});
   await page.waitForTimeout(800);
   const report = await page.evaluate(() => {
     const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : null;
@@ -55,15 +52,15 @@ async function shoot(browser, { name, viewport, mobile }) {
       heroEyebrow: txt(document.querySelector('.hero .eyebrow, .eyebrow')),
       heroTitle: txt(document.querySelector('h1')),
       glance: [...document.querySelectorAll('#heroGlance .glance .cell')].map(c => txt(c)),
+      moving: { tape: txt(document.querySelector('.al-run > span')), stories: [...document.querySelectorAll('.al-s h2')].map(h => txt(h)), news: [...document.querySelectorAll('.al-new li')].map(n => txt(n)) },
       gaps: [...document.querySelectorAll('#heroGlance .gap-list li')].map(li => txt(li)),
       sortOptions: [...document.querySelectorAll('#sortSel option')].map(o => o.value),
       fights: items.map(f => ({
         id: f.id,
-        open: f.classList.contains('open'),
+        href: (f.querySelector('.cl-toggle') || {}).href || null,
         row: txt(f.querySelector('.cl-row')),
         bestPrices: [...f.querySelectorAll('.cl-row .cl-ob')].map(o => txt(o) + (o.classList.contains('none') ? ' [' + (o.getAttribute('title') || '') + ']' : '')),
       })),
-      openMovement: txt(document.querySelector('#fightsList .cl-item.open .fx-p-move')),
       scripts: [...document.querySelectorAll('script[src]')].map(s => s.getAttribute('src')),
       checks: (() => {
         // Visible text only: inline scripts carry comments that document the
@@ -71,7 +68,8 @@ async function shoot(browser, { name, viewport, mobile }) {
         const clone = document.body.cloneNode(true);
         clone.querySelectorAll('script, style, noscript, template').forEach(n => n.remove());
         const body = clone.textContent;
-        const open = document.querySelector('#fightsList .cl-item.open .fx-p-move');
+        const bar = document.querySelector('.cfl-tabs');
+        const phone = window.innerWidth <= 768;
         return {
           // --- nothing sells a bet ---------------------------------------
           noValueAlert: !/Value alert/.test(body),
@@ -88,13 +86,20 @@ async function shoot(browser, { name, viewport, mobile }) {
             items.length > 0 && items.every(f => f.querySelectorAll('.cl-row .cl-ob').length === 2),
           // A dash is allowed; a dash with no reason beside it is not.
           everyDashExplainsItself:
-            [...document.querySelectorAll('#fightsList .cl-ob.none')].every(o => /book|line|quote|price/i.test(o.getAttribute('title') || '')),
+            [...document.querySelectorAll('#fightsList .cl-ob.none')].every(o => /odds|book|line|quote|price/i.test(o.getAttribute('title') || '')),
           // --- movement says what it measured (D-012) --------------------
           // CFL has never observed a sportsbook opener and may not imply it.
           noOpeningLineClaim:
             !/since open\b/i.test(body) && !/opening line/i.test(body),
-          mainEventOpensOnArrival: !!document.querySelector('#fightsList .cl-item.is-main.open'),
-          movementIsLabelledAsACapture: !!open && /first broad capture/i.test(open.textContent),
+          // --- getting around (T-116) -----------------------------------
+          everyRowOpensItsFight: items.length > 0 && items.every(f => /fight\.html\?id=\d+/.test((f.querySelector('a.cl-toggle') || {}).href || '')),
+          fourMenuLinks: document.querySelectorAll(phone ? '.cfl-tabs a' : '.cfl-nav a.cfl-main, .cfl-nav .cfl-main a').length === 4,
+          menuStaysOnPhone: !phone || (!!bar && getComputedStyle(bar).position === 'fixed' && Math.abs(bar.getBoundingClientRect().bottom - window.innerHeight) < 2),
+          // --- the moving parts loaded from live data (D-039) -----------
+          storiesLoaded: document.querySelectorAll('#alStories .al-s').length >= 2,
+          factsOnFights: document.querySelectorAll('#fightsList .al-hk').length > 0,
+          everyUpcomingCard: document.querySelectorAll('#cardDates button').length >= 2 || document.getElementById('cardDates').hidden,
+          findAFighter: !!document.getElementById('cflFind'),
           // --- layout ---------------------------------------------------
           noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
         };

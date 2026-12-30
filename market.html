@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Market Lab — UFC Odds Comparison and Line Movement | Cannon Fight Lab</title>
-<meta name="description" content="Every sportsbook we track on the next UFC card, side by side: vig-free consensus, best available price and which book is posting it, how far each line has moved since we first saw it priced by three or more books, and in the last 24 hours, and how far apart the books are right now.">
-<meta name="keywords" content="UFC odds comparison, UFC line movement, sportsbook odds UFC, best UFC odds, UFC market consensus, UFC odds board">
+<title>Compare UFC Odds at Every Sportsbook | Cannon Fight Lab</title>
+<meta name="description" content="Every UFC fight on the next card with odds from every sportsbook we track, side by side. Find the best price and see which odds are moving.">
+<meta name="keywords" content="UFC odds comparison, best UFC odds, UFC line movement, sportsbook odds UFC">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://cannonfightlab.com/market.html">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="Market Lab — UFC Odds Comparison and Line Movement">
-<meta property="og:description" content="Every sportsbook on the next UFC card, side by side. Vig-free consensus, best price, market movement across the books quoting at both ends, and where the books disagree.">
+<meta property="og:title" content="Compare UFC Odds at Every Sportsbook">
+<meta property="og:description" content="Every UFC fight on the next card with odds from every sportsbook we track, side by side. Find the best price and see which odds are moving.">
 <meta property="og:url" content="https://cannonfightlab.com/market.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Market Lab — UFC Odds Comparison and Line Movement">
-<meta name="twitter:description" content="Every sportsbook on the next UFC card, side by side. Vig-free consensus, best price, line movement, and where the books disagree.">
+<meta name="twitter:title" content="Compare UFC Odds at Every Sportsbook">
+<meta name="twitter:description" content="Every UFC fight on the next card with odds from every sportsbook we track, side by side. Find the best price and see which odds are moving.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <meta name="theme-color" content="#060708">
@@ -32,7 +32,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl6">
+<link rel="stylesheet" href="alive.css?v=1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -40,7 +41,7 @@
 /* =====================================================================
    MARKET LAB — the whole card's market on one board. Scoped under #ml.
    ===================================================================== */
-#ml { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0 clamp(14px, 2.4vw, 32px) 44px; }
+#ml { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px 12px; }
 
 #ml .ml-head { padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
 #ml .ml-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
@@ -51,7 +52,7 @@
 
 #ml .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
 #ml .mcell { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; }
-#ml .mcell .k { font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#ml .mcell .k { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #ml .mcell .v { font-family: var(--font-display); font-weight: 800; font-size: 25px; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 2px; }
 #ml .mcell .v.sm { font-size: 17px; }
 #ml .mcell .s { font-size: 11px; color: var(--text-3); line-height: 1.35; margin-top: 3px; }
@@ -74,18 +75,18 @@
 #ml .boardwrap { margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line); border-radius: 12px; }
 #ml table.board { width: 100%; border-collapse: collapse; min-width: 860px; font-variant-numeric: tabular-nums; }
-#ml .board th { position: sticky; top: 0; background: var(--bg-2); text-align: right; font-size: 9.5px; letter-spacing: .08em;
+#ml .board th { position: sticky; top: 0; background: var(--bg-2); text-align: right; font-size: 11px; letter-spacing: .08em;
   text-transform: uppercase; color: var(--text-3); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--line-2); white-space: nowrap; z-index: 1; }
 #ml .board th:first-child, #ml .board td:first-child { text-align: left; }
 #ml .board td { text-align: right; font-size: 13px; color: var(--text-2); padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 #ml .board tr.fightrow:hover td { background: var(--bg-1); }
 #ml .board .mu { color: #fff; font-weight: 600; font-size: 13.5px; }
-#ml .board .mu .wt { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
+#ml .board .mu .wt { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-weight: 700; }
 #ml .board .px { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
-#ml .board .bk { display: block; font-size: 10px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
+#ml .board .bk { display: block; font-size: 11px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
 #ml .board .mv { font-family: var(--font-display); font-weight: 800; font-size: 15px; }
 #ml .board .mv.up { color: var(--probe); } #ml .board .mv.down { color: var(--amber); } #ml .board .mv.flat { color: var(--text-3); }
-#ml .board .mv .who { display: block; font-size: 10px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
+#ml .board .mv .who { display: block; font-size: 11px; color: var(--text-3); font-family: var(--font-body); font-weight: 500; }
 #ml .board .sp.wide { color: var(--probe); font-weight: 700; }
 /* Charts view (data-view.js): a market split per fight, a bar for each move
    (red toward the first-named fighter, blue toward the second), a meter for
@@ -103,7 +104,7 @@
 #ml .board .exp:hover { color: #fff; border-color: #3a424e; }
 #ml .board tr.books td { padding: 0 12px 14px; }
 #ml .board tr.books table { width: 100%; border-collapse: collapse; }
-#ml .board tr.books th { position: static; background: transparent; font-size: 9px; padding: 6px 8px; }
+#ml .board tr.books th { position: static; background: transparent; font-size: 11px; padding: 6px 8px; }
 #ml .board tr.books td { font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 #ml .board .best { color: var(--probe); }
 #ml .board .noline td { color: var(--text-3); font-style: italic; }
@@ -121,18 +122,55 @@
   #ml .strip { grid-template-columns: repeat(2, 1fr); }
   #ml .chg { grid-template-columns: 1fr; }
 }
+/* Tight layout */
+#ml .ml-head { padding: 14px 0 12px; }
+#ml h1 { font-size: clamp(26px, 3vw, 34px); margin: 4px 0; }
+#ml .ml-meta { margin-top: 4px; }
+#ml .strip { margin-top: 12px; gap: 8px; }
+#ml .mcell { padding: 9px 12px; }
+#ml .mcell .v { font-size: 21px; margin-top: 0; }
+#ml .sec { padding-top: 18px; }
+#ml .sec-sub { margin-top: 2px; }
+#ml .chg { margin-top: 8px; grid-template-columns: repeat(3, 1fr); }
+#ml .chg li a { padding: 8px 12px; }
+#ml .boardwrap { margin-top: 8px; }
+#ml .board td { padding: 7px 12px; }
+@media (max-width: 760px) {
+  #ml { padding: 0 16px 8px; }
+  #ml .chg { grid-template-columns: 1fr; gap: 6px; }
+}
+/* Eight columns only fit a wide screen: let headings wrap, and stack the button. */
+#ml .board th { white-space: normal; vertical-align: bottom; }
+#ml .board .age .exp { display: block; margin: 5px 0 0 auto; }
+/* On a phone every fight is its own block, so the prices are never off to the side. */
+@media (max-width: 760px) {
+  #ml table.board { min-width: 0; display: block; }
+  #ml .board > thead { display: none; }
+  #ml .board > tbody { display: block; }
+  #ml .board tr.fightrow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; padding: 12px; border-bottom: 1px solid var(--line-2); }
+  #ml .board tr.fightrow > td { display: block; padding: 0; border: 0; text-align: left; white-space: normal; min-width: 0; grid-column: span 2; }
+  #ml .board tr.fightrow > td:first-child, #ml .board tr.fightrow > td.cs, #ml .board tr.fightrow > td[colspan] { grid-column: 1 / -1; }
+  #ml .board tr.fightrow > td.px[data-l] { grid-column: span 3; background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 18px; }
+  #ml .board tr.fightrow > td[data-l]::before { content: attr(data-l); display: block; font: 600 11px/1.3 var(--font-body); color: var(--text-3); margin-bottom: 2px; }
+  #ml .board tr.fightrow > td.age { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  #ml .board .age .exp { margin: 0; min-height: 40px; padding: 8px 16px; font-size: 13px; }
+  #ml .board tr.books, #ml .board tr.books > td { display: block; }
+  #ml .board tr.books > td { padding: 4px 6px 12px; white-space: normal; }
+  #ml .board tr.books th:nth-child(4), #ml .board tr.books td:nth-child(4) { display: none; }
+}
 </style>
 </head>
 <body>
 
 <nav class="cfl-nav"></nav>
+<div class="al-tape" id="alTape" aria-label="Latest odds"></div>
 <div class="lab-bg" aria-hidden="true"><div class="grid"></div><div class="scan"></div></div>
 
 <main id="ml">
   <header class="ml-head">
-    <div class="ml-eyebrow" id="mlEyebrow">Market Lab</div>
-    <h1 id="mlTitle">The UFC market, one board.</h1>
-    <p class="ml-lede">Every sportsbook we track, on every fight of the card. The vig-free consensus, the best number on each side and who is posting it, how far the line has travelled since we first saw it priced by three or more sportsbooks — measured only across the books quoting then and now — and over the last 24 hours, and how far apart the books are right now.</p>
+    <div class="ml-eyebrow" id="mlEyebrow">Compare Odds</div>
+    <h1 id="mlTitle">Compare UFC odds</h1>
+    <p class="ml-lede">Every sportsbook we track, on every fight. Find the best price before you bet.</p>
     <div class="ml-meta" id="mlMeta">Loading the card…</div>
   </header>
 
@@ -140,42 +178,36 @@
 
   <section class="sec" id="secChanged">
     <h2>What changed in the last 24 hours</h2>
-    <div class="sec-sub">Fights whose vig-free consensus has moved at least a point since this time yesterday. A move tells you the market revised its price; it does not tell you the new price is wrong, and it is not a signal to follow.</div>
+    <div class="sec-sub">Fights where the odds moved the most since yesterday.</div>
     <div id="mlChanged"></div>
   </section>
 
   <section class="sec">
-    <div class="ml-bhd"><h2>The board</h2><div class="dv-toggle" role="group" aria-label="Show data as charts or numbers"><button type="button" data-dv="charts" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20v-5M22 20H2"/></svg>Charts</button><button type="button" data-dv="numbers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Numbers</button></div></div>
-    <div class="sec-sub">Open a row to see every book's current quote on that fight. Best price is the best American number in the data, and nothing else decides that ordering — CFL takes no sportsbook money to move a book up this board.</div>
+    <div class="ml-bhd"><h2>All fights</h2><div class="dv-toggle" role="group" aria-label="Show data as charts or numbers"><button type="button" data-dv="charts" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20v-5M22 20H2"/></svg>Charts</button><button type="button" data-dv="numbers" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Numbers</button></div></div>
+    <div class="sec-sub">Tap <strong>All prices</strong> to see every sportsbook on that fight. No sportsbook pays to rank higher.</div>
     <div id="mlBoard"></div>
-    <div class="foot-note">
-      <strong>How to read it.</strong> "Consensus" is the median across sportsbooks of each book's own de-vigged price — the book's margin removed, so it reads as a probability rather than a payout. "Market move" compares that consensus to our first <em>broad</em> capture — the first time we had the fight priced by three or more sportsbooks at once — and it uses only the books quoting at both ends. That matters: on most cards we see one book before we see six, and comparing one book then against six now would report the arrival of five sportsbooks as a market move. Where fewer than three books line up on both ends we print a dash and say so, rather than a number we could not defend. Open a row to see the books it used. We do not call this an opener, because we have never seen one: our record starts when we start watching. Prices are the last we captured, not live quotes. Always check the sportsbook before you act on anything here.
-    </div>
+    <details class="foot-note">
+      <summary>What these numbers mean</summary>
+      <p><strong>Chance to win</strong> comes from the odds at the middle sportsbook, with its cut taken out. It is not our prediction.</p>
+      <p><strong>Odds moved</strong> is how much that chance has changed since 3 or more sportsbooks had odds on the fight. We only compare the same sportsbooks then and now. A dash means not enough of them match up yet.</p>
+      <p><strong>Price gap</strong> is how far apart the sportsbooks are from each other.</p>
+      <p>These prices are not live. Check the sportsbook before you bet.</p>
+    </details>
   </section>
 
-  <div class="pro" id="mlPro">
-    <h3>What this becomes</h3>
-    <p>Market Lab is the part of Cannon Fight Lab we are building out first. Everything on this page is free and stays free. The work queued behind it is the tooling a researcher would keep open through fight week:</p>
-    <ul>
-      <li>Movement charts per fight, not just the endpoints</li>
-      <li>Historical odds beyond the current card window</li>
-      <li>"What changed since you last looked", per account</li>
-      <li>Price-target and movement alerts, and fight watchlists</li>
-      <li>Stale-price detection across books</li>
-    </ul>
-    <p style="margin-top:10px">None of that is behind a paywall today, because none of it is built yet. When it is, the free board above does not shrink to make room for it.</p>
-  </div>
 </main>
 
 <div class="cfl-email-capture" data-source="market-lab"></div>
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
-<script src="_auth.js"></script>
-<script src="market.js?v=3"></script>
-<script src="data-view.js?v=1"></script>
-<script src="fight-insights.js?v=9"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
+<script src="market.js?v=10"></script>
+<script src="data-view.js?v=2"></script>
+<script src="fight-insights.js?v=11"></script>
+<script src="alive.js?v=1"></script>
+<script>cflAlive.mountTape();</script>
 <script>
 cfl.renderNav('market');
 cfl.renderFooter();
@@ -222,6 +254,7 @@ async function load() {
   ]);
 
   _movementLoadFailed = !!movement.loadFailed;
+  _booksLoadFailed = !!books.loadFailed;
   const fights = cfl.orderCard(fightsR.data || [], event.name);
   if (!fights.length) { fail('No fights listed for this card yet.'); return; }
 
@@ -252,10 +285,11 @@ function fail(msg) {
 
 // The movement read failed outright, as opposed to "no prices yet" (T-092).
 let _movementLoadFailed = false;
+let _booksLoadFailed = false; // the read failed, as opposed to "no prices yet"
 
 function renderHead(event, rows) {
   document.getElementById('mlEyebrow').textContent =
-    _fightDay ? 'Market Lab · fight day' : 'Market Lab · next card';
+    _fightDay ? 'Compare Odds · fight day' : 'Compare Odds · next card';
   document.getElementById('mlTitle').textContent = event.name;
   const priced = rows.filter(r => r.read);
   let latest = null;
@@ -265,10 +299,10 @@ function renderHead(event, rows) {
   meta.textContent = [
     cfl.formatDate(event.event_date),
     event.location || 'Location TBD',
-    `prices on ${priced.length} of ${rows.length} fights`,
+    `odds on ${priced.length} of ${rows.length} fights`,
     !priced.length && _movementLoadFailed
-      ? 'prices didn\'t load — this is on our side, refresh in a moment'
-      : fresh ? (fresh.stale ? 'last capture ' + fresh.when + ' — stale' : 'last capture ' + fresh.when) : 'no capture yet',
+      ? 'prices didn\'t load. That\'s on us, refresh in a moment'
+      : fresh ? (fresh.stale ? 'checked ' + fresh.when + ', may be out of date' : 'checked ' + fresh.when) : 'no odds yet',
   ].join(' · ');
   if (!priced.length && _movementLoadFailed) meta.classList.add('stale');
   if (fresh && fresh.stale) meta.classList.add('stale');
@@ -291,16 +325,16 @@ function renderStrip(rows) {
   const wide = split[0];
 
   document.getElementById('mlStrip').innerHTML =
-    cell('Sportsbooks', maxBooks == null ? '—' : String(maxBooks), 'quoting this card') +
-    cell('Captures', captures.length ? String(Math.max.apply(null, captures)) : '—', 'price snapshots on the most-watched fight') +
+    cell('Sportsbooks', maxBooks == null ? '—' : String(maxBooks), 'with odds on this card') +
+    cell('Price checks', captures.length ? String(Math.max.apply(null, captures)) : '—', 'on the fight we checked most') +
     (big
-      ? cell('Biggest move', Math.abs(big.read.moveSinceBaseline).toFixed(1) + ' pts',
-             lastName(big.nameA) + ' vs ' + lastName(big.nameB) + ' · since our first broad capture', true)
-      : cell('Biggest move', '—', 'needs 3+ books quoting at both ends', true)) +
+      ? cell('Biggest move', Math.abs(big.read.moveSinceBaseline).toFixed(1) + ' points',
+             lastName(big.nameA) + ' vs ' + lastName(big.nameB) + ' · since 3+ sportsbooks had odds', true)
+      : cell('Biggest move', '—', 'needs the same 3+ sportsbooks', true)) +
     (wide
-      ? cell('Widest split', wide.read.spreadPts.toFixed(1) + ' pts',
-             lastName(wide.nameA) + ' vs ' + lastName(wide.nameB) + ' · books apart now', true)
-      : cell('Widest split', '—', 'needs two books', true));
+      ? cell('Biggest price gap', wide.read.spreadPts.toFixed(1) + ' points',
+             lastName(wide.nameA) + ' vs ' + lastName(wide.nameB) + ' · between sportsbooks', true)
+      : cell('Biggest price gap', '—', 'needs 2+ sportsbooks', true));
 }
 
 function renderChanged(rows) {
@@ -315,10 +349,10 @@ function renderChanged(rows) {
     const anyRefused = rows.some(r => r.read && r.read.move24h == null &&
                                       r.read.movementStatus24h === 'insufficient_matched_books');
     el.innerHTML = '<div class="empty">' + (anyHistory
-      ? 'No fight on this card has moved a full point in the last 24 hours. A quiet board is information too — it usually means no news has landed and no large money has arrived.'
+      ? 'No odds have moved much in the last 24 hours.'
       : (anyRefused
-        ? 'Not enough sportsbooks are quoting both 24 hours ago and now to compare like with like, so there is no 24-hour figure on this card yet. It fills in as more books post.'
-        : 'We have not been capturing this card for a full day yet, so there is nothing to compare against. The 24-hour column fills in once we have a day of history.')) + '</div>';
+        ? 'Not enough sportsbooks had odds 24 hours ago to compare. Check back later.'
+        : 'We have been tracking this card for less than a day. Check back later.')) + '</div>';
     return;
   }
   el.innerHTML = '<ul class="chg">' + moved.map(r => {
@@ -329,7 +363,7 @@ function renderChanged(rows) {
     const to   = Math.round((towardA ? r.read.prob    : 1 - r.read.prob)    * 100);
     return `<li><a href="fight.html?id=${r.fight.id}">` +
       `<span class="m">${esc(lastName(r.nameA))} vs ${esc(lastName(r.nameB))}</span>` +
-      `<span class="p${towardA ? '' : ' down'}">${Math.abs(mv).toFixed(1)} pts</span>` +
+      `<span class="p${towardA ? '' : ' down'}">${Math.abs(mv).toFixed(1)} points</span>` +
       `<span class="d">toward ${esc(lastName(toward))} — ${from}% → ${to}% (${esc(lastName(toward))})</span>` +
       `</a></li>`;
   }).join('') + '</ul>';
@@ -349,41 +383,41 @@ function renderBoard(rows) {
       `<span class="wt">${esc(pos)}</span></a></td>`;
 
     if (!r.read || !r.readB) {
-      return `<tr class="fightrow noline">${matchup}<td colspan="7">no sportsbook price captured yet</td></tr>`;
+      return `<tr class="fightrow noline">${matchup}<td colspan="7">no odds yet</td></tr>`;
     }
 
-    const mvCell = (pts, why) => {
-      if (pts == null) return '<td class="mv flat">—<span class="who">' + esc(why || 'no history') + '</span></td>';
+    const mvCell = (label, pts, why) => {
+      if (pts == null) return '<td class="mv flat" data-l="' + label + '">—<span class="who">' + esc(why || 'no history') + '</span></td>';
       const flat = Math.abs(pts) < 0.5;
       const cls = flat ? 'flat' : (pts > 0 ? 'up' : 'down');
       const who = flat ? 'unchanged' : 'to ' + lastName(pts > 0 ? r.nameA : r.nameB);
-      return `<td class="mv ${cls}">${flat ? '0.0' : Math.abs(pts).toFixed(1)}<span class="who">${esc(who)}</span>` +
+      return `<td class="mv ${cls}" data-l="${label}">${flat ? '0.0' : Math.abs(pts).toFixed(1)}<span class="who">${esc(who)}</span>` +
         (DV ? `<span class="dv-c">${DV.move(pts, 10)}</span>` : '') + `</td>`;
     };
 
     const fresh = r.read.fresh;
-    const consensus = `${Math.round(r.read.prob * 100)}% / ${Math.round(r.readB.prob * 100)}%`;
+    const chancePair = `${Math.round(r.read.prob * 100)}% / ${Math.round(r.readB.prob * 100)}%`;
     return `<tr class="fightrow" data-fid="${f.id}">
       ${matchup}
-      <td class="px cs">${DV ? `<span class="dv-c">${DV.split(r.read.prob, lastName(r.nameA), lastName(r.nameB), { aria: 'Market chance' })}</span><span class="dv-n">${consensus}</span>` : consensus}<span class="bk">${r.read.bookCount} books, vig removed</span></td>
-      <td class="px">${esc(M.fmtAmerican(r.read.bestAmerican))}<span class="bk">${esc(r.read.bestBook || '—')}</span></td>
-      <td class="px">${esc(M.fmtAmerican(r.readB.bestAmerican))}<span class="bk">${esc(r.readB.bestBook || '—')}</span></td>
-      ${mvCell(r.read.moveSinceBaseline,
-               r.read.movementStatus === 'no_broad_capture' ? 'under 3 books'
-                                                            : 'not comparable')}
-      ${mvCell(r.read.move24h,
+      <td class="px cs">${DV ? `<span class="dv-c">${DV.split(r.read.prob, lastName(r.nameA), lastName(r.nameB), { aria: 'Chance to win, based on the odds' })}</span><span class="dv-n">${chancePair}</span>` : chancePair}<span class="bk">${r.read.bookCount} sportsbook${r.read.bookCount === 1 ? '' : 's'}</span></td>
+      <td class="px pa" data-l="${esc(lastName(r.nameA))}, best price">${esc(M.fmtAmerican(r.read.bestAmerican))}<span class="bk">${r.read.bestBook ? M.bookHtml(r.read.bestBook) : '—'}</span></td>
+      <td class="px pb" data-l="${esc(lastName(r.nameB))}, best price">${esc(M.fmtAmerican(r.readB.bestAmerican))}<span class="bk">${r.readB.bestBook ? M.bookHtml(r.readB.bestBook) : '—'}</span></td>
+      ${mvCell('Odds moved', r.read.moveSinceBaseline,
+               r.read.movementStatus === 'no_broad_capture' ? 'under 3 sportsbooks'
+                                                            : 'not enough yet')}
+      ${mvCell('Last 24 hours', r.read.move24h,
                r.read.movementStatus24h === 'insufficient_matched_books'
-                 ? 'not comparable' : 'under 24h old')}
-      <td class="sp${r.read.spreadPts >= M.SPREAD_WIDE_PTS ? ' wide' : ''}">${r.read.spreadPts == null ? '—' : r.read.spreadPts.toFixed(1)}${DV ? `<span class="dv-c">${DV.meter(r.read.spreadPts, M.SPREAD_WIDE_PTS)}</span>` : ''}</td>
-      <td class="age${fresh && fresh.stale ? ' stale' : ''}">${esc(fresh ? fresh.when : '—')}
-        <button class="exp" type="button" data-fid="${f.id}" aria-expanded="false">Books</button></td>
+                 ? 'not enough yet' : 'under 24 hours')}
+      <td class="sp${r.read.spreadPts >= M.SPREAD_WIDE_PTS ? ' wide' : ''}" data-l="Price gap">${r.read.spreadPts == null ? '—' : r.read.spreadPts.toFixed(1)}${DV ? `<span class="dv-c">${DV.meter(r.read.spreadPts, M.SPREAD_WIDE_PTS)}</span>` : ''}</td>
+      <td class="age${fresh && fresh.stale ? ' stale' : ''}"><span class="ck">${esc(fresh ? fresh.when : '—')}</span>
+        <button class="exp" type="button" data-fid="${f.id}" aria-expanded="false">All prices</button></td>
     </tr>`;
   }).join('');
 
   el.innerHTML =
     '<div class="boardwrap"><table class="board"><thead><tr>' +
-    '<th>Matchup</th><th>Consensus</th><th>Best price</th><th>Best price (opp)</th>' +
-    '<th>Market move</th><th>24 h</th><th>Books apart</th><th>Captured</th>' +
+    '<th>Fight</th><th>Chance to win</th><th>Best price, 1st fighter</th><th>Best price, 2nd fighter</th>' +
+    '<th>Odds moved</th><th>Last 24 hours</th><th>Price gap</th><th>Checked</th>' +
     '</tr></thead><tbody>' + body + '</tbody></table></div>';
 
   el.querySelectorAll('button.exp').forEach(btn => {
@@ -399,7 +433,7 @@ function toggleBooks(btn, rows) {
   const open = btn.getAttribute('aria-expanded') === 'true';
   if (open) {
     btn.setAttribute('aria-expanded', 'false');
-    btn.textContent = 'Books';
+    btn.textContent = 'All prices';
     if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('books')) tr.nextElementSibling.remove();
     return;
   }
@@ -408,19 +442,20 @@ function toggleBooks(btn, rows) {
   const el = document.createElement('tr');
   el.className = 'books';
   if (!books.length) {
-    el.innerHTML = '<td colspan="8">No per-book quotes captured on this fight. The consensus above is still ' +
-      'sourced from books — this breakdown only covers cards inside the current capture window.</td>';
+    el.innerHTML = '<td colspan="8">' + (_booksLoadFailed
+      ? 'Prices didn’t load. That’s on us. Refresh in a moment.'
+      : 'No prices from individual sportsbooks right now.') + '</td>';
   } else {
-    const bestA = Math.max.apply(null, books.map(r => +r.american_odds_a));
-    const bestB = Math.max.apply(null, books.map(r => +r.american_odds_b));
+    const bestA = M.bestCurrent(books).a;
+    const bestB = M.bestCurrent(books).b;
     el.innerHTML = '<td colspan="8"><table><thead><tr>' +
       '<th>Sportsbook</th><th>' + esc(lastName(row.nameA)) + '</th><th>' + esc(lastName(row.nameB)) +
-      '</th><th>' + esc(lastName(row.nameA)) + ' no-vig</th><th>Captured</th></tr></thead><tbody>' +
+      '</th><th>' + esc(lastName(row.nameA)) + ' chance</th><th>Checked</th></tr></thead><tbody>' +
       books.map(r => {
         const fa = M.freshness(r.captured_at, _fightDay);
-        return '<tr><td style="color:#fff;font-weight:600">' + esc(r.book_name || 'Book') + '</td>' +
-          '<td class="px' + (+r.american_odds_a === bestA ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</td>' +
-          '<td class="px' + (+r.american_odds_b === bestB ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</td>' +
+        return '<tr><td style="color:#fff;font-weight:600">' + M.bookHtml(r.book_name) + '</td>' +
+          '<td class="px' + (r.is_current !== false && +r.american_odds_a === bestA ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_a)) + '</td>' +
+          '<td class="px' + (r.is_current !== false && +r.american_odds_b === bestB ? ' best' : '') + '">' + esc(M.fmtAmerican(r.american_odds_b)) + '</td>' +
           '<td>' + (r.fair_prob_a != null ? (r.fair_prob_a * 100).toFixed(1) + '%' +
             (window.cflDataView ? '<span class="dv-c">' + cflDataView.split(+r.fair_prob_a, lastName(row.nameA), lastName(row.nameB), { thin: true, aria: r.book_name || 'Book' }) + '</span>' : '') : '—') + '</td>' +
           '<td' + (fa && fa.stale ? ' class="age stale"' : '') + '>' + esc(fa ? fa.when : '—') + '</td></tr>';
@@ -440,7 +475,7 @@ function toggleBooks(btn, rows) {
 
 load().catch(err => {
   console.warn('[market-lab] load failed', err);
-  fail('Couldn’t reach the market data. Try refreshing.');
+  fail('Couldn’t load the odds. Try refreshing.');
 });
 
 if (cfl.renderEmailCaptures) cfl.renderEmailCaptures();

@@ -237,7 +237,7 @@ async function main() {
     const html = renderEmail(nameBy.get(userId), claimed);
     const subject = claimed.length === 1
       ? claimed[0].said.head
-      : claimed.length + ' of your CFL alerts fired';
+      : claimed.length + ' of your fight alerts went off';
 
     let ok = true, err = null;
     if (DRY_RUN) {
@@ -342,7 +342,7 @@ function renderEmail(name, claimed) {
       <div style="margin-top:10px">
         <a href="${SITE}/fight.html?id=${encodeURIComponent(c.item.alert.fight_id)}&src=alert"
            style="font:600 13px/1 -apple-system,Segoe UI,Roboto,sans-serif;color:#ef4444;text-decoration:none">
-          Open this fight in Fight Lab →</a>
+          See the full matchup →</a>
       </div>
     </td></tr>`).join('');
 
@@ -354,9 +354,8 @@ function renderEmail(name, claimed) {
       ${hello} here is what you asked to hear about.</td></tr>
     ${blocks}
     <tr><td style="padding-top:20px;font:400 12px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#71717a">
-      Prices are the last CFL captured, never live, and every one above is shown
-      with the number of sportsbooks behind it and when it was taken. Check the
-      sportsbook before you act. CFL publishes no picks and no forecast.
+      These prices are not live. Check the sportsbook before you bet. We don't
+      sell picks.
       <br><br>
       <a href="${SITE}/watchlist.html?src=alert" style="color:#a1a1aa">Manage your alerts</a>
       &nbsp;·&nbsp;

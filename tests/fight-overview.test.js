@@ -114,7 +114,7 @@ t('measured lines describe what the fixture shows', () => {
 t('under the fight floor there are no rate tendencies, and the reason says so', () => {
   const r = O.tendencies(world([bout(), bout()]));
   ok(!r.lines.some(l => ['clinch', 'legs', 'shoots', 'control', 'outland'].includes(l.key)), 'rate tendency from two fights');
-  ok(/too little/.test(r.reason), 'reason missing: ' + r.reason);
+  ok(/too few/.test(r.reason), 'reason missing: ' + r.reason);
 });
 
 t('recorded finishing results are never presented as a tendency, on any sample', () => {
@@ -123,7 +123,7 @@ t('recorded finishing results are never presented as a tendency, on any sample',
   const thin = O.tendencies(world([quick(), quick(), quick()]));
   ok(thin.results.some(l => l.key === 'kowins'), 'KO result missing from a short-fight sample');
   ok(!thin.lines.some(l => RESULT_KEYS.includes(l.key)), 'a result was listed as a tendency');
-  ok(/statistical tendencies/.test(thin.reason), 'reason must name statistical tendencies: ' + thin.reason);
+  ok(/too few to spot habits/.test(thin.reason), 'reason must say the sample is too small: ' + thin.reason);
   const full = O.tendencies(world([bout({ method: 'KO/TKO' }), bout({ method: 'KO/TKO' }), bout({ method: 'KO/TKO' }), bout(), bout()]));
   ok(!full.lines.some(l => RESULT_KEYS.includes(l.key)), 'a result was listed as a tendency on a full sample');
 });
@@ -166,11 +166,10 @@ t('the module exports no comparison or scoring function', () => {
 
 // ---- the page -----------------------------------------------------------------
 const PAGE = read('fight.html');
-t('the overview sits above every detailed section', () => {
+t('where to bet opens the fight page, and the habits follow the main comparison', () => {
   const at = id => PAGE.indexOf('id="' + id + '"');
-  ok(at('secOverview') > 0, 'secOverview missing');
-  ['secWho', 'secContext', 'secCompare', 'secMarket', 'secChart', 'secBooks', 'secSheet'].forEach(id =>
-    ok(at('secOverview') < at(id), 'overview is not above ' + id));
+  ok(at('secBet') > 0 && at('secBet') < at('secBooks'), 'the best prices are not first');
+  ok(at('secOverview') > at('secStats'), 'habits come before the side-by-side table');
 });
 
 t('fight.html loads fight-overview.js after the rules it builds on', () => {
@@ -181,13 +180,15 @@ t('fight.html loads fight-overview.js after the rules it builds on', () => {
 
 t('the overview reuses the existing rate builders rather than its own', () => {
   const body = PAGE.slice(PAGE.indexOf('function renderOverview'), PAGE.indexOf('function monthsAgo'));
-  ['W.careerWindow', 'W.strikeMix', 'FL.disciplineRead', 'FL.lateRoundRead', 'M.readSide', 'O.tendencies'].forEach(s =>
+  ['W.careerWindow', 'W.strikeMix', 'FL.disciplineRead', 'FL.lateRoundRead', 'O.tendencies'].forEach(s =>
     ok(body.includes(s), 'renderOverview does not use ' + s));
-  ok(/bookCount/.test(body) && /fresh\.when/.test(body), 'a price is shown without its book count or age');
+  const where = PAGE.slice(PAGE.indexOf('function renderWhere'), PAGE.indexOf('function addButton'));
+  ok(where.length > 500 && /M\.readSide/.test(where) && /M\.whereToBet/.test(where), 'the best prices do not come from market.js');
+  ok(/bookCount/.test(where) && /fresh\.when/.test(where), 'a price is shown without its book count or age');
 });
 
-t('a failed load hides the overview too', () => {
-  ok(/\['secOverview', 'secWho'/.test(PAGE), 'fail() does not hide the overview');
+t('a failed load hides every tab', () => {
+  ok(/'#fl \.pane, #flTabs'/.test(PAGE), 'fail() does not hide the tabs');
 });
 
 if (failures.length) {

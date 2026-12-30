@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ===== Primary SEO ===== -->
-<title>UFC Parlay Calculator — Best Prices and True Payout | Cannon Fight Lab</title>
-<meta name="description" content="Price a UFC parlay honestly. Each leg is pre-filled with the best number across the sportsbooks we track, and the slip shows the combined payout beside the combined chance of it actually landing.">
+<title>UFC Parlay Calculator | Cannon Fight Lab</title>
+<meta name="description" content="Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.">
 <meta name="keywords" content="UFC parlay calculator, MMA parlay odds, UFC parlay payout, best UFC odds, fight parlay calculator">
 <meta name="author" content="Cannon Fight Lab">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,19 +15,19 @@
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cannon Fight Lab">
-<meta property="og:title" content="UFC Parlay Builder — Cannon Fight Lab">
-<meta property="og:description" content="Price a UFC parlay with the best number we track on every leg, and see the combined chance beside the payout.">
+<meta property="og:title" content="UFC Parlay Calculator">
+<meta property="og:description" content="Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.">
 <meta property="og:url" content="https://cannonfightlab.com/parlay.html">
 <meta property="og:image" content="https://cannonfightlab.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cannon Fight Lab — UFC parlay builder">
+<meta property="og:image:alt" content="Cannon Fight Lab — UFC parlay calculator">
 <meta property="og:locale" content="en_US">
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UFC Parlay Builder — Cannon Fight Lab">
-<meta name="twitter:description" content="Price a UFC parlay with the best number we track on every leg, and see the combined chance beside the payout.">
+<meta name="twitter:title" content="UFC Parlay Calculator">
+<meta name="twitter:description" content="Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.">
 <meta name="twitter:image" content="https://cannonfightlab.com/og-image.png">
 
 <!-- ===== Theme & favicon ===== -->
@@ -40,9 +40,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "UFC Parlay Builder",
+  "name": "UFC Parlay Calculator",
   "url": "https://cannonfightlab.com/parlay.html",
-  "description": "Price a UFC parlay with the best sportsbook number on every leg and see the combined chance beside the payout.",
+  "description": "Pick UFC fighters, see what the parlay pays and how likely it is to hit. Best odds are filled in for you.",
   "applicationCategory": "SportsApplication",
   "operatingSystem": "Any",
   "isPartOf": {
@@ -59,7 +59,7 @@
 <link rel="preconnect" href="https://uftancejftcryfvbggll.supabase.co" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="_shared.css?v=rl2">
+<link rel="stylesheet" href="_shared.css?v=rl6">
 
 <!-- ===== Scripts ===== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
@@ -120,7 +120,7 @@
     }
     .slip.expanded .chevron { transform: rotate(180deg); }
     .slip-mobile-handle .leg-count {
-      background: var(--red);
+      background: var(--red-btn);
       color: #fff;
       font-family: var(--font-display);
       font-size: 14px;
@@ -245,7 +245,7 @@
   .pick-odds-pill.fav  { color: #fca5a5; border-color: rgba(239,68,68,0.40); }
   .pick-odds-pill.unknown { color: var(--text-3); }
   .pick-fighter.selected .pick-odds-pill { background: rgba(76,175,80,0.18); }
-  .pick-vs { font-family: var(--font-display); font-size: 14px; color: var(--red); font-weight: 700; padding: 0 6px; }
+  .pick-vs { font-family: var(--font-display); font-size: 13px; color: var(--text-2); font-weight: 600; padding: 0 6px; text-decoration: underline; text-underline-offset: 3px; }
   /* Keyboard focus ring for the (button-role) fighter tiles */
   .pick-fighter:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
@@ -267,7 +267,7 @@
     margin-bottom: 18px;
   }
   .model-strip .label {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-3);
     text-transform: uppercase;
     letter-spacing: 0.10em;
@@ -294,7 +294,7 @@
   }
   .model-strip button:hover { color: #fff; border-color: #3a3a3a; }
   .model-strip button.active {
-    background: var(--red);
+    background: var(--red-btn);
     color: #fff;
     border-color: var(--red);
   }
@@ -338,7 +338,7 @@
     border-radius: 999px;
     padding: 1px 8px;
     font-family: var(--font-display);
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--text-2);
     text-transform: uppercase;
@@ -474,6 +474,20 @@
       padding-bottom: 6px;
     }
   }
+  /* Tight layout */
+  .event-section { margin-bottom: 14px; }
+  .pick-row { padding: 6px 10px; margin-bottom: 6px; }
+  @media (max-width: 640px) { .pick-row { gap: 0; padding: 4px 8px; } .pick-vs { padding: 0 8px 4px; text-align: left; } }
+  .slip-books { margin: 10px 0; padding: 10px 12px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 10px; }
+  .slip-books h4 { margin: 0 0 2px; font: 700 15px var(--font-display); color: #fff; }
+  .slip-books p { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-2); }
+  .sb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 62px; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text); }
+  .sb-row b { font: 700 17px var(--font-display); font-variant-numeric: tabular-nums; }
+  .sb-row.top b { color: var(--probe); }
+  .sb-row button { min-height: 36px; border-radius: 8px; border: 1px solid var(--border-2); background: var(--bg-2); color: #fff; font: 600 13px var(--font-body); cursor: pointer; }
+  .sb-row button[aria-pressed="true"] { background: none; border-color: transparent; color: var(--text-2); }
+  /* The slip sits on top of the phone menu, never over it. */
+  @media (max-width: 768px) { body.has-tabs { padding-bottom: 128px; } body.has-tabs .slip { bottom: calc(59px + env(safe-area-inset-bottom, 0px)); z-index: 80; } }
 </style>
 </head>
 <body>
@@ -481,10 +495,10 @@
 <nav class="cfl-nav"></nav>
 
 <div class="page-hero">
-  <div class="eyebrow">Price it honestly</div>
+  <div class="eyebrow">Parlay Calculator</div>
   <h1>UFC Parlay Calculator</h1>
-  <p>Pick fighters from the upcoming card — each leg is pre-filled with the <strong>best number across the sportsbooks we track</strong>, edit it if your book has a better one. The combined payout and the combined chance update together, which is the whole point.</p>
-  <p style="margin-top:14px; padding:10px 14px; border-left:3px solid var(--amber); background:var(--bg-1); border-radius:8px; font-size:13px; color:var(--text-2); line-height:1.55; max-width:640px;">Heads up: every leg you add makes the parlay much less likely to hit. A 4-leg parlay at even odds cashes about <strong>1 time in 16</strong>. Bigger payouts mean longer odds, not free money.</p>
+  <p>Tap fighters to build a parlay. We show what it pays at each sportsbook. You can type in your own odds.</p>
+  <p style="margin-top:14px; padding:10px 14px; border-left:3px solid var(--amber); background:var(--bg-1); border-radius:8px; font-size:13px; color:var(--text-2); line-height:1.55; max-width:640px;">Every fighter you add makes the parlay harder to hit. Four picks at even odds hit about 1 time in 16.</p>
 </div>
 
 <div class="page">
@@ -510,7 +524,7 @@
       <div class="slip-body-wrap">
         <h3>Your parlay</h3>
         <div id="slipBody">
-          <div class="slip-empty">No legs yet. Click a fighter on the left to add them.</div>
+          <div class="slip-empty">Nothing here yet. Tap a fighter to add them, or tap “Add to parlay” on any fight.</div>
         </div>
       </div>
     </div>
@@ -519,14 +533,18 @@
 
 <footer class="cfl-footer"></footer>
 
-<script src="_shared.js?v=rl7"></script>
-<script src="_auth.js"></script>
-<script src="market.js?v=3"></script>
+<script src="_shared.js?v=rl9"></script>
+<script src="_auth.js?v=2"></script>
+<script src="market.js?v=10"></script>
 <script>
 cfl.renderNav('parlay');
 cfl.renderFooter();
 
-let legs = [];
+// The picks are kept on this device (cfl.parlay), so a fighter added on a fight
+// page is already here. Prices are never kept: they are filled in again below.
+let legs = cfl.parlay.list().map(x => Object.assign({ odds: '' }, x));
+let typed = false;        // the reader typed their own odds, so ours stay out of the way
+let rowsByFight = {};     // fight_id -> each sportsbook's current prices
 let stake = 10;
 let upcomingEvents = [];
 let fightsByEvent = {};
@@ -534,6 +552,7 @@ let fightersById = {};
 // (fight_id):(fighter_id) -> { american, book } best price across books right now
 // (or BFO consensus opener as fallback when no live capture exists yet).
 let bestPriceByPick = {};
+let pricesLoadFailed = false; // a read failed, as opposed to "no prices yet"
 // Each slip leg used to carry a model block: our take as a percentage, an
 // "edge" against the price, and a BET / no-bet pill, with a selector for whose
 // model to apply. That is a betting recommendation, it is exactly what CFL
@@ -561,7 +580,8 @@ function oddsClass(n) {
 
 async function load() {
   const sb = window.cflSupabase;
-  const today = new Date().toISOString().slice(0, 10);
+  // The visitor's own date: by UTC, tonight's card is already yesterday's.
+  const today = cfl.eventWindow().todayStr;
 
   const { data: events, error: evErr } = await sb
     .from('events')
@@ -625,10 +645,13 @@ async function load() {
   Object.values(fightsByEvent).forEach(list => (list || []).forEach(f => { fightLookup[f.id] = f; }));
 
   if (allFightIds.length > 0 && window.cflMarket) {
+    // One read per card, by fight id: the ids are already here.
     const rowsByEvent = await Promise.all(
-      upcomingEvents.map(ev => window.cflMarket.loadByBook('event_id', ev.id))
+      upcomingEvents.map(ev => window.cflMarket.loadByBook('fight_id', (fightsByEvent[ev.id] || []).map(f => f.id)))
     );
-    rowsByEvent.flat().forEach(r => {
+    pricesLoadFailed = rowsByEvent.some(r => r.loadFailed);
+    rowsByEvent.flat().filter(r => r.is_current !== false).forEach(r => {
+      (rowsByFight[r.fight_id] = rowsByFight[r.fight_id] || []).push(r);
       const f = fightLookup[r.fight_id];
       if (!f) return;
       const put = (fighterId, american) => {
@@ -644,12 +667,80 @@ async function load() {
     });
   }
 
+  // A fight that is over or off the card can't be bet any more.
+  if (fights) {
+    const kept = legs.filter(l => fights.some(f => +f.id === +l.fightId && (+f.fighter_a_id === +l.fighterId || +f.fighter_b_id === +l.fighterId)));
+    if (kept.length !== legs.length) { legs = kept; cfl.parlay.save(legs); }
+  }
+  fillOdds();
   render();
+  renderSlip();
 }
+
+// Every sportsbook that has a current price on every fighter picked, best
+// payout first. A parlay is one bet at one sportsbook, so the best price on
+// each fighter from different sportsbooks is not a parlay anyone can place.
+function bookOffers() {
+  if (!legs.length) return [];
+  const fightOf = id => Object.values(fightsByEvent).flat().find(f => +f.id === +id);
+  const byBook = {};
+  legs.forEach(l => {
+    const f = fightOf(l.fightId);
+    if (!f) return;
+    const k = +f.fighter_a_id === +l.fighterId ? 'american_odds_a' : 'american_odds_b';
+    (rowsByFight[l.fightId] || []).forEach(r => {
+      if (r[k] == null || !r.book_name) return;
+      const b = byBook[r.book_name] = byBook[r.book_name] || { book: r.book_name, odds: {} };
+      b.odds[l.fightId] = +r[k];
+    });
+  });
+  return Object.values(byBook).filter(b => legs.every(l => b.odds[l.fightId] != null))
+    .map(b => Object.assign(b, { dec: legs.reduce((m, l) => m * americanToDecimal(b.odds[l.fightId]), 1) }))
+    .sort((x, y) => y.dec - x.dec);
+}
+
+// Fills in the best single sportsbook's prices. When no sportsbook has every
+// fighter, each one gets the best price we found, and the slip says so.
+function fillOdds(book) {
+  if (typed && !book) {
+    legs.forEach(l => { if (!l.odds) { const p = bestPriceFor(l.fightId, l.fighterId); l.odds = p != null ? String(p) : ''; } });
+    return;
+  }
+  const offers = bookOffers();
+  const use = book ? offers.find(o => o.book === book) : offers[0];
+  typed = false;
+  legs.forEach(l => {
+    const p = use ? use.odds[l.fightId] : bestPriceFor(l.fightId, l.fighterId);
+    l.odds = p != null ? String(p) : '';
+  });
+}
+
+function booksHtml() {
+  const offers = bookOffers();
+  if (!offers.length) {
+    return legs.length < 2 ? '' : '<div class="slip-books"><p>No single sportsbook we track has every fighter you picked right now. A parlay has to be at one sportsbook, so check yours before you count on this payout.</p></div>';
+  }
+  const same = o => legs.every(l => String(o.odds[l.fightId]) === String(l.odds));
+  return '<div class="slip-books"><h4>What it pays at each sportsbook</h4>' + offers.map((o, i) =>
+    '<div class="sb-row' + (i ? '' : ' top') + '"><span>' + window.cflMarket.bookHtml(o.book) + '</span><b data-dec="' + o.dec + '">$' + (stake * o.dec).toFixed(2) + '</b>' +
+    '<button type="button" data-book="' + cfl.escapeHtml(o.book) + '" aria-pressed="' + same(o) + '">' + (same(o) ? 'Shown' : 'Use') + '</button></div>').join('') +
+    '<p>A parlay has to be at one sportsbook, so we only list ones with every fighter you picked.</p></div>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-book]');
+  if (b) { fillOdds(b.dataset.book); renderSlip(); }
+});
+document.addEventListener('cfl:parlay', () => {
+  const old = legs;
+  legs = cfl.parlay.list().map(x => Object.assign({ odds: '' }, x, { odds: (old.find(o => o.fightId === x.fightId && o.fighterId === x.fighterId) || {}).odds || '' }));
+  fillOdds(); render(); renderSlip();
+});
 
 function render() {
   const area = document.getElementById('upcomingArea');
-  area.innerHTML = upcomingEvents.map(ev => {
+  const notice = pricesLoadFailed
+    ? '<div class="no-results">Some prices didn’t load. That’s on us. Refresh in a moment, or type in your own odds.</div>' : '';
+  area.innerHTML = notice + upcomingEvents.map(ev => {
     const evFights = (fightsByEvent[ev.id] || []).slice().sort((a, b) => {
       if (a.is_main_event !== b.is_main_event) return b.is_main_event ? 1 : -1;
       if (a.is_title_fight !== b.is_title_fight) return b.is_title_fight ? 1 : -1;
@@ -686,7 +777,7 @@ function renderPickRow(f) {
         </div>
         <div class="pick-odds-pill ${oddsClass(aOdds)}">${fmtAmerican(aOdds)}</div>
       </div>
-      <div class="pick-vs">VS</div>
+      <a class="pick-vs" href="${cfl.fightUrl(f.id)}" aria-label="Open ${cfl.escapeHtml(f.fighter_a_name)} vs ${cfl.escapeHtml(f.fighter_b_name)}">Open fight</a>
       <div class="pick-fighter right ${bSelected ? 'selected' : ''}" role="button" tabindex="0" aria-pressed="${bSelected ? 'true' : 'false'}" aria-label="Add ${cfl.escapeHtml(f.fighter_b_name)} to parlay" data-fight="${f.id}" data-fighter="${f.fighter_b_id}" data-name="${cfl.escapeHtml(f.fighter_b_name)}" data-opp="${cfl.escapeHtml(f.fighter_a_name)}" data-odds="${bOdds != null ? bOdds : ''}">
         <div class="cfl-avatar sm">${cfl.escapeHtml(cfl.initials(f.fighter_b_name))}</div>
         <div style="flex:1; min-width: 0;">
@@ -709,16 +800,12 @@ function togglePick(pf) {
   if (existingIndex >= 0 && legs[existingIndex].fighterId === fighterId) {
     legs.splice(existingIndex, 1);
   } else {
-    // Pre-fill the leg odds with the best price currently available across all
-    // books we track, so users see a working parlay at the best line they can
-    // shop to. They can still type over it if they got an even better number.
-    const best = bestPriceFor(fightId, fighterId);
     const newLeg = {
       fightId,
       fighterId,
       fighterName: pf.dataset.name,
       opponentName: pf.dataset.opp,
-      odds: best != null ? String(best) : ''
+      odds: ''   // filled in by fillOdds
     };
     if (existingIndex >= 0) {
       legs[existingIndex] = newLeg;
@@ -726,6 +813,8 @@ function togglePick(pf) {
       legs.push(newLeg);
     }
   }
+  cfl.parlay.save(legs);
+  fillOdds();
   render();
   renderSlip();
   if (wasAdded) pulseSlip();
@@ -767,7 +856,7 @@ document.addEventListener('click', e => {
 function renderSlip() {
   const slipBody = document.getElementById('slipBody');
   if (legs.length === 0) {
-    slipBody.innerHTML = '<div class="slip-empty">No legs yet. Click a fighter on the left to add them.</div>';
+    slipBody.innerHTML = '<div class="slip-empty">Nothing here yet. Tap a fighter to add them, or tap “Add to parlay” on any fight.</div>';
     updateSlipHandle();
     return;
   }
@@ -807,6 +896,7 @@ function renderSlip() {
       <label>Stake $</label>
       <input type="number" id="stakeInput" class="stake-input" value="${stake}" min="0" step="1" />
     </div>
+    ${booksHtml()}
     <div class="slip-summary">
       <div class="summary-row">
         <span class="lbl">Combined odds</span>
@@ -826,8 +916,8 @@ function renderSlip() {
       </div>
     </div>
     <div class="help-box">
-      Each leg is pre-filled with the <strong>best price available across books right now</strong> (we shop DraftKings, FanDuel, BetMGM, Bovada, BetOnline, BetUS, Polymarket, and others). Type over it with your own book's price if you got an even better number.<br>
-      Implied % shows what the price is pricing in. Combined % is the chance all your picks hit at once.
+      Type over the odds if your sportsbook is different.<br>
+        "Chance it hits" is the chance every pick wins, based on the odds.
     </div>
   `;
   updateSlipHandle();
@@ -850,7 +940,7 @@ function updateSlipHandle() {
     pv.textContent = '$' + (stake * dec).toFixed(2);
     pv.classList.remove('empty');
   } else {
-    pv.textContent = `${legs.length} leg${legs.length === 1 ? '' : 's'}`;
+    pv.textContent = `${legs.length} fighter${legs.length === 1 ? '' : 's'}`;
     pv.classList.add('empty');
   }
 }
@@ -859,6 +949,7 @@ document.addEventListener('input', e => {
   if (e.target.classList.contains('odds-input')) {
     const idx = parseInt(e.target.dataset.idx, 10);
     legs[idx].odds = e.target.value;
+    typed = true;
     updateSlipMath();
   } else if (e.target.id === 'stakeInput') {
     stake = parseFloat(e.target.value) || 0;
@@ -897,6 +988,7 @@ function updateSlipMath() {
   if (elImplied) elImplied.textContent = allValid ? (combinedImplied * 100).toFixed(2) + '%' : '—';
   if (elPayout) elPayout.textContent = payout != null ? '$' + payout.toFixed(2) : '—';
   if (elProfit) elProfit.textContent = profit != null ? '+$' + profit.toFixed(2) : '—';
+  document.querySelectorAll('.sb-row b[data-dec]').forEach(b => { b.textContent = '$' + (stake * +b.dataset.dec).toFixed(2); });
   updateSlipHandle();
 }
 
@@ -904,6 +996,9 @@ document.addEventListener('click', e => {
   const rm = e.target.closest('.slip-leg-remove');
   if (rm) {
     legs.splice(parseInt(rm.dataset.idx, 10), 1);
+    if (!legs.length) typed = false;
+    cfl.parlay.save(legs);
+    fillOdds();
     render();
     renderSlip();
   }

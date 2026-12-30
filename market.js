@@ -209,13 +209,13 @@
   M.MOVE_NOTABLE_PTS = 2.0;   // below this we call it flat and say so
 
   M.moveWords = function (pts, name) {
-    if (pts == null) return { text: 'not enough comparable books yet', dir: 'none', notable: false };
+    if (pts == null) return { text: 'not enough sportsbooks yet', dir: 'none', notable: false };
     const abs = Math.abs(pts);
     if (abs < 0.5) return { text: 'unchanged', dir: 'flat', notable: false };
     const who = name ? ' ' + name : '';
     const dir = pts > 0 ? 'toward' : 'away';
     return {
-      text: abs.toFixed(1) + ' pts ' + (pts > 0 ? 'toward' + who : 'away from' + who),
+      text: abs.toFixed(1) + ' points ' + (pts > 0 ? 'toward' + who : 'away from' + who),
       dir,
       notable: abs >= M.MOVE_NOTABLE_PTS,
     };
@@ -234,11 +234,11 @@
 
   M.spreadWords = function (pts, bookCount) {
     if (pts == null || bookCount == null || bookCount < 2) {
-      return { text: 'one book quoting', wide: false };
+      return { text: 'only one sportsbook', wide: false };
     }
-    if (pts >= M.SPREAD_WIDE_PTS) return { text: pts.toFixed(1) + ' pts apart', wide: true };
-    if (pts >= 1.5)               return { text: pts.toFixed(1) + ' pts apart', wide: false };
-    return { text: 'books agree', wide: false };
+    if (pts >= M.SPREAD_WIDE_PTS) return { text: pts.toFixed(1) + ' points apart', wide: true };
+    if (pts >= 1.5)               return { text: pts.toFixed(1) + ' points apart', wide: false };
+    return { text: 'sportsbooks agree', wide: false };
   };
 
   // The provenance sentence that must accompany any movement number, and the
@@ -249,26 +249,23 @@
     if (sideRead.movementStatus !== 'ok') {
       const cur = sideRead.bookCount;
       return sideRead.movementStatus === 'no_broad_capture'
-        ? 'No movement figure: CFL has not yet seen this fight priced by ' +
-          M.MIN_MATCHED_BOOKS + ' sportsbooks at once' +
-          (cur ? ' (' + cur + ' quoting now)' : '') + '.'
-        : 'No movement figure: not enough comparable sportsbooks yet. We only ' +
-          'compare books quoting at both ends, and fewer than ' +
-          M.MIN_MATCHED_BOOKS + ' of them are.';
+        ? 'We start tracking changes once ' + M.MIN_MATCHED_BOOKS +
+          ' sportsbooks have odds on a fight' +
+          (cur ? ' (' + cur + ' so far)' : '') + '.'
+        : 'We only compare the same sportsbooks then and now, and fewer than ' +
+          M.MIN_MATCHED_BOOKS + ' match up so far.';
     }
     const m = sideRead.matchedBooks;
     const cur = sideRead.bookCount;
     const when = M.fmtStampUtc(sideRead.baselineAt);
     const extra = (cur != null && m != null && cur > m)
-      ? ' The other ' + (cur - m) + ' quoting now were not there at the start, ' +
-        'so they are left out — otherwise a change in who is quoting would read ' +
-        'as a change in the price.'
+      ? ' The other ' + (cur - m) + ' joined later, so we leave them out of the comparison.'
       : '';
-    return 'Measured across the ' + m + ' sportsbook' + (m === 1 ? '' : 's') +
-           ' quoting both at our first broad capture (' + when + ', when ' +
-           M.MIN_MATCHED_BOOKS + '+ books first had this fight priced) and now.' +
-           extra + ' That is when CFL started watching properly, not when the ' +
-           'market opened — we do not see openers.';
+    return 'Compares the same ' + m + ' sportsbook' + (m === 1 ? '' : 's') +
+           ' now and on ' + when + ', when ' +
+           M.MIN_MATCHED_BOOKS + '+ sportsbooks first had odds on this fight.' +
+           extra + ' That is when we started tracking, not the first price ' +
+           'ever posted.';
   };
 
   // ------------------------------------------------------------- loading
@@ -282,7 +279,7 @@
   // If both attempts fail the caller is TOLD, so a page says the prices did not
   // load instead of "no price captured" — a dash always carries its true reason.
   M.MOVEMENT_RETRY_MS = 1200;
-  async function readMovement(build) {
+  async function readWithRetry(build) {
     let last = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       if (attempt) await new Promise(r => setTimeout(r, M.MOVEMENT_RETRY_MS));
@@ -292,7 +289,7 @@
         last = error.message;
       } catch (e) { last = e.message; }
     }
-    console.warn('[market] movement view unavailable:', last);
+    console.warn('[market] prices unavailable:', last);
     return { data: [], failed: true };
   }
 
@@ -302,13 +299,25 @@
     const sb = window.cflSupabase;
     const out = {};
     if (!sb || eventId == null) return out;
-    const res = await readMovement(() => sb
+    const res = await readWithRetry(() => sb
       .from('v_fight_market_movement')
       .select('*')
       .eq('event_id', eventId));
+    await useCurrentBest(res.data);
     res.data.forEach(r => { out[r.fight_id] = r; });
     Object.defineProperty(out, 'loadFailed', { value: res.failed, enumerable: false });
     return out;
+  };
+
+  // The same row for a list of fights on any cards, for the price strip.
+  // Pass only fights that have a price: each one costs the database work.
+  M.loadMovementFor = async function (ids) {
+    const sb = window.cflSupabase;
+    if (!sb || !ids || !ids.length) return [];
+    const res = await readWithRetry(() => sb.from('v_fight_market_movement').select('*').in('fight_id', ids));
+    if (res.failed) throw new Error('prices did not load');
+    await useCurrentBest(res.data);
+    return res.data;
   };
 
   // opts.onFailed is called when the row could not be read at all, as distinct
@@ -316,30 +325,124 @@
   M.loadFightMovement = async function (fightId, opts) {
     const sb = window.cflSupabase;
     if (!sb || fightId == null) return null;
-    const res = await readMovement(() => sb
+    const res = await readWithRetry(() => sb
       .from('v_fight_market_movement')
       .select('*')
       .eq('fight_id', fightId)
       .limit(1));
     if (res.failed && opts && typeof opts.onFailed === 'function') opts.onFailed();
+    await useCurrentBest(res.data);
     return res.data[0] || null;
   };
 
-  // Latest quote from each sportsbook. `by` is 'event_id' or 'fight_id'.
-  // Rows come back sorted best-price-first on side A; callers that want side B
-  // order re-sort. Only covers cards inside the view's two-week window, so an
-  // older fight legitimately returns [].
+  // Latest quote from each sportsbook. `by` is 'event_id' or 'fight_id'; a
+  // fight_id may be one id or a list. Rows come back sorted best-price-first on
+  // side A; callers that want side B order re-sort.
+  //
+  // The view is ALWAYS filtered by fight, never by event. Postgres can apply a
+  // fight filter before it picks each book's latest quote; an event filter only
+  // applies after it has read every quote for every fight ever stored (about
+  // 0.6 s alone, and past the browser's 8 s limit when several pages ask at
+  // once). By fight it takes milliseconds. So an event is turned into its
+  // fight ids first.
+  //
+  // Retried once like the movement read. The returned array carries a
+  // non-enumerable `loadFailed`, so a page can say "didn't load" rather than
+  // "no prices".
   M.loadByBook = async function (by, id) {
     const sb = window.cflSupabase;
-    if (!sb || id == null) return [];
-    try {
-      const { data, error } = await sb
-        .from('v_fight_odds_latest_by_book')
-        .select('*')
-        .eq(by, id);
-      if (error) { console.warn('[market] per-book view unavailable:', error.message); return []; }
-      return (data || []).slice().sort((x, y) => (+y.american_odds_a) - (+x.american_odds_a));
-    } catch (e) { console.warn('[market] per-book view unavailable:', e.message); return []; }
+    const done = (rows, failed) => {
+      const out = markCurrent(rows).slice().sort((x, y) => (+y.american_odds_a) - (+x.american_odds_a));
+      Object.defineProperty(out, 'loadFailed', { value: failed, enumerable: false });
+      return out;
+    };
+    if (!sb || id == null) return done([], false);
+    let ids = Array.isArray(id) ? id : [id];
+    if (by === 'event_id') {
+      const fights = await readWithRetry(() => sb.from('fights').select('id').in('event_id', ids));
+      if (fights.failed) return done([], true);
+      ids = fights.data.map(f => f.id);
+    }
+    if (!ids.length) return done([], false);
+    const res = await readWithRetry(() => sb
+      .from('v_fight_odds_latest_by_book')
+      .select('*')
+      .in('fight_id', ids));
+    return done(res.data, res.failed);
+  };
+
+  // A sportsbook's name, linked to its front page when it is licensed in US
+  // states. Plain links that pay us nothing (disclaimer.html says so). Offshore
+  // books keep their name and price and get no link.
+  const BOOK_URLS = {
+    draftkings: 'https://sportsbook.draftkings.com/',
+    fanduel: 'https://sportsbook.fanduel.com/',
+    betmgm: 'https://sports.betmgm.com/',
+    betrivers: 'https://www.betrivers.com/'
+  };
+  M.bookHtml = function (name) {
+    const n = String(name || 'a sportsbook');
+    const safe = n.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const key = n.toLowerCase().replace(/[^a-z]/g, '');
+    const url = Object.prototype.hasOwnProperty.call(BOOK_URLS, key) ? BOOK_URLS[key] : null;
+    return url ? '<a class="book-link" href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + safe + '</a>' : safe;
+  };
+
+  // The one rule for "too old to be the best price": last checked more than
+  // WHERE_MAX_AGE_H before the newest check on the same fight. Sets
+  // `is_current` on each per-book row. An old price is still listed with its
+  // age; it is never marked best and never sent to anyone as the place to bet.
+  M.WHERE_MAX_AGE_H = 24;
+  function markCurrent(rows) {
+    const newest = {};
+    const at = r => new Date(r.captured_at).getTime() || 0;
+    rows.forEach(r => { newest[r.fight_id] = Math.max(newest[r.fight_id] || 0, at(r)); });
+    rows.forEach(r => { r.is_current = at(r) >= newest[r.fight_id] - M.WHERE_MAX_AGE_H * 3600000; });
+    return rows;
+  }
+
+  // The best American number on each side among current rows.
+  M.bestCurrent = function (rows) {
+    const top = k => {
+      const v = (rows || []).filter(r => r.is_current !== false && r[k] != null).map(r => +r[k]);
+      return v.length ? Math.max.apply(null, v) : null;
+    };
+    return { a: top('american_odds_a'), b: top('american_odds_b') };
+  };
+
+  // v_fight_market_movement (and the watchlist view on top of it) takes its
+  // best and worst price over every stored quote, however old. Re-take them
+  // from current prices only. If the per-book read fails the row is untouched.
+  async function useCurrentBest(rows) {
+    const ids = (rows || []).filter(r => r && r.fight_id != null).map(r => r.fight_id);
+    if (!ids.length) return rows;
+    const byFight = {};
+    (await M.loadByBook('fight_id', ids)).forEach(r => { (byFight[r.fight_id] = byFight[r.fight_id] || []).push(r); });
+    rows.forEach(row => ['a', 'b'].forEach(side => {
+      const w = M.whereToBet(byFight[row.fight_id], side);
+      if (!w) return;
+      const last = w.next.length ? w.next[w.next.length - 1] : w.best;
+      row['best_american_' + side] = w.best.american;
+      row['best_book_' + side] = w.best.book;
+      row['worst_american_' + side] = last.american;
+    }));
+    return rows;
+  }
+  M.useCurrentBest = useCurrentBest;
+
+  // Where to get the best price on one corner. `rows` are loadByBook rows.
+  // Ordered by the American number and nothing else. A price that is not
+  // current comes back as `older`, and only when it beats every current one, so the page can say why it is not on the list.
+  M.whereToBet = function (rows, side) {
+    const key = side === 'a' ? 'american_odds_a' : 'american_odds_b';
+    const all = (rows || []).filter(r => r && r[key] != null && isFinite(+r[key]) && r.captured_at)
+      .map(r => ({ book: r.book_name || 'a sportsbook', american: +r[key], at: new Date(r.captured_at).getTime() }))
+      .sort((x, y) => y.american - x.american || y.at - x.at);
+    if (!all.length) return null;
+    const cut = Math.max.apply(null, all.map(q => q.at)) - M.WHERE_MAX_AGE_H * 3600000;
+    const current = all.filter(q => q.at >= cut);
+    const older = all.find(q => q.at < cut && q.american > current[0].american) || null;
+    return { best: current[0], tied: current.filter(q => q.american === current[0].american), next: current.filter(q => q.american < current[0].american), older };
   };
 
   // Is the card today or tomorrow? Decides the staleness bar only.

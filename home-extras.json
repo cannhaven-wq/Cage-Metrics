@@ -1,0 +1,906 @@
+{
+ "upsets": {
+  "event": "UFC 335",
+  "date": "2026-12-12",
+  "winners": [
+   {
+    "id": 53243,
+    "n": "Diego Lopes",
+    "l": "Charles Oliveira",
+    "p": 42,
+    "u": 1,
+    "how": "Knockout, 58 seconds"
+   },
+   {
+    "id": 75610,
+    "n": "Angela Hill",
+    "l": "Shanelle Dyer",
+    "p": 29,
+    "u": 1,
+    "how": "Judges"
+   },
+   {
+    "id": 75609,
+    "n": "John Yannis",
+    "l": "Malcolm Wellmaker",
+    "p": 41,
+    "u": 1,
+    "how": "Judges"
+   },
+   {
+    "id": 75608,
+    "n": "Jared Gordon",
+    "l": "King Green",
+    "p": 33,
+    "u": 1,
+    "how": "Judges"
+   },
+   {
+    "id": 75607,
+    "n": "Cody Haddon",
+    "l": "Chris Gutierrez",
+    "p": 75,
+    "u": 0,
+    "how": "Tap-out, round 2"
+   },
+   {
+    "id": 75605,
+    "n": "Damian Pinas",
+    "l": "Chris Ewert",
+    "p": 89,
+    "u": 0,
+    "how": "Knockout, round 1"
+   },
+   {
+    "id": 75544,
+    "n": "Roque Conceicao",
+    "l": "Nilson Rojas",
+    "p": 65,
+    "u": 0,
+    "how": "Judges"
+   },
+   {
+    "id": 75543,
+    "n": "Michelle Montague",
+    "l": "Jacqueline Cavalcanti",
+    "p": 59,
+    "u": 0,
+    "how": "Tap-out, round 2"
+   },
+   {
+    "id": 74951,
+    "n": "Ethyn Ewing",
+    "l": "Kyler Phillips",
+    "p": 71,
+    "u": 0,
+    "how": "Judges"
+   },
+   {
+    "id": 63280,
+    "n": "Junior Tafa",
+    "l": "Quentin Pasley",
+    "p": 25,
+    "u": 1,
+    "how": "Knockout, round 1"
+   },
+   {
+    "id": 53882,
+    "n": "Brandon Moreno",
+    "l": "Charles Johnson",
+    "p": 68,
+    "u": 0,
+    "how": "Judges"
+   },
+   {
+    "id": 53244,
+    "n": "Alex Pereira",
+    "l": "Sergei Pavlovich",
+    "p": 38,
+    "u": 1,
+    "how": "Knockout, round 2"
+   }
+  ]
+ },
+ "days": {
+  "12-30": [
+   {
+    "id": 4260,
+    "y": "2017",
+    "t": 1,
+    "w": "Cristiane Justino",
+    "l": "Holly Holm",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4717,
+    "y": "2016",
+    "t": 1,
+    "w": "Amanda Nunes",
+    "l": "Ronda Rousey",
+    "how": "by knockout in 48 seconds"
+   },
+   {
+    "id": 4718,
+    "y": "2016",
+    "t": 1,
+    "w": "Cody Garbrandt",
+    "l": "Dominick Cruz",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8053,
+    "y": "2006",
+    "t": 1,
+    "w": "Chuck Liddell",
+    "l": "Tito Ortiz",
+    "how": "by knockout in round 3"
+   }
+  ],
+  "01-02": [
+   {
+    "id": 5198,
+    "y": "2016",
+    "t": 1,
+    "w": "Robbie Lawler",
+    "l": "Carlos Condit",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 7456,
+    "y": "2010",
+    "t": 0,
+    "w": "Rashad Evans",
+    "l": "Thiago Silva",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-03": [
+   {
+    "id": 5672,
+    "y": "2015",
+    "t": 1,
+    "w": "Jon Jones",
+    "l": "Daniel Cormier",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-04": [
+   {
+    "id": 6176,
+    "y": "2014",
+    "t": 0,
+    "w": "Tarec Saffiedine",
+    "l": "Hyun Gyu Lim",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-08": [
+   {
+    "id": 8545,
+    "y": "1999",
+    "t": 1,
+    "w": "Pat Miletich",
+    "l": "Jorge Patino",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8544,
+    "y": "1999",
+    "t": 0,
+    "w": "Bas Rutten",
+    "l": "Tsuyoshi Kohsaka",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "01-11": [
+   {
+    "id": 743,
+    "y": "2025",
+    "t": 0,
+    "w": "Mackenzie Dern",
+    "l": "Amanda Ribas",
+    "how": "by tap-out in round 3"
+   },
+   {
+    "id": 7445,
+    "y": "2010",
+    "t": 0,
+    "w": "Gray Maynard",
+    "l": "Nate Diaz",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8416,
+    "y": "2002",
+    "t": 1,
+    "w": "Jens Pulver",
+    "l": "BJ Penn",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8418,
+    "y": "2002",
+    "t": 1,
+    "w": "Murilo Bustamante",
+    "l": "Dave Menne",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "01-13": [
+   {
+    "id": 1263,
+    "y": "2024",
+    "t": 0,
+    "w": "Magomed Ankalaev",
+    "l": "Johnny Walker",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "01-14": [
+   {
+    "id": 1783,
+    "y": "2023",
+    "t": 0,
+    "w": "Sean Strickland",
+    "l": "Nassourdine Imavov",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4249,
+    "y": "2018",
+    "t": 0,
+    "w": "Jeremy Stephens",
+    "l": "Dooho Choi",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 6903,
+    "y": "2012",
+    "t": 1,
+    "w": "Jose Aldo",
+    "l": "Chad Mendes",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "01-15": [
+   {
+    "id": 2295,
+    "y": "2022",
+    "t": 0,
+    "w": "Calvin Kattar",
+    "l": "Giga Chikadze",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4705,
+    "y": "2017",
+    "t": 0,
+    "w": "Yair Rodriguez",
+    "l": "BJ Penn",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 6164,
+    "y": "2014",
+    "t": 0,
+    "w": "Luke Rockhold",
+    "l": "Constantinos Philippou",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "01-16": [
+   {
+    "id": 2804,
+    "y": "2021",
+    "t": 0,
+    "w": "Max Holloway",
+    "l": "Calvin Kattar",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8203,
+    "y": "2006",
+    "t": 0,
+    "w": "Tim Sylvia",
+    "l": "Assuerio Silva",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-17": [
+   {
+    "id": 5185,
+    "y": "2016",
+    "t": 1,
+    "w": "Dominick Cruz",
+    "l": "TJ Dillashaw",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 7671,
+    "y": "2009",
+    "t": 0,
+    "w": "Dan Henderson",
+    "l": "Rich Franklin",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-18": [
+   {
+    "id": 730,
+    "y": "2025",
+    "t": 1,
+    "w": "Islam Makhachev",
+    "l": "Renato Moicano",
+    "how": "by tap-out in round 1"
+   },
+   {
+    "id": 731,
+    "y": "2025",
+    "t": 1,
+    "w": "Merab Dvalishvili",
+    "l": "Umar Nurmagomedov",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 3259,
+    "y": "2020",
+    "t": 0,
+    "w": "Conor McGregor",
+    "l": "Donald Cerrone",
+    "how": "by knockout in 40 seconds"
+   },
+   {
+    "id": 5660,
+    "y": "2015",
+    "t": 0,
+    "w": "Conor McGregor",
+    "l": "Dennis Siver",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "01-19": [
+   {
+    "id": 3773,
+    "y": "2019",
+    "t": 1,
+    "w": "Henry Cejudo",
+    "l": "TJ Dillashaw",
+    "how": "by knockout in 32 seconds"
+   },
+   {
+    "id": 6561,
+    "y": "2013",
+    "t": 0,
+    "w": "Vitor Belfort",
+    "l": "Michael Bisping",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 7873,
+    "y": "2008",
+    "t": 1,
+    "w": "BJ Penn",
+    "l": "Joe Stevenson",
+    "how": "by tap-out in round 2"
+   }
+  ],
+  "01-20": [
+   {
+    "id": 1251,
+    "y": "2024",
+    "t": 1,
+    "w": "Dricus Du Plessis",
+    "l": "Sean Strickland",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 1252,
+    "y": "2024",
+    "t": 1,
+    "w": "Raquel Pennington",
+    "l": "Mayra Bueno Silva",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4238,
+    "y": "2018",
+    "t": 1,
+    "w": "Stipe Miocic",
+    "l": "Francis Ngannou",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4239,
+    "y": "2018",
+    "t": 1,
+    "w": "Daniel Cormier",
+    "l": "Volkan Oezdemir",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "01-21": [
+   {
+    "id": 1768,
+    "y": "2023",
+    "t": 1,
+    "w": "Jamahal Hill",
+    "l": "Glover Teixeira",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 1769,
+    "y": "2023",
+    "t": 1,
+    "w": "Brandon Moreno",
+    "l": "Deiveson Figueiredo",
+    "how": "by knockout in round 3"
+   }
+  ],
+  "01-22": [
+   {
+    "id": 2284,
+    "y": "2022",
+    "t": 1,
+    "w": "Francis Ngannou",
+    "l": "Ciryl Gane",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 2285,
+    "y": "2022",
+    "t": 1,
+    "w": "Deiveson Figueiredo",
+    "l": "Brandon Moreno",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 7191,
+    "y": "2011",
+    "t": 0,
+    "w": "Melvin Guillard",
+    "l": "Evan Dunham",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "01-23": [
+   {
+    "id": 2779,
+    "y": "2021",
+    "t": 0,
+    "w": "Dustin Poirier",
+    "l": "Conor McGregor",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 7864,
+    "y": "2008",
+    "t": 0,
+    "w": "Mike Swick",
+    "l": "Joshua Burkman",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-24": [
+   {
+    "id": 224,
+    "y": "2026",
+    "t": 1,
+    "w": "Justin Gaethje",
+    "l": "Paddy Pimblett",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 5648,
+    "y": "2015",
+    "t": 0,
+    "w": "Anthony Johnson",
+    "l": "Alexander Gustafsson",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "01-25": [
+   {
+    "id": 3247,
+    "y": "2020",
+    "t": 0,
+    "w": "Curtis Blaydes",
+    "l": "Junior Dos Santos",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 6153,
+    "y": "2014",
+    "t": 0,
+    "w": "Benson Henderson",
+    "l": "Josh Thomson",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8045,
+    "y": "2007",
+    "t": 0,
+    "w": "Rashad Evans",
+    "l": "Sean Salmon",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "01-26": [
+   {
+    "id": 6550,
+    "y": "2013",
+    "t": 1,
+    "w": "Demetrious Johnson",
+    "l": "John Dodson",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-27": [
+   {
+    "id": 4226,
+    "y": "2018",
+    "t": 0,
+    "w": "Jacare Souza",
+    "l": "Derek Brunson",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "01-28": [
+   {
+    "id": 4693,
+    "y": "2017",
+    "t": 0,
+    "w": "Valentina Shevchenko",
+    "l": "Julianna Pena",
+    "how": "by tap-out in round 2"
+   },
+   {
+    "id": 6883,
+    "y": "2012",
+    "t": 0,
+    "w": "Rashad Evans",
+    "l": "Phil Davis",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "01-30": [
+   {
+    "id": 5172,
+    "y": "2016",
+    "t": 0,
+    "w": "Anthony Johnson",
+    "l": "Ryan Bader",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "01-31": [
+   {
+    "id": 211,
+    "y": "2026",
+    "t": 1,
+    "w": "Alexander Volkanovski",
+    "l": "Diego Lopes",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 7661,
+    "y": "2009",
+    "t": 1,
+    "w": "Georges St-Pierre",
+    "l": "BJ Penn",
+    "how": "by knockout in round 4"
+   },
+   {
+    "id": 8322,
+    "y": "2004",
+    "t": 1,
+    "w": "Vitor Belfort",
+    "l": "Randy Couture",
+    "how": "by knockout in 49 seconds"
+   },
+   {
+    "id": 8324,
+    "y": "2004",
+    "t": 1,
+    "w": "BJ Penn",
+    "l": "Matt Hughes",
+    "how": "by tap-out in round 1"
+   }
+  ],
+  "02-01": [
+   {
+    "id": 719,
+    "y": "2025",
+    "t": 0,
+    "w": "Nassourdine Imavov",
+    "l": "Israel Adesanya",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 6141,
+    "y": "2014",
+    "t": 1,
+    "w": "Renan Barao",
+    "l": "Urijah Faber",
+    "how": "by knockout in round 1"
+   },
+   {
+    "id": 6142,
+    "y": "2014",
+    "t": 1,
+    "w": "Jose Aldo",
+    "l": "Ricardo Lamas",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "02-02": [
+   {
+    "id": 3760,
+    "y": "2019",
+    "t": 0,
+    "w": "Marlon Moraes",
+    "l": "Raphael Assuncao",
+    "how": "by tap-out in round 1"
+   },
+   {
+    "id": 6539,
+    "y": "2013",
+    "t": 1,
+    "w": "Jose Aldo",
+    "l": "Frankie Edgar",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 7855,
+    "y": "2008",
+    "t": 1,
+    "w": "Antonio Rodrigo Nogueira",
+    "l": "Tim Sylvia",
+    "how": "by tap-out in round 3"
+   }
+  ],
+  "02-03": [
+   {
+    "id": 1238,
+    "y": "2024",
+    "t": 0,
+    "w": "Nassourdine Imavov",
+    "l": "Roman Dolidze",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4215,
+    "y": "2018",
+    "t": 0,
+    "w": "Lyoto Machida",
+    "l": "Eryk Anders",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8036,
+    "y": "2007",
+    "t": 0,
+    "w": "Anderson Silva",
+    "l": "Travis Lutter",
+    "how": "by tap-out in round 2"
+   }
+  ],
+  "02-04": [
+   {
+    "id": 1757,
+    "y": "2023",
+    "t": 0,
+    "w": "Serghei Spivac",
+    "l": "Derrick Lewis",
+    "how": "by tap-out in round 1"
+   },
+   {
+    "id": 4681,
+    "y": "2017",
+    "t": 0,
+    "w": "Chan Sung Jung",
+    "l": "Dennis Bermudez",
+    "how": "by knockout in round 1"
+   },
+   {
+    "id": 6872,
+    "y": "2012",
+    "t": 1,
+    "w": "Carlos Condit",
+    "l": "Nick Diaz",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 8194,
+    "y": "2006",
+    "t": 1,
+    "w": "Chuck Liddell",
+    "l": "Randy Couture",
+    "how": "by knockout in round 2"
+   }
+  ],
+  "02-05": [
+   {
+    "id": 2271,
+    "y": "2022",
+    "t": 0,
+    "w": "Sean Strickland",
+    "l": "Jack Hermansson",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 7180,
+    "y": "2011",
+    "t": 1,
+    "w": "Anderson Silva",
+    "l": "Vitor Belfort",
+    "how": "by knockout in round 1"
+   },
+   {
+    "id": 8284,
+    "y": "2005",
+    "t": 1,
+    "w": "Andrei Arlovski",
+    "l": "Tim Sylvia",
+    "how": "by tap-out in 47 seconds"
+   },
+   {
+    "id": 8285,
+    "y": "2005",
+    "t": 1,
+    "w": "Evan Tanner",
+    "l": "David Terrell",
+    "how": "by knockout in round 1"
+   }
+  ],
+  "02-06": [
+   {
+    "id": 2767,
+    "y": "2021",
+    "t": 0,
+    "w": "Alexander Volkov",
+    "l": "Alistair Overeem",
+    "how": "by knockout in round 2"
+   },
+   {
+    "id": 5160,
+    "y": "2016",
+    "t": 0,
+    "w": "Stephen Thompson",
+    "l": "Johny Hendricks",
+    "how": "by knockout in round 1"
+   },
+   {
+    "id": 7434,
+    "y": "2010",
+    "t": 0,
+    "w": "Randy Couture",
+    "l": "Mark Coleman",
+    "how": "by tap-out in round 2"
+   }
+  ],
+  "02-07": [
+   {
+    "id": 198,
+    "y": "2026",
+    "t": 0,
+    "w": "Mario Bautista",
+    "l": "Vinicius Oliveira",
+    "how": "by tap-out in round 2"
+   },
+   {
+    "id": 7651,
+    "y": "2009",
+    "t": 0,
+    "w": "Joe Lauzon",
+    "l": "Jeremy Stephens",
+    "how": "by tap-out in round 2"
+   },
+   {
+    "id": 8608,
+    "y": "1997",
+    "t": 1,
+    "w": "Mark Coleman",
+    "l": "Dan Severn",
+    "how": "by tap-out in round 1"
+   }
+  ],
+  "02-08": [
+   {
+    "id": 707,
+    "y": "2025",
+    "t": 1,
+    "w": "Dricus Du Plessis",
+    "l": "Sean Strickland",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 708,
+    "y": "2025",
+    "t": 1,
+    "w": "Zhang Weili",
+    "l": "Tatiana Suarez",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 3235,
+    "y": "2020",
+    "t": 1,
+    "w": "Jon Jones",
+    "l": "Dominick Reyes",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 3236,
+    "y": "2020",
+    "t": 1,
+    "w": "Valentina Shevchenko",
+    "l": "Katlyn Cerminara",
+    "how": "by knockout in round 3"
+   }
+  ],
+  "02-09": [
+   {
+    "id": 3749,
+    "y": "2019",
+    "t": 0,
+    "w": "Israel Adesanya",
+    "l": "Anderson Silva",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "02-10": [
+   {
+    "id": 1224,
+    "y": "2024",
+    "t": 0,
+    "w": "Jack Hermansson",
+    "l": "Joe Pyfer",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 4203,
+    "y": "2018",
+    "t": 0,
+    "w": "Yoel Romero",
+    "l": "Luke Rockhold",
+    "how": "by knockout in round 3"
+   }
+  ],
+  "02-11": [
+   {
+    "id": 1744,
+    "y": "2023",
+    "t": 1,
+    "w": "Islam Makhachev",
+    "l": "Alexander Volkanovski",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 1745,
+    "y": "2023",
+    "t": 1,
+    "w": "Yair Rodriguez",
+    "l": "Josh Emmett",
+    "how": "by tap-out in round 2"
+   },
+   {
+    "id": 4671,
+    "y": "2017",
+    "t": 1,
+    "w": "Germaine de Randamie",
+    "l": "Holly Holm",
+    "how": "on the judges’ cards"
+   }
+  ],
+  "02-12": [
+   {
+    "id": 2257,
+    "y": "2022",
+    "t": 1,
+    "w": "Israel Adesanya",
+    "l": "Robert Whittaker",
+    "how": "on the judges’ cards"
+   }
+  ]
+ }
+}
