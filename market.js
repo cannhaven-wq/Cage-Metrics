@@ -372,7 +372,8 @@
   };
 
   // A sportsbook's name, linked to its front page when it is licensed in US
-  // states. Plain links that pay us nothing (disclaimer.html says so). Offshore
+  // states. Plain links that pay us nothing, unless
+  // paid-links.js has one switched on (none is; disclaimer.html says so). Offshore
   // books keep their name and price and get no link.
   const BOOK_URLS = {
     draftkings: 'https://sportsbook.draftkings.com/',
@@ -385,6 +386,8 @@
     const safe = n.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     const key = n.toLowerCase().replace(/[^a-z]/g, '');
     const url = Object.prototype.hasOwnProperty.call(BOOK_URLS, key) ? BOOK_URLS[key] : null;
+    const other = window.cflPaidLinks && window.cflPaidLinks.html(key, safe);
+    if (other) return other;
     return url ? '<a class="book-link" href="' + url + '" target="_blank" rel="noopener noreferrer nofollow">' + safe + '</a>' : safe;
   };
 

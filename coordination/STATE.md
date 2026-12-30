@@ -3,7 +3,12 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
+
+**Paid sportsbook links ready, all off, 2026-12-30 (T-118).** `paid-links.js`
+can point a sportsbook's name at a link that pays us, with a "Paid link" label.
+None is on and visitors see no change. Waiting on the owner's applications.
+See HANDOFF 2026-12-30.
 
 **A home page that moves, 2026-12-29 (D-039).** A price strip, swipeable
 stories, a dated "What's new" list, all upcoming cards one tap away, facts and
