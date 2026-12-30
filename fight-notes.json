@@ -1,0 +1,806 @@
+{
+ "checked": "2026-12-30",
+ "fights": {
+  "74881": {
+   "fighters": [
+    1951,
+    3846
+   ],
+   "cards": [
+    {
+     "title": "Something has to give",
+     "text": "Steve Garcia has knocked down 6 of his last 8 opponents. Nobody has knocked down Yair Rodriguez in 16 UFC fights.",
+     "pic": {
+      "dots": [
+       [
+        "Garcia’s last 8: knocked them down",
+        [
+         1,
+         1,
+         1,
+         1,
+         0,
+         1,
+         1,
+         0
+        ]
+       ],
+       [
+        "Rodriguez’s 16: got knocked down",
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "but": "Garcia gets knocked down too, in 4 of his 11 UFC fights. He still won 2 of them. Usually, only about 1 in 7 fighters who go down come back to win.",
+     "see": [
+      "Garcia knocked down Hooper, Nuerdanbieke, Costa, Choi, Kattar and Onama. He did not knock down Nelson or Lopes.",
+      "Garcia went down against Ontiveros and Nuerdanbieke and won. He went down against Maheshate and Lopes and lost.",
+      "The 1 in 7 counts UFC fights since 2015."
+     ]
+    },
+    {
+     "title": "Rodriguez’s losses look alike. Garcia fights differently.",
+     "text": "Four men have beaten Rodriguez in the UFC. Each one held him down or against the fence for more than five minutes.",
+     "pic": {
+      "label": "How long they held him",
+      "bars": [
+       [
+        "Edgar",
+        505,
+        "8:25"
+       ],
+       [
+        "Holloway",
+        409,
+        "6:49"
+       ],
+       [
+        "Volkanovski",
+        433,
+        "7:13"
+       ],
+       [
+        "Ortega",
+        321,
+        "5:21"
+       ]
+      ]
+     },
+     "but": "Rodriguez has also won three fights where he was held that long.",
+     "see": [
+      "Lost to Edgar (2017), Holloway (2021), Volkanovski (2023) and Ortega (2024).",
+      "Held over five minutes and still won: Rosa (2015), Hooker (2015) and Stephens (2019)."
+     ],
+     "after": "Garcia hasn’t landed a takedown since 2021. He has tried one in his last nine fights."
+    },
+    {
+     "title": "A long lefty, after a long break",
+     "text": "Rodriguez hasn’t fought a true lefty in over ten years.",
+     "pic": {
+      "nums": [
+       [
+        "21",
+        "months since his last fight"
+       ],
+       [
+        "2016",
+        "last time he fought a lefty"
+       ],
+       [
+        "4 in",
+        "more reach for Garcia"
+       ]
+      ]
+     },
+     "but": "He has fought two lefties in the UFC and beat them both.",
+     "see": [
+      "Rodriguez last fought on April 12, 2025, a win over Patricio Pitbull. A September fight with Jean Silva fell through when he got hurt.",
+      "The lefties were Leonardo Morales (2014) and Alex Caceres (2016). Some opponents since then switch sides."
+     ]
+    },
+    {
+     "title": "Round 4 would be new for Garcia",
+     "text": "This one is set for five rounds. Nine of Garcia’s 11 UFC fights were over inside two. Rodriguez has been to round 5 three times.",
+     "pic": {
+      "label": "Fights that reached round 3",
+      "bars": [
+       [
+        "Garcia",
+        18,
+        "2 of 11"
+       ],
+       [
+        "Rodriguez",
+        63,
+        "10 of 16"
+       ]
+      ],
+      "max": 100
+     },
+     "but": "When Garcia did go three rounds with Calvin Kattar, he threw more punches and kicks each round and won all three.",
+     "see": [
+      "Garcia went three rounds with Pena (lost, 2020) and Kattar (won, 2025).",
+      "Rodriguez reached round 5 with Caceres (won), Jung (won by knockout with one second left) and Holloway (lost)."
+     ]
+    }
+   ]
+  },
+  "74882": {
+   "fighters": [
+    4230,
+    23821
+   ],
+   "cards": [
+    {
+     "title": "Rodriguez hasn’t beaten a lefty yet",
+     "text": "Daniel Rodriguez has fought two lefties in the UFC and lost to both. Roberto Soldic is a lefty.",
+     "pic": {
+      "nums": [
+       [
+        "0-2",
+        "against lefties in the UFC"
+       ],
+       [
+        "10-3",
+        "against everyone else"
+       ],
+       [
+        "0:30",
+        "how fast the last lefty beat him"
+       ]
+      ]
+     },
+     "but": "Two fights is not many. The first of them went all three rounds.",
+     "see": [
+      "Lost to Kelvin Gastelum on the judges’ cards (2024) and to Uros Medic by knockout (August 2026).",
+      "Daniel Rodriguez fights lefty himself."
+     ]
+    },
+    {
+     "title": "Soldic won his UFC debut by wrestling",
+     "text": "He took Khaos Williams down once in every round. He never missed a try.",
+     "pic": {
+      "nums": [
+       [
+        "3 of 3",
+        "takedowns landed"
+       ],
+       [
+        "4:32",
+        "spent in control"
+       ],
+       [
+        "94-27",
+        "strikes landed, his first"
+       ]
+      ]
+     },
+     "but": "Getting Rodriguez down hasn’t been enough. Eight UFC opponents did it, and he beat six of them.",
+     "see": [
+      "Soldic beat Williams on the judges’ cards on October 3, 2026. It is his only UFC fight.",
+      "Taken down and won: Means, Perry, Lee, Li, Ponzinibbio and Holland. Taken down and lost: Magny and Gastelum."
+     ]
+    }
+   ]
+  },
+  "74883": {
+   "fighters": [
+    852,
+    145
+   ],
+   "cards": [
+    {
+     "title": "Neither man has ever landed a UFC takedown",
+     "text": "They have 22 UFC fights between them. They have tried 16 takedowns and landed none.",
+     "pic": {
+      "label": "Takedowns tried and missed",
+      "bars": [
+       [
+        "Njokuani",
+        7,
+        "0 of 7"
+       ],
+       [
+        "Bahamondes",
+        9,
+        "0 of 9"
+       ]
+      ]
+     },
+     "but": "That doesn’t mean it can’t hit the floor. Both have tap-out wins or losses in the UFC.",
+     "see": [
+      "Njokuani has 11 UFC fights. Bahamondes has 11.",
+      "Bahamondes tapped out Rongzhu and Jalin Turner. Njokuani was tapped out by Jake Matthews in 1:09."
+     ]
+    },
+    {
+     "title": "At 38, Njokuani is busier than ever",
+     "text": "His last two fights are the two where he landed the most in the UFC.",
+     "pic": {
+      "label": "Strikes Njokuani landed",
+      "bars": [
+       [
+        "Gooden, 2024",
+        105,
+        "105"
+       ],
+       [
+        "Leal, 2026",
+        120,
+        "120"
+       ],
+       [
+        "Alvarez, 2026",
+        155,
+        "155"
+       ]
+      ]
+     },
+     "but": "He lost the Leal fight. Leal landed 115 back.",
+     "see": [
+      "Those are his top three. He lost to Carlos Leal in February 2026 and beat Joel Alvarez in August 2026, both on the judges’ cards.",
+      "Bahamondes’s best is 126, against Rongzhu in 2022."
+     ]
+    }
+   ]
+  },
+  "75180": {
+   "fighters": [
+    3080,
+    1918
+   ],
+   "cards": [
+    {
+     "title": "Neal keeps getting caught. Curtis hasn’t caught anyone lately.",
+     "text": "Geoff Neal lost his last two fights by knockout in round 1. Chris Curtis’s last knockout win was in December 2022.",
+     "pic": {
+      "nums": [
+       [
+        "2",
+        "knockout losses in a row for Neal"
+       ],
+       [
+        "0",
+        "before that in the UFC"
+       ],
+       [
+        "4 yrs",
+        "since Curtis’s last knockout win"
+       ]
+      ]
+     },
+     "but": "Curtis has done it before. His first two UFC wins were knockouts, and he has three in all.",
+     "see": [
+      "Neal was stopped by Carlos Prates (August 2025, one second left in round 1) and Uros Medic (February 2026, in 1:19).",
+      "Curtis knocked out Phil Hawes, Brendan Allen and Joaquin Buckley."
+     ]
+    },
+    {
+     "title": "Curtis lives on close calls",
+     "text": "Three of his last five fights went to a split decision. A fourth ended with one second left.",
+     "pic": {
+      "dots": [
+       [
+        "Curtis’s last five: split decision",
+        [
+         1,
+         1,
+         0,
+         1,
+         0
+        ]
+       ]
+      ]
+     },
+     "but": "The last one wasn’t close. Myktybek Orolbai took him down 19 times. Neal has landed 5 takedowns in his whole UFC run.",
+     "see": [
+      "Split decisions: beat Marc-Andre Barriault, lost to Brendan Allen, beat Max Griffin.",
+      "Roman Kopylov knocked Curtis out at 4:59 of round 3 in January 2025."
+     ]
+    }
+   ]
+  },
+  "75181": {
+   "fighters": [
+    4289,
+    1191
+   ],
+   "cards": [
+    {
+     "title": "For Sutherland, it’s two minutes or all night",
+     "text": "Louie Sutherland has lost three UFC fights, each in under two minutes. The one time he got past that, he won.",
+     "pic": {
+      "label": "How long his UFC fights lasted",
+      "bars": [
+       [
+        "Walker, lost",
+        84,
+        "1:24"
+       ],
+       [
+        "Pericic, lost",
+        108,
+        "1:48"
+       ],
+       [
+        "Montanha, lost",
+        110,
+        "1:50"
+       ],
+       [
+        "Tuivasa, won",
+        900,
+        "15:00"
+       ]
+      ]
+     },
+     "but": "It’s only four fights, and Tai Tuivasa spent nearly 12 minutes stuck under him or on the fence.",
+     "see": [
+      "Two of the three losses were tap-outs. The Pericic loss was a knockout.",
+      "Sutherland landed five takedowns on Tuivasa and held him for 11:45."
+     ]
+    },
+    {
+     "title": "Spann’s fights end early, one way or the other",
+     "text": "Ryan Spann has 17 UFC fights. Only three got to round 3.",
+     "pic": {
+      "nums": [
+       [
+        "8",
+        "won inside two rounds"
+       ],
+       [
+        "6",
+        "lost inside two rounds"
+       ],
+       [
+        "3",
+        "went to the judges"
+       ]
+      ]
+     },
+     "but": "He is fine when it goes long too. He won two of those three.",
+     "see": [
+      "Went to the judges: beat Luis Henrique and Sam Alvey, lost to Anthony Smith.",
+      "Six of his ten UFC wins came in round 1."
+     ]
+    }
+   ]
+  },
+  "75182": {
+   "fighters": [
+    4046,
+    1366
+   ],
+   "cards": [
+    {
+     "title": "Round 1 is the risky one for both",
+     "text": "Elisha Ellison has never made it to round 2 in the UFC. Kennedy Nzechukwu’s last two losses were both in round 1.",
+     "pic": {
+      "nums": [
+       [
+        "2 of 2",
+        "Ellison’s UFC losses in round 1"
+       ],
+       [
+        "4 of 7",
+        "Nzechukwu’s UFC losses in round 1"
+       ],
+       [
+        "0:54",
+        "Nzechukwu’s fastest loss"
+       ]
+      ]
+     },
+     "but": "Nzechukwu can start fast too. Two of his UFC wins came in round 1.",
+     "see": [
+      "Ellison lost to Brando Pericic (1:55) and Gable Steveson (2:31), both by knockout.",
+      "Nzechukwu lost in round 1 to Da Woon Jung, Dustin Jacoby, Valter Walker and Shamil Gaziev."
+     ]
+    },
+    {
+     "title": "Nzechukwu can lose the start and win the end",
+     "text": "Danilo Marques held him for nearly eight minutes. Nzechukwu knocked him out 20 seconds into round 3.",
+     "pic": {
+      "label": "Nzechukwu’s UFC wins",
+      "bars": [
+       [
+        "Round 1",
+        2,
+        "2"
+       ],
+       [
+        "Later",
+        6,
+        "6"
+       ]
+      ]
+     },
+     "but": "He has never come back from a knockdown. He went down in four UFC fights and lost them all.",
+     "see": [
+      "Ion Cutelaba held him for 3:32 of round 1. Nzechukwu knocked him out 1:02 into round 2.",
+      "Knocked down and lost: Jung, Jacoby, Saint Preux and Gaziev."
+     ]
+    }
+   ]
+  },
+  "75184": {
+   "fighters": [
+    4667,
+    22975
+   ],
+   "cards": [
+    {
+     "title": "Coria is better the longer it goes",
+     "text": "Alden Coria has won every UFC fight that reached round 3. He lost the one that didn’t.",
+     "pic": {
+      "nums": [
+       [
+        "3-0",
+        "when it reaches round 3"
+       ],
+       [
+        "0-1",
+        "when it ends sooner"
+       ],
+       [
+        "3:11",
+        "how long his last fight lasted"
+       ]
+      ]
+     },
+     "but": "That loss was his last fight, a knockout in October.",
+     "see": [
+      "Beat Alessandro Costa by knockout 47 seconds into round 3, then Luis Gurule and Stewart Nicoll on the judges’ cards.",
+      "Lost to Imanol Rodriguez on October 3, 2026."
+     ]
+    },
+    {
+     "title": "Everyone gets Coria down",
+     "text": "All four of his UFC opponents landed a takedown. Michael Aljarouj missed all three of his tries in his debut.",
+     "pic": {
+      "dots": [
+       [
+        "Coria’s four UFC fights: got taken down",
+        [
+         1,
+         1,
+         1,
+         1
+        ]
+       ]
+      ]
+     },
+     "but": "It hasn’t cost him much. Coria won three of the four.",
+     "see": [
+      "Stewart Nicoll took Coria down five times and still lost.",
+      "Aljarouj has one UFC fight, a loss to Fabia Sintes in September 2026. He landed 10 strikes in 15 minutes."
+     ]
+    }
+   ]
+  },
+  "75185": {
+   "fighters": [
+    3276,
+    3476
+   ],
+   "cards": [
+    {
+     "title": "Mederos was out-hit twice. He lost neither.",
+     "text": "MarQuel Mederos hasn’t lost in five UFC fights. In the last two, the other man landed more.",
+     "pic": {
+      "label": "Strikes landed",
+      "bars": [
+       [
+        "Mederos",
+        112,
+        "112"
+       ],
+       [
+        "Padilla",
+        147,
+        "147"
+       ],
+       [
+        "Mederos",
+        73,
+        "73"
+       ],
+       [
+        "Jones",
+        77,
+        "77"
+       ]
+      ]
+     },
+     "but": "He ended the last one himself. He knocked out Mason Jones in round 2.",
+     "see": [
+      "The Chris Padilla fight was a draw (April 2026). The Jones fight was August 2026.",
+      "He won two of his other three on every judge’s card. The third was split."
+     ]
+    },
+    {
+     "title": "Ferreira’s usual problem isn’t Mederos’s game",
+     "text": "Diego Ferreira has lost seven UFC fights. In five of them he was taken down three times or more.",
+     "pic": {
+      "nums": [
+       [
+        "5 of 7",
+        "losses with 3 or more takedowns"
+       ],
+       [
+        "1 of 16",
+        "takedowns Mederos has landed"
+       ],
+       [
+        "42",
+        "the age Ferreira turns two days later"
+       ]
+      ]
+     },
+     "but": "The other two losses were knockouts, and Mederos just got one of those.",
+     "see": [
+      "Taken down three times or more and lost: Dariush twice, Gillespie, Gamrot and Dawson.",
+      "Knocked out by Dustin Poirier (2015) and Alexander Hernandez (2025)."
+     ]
+    }
+   ]
+  },
+  "75186": {
+   "fighters": [
+    301,
+    28076
+   ],
+   "cards": [
+    {
+     "title": "Two perfect records, one fight",
+     "text": "Magomed Zaynukov is 9-0. Piero Guaylupo is 12-0. Only one of them has fought in the UFC, and it was just once.",
+     "pic": {
+      "nums": [
+       [
+        "21-0",
+        "their records put together"
+       ],
+       [
+        "32 and 22",
+        "their ages"
+       ],
+       [
+        "1",
+        "UFC fight between them"
+       ]
+      ]
+     },
+     "but": "Most of those wins came against people we have no numbers on.",
+     "see": [
+      "Zaynukov beat Damian Rzepecki on the judges’ cards on July 25, 2026.",
+      "This is Guaylupo’s first UFC fight."
+     ]
+    },
+    {
+     "title": "Zaynukov won while being held",
+     "text": "In his debut he spent five minutes stuck in the other man’s control, and still won easily on strikes.",
+     "pic": {
+      "label": "Strikes landed",
+      "bars": [
+       [
+        "Zaynukov",
+        74,
+        "74"
+       ],
+       [
+        "Rzepecki",
+        16,
+        "16"
+       ]
+      ]
+     },
+     "but": "He did get taken down once, and held 5:02 in all. We can’t tell yet if Guaylupo can do that.",
+     "see": [
+      "Zaynukov stopped six of seven takedown tries."
+     ]
+    }
+   ]
+  },
+  "75187": {
+   "fighters": [
+    20653,
+    2233
+   ],
+   "cards": [
+    {
+     "title": "Down 24 to 0, then he won",
+     "text": "Toshiomi Kazama’s only UFC win is a strange one. In round 2 he got knocked down and out-hit 24 to 0. Then he got the tap.",
+     "pic": {
+      "label": "Strikes landed in that round",
+      "bars": [
+       [
+        "Kazama",
+        0,
+        "0"
+       ],
+       [
+        "Grigoriou",
+        24,
+        "24"
+       ]
+      ]
+     },
+     "but": "His other three UFC fights were all knockout losses in round 1.",
+     "see": [
+      "Beat Charalampos Grigoriou by tap-out at 1:55 of round 2 (August 2024).",
+      "Lost to Rinya Nakamura, Garrett Armfield and Elijah Smith."
+     ]
+    },
+    {
+     "title": "Garza is hard to drag down",
+     "text": "John Garza lost his debut, but he stopped 17 of 22 takedown tries. Kazama has landed 2 of 12.",
+     "pic": {
+      "label": "Takedown tries that worked",
+      "bars": [
+       [
+        "On Garza",
+        23,
+        "5 of 22"
+       ],
+       [
+        "By Kazama",
+        17,
+        "2 of 12"
+       ]
+      ],
+      "max": 100
+     },
+     "but": "Five still got through, and he lost the fight.",
+     "see": [
+      "Garza lost to Farid Basharat on the judges’ cards (July 2026). Strikes were close: 86 to 82."
+     ]
+    }
+   ]
+  },
+  "75188": {
+   "fighters": [
+    2100,
+    4474
+   ],
+   "cards": [
+    {
+     "title": "Asplund set a heavyweight mark",
+     "text": "Steven Asplund landed 99 strikes in one round of his UFC debut. That is the most we have for any UFC heavyweight.",
+     "pic": {
+      "label": "Most strikes landed in a round, heavyweights",
+      "bars": [
+       [
+        "Asplund",
+        99,
+        "99"
+       ],
+       [
+        "Tim Sylvia",
+        94,
+        "94"
+       ],
+       [
+        "Josh Hokit",
+        82,
+        "82"
+       ]
+      ]
+     },
+     "but": "He hasn’t come near it since. His best round in the next two fights was 38.",
+     "see": [
+      "It was round 2 against Sean Sharaf in December 2025. Asplund won by knockout in that round.",
+      "He has since lost to Vitor Petrino and beaten Guilherme Pat, both on the judges’ cards."
+     ]
+    },
+    {
+     "title": "Saricam was behind, then it was over",
+     "text": "Gokhan Saricam was getting out-hit in his debut when he knocked out Tanner Boser with 17 seconds left in round 2.",
+     "pic": {
+      "label": "Strikes landed",
+      "bars": [
+       [
+        "Saricam",
+        57,
+        "57"
+       ],
+       [
+        "Boser",
+        60,
+        "60"
+       ]
+      ]
+     },
+     "but": "Taking 60 strikes in under ten minutes is a lot against someone as busy as Asplund.",
+     "see": [
+      "Saricam has one UFC fight, in April 2026.",
+      "Asplund has been knocked down once in three UFC fights. He won that one."
+     ]
+    }
+   ]
+  },
+  "75189": {
+   "fighters": [
+    3248,
+    2827
+   ],
+   "cards": [
+    {
+     "title": "For Hughes, one takedown changes everything",
+     "text": "Sam Hughes is unbeaten in the UFC when she lands a takedown. Without one, she has won once in seven.",
+     "pic": {
+      "nums": [
+       [
+        "5-0",
+        "when she lands one"
+       ],
+       [
+        "1-6",
+        "when she doesn’t"
+       ]
+      ]
+     },
+     "but": "Karolina Kowalkiewicz’s last two opponents didn’t land any.",
+     "see": [
+      "With a takedown: beat Nunes, Reed, Amorim, Luciano and Bannon. Without: beat Dudakova.",
+      "Kowalkiewicz has been taken down in 9 of her 19 UFC fights."
+     ]
+    },
+    {
+     "title": "Kowalkiewicz wins and loses in runs",
+     "text": "She won three, then lost two, won two, lost five, won four. Now she has lost three in a row.",
+     "pic": {
+      "dots": [
+       [
+        "Her 19 UFC fights in order: won",
+        [
+         1,
+         1,
+         1,
+         0,
+         0,
+         1,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         1,
+         1,
+         1,
+         0,
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     "but": "She was 36 when she last turned it around. She is 41 now.",
+     "see": [
+      "The four wins in a row were Herrig, Gomez Juarez, Demopoulos and Belbita (2022 to 2023).",
+      "The three losses since are Lucindo, Gomes and Polastri."
+     ]
+    }
+   ]
+  }
+ }
+}

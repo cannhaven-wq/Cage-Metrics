@@ -3,7 +3,11 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
+
+**What most people miss, 2026-12-30 (D-040).** Each fight on the January 16 card
+has a few written notes on its page, checked against stored results. No pick.
+See HANDOFF 2026-12-30.
 
 **A home page that moves, 2026-12-29 (D-039).** A price strip, swipeable
 stories, a dated "What's new" list, all upcoming cards one tap away, facts and

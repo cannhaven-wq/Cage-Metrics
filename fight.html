@@ -36,6 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_shared.css?v=rl6">
 <link rel="stylesheet" href="alive.css?v=1">
+<link rel="stylesheet" href="fight-notes.css?v=1">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.min.js" integrity="sha384-9dsYHX1/12VQI+gHRtPXSM3YFsgJ+iIPjTy4WCtY7XbKG/q7MTdZxZhMd4cL9Gif" crossorigin="anonymous"></script>
 
@@ -560,6 +561,13 @@
       <div id="flWhere"><div class="empty">Loading the odds…</div></div>
     </section>
 
+    <!-- Written notes on this matchup (fight-notes.js, D-040). Left out when
+         there are none, or when an opponent has changed. -->
+    <section class="sec" id="secMiss" hidden>
+      <h2>What most people miss</h2>
+      <div id="flMiss"></div>
+    </section>
+
     <!-- Facts from their past fights (alive.js). Moves to the top of Compare
          when there are no odds, because that is the tab that opens then. -->
     <section class="sec" id="secKnow" hidden>
@@ -676,13 +684,14 @@
 <script src="fight-insights.js?v=11"></script>
 <script src="fight-lab.js?v=3"></script>
 <script src="card-research.js?v=4"></script>
-<script src="fight-workspace.js?v=5"></script>
-<script src="fight-workspace-ui.js?v=5"></script>
+<script src="fight-workspace.js?v=6"></script>
+<script src="fight-workspace-ui.js?v=6"></script>
 <script src="fight-overview.js?v=2"></script>
 <script src="similar-fights.js?v=1"></script>
 <script src="alerts.js?v=2"></script>
 <script src="watchlist-ui.js?v=2"></script>
 <script src="alive.js?v=1"></script>
+<script src="fight-notes.js?v=1"></script>
 <script>
 cfl.renderNav('fight');
 cfl.renderFooter();
@@ -982,6 +991,7 @@ async function load() {
 
   renderHead(fight, event, a, b);
   renderKnow(fight, event, a, b, form, noOdds);
+  window.cflNotes && window.cflNotes.mount(fight, noOdds);
   renderWhere({ event, fight, a, b, mvt, mvtFailed, books });
   renderMarket(mvt, a, b, event, mvtFailed);
   renderBooks(books, a, b);
