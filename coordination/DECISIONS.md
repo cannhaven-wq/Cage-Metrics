@@ -2292,3 +2292,23 @@ with what changed lately on any upcoming card, and parts of it move.
   still.
 - **Replaces:** the "Explore the site" and "What we track" sections, and the
   one-column fight list.
+
+## D-040 — Written notes on each fight, with no pick
+
+| field | value |
+|---|---|
+| date | 2026-12-30 |
+| decided by | CFL Owner, tapping "Yes, do the whole card" after seeing one sample |
+| task | T-118 |
+| level | L2 |
+| reversible | yes, revert the pull request; no data change |
+
+**Plain version.** The fight page says what most people miss about a fight, in a
+few short notes with a small picture each.
+
+- **Written by Claude ahead of the card, not on each visit.** The notes sit in
+  `fight-notes.json` and go live through a pull request, like any other copy.
+- **Every number is counted from stored results.** Not from career totals on the
+  fighters table, which run behind.
+- **Every note has a "But" line** that cuts the other way. No note says who wins.
+- **Wrong opponent, no notes.** If a booking changes, that fight's notes hide.

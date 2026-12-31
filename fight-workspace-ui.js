@@ -527,7 +527,7 @@
     const f = C.fight;
     const lim = W.weightLimit(f.weight_class);
     facts.push(['Fight', (f.is_main_event ? 'Main event · ' : '') + (f.is_title_fight ? 'Title fight · ' : '') + (f.weight_class || 'Weight class unknown') +
-      (lim ? ' (' + lim + ' lb limit)' : '') + (f.scheduled_rounds ? ' · ' + f.scheduled_rounds + ' rounds' : '')]);
+      (lim ? ' (' + lim + ' lb limit)' : '') + (W.roundsFor(f) ? ' · ' + W.roundsFor(f) + ' rounds' : '')]);
     [[C.a, C.factsA], [C.b, C.factsB]].forEach(([p, fx]) => {
       if (!fx) return;
       if (!fx.ufcFights) facts.push([last(p.name), 'UFC debut']);
