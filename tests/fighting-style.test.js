@@ -68,6 +68,19 @@ t('a found or manual value is settled; a miss is retried after a month', () => {
   eq(S.needsLookup({ fighting_style: null, fighting_style_checked_at: '2026-09-01T00:00:00Z' }, now), true);
 });
 
+t('the backfill reaches back six years, not to long-retired fighters (2026-12-16)', () => {
+  const now = Date.parse('2026-12-16T12:00:00Z');
+  eq(S.BACKFILL_YEARS, 6);
+  eq(S.backfillSince(now), '2020-12-16');
+  eq(S.backfillSince(now, 2), '2024-12-16');
+});
+
+t('the "not one style found" stop still fires on a blocked run, and only then', () => {
+  eq(S.zeroFillStop(56, 0), true);    // the 2026-12-16 run: 56 pages, 0 styles
+  eq(S.zeroFillStop(19, 0), false);   // too few pages to judge
+  eq(S.zeroFillStop(56, 1), false);   // one style found: the site is readable
+});
+
 if (failures.length) {
   console.error('fighting-style: ' + failures.length + ' failed, ' + passed + ' passed');
   failures.forEach(f => console.error('  ✗ ' + f)); process.exit(1);

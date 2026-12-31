@@ -439,6 +439,28 @@ group('the workflow can actually check out the repo');
 }
 
 // ---------------------------------------------------------------------------
+group('a gap between cards is not a broken read (2026-12-16)');
+{
+  // UFC 335 on 2026-12-12, then nothing until 2027-01-16: from 2026-12-13 the
+  // ten-day window was empty and every run failed, for weeks, with nothing wrong.
+  const next = { id: 7031, name: 'UFC Fight Night', event_date: '2027-01-16' };
+  let gap = null, err = null;
+  try { gap = C.emptyWindow('2026-12-16', '2026-12-26', next); } catch (e) { err = e; }
+  ok('an empty window with a card after it passes and names the next card',
+    !err && gap && gap.next.event_date === '2027-01-16' && /2027-01-16/.test(gap.message),
+    err && err.message);
+  ok('the gap still assesses to no checks and no breach',
+    C.assess([], '2026-12-16T12:00:00Z').filter(c => c.breach).length === 0);
+
+  let threw = false;
+  try { C.emptyWindow('2026-12-16', '2026-12-26', undefined); } catch (e) { threw = /refuses to report health/.test(e.message); }
+  ok('no card anywhere ahead is still "I could not look" and fails', threw);
+  threw = false;
+  try { C.emptyWindow('2026-12-16', '2026-12-26', { id: 1, name: 'x' }); } catch (e) { threw = true; }
+  ok('a next card with no date is not proof the read works', threw);
+}
+
+// ---------------------------------------------------------------------------
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) {
   console.log('The watchdog is the one thing whose bugs look like silence. Fix this.');

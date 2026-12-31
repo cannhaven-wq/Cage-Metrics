@@ -3,7 +3,17 @@
 Where the project actually is, in one screen. Read this first; it is the
 entry point to the rest of `coordination/`.
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
+
+**Three checks went red with nothing broken, 2026-12-16.** Fighting style
+failed daily from 2026-12-10: its backfill had reached fighters who last fought
+in 2011-2012, whose UFC.com pages list no style, and 56 such pages in a row
+tripped the "not one style found" stop, so nothing was written for anyone. The
+backfill now reaches back six years only. Dead man and pipeline health failed
+daily from 2026-12-13 because no card falls in the next 10 or 14 days (UFC 335
+was 2026-12-12; the next card is 2027-01-16). Both now pass a real gap when a
+later card proves the read works; no card ahead at all still fails. Not
+merged yet: waiting on the owner. See HANDOFF 2026-12-31.
 
 **What most people miss, 2026-12-30 (D-040).** Each fight on the January 16 card
 has a few written notes on its page, checked against stored results. No pick.
