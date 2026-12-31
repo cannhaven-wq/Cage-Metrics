@@ -102,40 +102,6 @@
   ]
  },
  "days": {
-  "12-30": [
-   {
-    "id": 4260,
-    "y": "2017",
-    "t": 1,
-    "w": "Cristiane Justino",
-    "l": "Holly Holm",
-    "how": "on the judges’ cards"
-   },
-   {
-    "id": 4717,
-    "y": "2016",
-    "t": 1,
-    "w": "Amanda Nunes",
-    "l": "Ronda Rousey",
-    "how": "by knockout in 48 seconds"
-   },
-   {
-    "id": 4718,
-    "y": "2016",
-    "t": 1,
-    "w": "Cody Garbrandt",
-    "l": "Dominick Cruz",
-    "how": "on the judges’ cards"
-   },
-   {
-    "id": 8053,
-    "y": "2006",
-    "t": 1,
-    "w": "Chuck Liddell",
-    "l": "Tito Ortiz",
-    "how": "by knockout in round 3"
-   }
-  ],
   "01-02": [
    {
     "id": 5198,
@@ -900,6 +866,16 @@
     "w": "Israel Adesanya",
     "l": "Robert Whittaker",
     "how": "on the judges’ cards"
+   }
+  ],
+  "02-13": [
+   {
+    "id": 2757,
+    "y": "2021",
+    "t": 1,
+    "w": "Kamaru Usman",
+    "l": "Gilbert Burns",
+    "how": "by knockout in round 3"
    }
   ]
  }
