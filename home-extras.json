@@ -887,6 +887,40 @@
     "l": "Brandon Thatch",
     "how": "by tap-out in round 4"
    }
+  ],
+  "02-15": [
+   {
+    "id": 695,
+    "y": "2025",
+    "t": 0,
+    "w": "Jared Cannonier",
+    "l": "Gregory Rodrigues",
+    "how": "by knockout in round 4"
+   },
+   {
+    "id": 3222,
+    "y": "2020",
+    "t": 0,
+    "w": "Jan Blachowicz",
+    "l": "Corey Anderson",
+    "how": "by knockout in round 1"
+   },
+   {
+    "id": 6129,
+    "y": "2014",
+    "t": 0,
+    "w": "Lyoto Machida",
+    "l": "Gegard Mousasi",
+    "how": "on the judges’ cards"
+   },
+   {
+    "id": 6863,
+    "y": "2012",
+    "t": 0,
+    "w": "Jake Ellenberger",
+    "l": "Diego Sanchez",
+    "how": "on the judges’ cards"
+   }
   ]
  }
 }
